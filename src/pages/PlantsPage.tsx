@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Filter, Search, Sprout, X } from 'lucide-react';
+import { Filter, Search, Sparkles, Sprout, X } from 'lucide-react';
+import { PlantFinderQuiz } from '../components/PlantFinderQuiz';
 import { ProductCard } from '../components/ProductCard';
 import { INDIAN_PLANTS, PLANT_CATEGORIES } from '../data/indianPlants';
 import { getPlantCategoryLabel, getSunlightLabel, getTagLabel } from '../i18n/catalogHi';
@@ -35,19 +36,22 @@ const TAG_OPTIONS: ('All' | PlantTag)[] = [
 ];
 
 const QUICK_SEARCH_CHIPS = [
-  { query: 'Tulsi', en: 'Holy Basil', hi: 'तुलसी', hinglish: 'Tulsi' },
+  { query: 'Crassula', en: 'Jade & Crassula', hi: 'जेड व क्रासुला', hinglish: 'Jade / Crassula' },
+  { query: 'Gulab', en: 'Grafted Roses', hi: 'गुलाब (Gulab)', hinglish: 'Desi & Yellow Gulab' },
+  { query: 'Lucky Bamboo', en: 'Lucky Bamboo', hi: 'लकी बैंबू', hinglish: 'Lucky Bamboo' },
+  { query: 'Tulsi', en: 'Holy Basil', hi: 'तुलसी', hinglish: 'Tulsi Ji' },
   { query: 'Meethi Neem', en: 'Curry Leaf', hi: 'मीठी नीम', hinglish: 'Meethi Neem' },
   { query: 'Mogra', en: 'Jasmine', hi: 'मोगरा', hinglish: 'Mogra' },
   { query: 'Aparajita', en: 'Butterfly Pea', hi: 'अपराजिता', hinglish: 'Aparajita' },
   { query: 'Gudhal', en: 'Hibiscus', hi: 'गुड़हल', hinglish: 'Gudhal' },
-  { query: 'Gulab', en: 'Damask Rose', hi: 'गुलाब', hinglish: 'Desi Gulab' },
   { query: 'Money Plant', en: 'Money Plant', hi: 'मनी प्लांट', hinglish: 'Money Plant' },
   { query: 'Snake Plant', en: 'Snake Plant', hi: 'स्नेक प्लांट', hinglish: 'Snake Plant' },
+  { query: 'Ficus', en: 'Fiddle & Ficus', hi: 'फिडल व फाइकस', hinglish: 'Fiddle / Ficus' },
   { query: 'Aloe Vera', en: 'Aloe Vera', hi: 'एलोवेरा', hinglish: 'Aloe Vera' },
   { query: 'Nimbu', en: 'Key Lime', hi: 'नींबू', hinglish: 'Kagzi Nimbu' },
 ];
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 42;
 
 export const PlantsPage: React.FC<PlantsPageProps> = ({
   initialSearch = '',
@@ -65,6 +69,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
   const [deliveryFilter, setDeliveryFilter] = useState<'all' | 'pan-india' | 'indore'>('all');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [quizOpen, setQuizOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   useEffect(() => {
@@ -204,6 +209,21 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
             <div className="flex items-center gap-2">
               <button
                 type="button"
+                onClick={() => setQuizOpen((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-semibold transition-colors ${
+                  quizOpen
+                    ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                    : 'border-[#DF9D26]/60 bg-[#FFFDF8] text-[#0C472D] hover:border-[#0C472D]'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
+                <span>
+                  {lang === 'hi' ? '3-टैप पौधा चुनें' : lang === 'hinglish' ? '3-Tap Finder' : 'Plant Finder'}
+                </span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setFiltersOpen((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors ${
                   filtersOpen || sunlightFilter !== 'All' || tagFilter !== 'All' || deliveryFilter !== 'all'
@@ -315,6 +335,22 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
             </div>
           )}
         </div>
+
+        {quizOpen && (
+          <div className="mt-5">
+            <PlantFinderQuiz
+              onQuickView={onQuickView}
+              onAddToCart={onAddToCart}
+              onNavigate={(_route, opts) => {
+                if (opts?.plantCategory) {
+                  setSelectedCategory(opts.plantCategory);
+                  setVisibleCount(PAGE_SIZE);
+                  setQuizOpen(false);
+                }
+              }}
+            />
+          </div>
+        )}
 
         {/* Horizontal Scrollable Category Pills */}
         <div

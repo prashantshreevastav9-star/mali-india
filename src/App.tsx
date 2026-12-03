@@ -334,6 +334,7 @@ export function App(): React.ReactElement {
         onClose={() => setCartOpen(false)}
         onUpdateQuantity={handleUpdateCartQuantity}
         onRemoveItem={handleRemoveCartItem}
+        onAddProduct={(p) => handleAddToCart(p, 1)}
         onProceedToCheckout={handleProceedToCheckout}
         onBrowseShop={() => navigate('/plants')}
       />

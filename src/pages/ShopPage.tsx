@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, Leaf, Sprout, Truck } from 'lucide-react';
+import { KhaadProofAndCalculator } from '../components/KhaadProofAndCalculator';
 import { ProductCard } from '../components/ProductCard';
 import { FEATURED_STORE_PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
 import { getStoreCategoryLabel } from '../i18n/catalogHi';
@@ -110,6 +111,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               onAddToCart={onAddToCart}
             />
           ))}
+        </div>
+
+        <div className="mt-6">
+          <KhaadProofAndCalculator onAddToCart={onAddToCart} showStoreButton={false} />
         </div>
       </div>
     </div>

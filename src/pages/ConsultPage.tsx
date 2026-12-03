@@ -14,6 +14,7 @@ import { UI_TEXT } from '../i18n/ui';
 import { getNextSevenDays, TIME_SLOTS } from '../utils/dates';
 import { generateReferenceId } from '../utils/format';
 import { buildConsultationWhatsApp } from '../utils/whatsapp';
+import { UpiPreferenceBox, type UpiAppOption } from '../components/UpiPreferenceBox';
 
 interface ConsultPageProps {
   initialIssue?: string;
@@ -31,6 +32,8 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
   const [city, setCity] = useState('');
   const [phone, setPhone] = useState('');
   const [issueNotes, setIssueNotes] = useState(initialIssue);
+  const [upiApp, setUpiApp] = useState<UpiAppOption>('GPay');
+  const [upiUtr, setUpiUtr] = useState('');
   const [step, setStep] = useState<'form' | 'summary' | 'confirmed'>('form');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [bookingRef, setBookingRef] = useState<string>('');
@@ -74,6 +77,8 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
     dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
     timeSlot: selectedSlot,
     issueNotes: issueNotes.trim(),
+    upiApp,
+    upiUtr: upiUtr.trim() || undefined,
   });
 
   return (
@@ -326,6 +331,13 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                       </div>
                     </dl>
                   </div>
+
+                  <UpiPreferenceBox
+                    selectedApp={upiApp}
+                    onSelectApp={setUpiApp}
+                    utr={upiUtr}
+                    onChangeUtr={setUpiUtr}
+                  />
 
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <button

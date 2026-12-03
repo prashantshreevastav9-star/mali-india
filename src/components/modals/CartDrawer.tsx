@@ -1,15 +1,24 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
+import { ArrowRight, Minus, Plus, ShoppingBag, Sparkles, Trash2, Truck, X } from 'lucide-react';
+import { PRODUCTS } from '../../data/products';
 import { localizeProduct } from '../../i18n/catalogHi';
-import { useLanguage } from '../../i18n/LanguageContext';
+import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';
-import type { CartItem } from '../../types';
+import type { CartItem, Product } from '../../types';
 import { formatINR } from '../../utils/format';
 import { ProductPhoto } from '../ProductPhoto';
 
 export const FREE_SHIPPING_THRESHOLD = 499;
 export const STANDARD_SHIPPING_FEE = 59;
+
+const UPSELL_IDS = ['rama-tulsi', 'desi-vegetable-seed-pack', 'cold-pressed-neem-oil'];
+
+const UPSELL_LABELS: Record<Language, string> = {
+  en: 'Quick Add to Unlock FREE ₹499+ Shipping',
+  hi: '₹499+ मुफ्त डिलीवरी के लिए तुरंत जोड़ें',
+  hinglish: '₹499+ Free Shipping Ke Liye Quick Add Karein',
+};
 
 interface CartDrawerProps {
   open: boolean;
@@ -17,6 +26,7 @@ interface CartDrawerProps {
   onClose: () => void;
   onUpdateQuantity: (productId: string, delta: number) => void;
   onRemoveItem: (productId: string) => void;
+  onAddProduct?: (product: Product) => void;
   onProceedToCheckout: () => void;
   onBrowseShop: () => void;
 }
@@ -27,6 +37,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onClose,
   onUpdateQuantity,
   onRemoveItem,
+  onAddProduct,
   onProceedToCheckout,
   onBrowseShop,
 }) => {
@@ -46,6 +57,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open, onClose]);
+
+  const cartIds = new Set(items.map((item) => item.product.id));
+  const upsellProducts = UPSELL_IDS.filter((id) => !cartIds.has(id))
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p));
 
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   const qualifiesFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
@@ -217,9 +233,36 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               )}
             </div>
 
-            {/* Cart Footer Totals */}
+            {/* Cart Footer Totals + Free-Shipping Smart Upsell */}
             {items.length > 0 && (
               <div className="border-t border-[#DCD6C8] bg-[#EDEAE0]/55 px-5 py-4 space-y-3">
+                {remainingForFree > 0 && onAddProduct && upsellProducts.length > 0 && (
+                  <div className="rounded-2xl border border-[#DF9D26]/45 bg-[#FFFDF8] p-3">
+                    <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#A84A2D]">
+                      <Sparkles className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
+                      <span>{UPSELL_LABELS[lang]}</span>
+                    </div>
+                    <div className="mt-2 flex gap-1.5 overflow-x-auto no-scrollbar">
+                      {upsellProducts.map((up) => {
+                        const upView = localizeProduct(up, lang);
+                        return (
+                          <button
+                            key={up.id}
+                            type="button"
+                            onClick={() => onAddProduct(up)}
+                            className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-[#0C472D]/30 bg-[#F7F5EE] px-2.5 py-1 text-[11px] font-semibold text-[#0C472D] hover:bg-[#0C472D] hover:text-[#F7F5EE] transition-colors"
+                          >
+                            <span>+ {upView.displayName}</span>
+                            <span className="text-[#DF9D26] font-bold">
+                              {formatINR(up.price)}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 <div className="space-y-1.5 text-xs">
                   <div className="flex justify-between text-[#4A5951]">
                     <span>{t.subtotal}</span>

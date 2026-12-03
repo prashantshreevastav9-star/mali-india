@@ -14,6 +14,8 @@ export function buildConsultationWhatsApp(params: {
   dateLabel: string;
   timeSlot: string;
   issueNotes: string;
+  upiApp?: string;
+  upiUtr?: string;
 }): string {
   const msg = [
     'Namaste Mali India! I want to confirm my ₹99 Live Video Garden Checkup:',
@@ -24,6 +26,8 @@ export function buildConsultationWhatsApp(params: {
     `• Preferred Date: ${params.dateLabel}`,
     `• Time Slot: ${params.timeSlot}`,
     params.issueNotes ? `• Issue / Symptoms: ${params.issueNotes}` : '',
+    params.upiApp ? `• Preferred UPI App: ${params.upiApp}` : '',
+    params.upiUtr ? `• UPI UTR Ref: ${params.upiUtr}` : '',
     '',
     'Please share the ₹99 UPI link & video slot confirmation.',
   ]
@@ -62,6 +66,8 @@ export function buildOrderWhatsApp(params: {
   city: string;
   pincode: string;
   paymentMethod: string;
+  upiApp?: string;
+  upiUtr?: string;
   items: CartItem[];
   subtotal: number;
   shipping: number;
@@ -81,11 +87,15 @@ export function buildOrderWhatsApp(params: {
     `• Shipping: ${params.shipping === 0 ? 'FREE' : `₹${params.shipping}`}`,
     `• Total (GST incl.): ₹${params.total.toLocaleString('en-IN')}`,
     `• Payment Mode: ${params.paymentMethod}`,
+    params.upiApp ? `• UPI App: ${params.upiApp}` : '',
+    params.upiUtr ? `• UPI UTR Ref: ${params.upiUtr}` : '',
     '',
     `Delivery Details:`,
     `${params.customerName} (${params.phone})`,
     `${params.address}, ${params.city} - ${params.pincode}`,
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 
   return buildWhatsAppLink(msg);
 }

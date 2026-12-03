@@ -13,6 +13,7 @@ import type { CartItem } from '../../types';
 import { formatINR, generateReferenceId } from '../../utils/format';
 import { checkIndianPincode } from '../../utils/pincode';
 import { buildOrderWhatsApp } from '../../utils/whatsapp';
+import { UpiPreferenceBox, type UpiAppOption } from '../UpiPreferenceBox';
 import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_FEE } from './CartDrawer';
 import { ModalShell } from './ModalShell';
 
@@ -31,6 +32,8 @@ interface ConfirmedOrderSnapshot {
   city: string;
   pincode: string;
   paymentMethod: string;
+  upiApp?: string;
+  upiUtr?: string;
   items: CartItem[];
   subtotal: number;
   shipping: number;
@@ -53,6 +56,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [stateName, setStateName] = useState('');
   const [pincode, setPincode] = useState('');
   const [paymentModeIndex, setPaymentModeIndex] = useState<0 | 1>(0);
+  const [upiApp, setUpiApp] = useState<UpiAppOption>('GPay');
+  const [upiUtr, setUpiUtr] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
 
@@ -102,6 +107,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       city: `${city.trim()}, ${stateName.trim()}`,
       pincode: cleanPin,
       paymentMethod: t.payModes[paymentModeIndex],
+      upiApp: paymentModeIndex === 0 ? upiApp : undefined,
+      upiUtr: paymentModeIndex === 0 && upiUtr.trim() ? upiUtr.trim() : undefined,
       items: [...items],
       subtotal,
       shipping,
@@ -272,6 +279,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 );
               })}
             </div>
+
+            {paymentModeIndex === 0 && (
+              <div className="mt-3">
+                <UpiPreferenceBox
+                  selectedApp={upiApp}
+                  onSelectApp={setUpiApp}
+                  utr={upiUtr}
+                  onChangeUtr={setUpiUtr}
+                />
+              </div>
+            )}
           </div>
 
           {errorMsg && (

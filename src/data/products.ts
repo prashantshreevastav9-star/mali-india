@@ -279,5 +279,5 @@ export const FEATURED_STORE_PRODUCTS: Product[] = [
   ...(mograItem ? [mograItem] : []),
 ];
 
-// Full unified catalog (7 apothecary inputs + 108 Indian live plants = 115 items)
+// Full unified catalog (7 apothecary inputs + 140 Indian live plants = 147 items)
 export const PRODUCTS: Product[] = [...APOTHECARY_INPUTS, ...INDIAN_PLANTS];

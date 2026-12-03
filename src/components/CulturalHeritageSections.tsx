@@ -14,7 +14,7 @@ import { BUSINESS_INFO } from '../data/legal';
 import { PRODUCTS } from '../data/products';
 import { localizeProduct } from '../i18n/catalogHi';
 import { getCulturalData, type VastuSpot } from '../i18n/culturalData';
-import { useLanguage } from '../i18n/LanguageContext';
+import { useLanguage, type Language } from '../i18n/LanguageContext';
 import type { AppRoute, PlantCategory, Product } from '../types';
 import { formatINR } from '../utils/format';
 import { InstagramIcon } from './InstagramIcon';
@@ -30,6 +30,52 @@ interface CulturalSectionsProps {
   ) => void;
 }
 
+type CulturalTab = 'vastu' | 'aushadhi' | 'shagun' | 'nature';
+
+const HUB_LABELS: Record<
+  Language,
+  {
+    eyebrow: string;
+    heading: string;
+    sub: string;
+    tabs: { id: CulturalTab; label: string }[];
+  }
+> = {
+  en: {
+    eyebrow: 'Indian Heritage & Modern Balcony Living',
+    heading: 'Sacred Vastu, Home Remedies, Shagun & Pollinators',
+    sub: 'Switch tabs to explore traditional courtyard wisdom adapted for Indian apartments and homes.',
+    tabs: [
+      { id: 'vastu', label: 'Vastu Compass' },
+      { id: 'aushadhi', label: 'Balcony Pharmacy' },
+      { id: 'shagun', label: 'Budget & Living Shagun' },
+      { id: 'nature', label: 'Butterflies & Earth' },
+    ],
+  },
+  hi: {
+    eyebrow: 'भारतीय संस्कृति व आधुनिक बालकनी जीवन',
+    heading: 'शुभ वास्तु, दादी-नानी के पौधे, शगुन और प्रकृति',
+    sub: 'अपनी भारतीय बालकनी और आंगन के लिए 4 विशेष अनुभाग टैब बदलकर देखें।',
+    tabs: [
+      { id: 'vastu', label: 'वास्तु दिशा गाइड' },
+      { id: 'aushadhi', label: 'बालकनी औषधालय' },
+      { id: 'shagun', label: 'बजट व जीवित शगुन' },
+      { id: 'nature', label: 'तितलियां व शुद्ध धरती' },
+    ],
+  },
+  hinglish: {
+    eyebrow: 'Indian Sanskar & Modern Balcony Living',
+    heading: 'Vastu Compass, Nani-Dadi Remedies, Shagun & Nature',
+    sub: 'Apne ghar aur flat ke hisab se neeche 4 tabs me sab kuch ek jagah dekhein.',
+    tabs: [
+      { id: 'vastu', label: 'Vastu Compass' },
+      { id: 'aushadhi', label: 'Balcony Aushadhalaya' },
+      { id: 'shagun', label: 'Budget & Green Shagun' },
+      { id: 'nature', label: 'Titliyaan & Earth' },
+    ],
+  },
+};
+
 export const AmbassadorSpotlightBand: React.FC<{
   onBookCheckup: (issue?: string) => void;
 }> = ({ onBookCheckup }) => {
@@ -37,12 +83,12 @@ export const AmbassadorSpotlightBand: React.FC<{
   const { ui } = getCulturalData(lang);
 
   return (
-    <section className="py-8 sm:py-12">
+    <section className="py-7 sm:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="courtyard-card overflow-hidden rounded-3xl">
+        <div className="courtyard-card overflow-hidden rounded-3xl royal-brass-hairline">
           <div className="grid grid-cols-1 items-center lg:grid-cols-12">
             {/* Left Courtyard Photo of Both Brand Ambassadors */}
-            <div className="relative h-72 sm:h-96 lg:col-span-5 lg:h-full min-h-[340px] bg-[#EDEAE0]">
+            <div className="relative min-h-[320px] h-72 sm:h-96 lg:col-span-5 lg:h-full bg-[#EDEAE0]">
               <img
                 src="./ambassadors/duo-courtyard.jpg"
                 alt="Mali India Brand Ambassadors in Sunny Indian Courtyard"
@@ -54,7 +100,7 @@ export const AmbassadorSpotlightBand: React.FC<{
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1C2621]/75 via-[#1C2621]/25 to-transparent"
               />
               <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F7F5EE]/35 bg-[#0C472D]/90 px-3 py-1 text-[11px] font-semibold text-[#F7F5EE] backdrop-blur-xs">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/45 bg-[#0C472D]/95 px-3 py-1 text-[11px] font-semibold text-[#F7F5EE] backdrop-blur-xs">
                   <span className="h-2 w-2 rounded-full bg-[#DF9D26]" />
                   {ui.ambassadorFollowersBadge}
                 </span>
@@ -77,8 +123,7 @@ export const AmbassadorSpotlightBand: React.FC<{
 
               {/* Left / Right Split Voice Cards for Both Familiar Characters */}
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {/* Left: Homemaker / Balcony Gardener */}
-                <div className="rounded-2xl border border-[#DF9D26]/45 bg-[#FFFDF8] p-4">
+                <div className="rounded-2xl border border-[#DF9D26]/45 bg-[#FFFDF8] p-4 shadow-xs">
                   <div className="flex items-center gap-2.5">
                     <img
                       src="./ambassadors/duo-courtyard.jpg"
@@ -95,8 +140,7 @@ export const AmbassadorSpotlightBand: React.FC<{
                   </p>
                 </div>
 
-                {/* Right: Mali India Apron Specialist */}
-                <div className="rounded-2xl border border-[#0C472D]/30 bg-[#0C472D] p-4 text-[#F7F5EE]">
+                <div className="rounded-2xl border border-[#DF9D26]/35 bg-[#0C472D] p-4 text-[#F7F5EE] shadow-xs">
                   <div className="flex items-center gap-2.5">
                     <img
                       src="./ambassadors/duo-courtyard.jpg"
@@ -142,165 +186,159 @@ export const AmbassadorSpotlightBand: React.FC<{
   );
 };
 
-export const VastuAndAushadhiSection: React.FC<
-  Pick<CulturalSectionsProps, 'onQuickView' | 'onAddToCart'>
-> = ({ onQuickView, onAddToCart }) => {
+export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
+  onQuickView,
+  onAddToCart,
+  onNavigate,
+}) => {
   const { lang } = useLanguage();
   const data = getCulturalData(lang);
-  const { ui, vastuSpots, aushadhiItems } = data;
+  const { ui, vastuSpots, aushadhiItems, saverIds, shagunIds, pollinatorIds } = data;
+  const hubCopy = HUB_LABELS[lang];
 
+  const [activeTab, setActiveTab] = useState<CulturalTab>('vastu');
   const [activeSpotId, setActiveSpotId] = useState<VastuSpot['id']>('puja');
-  const activeSpot = vastuSpots.find((s) => s.id === activeSpotId) ?? vastuSpots[0];
 
+  const activeSpot = vastuSpots.find((s) => s.id === activeSpotId) ?? vastuSpots[0];
   const spotProducts = activeSpot.plantIds
     .map((id) => PRODUCTS.find((p) => p.id === id))
     .filter((p): p is Product => Boolean(p));
 
+  const saverProducts = saverIds
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p));
+
+  const shagunProducts = shagunIds
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p));
+
+  const pollinatorProducts = pollinatorIds
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p));
+
   return (
-    <section className="bg-[#EDEAE0]/50 py-10 sm:py-14 border-y border-[#DCD6C8]/80">
+    <section className="border-y border-[#DCD6C8]/80 bg-[#EDEAE0]/50 py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* LEFT SIDE: Grandmother's Balcony Aushadhalaya (with Didi Voice Badge) */}
-          <div className="lg:col-span-5 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-3">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#A84A2D]/30 bg-[#EDEAE0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#A84A2D]">
-                  <Leaf className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
-                  <span>{ui.aushadhiEyebrow}</span>
-                </div>
-                <img
-                  src="./ambassadors/duo-courtyard.jpg"
-                  alt={ui.didiRole}
-                  loading="lazy"
-                  className="h-10 w-10 shrink-0 rounded-full border-2 border-[#DF9D26] object-cover object-[28%_10%]"
-                />
-              </div>
-
-              <h2 className="mt-3 font-serif text-2xl font-medium text-[#0C472D] sm:text-[1.75rem]">
-                {ui.aushadhiTitle}
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4A5951]">
-                {ui.aushadhiDesc}
-              </p>
-
-              <div className="mt-4 space-y-2.5">
-                {aushadhiItems.map((entry) => {
-                  const prod = PRODUCTS.find((p) => p.id === entry.productId);
-                  if (!prod) return null;
-                  const view = localizeProduct(prod, lang);
-                  return (
-                    <div
-                      key={entry.productId}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-2.5 transition-colors hover:border-[#0C472D]/50"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => onQuickView(prod)}
-                        className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
-                      >
-                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-[#DCD6C8] bg-[#EDEAE0]">
-                          <ProductPhoto
-                            productId={prod.id}
-                            alt={view.displayName}
-                            fallbackIllustration={prod.illustration}
-                          />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <p className="font-serif text-sm font-semibold text-[#0C472D] truncate">
-                              {entry.title}
-                            </p>
-                            <span className="rounded-full bg-[#EDEAE0] px-2 py-0.5 text-[9.5px] font-semibold text-[#A84A2D]">
-                              {entry.useBadge}
-                            </span>
-                          </div>
-                          <p className="mt-0.5 text-[11px] text-[#4A5951] line-clamp-1">
-                            {entry.traditionUse}
-                          </p>
-                        </div>
-                      </button>
-
-                      <div className="flex shrink-0 items-center gap-1.5">
-                        <span className="text-xs font-semibold text-[#0C472D]">
-                          {formatINR(prod.price)}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => onAddToCart(prod)}
-                          aria-label={view.displayName}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0C472D] text-[#F7F5EE] hover:bg-[#083521]"
-                        >
-                          <ShoppingBag className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <p className="mt-4 border-t border-[#DCD6C8] pt-3 text-[11px] font-medium text-[#4A5951]">
-              {ui.aushadhiVoice}
-            </p>
+        {/* Unified Royal Tab Header */}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
+              {hubCopy.eyebrow}
+            </span>
+            <h2 className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
+              {hubCopy.heading}
+            </h2>
+            <p className="mt-1 text-xs sm:text-sm text-[#4A5951]">{hubCopy.sub}</p>
           </div>
 
-          {/* RIGHT SIDE: Interactive Vastu & Sacred Placement Explorer (with Mali Bhaiya Badge) */}
-          <div className="lg:col-span-7 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-7 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-3">
+          <div
+            role="tablist"
+            aria-label={hubCopy.heading}
+            className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"
+          >
+            {hubCopy.tabs.map((tab) => {
+              const selected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  role="tab"
+                  aria-selected={selected}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all ${
+                    selected
+                      ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE] shadow-xs'
+                      : 'border-[#DCD6C8] bg-[#FFFDF8] text-[#1C2621] hover:border-[#0C472D]'
+                  }`}
+                >
+                  {tab.id === 'vastu' && (
+                    <Compass
+                      className={`h-3.5 w-3.5 ${selected ? 'text-[#DF9D26]' : 'text-[#0C472D]'}`}
+                      strokeWidth={1.7}
+                    />
+                  )}
+                  {tab.id === 'aushadhi' && (
+                    <Leaf
+                      className={`h-3.5 w-3.5 ${selected ? 'text-[#DF9D26]' : 'text-[#0C472D]'}`}
+                      strokeWidth={1.7}
+                    />
+                  )}
+                  {tab.id === 'shagun' && (
+                    <Gift
+                      className={`h-3.5 w-3.5 ${selected ? 'text-[#DF9D26]' : 'text-[#A84A2D]'}`}
+                      strokeWidth={1.7}
+                    />
+                  )}
+                  {tab.id === 'nature' && (
+                    <Flower2
+                      className={`h-3.5 w-3.5 ${selected ? 'text-[#DF9D26]' : 'text-[#A84A2D]'}`}
+                      strokeWidth={1.7}
+                    />
+                  )}
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Tab 1: Interactive Vastu & Sacred Placement Explorer */}
+        {activeTab === 'vastu' && (
+          <div className="mt-5 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-7 shadow-xs">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D]/25 bg-[#EDEAE0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#0C472D]">
                   <Compass className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                   <span>{ui.vastuEyebrow}</span>
                 </div>
+                <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-[#0C472D]">
+                  {ui.vastuTitle}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#4A5951]">{ui.vastuDesc}</p>
+              </div>
+              <div className="flex items-center gap-2.5 self-start rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1.5 sm:self-center">
                 <img
                   src="./ambassadors/duo-courtyard.jpg"
                   alt={ui.bhaiyaRole}
                   loading="lazy"
-                  className="h-10 w-10 shrink-0 rounded-full border-2 border-[#0C472D] object-cover object-[72%_5%]"
+                  className="h-8 w-8 shrink-0 rounded-full border-2 border-[#0C472D] object-cover object-[72%_5%]"
                 />
+                <span className="text-[11px] font-semibold text-[#0C472D]">{ui.bhaiyaRole}</span>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {vastuSpots.map((spot) => {
+                const active = spot.id === activeSpot.id;
+                return (
+                  <button
+                    key={spot.id}
+                    type="button"
+                    onClick={() => setActiveSpotId(spot.id)}
+                    className={`rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
+                      active
+                        ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                        : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
+                    }`}
+                  >
+                    {spot.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12 items-start">
+              <div className="lg:col-span-4 rounded-2xl border border-[#DF9D26]/40 bg-[#F7F5EE] p-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A84A2D]">
+                  {activeSpot.direction}
+                </span>
+                <p className="mt-1.5 text-sm font-medium text-[#0C472D]">{activeSpot.meaning}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#4A5951]">
+                  {activeSpot.careNote}
+                </p>
               </div>
 
-              <h2 className="mt-3 font-serif text-2xl font-medium text-[#0C472D] sm:text-[1.75rem]">
-                {ui.vastuTitle}
-              </h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4A5951]">
-                {ui.vastuDesc}
-              </p>
-
-              {/* Vastu Corner Tabs */}
-              <div className="mt-4 flex flex-wrap gap-2">
-                {vastuSpots.map((spot) => {
-                  const active = spot.id === activeSpot.id;
-                  return (
-                    <button
-                      key={spot.id}
-                      type="button"
-                      onClick={() => setActiveSpotId(spot.id)}
-                      className={`rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
-                        active
-                          ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                          : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
-                      }`}
-                    >
-                      {spot.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Active Corner Meaning + Care Card */}
-              <div className="mt-4 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A84A2D]">
-                    {activeSpot.direction}
-                  </span>
-                </div>
-                <p className="mt-1 text-sm font-medium text-[#0C472D]">{activeSpot.meaning}</p>
-                <p className="mt-1 text-xs text-[#4A5951]">{activeSpot.careNote}</p>
-              </div>
-
-              {/* Matched Vastu Plants */}
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="lg:col-span-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {spotProducts.map((prod) => {
                   const view = localizeProduct(prod, lang);
                   return (
@@ -323,9 +361,7 @@ export const VastuAndAushadhiSection: React.FC<
                         <p className="mt-2 font-serif text-sm font-semibold text-[#0C472D] line-clamp-1">
                           {view.displayName}
                         </p>
-                        <p className="text-[11px] text-[#4A5951] line-clamp-1">
-                          {view.placement}
-                        </p>
+                        <p className="text-[11px] text-[#4A5951] line-clamp-1">{view.placement}</p>
                       </button>
 
                       <div className="mt-2.5 flex items-center justify-between border-t border-[#DCD6C8]/80 pt-2">
@@ -347,254 +383,299 @@ export const VastuAndAushadhiSection: React.FC<
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+        )}
 
-export const BudgetShagunAndNatureSection: React.FC<CulturalSectionsProps> = ({
-  onQuickView,
-  onAddToCart,
-  onNavigate,
-}) => {
-  const { lang } = useLanguage();
-  const data = getCulturalData(lang);
-  const { ui, saverIds, shagunIds, pollinatorIds } = data;
-
-  const saverProducts = saverIds
-    .map((id) => PRODUCTS.find((p) => p.id === id))
-    .filter((p): p is Product => Boolean(p));
-
-  const shagunProducts = shagunIds
-    .map((id) => PRODUCTS.find((p) => p.id === id))
-    .filter((p): p is Product => Boolean(p));
-
-  const pollinatorProducts = pollinatorIds
-    .map((id) => PRODUCTS.find((p) => p.id === id))
-    .filter((p): p is Product => Boolean(p));
-
-  return (
-    <section className="py-10 sm:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
-        {/* Heading */}
-        <div className="max-w-2xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
-            {ui.budgetEyebrow}
-          </p>
-          <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-medium text-[#0C472D]">
-            {ui.budgetTitle}
-          </h2>
-          <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
-            {ui.budgetDesc}
-          </p>
-        </div>
-
-        {/* Budget Saver + Living Gift Split anchored by Studio Cutout Duo */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
-          {/* Middle-Class Smart Balcony Savers + Soil Recipe */}
-          <div className="lg:col-span-5 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D]/25 bg-[#EDEAE0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#0C472D]">
-                <HeartHandshake className="h-3.5 w-3.5 text-[#A84A2D]" strokeWidth={1.6} />
-                <span>{ui.saverBadge}</span>
+        {/* Tab 2: Grandmother's Balcony Aushadhalaya */}
+        {activeTab === 'aushadhi' && (
+          <div className="mt-5 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-7 shadow-xs">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#A84A2D]/30 bg-[#EDEAE0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#A84A2D]">
+                  <Leaf className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+                  <span>{ui.aushadhiEyebrow}</span>
+                </div>
+                <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-[#0C472D]">
+                  {ui.aushadhiTitle}
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#4A5951]">{ui.aushadhiDesc}</p>
               </div>
-              <h3 className="mt-3 font-serif text-xl sm:text-2xl font-medium text-[#0C472D]">
-                {ui.saverTitle}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4A5951]">{ui.saverDesc}</p>
-
-              {/* Golden Soil Recipe Box */}
-              <div className="mt-4 rounded-2xl border border-[#DF9D26]/45 bg-[#F7F5EE] p-3.5">
-                <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#A84A2D]">
-                  {ui.saverFormulaTitle}
-                </p>
-                <p className="mt-1 font-serif text-sm font-semibold text-[#0C472D]">
-                  {ui.saverFormula}
-                </p>
+              <div className="flex items-center gap-2.5 self-start rounded-full border border-[#DF9D26]/40 bg-[#F7F5EE] px-3 py-1.5 sm:self-center">
+                <img
+                  src="./ambassadors/duo-courtyard.jpg"
+                  alt={ui.didiRole}
+                  loading="lazy"
+                  className="h-8 w-8 shrink-0 rounded-full border-2 border-[#DF9D26] object-cover object-[28%_10%]"
+                />
+                <span className="text-[11px] font-semibold text-[#A84A2D]">{ui.didiRole}</span>
               </div>
             </div>
 
-            <div className="mt-4">
-              <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-[#4A5951]">
-                {ui.saverItemsLabel}
-              </p>
-              <div className="space-y-2">
-                {saverProducts.map((p) => {
+            <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
+              {aushadhiItems.map((entry) => {
+                const prod = PRODUCTS.find((p) => p.id === entry.productId);
+                if (!prod) return null;
+                const view = localizeProduct(prod, lang);
+                return (
+                  <div
+                    key={entry.productId}
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-3 transition-colors hover:border-[#0C472D]/50"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onQuickView(prod)}
+                      className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                    >
+                      <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#DCD6C8] bg-[#EDEAE0]">
+                        <ProductPhoto
+                          productId={prod.id}
+                          alt={view.displayName}
+                          fallbackIllustration={prod.illustration}
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <p className="font-serif text-sm font-semibold text-[#0C472D] truncate">
+                            {entry.title}
+                          </p>
+                          <span className="rounded-full bg-[#EDEAE0] px-2 py-0.5 text-[9.5px] font-semibold text-[#A84A2D]">
+                            {entry.useBadge}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-[#4A5951] line-clamp-2">
+                          {entry.traditionUse}
+                        </p>
+                      </div>
+                    </button>
+
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="text-xs font-semibold text-[#0C472D]">
+                        {formatINR(prod.price)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onAddToCart(prod)}
+                        aria-label={view.displayName}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0C472D] text-[#F7F5EE] hover:bg-[#083521]"
+                      >
+                        <ShoppingBag className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="mt-4 border-t border-[#DCD6C8] pt-3 text-[11px] font-medium text-[#4A5951]">
+              {ui.aushadhiVoice}
+            </p>
+          </div>
+        )}
+
+        {/* Tab 3: Smart Budget Savers + Living Green Shagun Gifts */}
+        {activeTab === 'shagun' && (
+          <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-5 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-6 flex flex-col justify-between shadow-xs">
+              <div>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D]/25 bg-[#EDEAE0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#0C472D]">
+                  <HeartHandshake className="h-3.5 w-3.5 text-[#A84A2D]" strokeWidth={1.6} />
+                  <span>{ui.saverBadge}</span>
+                </div>
+                <h3 className="mt-3 font-serif text-xl sm:text-2xl font-medium text-[#0C472D]">
+                  {ui.saverTitle}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#4A5951]">{ui.saverDesc}</p>
+
+                <div className="mt-4 rounded-2xl border border-[#DF9D26]/45 bg-[#F7F5EE] p-3.5">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#A84A2D]">
+                    {ui.saverFormulaTitle}
+                  </p>
+                  <p className="mt-1 font-serif text-sm font-semibold text-[#0C472D]">
+                    {ui.saverFormula}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4">
+                <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-[#4A5951]">
+                  {ui.saverItemsLabel}
+                </p>
+                <div className="space-y-2">
+                  {saverProducts.map((p) => {
+                    const view = localizeProduct(p, lang);
+                    return (
+                      <div
+                        key={p.id}
+                        className="flex items-center justify-between gap-2 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-2"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => onQuickView(p)}
+                          className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                        >
+                          <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#DCD6C8]">
+                            <ProductPhoto
+                              productId={p.id}
+                              alt={view.displayName}
+                              fallbackIllustration={p.illustration}
+                            />
+                          </div>
+                          <span className="truncate font-serif text-sm font-semibold text-[#0C472D]">
+                            {view.displayName}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onAddToCart(p)}
+                          className="shrink-0 rounded-full bg-[#0C472D] px-3 py-1 text-[11px] font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                        >
+                          {formatINR(p.price)}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-2 hidden lg:flex flex-col items-center justify-end overflow-hidden rounded-3xl border border-[#DCD6C8] bg-[#EDEAE0]/80 pt-4 px-2">
+              <img
+                src="./ambassadors/duo-cutout.png"
+                alt="Mali India Brand Ambassadors Studio Cutout"
+                loading="lazy"
+                className="h-full max-h-[370px] w-auto object-contain object-bottom drop-shadow-sm"
+              />
+            </div>
+
+            <div className="lg:col-span-5 rounded-3xl border border-[#0C472D]/20 bg-[#0C472D] p-5 sm:p-6 text-[#F7F5EE] flex flex-col justify-between shadow-xs">
+              <div>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#F7F5EE]/25 bg-[#F7F5EE]/10 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#DF9D26]">
+                  <Gift className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>{ui.shagunBadge}</span>
+                </div>
+                <h3 className="mt-3 font-serif text-xl sm:text-2xl font-medium text-[#F7F5EE]">
+                  {ui.shagunTitle}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#EDEAE0]/85">{ui.shagunDesc}</p>
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {ui.shagunOccasions.map((occ) => (
+                    <span
+                      key={occ}
+                      className="rounded-full border border-[#F7F5EE]/25 bg-[#F7F5EE]/10 px-2.5 py-1 text-[10.5px] text-[#EDEAE0]"
+                    >
+                      {occ}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 space-y-2">
+                {shagunProducts.map((p) => {
                   const view = localizeProduct(p, lang);
                   return (
                     <div
                       key={p.id}
-                      className="flex items-center justify-between gap-2 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-2"
+                      className="flex items-center justify-between gap-2 rounded-2xl border border-[#F7F5EE]/20 bg-[#F7F5EE]/10 p-2"
                     >
                       <button
                         type="button"
                         onClick={() => onQuickView(p)}
                         className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                       >
-                        <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#DCD6C8]">
+                        <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#F7F5EE]/25">
                           <ProductPhoto
                             productId={p.id}
                             alt={view.displayName}
                             fallbackIllustration={p.illustration}
                           />
                         </div>
-                        <span className="truncate font-serif text-sm font-semibold text-[#0C472D]">
+                        <span className="truncate font-serif text-sm font-semibold text-[#F7F5EE]">
                           {view.displayName}
                         </span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onAddToCart(p)}
-                        className="shrink-0 rounded-full bg-[#0C472D] px-3 py-1 text-[11px] font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                        className="shrink-0 rounded-full bg-[#DF9D26] px-3 py-1 text-[11px] font-semibold text-[#1C2621] hover:bg-[#e5aa3e]"
                       >
                         {formatINR(p.price)}
                       </button>
                     </div>
                   );
                 })}
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/plants', { plantCategory: 'Sacred & Vastu' })}
+                  className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#F7F5EE]/35 px-4 py-2 text-xs font-semibold text-[#F7F5EE] hover:bg-[#F7F5EE] hover:text-[#0C472D]"
+                >
+                  <span>{ui.shagunBtn}</span>
+                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+                </button>
               </div>
             </div>
           </div>
+        )}
 
-          {/* Center Transparent Studio Cutout Duo Blending on Sandstone Panel */}
-          <div className="lg:col-span-2 hidden lg:flex flex-col items-center justify-end overflow-hidden rounded-3xl border border-[#DCD6C8] bg-[#EDEAE0]/80 pt-4 px-2">
-            <img
-              src="./ambassadors/duo-cutout.png"
-              alt="Mali India Brand Ambassadors Studio Cutout"
-              loading="lazy"
-              className="h-full max-h-[370px] w-auto object-contain object-bottom drop-shadow-sm"
-            />
-          </div>
-
-          {/* Living Blessings & Green Shagun Gifting */}
-          <div className="lg:col-span-5 rounded-3xl border border-[#0C472D]/20 bg-[#0C472D] p-5 sm:p-6 text-[#F7F5EE] flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#F7F5EE]/25 bg-[#F7F5EE]/10 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#DF9D26]">
-                <Gift className="h-3.5 w-3.5" strokeWidth={1.6} />
-                <span>{ui.shagunBadge}</span>
+        {/* Tab 4: Butterflies, Honeybees & Cow-Dung Stewardship */}
+        {activeTab === 'nature' && (
+          <div className="mt-5 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-7 shadow-xs">
+            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#0C472D]">
+                  <Flower2 className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
+                  <span>{ui.pollinatorEyebrow}</span>
+                </div>
+                <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-[#0C472D]">
+                  {ui.pollinatorTitle}
+                </h3>
+                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
+                  {ui.pollinatorDesc}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {ui.pollinatorTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="inline-flex items-center gap-1 rounded-full border border-[#0C472D]/25 bg-[#F7F5EE] px-2.5 py-1 text-[10.5px] font-medium text-[#0C472D]"
+                    >
+                      <Sparkles className="h-2.5 w-2.5 text-[#DF9D26]" strokeWidth={1.6} />
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <h3 className="mt-3 font-serif text-xl sm:text-2xl font-medium text-[#F7F5EE]">
-                {ui.shagunTitle}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#EDEAE0]/85">{ui.shagunDesc}</p>
 
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {ui.shagunOccasions.map((occ) => (
-                  <span
-                    key={occ}
-                    className="rounded-full border border-[#F7F5EE]/25 bg-[#F7F5EE]/10 px-2.5 py-1 text-[10.5px] text-[#EDEAE0]"
-                  >
-                    {occ}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-4 space-y-2">
-              {shagunProducts.map((p) => {
-                const view = localizeProduct(p, lang);
-                return (
-                  <div
-                    key={p.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-[#F7F5EE]/20 bg-[#F7F5EE]/10 p-2"
-                  >
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:w-[460px] shrink-0">
+                {pollinatorProducts.map((p) => {
+                  const view = localizeProduct(p, lang);
+                  return (
                     <button
+                      key={p.id}
                       type="button"
                       onClick={() => onQuickView(p)}
-                      className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                      className="group rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-2 text-left hover:border-[#0C472D]"
                     >
-                      <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#F7F5EE]/25">
+                      <div className="aspect-square w-full overflow-hidden rounded-xl border border-[#DCD6C8]/80">
                         <ProductPhoto
                           productId={p.id}
                           alt={view.displayName}
                           fallbackIllustration={p.illustration}
+                          className="transition-transform duration-300 group-hover:scale-105"
                         />
                       </div>
-                      <span className="truncate font-serif text-sm font-semibold text-[#F7F5EE]">
+                      <p className="mt-1.5 truncate font-serif text-xs font-semibold text-[#0C472D]">
                         {view.displayName}
-                      </span>
+                      </p>
+                      <p className="text-[10.5px] font-semibold text-[#A84A2D]">
+                        {formatINR(p.price)}
+                      </p>
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => onAddToCart(p)}
-                      className="shrink-0 rounded-full bg-[#DF9D26] px-3 py-1 text-[11px] font-semibold text-[#1C2621] hover:bg-[#e5aa3e]"
-                    >
-                      {formatINR(p.price)}
-                    </button>
-                  </div>
-                );
-              })}
-
-              <button
-                type="button"
-                onClick={() => onNavigate('/plants', { plantCategory: 'Sacred & Vastu' })}
-                className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#F7F5EE]/35 px-4 py-2 text-xs font-semibold text-[#F7F5EE] hover:bg-[#F7F5EE] hover:text-[#0C472D]"
-              >
-                <span>{ui.shagunBtn}</span>
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Native Pollinators & Pure Earth Promise */}
-        <div className="courtyard-card rounded-3xl p-5 sm:p-7">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#0C472D]">
-                <Flower2 className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
-                <span>{ui.pollinatorEyebrow}</span>
-              </div>
-              <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-[#0C472D]">
-                {ui.pollinatorTitle}
-              </h3>
-              <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
-                {ui.pollinatorDesc}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {ui.pollinatorTags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#0C472D]/25 bg-[#F7F5EE] px-2.5 py-1 text-[10.5px] font-medium text-[#0C472D]"
-                  >
-                    <Sparkles className="h-2.5 w-2.5 text-[#DF9D26]" strokeWidth={1.6} />
-                    {tag}
-                  </span>
-                ))}
+                  );
+                })}
               </div>
             </div>
-
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:w-[460px] shrink-0">
-              {pollinatorProducts.map((p) => {
-                const view = localizeProduct(p, lang);
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => onQuickView(p)}
-                    className="group rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-2 text-left hover:border-[#0C472D]"
-                  >
-                    <div className="aspect-square w-full overflow-hidden rounded-xl border border-[#DCD6C8]/80">
-                      <ProductPhoto
-                        productId={p.id}
-                        alt={view.displayName}
-                        fallbackIllustration={p.illustration}
-                        className="transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-                    <p className="mt-1.5 truncate font-serif text-xs font-semibold text-[#0C472D]">
-                      {view.displayName}
-                    </p>
-                    <p className="text-[10.5px] font-semibold text-[#A84A2D]">
-                      {formatINR(p.price)}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

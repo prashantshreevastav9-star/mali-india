@@ -17,9 +17,10 @@ import {
 } from 'lucide-react';
 import {
   AmbassadorSpotlightBand,
-  BudgetShagunAndNatureSection,
-  VastuAndAushadhiSection,
+  LivingCulturalHubSection,
 } from '../components/CulturalHeritageSections';
+import { KhaadProofAndCalculator } from '../components/KhaadProofAndCalculator';
+import { PlantFinderQuiz } from '../components/PlantFinderQuiz';
 import { ProductCard } from '../components/ProductCard';
 import { INDIAN_PLANTS, PLANT_CATEGORIES } from '../data/indianPlants';
 import { PRODUCTS } from '../data/products';
@@ -361,14 +362,21 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Interactive Cultural Heritage Sections: Grandmother's Kitchen Pharmacy (Left) + Vastu Compass (Right) */}
-      <VastuAndAushadhiSection onQuickView={onQuickView} onAddToCart={onAddToCart} />
+      {/* 60-Second Asli vs Nakli Khaad Test + Smart Gamla Dose Calculator */}
+      <KhaadProofAndCalculator onAddToCart={onAddToCart} onNavigate={onNavigate} />
 
-      {/* Every Budget + Living Shagun Gifts (with Studio Cutout Duo) + Native Pollinators */}
-      <BudgetShagunAndNatureSection
+      {/* 4-Tab Living Indian Garden Heritage Hub (Vastu, Balcony Pharmacy, Budget & Shagun, Nature) */}
+      <LivingCulturalHubSection
         onQuickView={onQuickView}
         onAddToCart={onAddToCart}
         onBookCheckup={onBookCheckup}
+        onNavigate={onNavigate}
+      />
+
+      {/* 3-Tap Interactive Balcony & Room Plant Matcher */}
+      <PlantFinderQuiz
+        onQuickView={onQuickView}
+        onAddToCart={onAddToCart}
         onNavigate={onNavigate}
       />
 

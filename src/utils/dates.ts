@@ -1,3 +1,5 @@
+import type { Language } from '../i18n/LanguageContext';
+
 export interface ConsultationDay {
   iso: string;
   shortDay: string;
@@ -12,9 +14,10 @@ export const TIME_SLOTS = [
   'Evening 6–8 PM',
 ] as const;
 
-export function getNextSevenDays(): ConsultationDay[] {
+export function getNextSevenDays(lang: Language = 'en'): ConsultationDay[] {
   const days: ConsultationDay[] = [];
   const base = new Date();
+  const locale = lang === 'hi' ? 'hi-IN' : 'en-IN';
 
   for (let i = 0; i < 7; i++) {
     const d = new Date(base);
@@ -22,13 +25,17 @@ export function getNextSevenDays(): ConsultationDay[] {
 
     const shortDay =
       i === 0
-        ? 'Today'
+        ? lang === 'hi'
+          ? 'आज'
+          : 'Today'
         : i === 1
-          ? 'Tomorrow'
-          : d.toLocaleDateString('en-IN', { weekday: 'short' });
+          ? lang === 'hi'
+            ? 'कल'
+            : 'Tomorrow'
+          : d.toLocaleDateString(locale, { weekday: 'short' });
 
     const dateNum = d.toLocaleDateString('en-IN', { day: '2-digit' });
-    const monthShort = d.toLocaleDateString('en-IN', { month: 'short' });
+    const monthShort = d.toLocaleDateString(locale, { month: 'short' });
     const fullLabel = `${shortDay}, ${dateNum} ${monthShort}`;
     const iso = d.toISOString().split('T')[0] ?? `${dateNum}-${monthShort}`;
 

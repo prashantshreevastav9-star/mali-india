@@ -8,6 +8,9 @@ import { BookingModal } from './components/modals/BookingModal';
 import { CartDrawer } from './components/modals/CartDrawer';
 import { CheckoutModal } from './components/modals/CheckoutModal';
 import { ProductModal } from './components/modals/ProductModal';
+import { localizeProduct } from './i18n/catalogHi';
+import { useLanguage } from './i18n/LanguageContext';
+import { UI_TEXT } from './i18n/ui';
 import { ClinicPage } from './pages/ClinicPage';
 import { ConsultPage } from './pages/ConsultPage';
 import { GuidesPage } from './pages/GuidesPage';
@@ -55,6 +58,7 @@ function loadSavedCart(): CartItem[] {
 }
 
 export function App(): React.ReactElement {
+  const { lang } = useLanguage();
   const [route, setRoute] = useState<AppRoute>(parseHashRoute);
   const [cartItems, setCartItems] = useState<CartItem[]>(loadSavedCart);
 
@@ -170,7 +174,14 @@ export function App(): React.ReactElement {
       }
       return [...prev, { product, quantity }];
     });
-    showToast(`Added ${product.shortName} to bag`);
+    const view = localizeProduct(product, lang);
+    const toastT = UI_TEXT[lang].toast;
+    const itemName = lang === 'hi' ? view.displayName : product.shortName;
+    showToast(
+      toastT.addedSuffix
+        ? `${toastT.addedPrefix} ${itemName} ${toastT.addedSuffix}`
+        : `${toastT.addedPrefix} ${itemName}`
+    );
   };
 
   const handleUpdateCartQuantity = (productId: string, delta: number) => {

@@ -1,16 +1,19 @@
 import React, { useState } from 'react';
 import { Check, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS_INFO, LEGAL_DOCUMENTS } from '../data/legal';
+import { LEGAL_DOCUMENTS_HI } from '../i18n/contentHi';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, LegalDocKey } from '../types';
 import { generateReferenceId } from '../utils/format';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
-const DOC_TABS: { key: LegalDocKey; route: AppRoute; label: string }[] = [
-  { key: 'about', route: '/about', label: 'About Us' },
-  { key: 'contact', route: '/contact', label: 'Contact Us' },
-  { key: 'privacy', route: '/privacy', label: 'Privacy Policy' },
-  { key: 'terms', route: '/terms', label: 'Terms & Conditions' },
-  { key: 'refund-shipping', route: '/refund-shipping', label: 'Refund & Shipping' },
+const DOC_ROUTE_KEYS: { key: LegalDocKey; route: AppRoute }[] = [
+  { key: 'about', route: '/about' },
+  { key: 'contact', route: '/contact' },
+  { key: 'privacy', route: '/privacy' },
+  { key: 'terms', route: '/terms' },
+  { key: 'refund-shipping', route: '/refund-shipping' },
 ];
 
 interface LegalPageProps {
@@ -19,19 +22,24 @@ interface LegalPageProps {
 }
 
 export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
-  const doc = LEGAL_DOCUMENTS[docKey];
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].legal;
+  const policyLabels = UI_TEXT[lang].footer.policyLinks;
+  const doc = (lang === 'hi' ? LEGAL_DOCUMENTS_HI : LEGAL_DOCUMENTS)[docKey];
 
   const [contactName, setContactName] = useState('');
   const [contactReach, setContactReach] = useState('');
-  const [contactTopic, setContactTopic] = useState('₹99 Consultation / Plant Clinic');
+  const [contactTopicIndex, setContactTopicIndex] = useState(0);
   const [contactMessage, setContactMessage] = useState('');
   const [contactError, setContactError] = useState<string | null>(null);
   const [contactRef, setContactRef] = useState<string | null>(null);
 
+  const selectedTopic = t.topics[contactTopicIndex] ?? t.topics[0];
+
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactName.trim() || !contactReach.trim() || !contactMessage.trim()) {
-      setContactError('Please enter your name, phone/email, and enquiry message.');
+      setContactError(t.errMsg);
       return;
     }
     setContactError(null);
@@ -39,7 +47,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
   };
 
   const contactWhatsAppUrl = buildWhatsAppLink(
-    `Namaste Mali India! Enquiry (${contactTopic}) from ${contactName || 'Customer'} (${contactReach}): ${contactMessage}`
+    `Namaste Mali India! Enquiry (${selectedTopic}) from ${contactName || 'Customer'} (${contactReach}): ${contactMessage}`
   );
 
   return (
@@ -47,7 +55,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
       <div className="mx-auto max-w-4xl px-3.5 sm:px-6 lg:px-8">
         {/* Multi-page Policy Switcher Pills */}
         <div className="mb-5 flex flex-wrap gap-2">
-          {DOC_TABS.map((tab) => {
+          {DOC_ROUTE_KEYS.map((tab) => {
             const active = tab.key === docKey;
             return (
               <button
@@ -60,7 +68,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
                     : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
                 }`}
               >
-                {tab.label}
+                {policyLabels[tab.route]}
               </button>
             );
           })}
@@ -106,7 +114,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
           {docKey === 'contact' && (
             <div className="mt-8 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-5 sm:p-6">
               <h2 className="font-serif text-2xl font-semibold text-[#0C472D]">
-                Send a Direct Message to Our Indore Desk
+                {t.sendMsgTitle}
               </h2>
 
               {!contactRef ? (
@@ -114,27 +122,27 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label htmlFor="lp-name" className="block text-xs font-medium text-[#1C2621]">
-                        Your Name *
+                        {t.nameLabel}
                       </label>
                       <input
                         id="lp-name"
                         type="text"
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
-                        placeholder="Full name"
+                        placeholder={t.namePlaceholder}
                         className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
                     <div>
                       <label htmlFor="lp-reach" className="block text-xs font-medium text-[#1C2621]">
-                        Phone or Email *
+                        {t.reachLabel}
                       </label>
                       <input
                         id="lp-reach"
                         type="text"
                         value={contactReach}
                         onChange={(e) => setContactReach(e.target.value)}
-                        placeholder="+91 mobile or email"
+                        placeholder={t.reachPlaceholder}
                         className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
@@ -142,31 +150,32 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
 
                   <div>
                     <label htmlFor="lp-topic" className="block text-xs font-medium text-[#1C2621]">
-                      Topic
+                      {t.topicLabel}
                     </label>
                     <select
                       id="lp-topic"
-                      value={contactTopic}
-                      onChange={(e) => setContactTopic(e.target.value)}
+                      value={contactTopicIndex}
+                      onChange={(e) => setContactTopicIndex(Number(e.target.value))}
                       className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                     >
-                      <option value="₹99 Consultation / Plant Clinic">₹99 Consultation / Plant Clinic</option>
-                      <option value="108+ Live Plants Order Enquiry">108+ Live Plants Order Enquiry</option>
-                      <option value="Indore Home Mali Service">Indore Home Mali Service</option>
-                      <option value="Reschedule / Refund / Unboxing Support">Reschedule / Refund / Unboxing Support</option>
+                      {t.topics.map((topic, idx) => (
+                        <option key={topic} value={idx}>
+                          {topic}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
                   <div>
                     <label htmlFor="lp-msg" className="block text-xs font-medium text-[#1C2621]">
-                      Message *
+                      {t.msgLabel}
                     </label>
                     <textarea
                       id="lp-msg"
                       rows={3}
                       value={contactMessage}
                       onChange={(e) => setContactMessage(e.target.value)}
-                      placeholder="Order ID, plant question, or Indore locality..."
+                      placeholder={t.msgPlaceholder}
                       className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                     />
                   </div>
@@ -180,7 +189,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
                       type="submit"
                       className="rounded-full bg-[#0C472D] px-6 py-2.5 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
                     >
-                      Submit Enquiry
+                      {t.submitBtn}
                     </button>
                     <a
                       href={`mailto:${BUSINESS_INFO.email}`}
@@ -195,10 +204,12 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
                 <div className="mt-4 space-y-3 rounded-xl border border-[#0C472D]/20 bg-[#EDEAE0]/50 p-4">
                   <div className="flex items-center gap-2 text-sm font-semibold text-[#0C472D]">
                     <Check className="h-4 w-4 text-[#DF9D26]" strokeWidth={2} />
-                    <span>Enquiry Logged ({contactRef})</span>
+                    <span>
+                      {t.loggedPrefix} ({contactRef})
+                    </span>
                   </div>
                   <p className="text-xs text-[#4A5951]">
-                    Thank you, {contactName}. Our Indore desk responds during {BUSINESS_INFO.hours}.
+                    {t.loggedNote} {contactName}. {t.loggedHours} {BUSINESS_INFO.hours}.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <a
@@ -208,7 +219,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-xs font-medium text-[#F7F5EE]"
                     >
                       <MessageCircle className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
-                      <span>Open in WhatsApp</span>
+                      <span>{t.openWa}</span>
                     </a>
                     <button
                       type="button"
@@ -218,7 +229,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
                       }}
                       className="rounded-full border border-[#DCD6C8] px-4 py-2 text-xs font-medium"
                     >
-                      Send Another Message
+                      {t.anotherMsg}
                     </button>
                   </div>
                 </div>
@@ -227,7 +238,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
               <div className="mt-5 flex flex-wrap gap-4 border-t border-[#DCD6C8] pt-4 text-xs text-[#4A5951]">
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.5} />
-                  Vijay Nagar, Indore (MP)
+                  {lang === 'hi' ? 'विजय नगर, इंदौर (मध्य प्रदेश)' : 'Vijay Nagar, Indore (MP)'}
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Phone className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.5} />

@@ -1,0 +1,441 @@
+import type {
+  DosageRow,
+  PlantCategory,
+  PlantTag,
+  Product,
+  StoreCategory,
+  SunlightLevel,
+  WaterNeed,
+} from '../types';
+import type { Language } from './LanguageContext';
+
+export const PLANT_CATEGORY_HI: Record<PlantCategory, string> = {
+  'All Plants': 'सभी पौधे',
+  'Sacred & Vastu': 'पवित्र व वास्तु',
+  'Kitchen & Spices': 'रसोई व मसाले',
+  'Medicinal & Ayurvedic': 'औषधीय व आयुर्वेदिक',
+  'Fragrant & Puja Flowers': 'सुगंधित व पूजा फूल',
+  'Balcony Blooms': 'बालकनी के फूल',
+  'Air-Purifying Indoor': 'हवा शुद्ध करने वाले इनडोर',
+  'Fruits & Edibles': 'फल व सब्जियां',
+};
+
+export const STORE_CATEGORY_HI: Record<StoreCategory, string> = {
+  All: 'सभी',
+  'Organic Khaad': 'जैविक खाद',
+  'Desi Seeds & Microgreens': 'देसी बीज व माइक्रोग्रीन्स',
+  'Live Plants': 'जीवित पौधे',
+  'Tools & Pots': 'औज़ार व गमले',
+};
+
+export const SUNLIGHT_HI: Record<SunlightLevel, string> = {
+  'Full Sun': 'पूरी धूप',
+  'Morning Sun': 'सुबह की धूप',
+  'Bright Indirect': 'तेज छनी रोशनी',
+  'Low Light': 'कम रोशनी',
+};
+
+export const WATER_HI: Record<WaterNeed, string> = {
+  'Daily Light': 'रोज़ हल्का पानी',
+  'Every 2-3 Days': 'हर 2–3 दिन में',
+  Weekly: 'साप्ताहिक',
+};
+
+export const TAG_HI: Record<PlantTag, string> = {
+  Vastu: 'वास्तु',
+  Medicinal: 'औषधीय',
+  Fragrant: 'सुगंधित',
+  'Air Purifier': 'वायु शुद्धक',
+  Edible: 'खाने योग्य',
+  'Pet Safe': 'पालतू-सुरक्षित',
+  'Low Care': 'कम देखभाल',
+  Flowering: 'फूलदार',
+};
+
+export const BADGE_HI: Record<string, string> = {
+  'Pan-India Coco-Plug': 'पैन-इंडिया कोको-प्लग',
+  'Indore Same-Day': 'इंदौर सेम-डे',
+  'Clinic Bestseller': 'क्लिनिक बेस्टसेलर',
+  'High Bloom Formula': 'अधिक फूल फॉर्मूला',
+  'Zero-Soil Balcony Kit': 'बिना मिट्टी बालकनी किट',
+  '1500+ PPM Azadirachtin': '1500+ PPM अज़ादिरेक्टिन',
+  'Root & Fruiting Aid': 'जड़ व फल पोषण',
+  'Open-Pollinated Desi': 'शुद्ध देसी बीज',
+  'Clean Clinic Cuts': 'साफ प्रूनिंग कट',
+};
+
+interface ApothecaryHiEntry {
+  name: string;
+  shortName: string;
+  unit: string;
+  tagline: string;
+  description: string;
+  ingredients: string[];
+  dosageGuide: DosageRow[];
+  bestTime: string;
+}
+
+export const APOTHECARY_HI: Record<string, ApothecaryHiEntry> = {
+  'vermicompost-neem-blend': {
+    name: 'माली इंडिया शुद्ध वर्मीकम्पोस्ट व नीम खली मिश्रण (2 किग्रा)',
+    shortName: 'वर्मीकम्पोस्ट व नीम खली (2 किग्रा)',
+    unit: '2 किग्रा क्राफ्ट पैक',
+    tagline: 'बिना कचरे वाला शुद्ध केंचुआ खाद और कोल्ड-प्रेस्ड नीम खली मिश्रण',
+    description:
+      'छना हुआ, बिना बदबू का शुद्ध काला वर्मीकम्पोस्ट जिसमें 80:20 के संतुलित अनुपात में शुद्ध नीम खली मिली है। गमलों में लाभकारी मिट्टी के सूक्ष्मजीव बढ़ाता है और जड़ों के कीड़ों व फंगस को प्राकृतिक रूप से रोकता है।',
+    ingredients: [
+      '80% धूप में पका शुद्ध केंचुआ वर्मीकम्पोस्ट (गोबर व पत्तियों से निर्मित)',
+      '20% कोल्ड-प्रेस्ड शुद्ध नीम खली',
+      'शून्य यूरिया, शून्य डीएपी और शून्य शहरी कचरा मिलावट',
+    ],
+    dosageGuide: [
+      { plantType: '6–8 इंच इनडोर व पत्तेदार गमले', dosage: '100 ग्राम (लगभग 2 मुट्ठी)', frequency: 'हर 25 दिन में' },
+      { plantType: '10–14 इंच फूल व सब्जी गमले', dosage: '200–250 ग्राम ऊपरी 2" मिट्टी में मिलाएं', frequency: 'हर 20 दिन में' },
+      { plantType: 'नया पॉटिंग मिक्स तैयार करना', dosage: '30% खाद + 50% बगीचे की मिट्टी + 20% कोकोपीट', frequency: 'रिपॉटिंग के समय' },
+    ],
+    bestTime: 'सुबह जल्दी या शाम को गुड़ाई के बाद डालकर हल्का पानी दें।',
+  },
+  'rose-gudhal-booster': {
+    name: 'जैविक गुलाब व गुड़हल फ्लावरिंग बूस्टर किट',
+    shortName: 'गुलाब व गुड़हल फ्लावरिंग किट',
+    unit: '1.2 किग्रा ट्विन पाउच किट',
+    tagline: 'अधिक कलियों के लिए पोटाश-युक्त केला छिलका, सरसों खली व सूक्ष्म पोषक मिश्रण',
+    description:
+      'भारतीय गुलाब, मोगरा, अपराजिता और गुड़हल के लिए विशेष रूप से तैयार जो कलियां गिरने या कम फूल आने की समस्या दूर करता है। बिना रासायनिक झटके के गहरी हरी पत्तियां और लगातार फूल बढ़ाता है।',
+    ingredients: [
+      'सूखे पके केले के छिलके का पाउडर (प्राकृतिक पोटाश)',
+      'फरमेंटेड सरसों खली दाने',
+      'रॉक फॉस्फेट व सीवीड ह्यूमिक फ्लेक्स',
+      'एप्सम सॉल्ट (मैग्नीशियम) माइक्रो-सैशे',
+    ],
+    dosageGuide: [
+      { plantType: 'गुलाब व मोगरा (10–12 इंच गमला)', dosage: '2 चम्मच बूस्टर + 1 चम्मच नीम खली किनारे पर', frequency: 'हर 15 दिन में' },
+      { plantType: 'गुड़हल / हिबिस्कस पौधे', dosage: '3 चम्मच नम ऊपरी मिट्टी में हल्का मिलाएं', frequency: 'हर 15–20 दिन में' },
+      { plantType: 'तरल खाद चाय (वैकल्पिक)', dosage: '2 चम्मच 1 लीटर पानी में 24 घंटे भिगोएं, 1:3 मिलाकर दें', frequency: 'महीने में 1 बार' },
+    ],
+    bestTime: 'सुबह की धूप में हल्की गुड़ाई करने के बाद दें।',
+  },
+  'microgreens-starter-kit': {
+    name: 'बालकनी माइक्रोग्रीन्स स्टार्टर किट (कोकोपीट + देसी बीज + स्प्रे बोतल)',
+    shortName: 'बालकनी माइक्रोग्रीन्स स्टार्टर किट',
+    unit: '6-फसल कम्प्लीट बॉक्स',
+    tagline: 'मेथी, राई, मूली व मूंग के ताजे बिना-कीटनाशक माइक्रोग्रीन्स 7–9 दिनों में उगाएं',
+    description:
+      'भारतीय अपार्टमेंट की खिड़की और बालकनी के लिए तैयार। इसमें धुला हुआ लो-ईसी कोकोपीट, 2 रि-यूजेबल ट्रे, फाइन मिस्ट स्प्रे बोतल और 4 देसी अनट्रीटेड बीज पैक शामिल हैं।',
+    ingredients: [
+      '4 शुद्ध देसी बीज पैक: मेथी, राई, मूली, हरी मूंग',
+      '2 लो-ईसी धुले कोकोपीट ब्लॉक (कुल 650 ग्राम)',
+      '2 रि-यूजेबल ड्रेनेज ग्रोइंग ट्रे',
+      '1 फाइन-मिस्ट 500 मिली स्प्रे बोतल + 7-दिन गाइड कार्ड',
+    ],
+    dosageGuide: [
+      { plantType: 'दिन 1: ट्रे तैयारी', dosage: '1 कोकोपीट ब्लॉक 1.2 लीटर पानी में फुलाकर 1.5 सेमी फैलाएं', frequency: 'प्रति बैच' },
+      { plantType: 'दिन 1–3: ब्लैकआउट अंकुरण', dosage: 'अंकुर 2 सेमी होने तक सुबह-शाम हल्का स्प्रे करें', frequency: 'दिन में 2 बार' },
+      { plantType: 'दिन 4–8: कटाई समय', dosage: 'छनी धूप में रखें और जड़ के ऊपर से काटें', frequency: '7–9 दिन में कटाई' },
+    ],
+    bestTime: 'शाम के समय बुवाई करें ताकि रात भर नमी बनी रहे।',
+  },
+  'cold-pressed-neem-oil': {
+    name: 'कोल्ड-प्रेस्ड शुद्ध नीम तेल कॉन्सन्ट्रेट (250 मिली)',
+    shortName: 'कोल्ड-प्रेस्ड नीम तेल (250 मिली)',
+    unit: '250 मिली एम्बर ग्लास बोतल',
+    tagline: 'मिलीबग, एफिड्स, सफेद मक्खी व सफेद फंगस के लिए शुद्ध औषधीय स्प्रे',
+    description:
+      'कच्ची घानी विधि से निकाला गया शुद्ध नीम तेल जिसमें सक्रिय अज़ादिरेक्टिन सुरक्षित रहता है। तुलसी, गुड़हल, कड़ी पत्ता और इनडोर पौधों से कीट चक्र को प्राकृतिक रूप से तोड़ता है।',
+    ingredients: [
+      '100% शुद्ध कोल्ड-प्रेस्ड नीम बीज तेल (Azadirachta indica)',
+      'प्राकृतिक रीठा इमल्सीफायर साथ में शामिल',
+    ],
+    dosageGuide: [
+      { plantType: 'बचाव के लिए पत्तियों पर स्प्रे', dosage: '3 मिली नीम तेल + 2 मिली प्राकृतिक साबुन 1 लीटर पानी में', frequency: 'हर 14 दिन में 1 बार' },
+      { plantType: 'सक्रिय मिलीबग / सफेद फंगस हमला', dosage: '5 मिली नीम तेल + 3 मिली इमल्सीफायर 1 लीटर गुनगुने पानी में', frequency: 'हर 5 दिन (3 चक्र)' },
+      { plantType: 'मिट्टी के छोटे कीड़ों हेतु', dosage: '5 मिली प्रति 1 लीटर पानी मिट्टी की सतह पर दें', frequency: 'हर 21 दिन में' },
+    ],
+    bestTime: 'केवल सूर्यास्त के बाद (शाम 6 बजे+) स्प्रे करें ताकि धूप से पत्तियां न जलें।',
+  },
+  'bone-meal-wood-ash': {
+    name: 'जैविक बोन मील व लकड़ी राख रूट टॉनिक (1 किग्रा)',
+    shortName: 'बोन मील व लकड़ी राख टॉनिक (1 किग्रा)',
+    unit: '1 किग्रा सील्ड पैक',
+    tagline: 'मजबूत जड़ों, नींबू व सब्जियों के लिए धीमा फॉस्फोरस, कैल्शियम व पोटाश पोषण',
+    description:
+      'स्टरलाइज्ड जैविक बोन मील और छनी हुई लकड़ी की राख का संतुलित मिश्रण। रिपॉटिंग में जड़ें मजबूत करता है और टमाटर, मिर्च व नींबू में फल टिकने में मदद करता है।',
+    ingredients: [
+      '75% स्टीम-स्टरलाइज्ड जैविक बोन मील (कैल्शियम व फॉस्फोरस)',
+      '25% छनी हुई शुद्ध लकड़ी की राख (प्राकृतिक पोटाश व मिनरल्स)',
+    ],
+    dosageGuide: [
+      { plantType: 'टमाटर, मिर्च व बैंगन गमले', dosage: 'फूल आने से पहले 1.5 चम्मच मिट्टी में मिलाएं', frequency: 'हर 30 दिन में' },
+      { plantType: 'नींबू व फलदार गमले', dosage: '50–75 ग्राम जड़ क्षेत्र के किनारे मिलाएं', frequency: 'हर 45 दिन में' },
+      { plantType: 'बल्ब व कंद पौधे (रजनीगंधा, लिली)', dosage: 'रोपाई के समय 1 चम्मच निचली मिट्टी में', frequency: 'प्रति सीजन' },
+    ],
+    bestTime: 'पानी देने से पहले मिट्टी में मिलाएं; गीली पत्तियों पर न छिड़कें।',
+  },
+  'desi-vegetable-seed-pack': {
+    name: 'देसी किचन गार्डन सब्जी बीज पैक (लौकी, भिंडी, टमाटर, मिर्च, पालक)',
+    shortName: 'देसी सब्जी बीज पैक (5 किस्में)',
+    unit: '5 शुद्ध देसी बीज पैकेट',
+    tagline: 'बालकनी ग्रो-बैग और छत बागवानी के लिए उच्च अंकुरण वाले देसी बीज',
+    description:
+      'गैर-जीएमओ, शुद्ध देसी किस्में जिनसे आप अगले सीजन के लिए खुद के बीज भी बचा सकते हैं। छत के ग्रो-बैग और धूप वाली बालकनी के लिए श्रेष्ठ।',
+    ingredients: [
+      'देसी लौकी — 15 बीज',
+      'देसी भिंडी — 35 बीज',
+      'देसी चेरी-प्लम टमाटर — 45 बीज',
+      'तेज हरी मिर्च — 45 बीज',
+      'ऑल-सीजन पालक — 120 बीज',
+    ],
+    dosageGuide: [
+      { plantType: 'बीज भिगोना (लौकी व भिंडी)', dosage: 'बुवाई से 8 घंटे पहले सादे पानी में भिगोएं', frequency: 'रोपाई पूर्व' },
+      { plantType: 'ग्रो-बैग गहराई', dosage: 'पालक: 8" | टमाटर/मिर्च/भिंडी: 12" | लौकी: 18"', frequency: 'बीज की मोटाई से 2× गहराई' },
+      { plantType: 'अंकुरण देखभाल', dosage: 'अंकुर निकलने तक ऊपरी मिट्टी हल्की नम रखें', frequency: '4–10 दिन में अंकुरण' },
+    ],
+    bestTime: 'सुबह या शाम को बुवाई करें।',
+  },
+  'stainless-pruning-shears': {
+    name: 'प्रिसिजन स्टेनलेस स्टील गार्डन प्रूनिंग कैंची',
+    shortName: 'स्टेनलेस स्टील प्रूनिंग कैंची',
+    unit: '1 एर्गोनॉमिक कटर + सेफ्टी लॉक',
+    tagline: 'बिना छाल कुचले टहनियों की साफ 45° कटिंग के लिए बाईपास ब्लेड कटर',
+    description:
+      'घरेलू कैंची से टहनी कुचलने पर फंगस लग सकता है। यह हल्का स्टेनलेस बाईपास प्रूनर गुलाब, तुलसी और कड़ी पत्ता पर साफ कट लगाता है।',
+    ingredients: [
+      'हीट-ट्रीटेड स्टेनलेस स्टील बाईपास ब्लेड',
+      'नॉन-स्लिप फॉरेस्ट-ऑलिव ग्रिप',
+      'स्प्रिंग सपोर्ट + वन-हैंड थंब सेफ्टी लॉक',
+    ],
+    dosageGuide: [
+      { plantType: 'सूखे फूल व नरम टहनी कटाई', dosage: 'बाहर की ओर बढ़ती पत्ती नोड से 1 सेमी ऊपर 45° पर काटें', frequency: 'साप्ताहिक देखभाल' },
+      { plantType: 'रोगग्रस्त टहनी हटाते समय', dosage: 'ब्लेड को दूसरे पौधे पर उपयोग से पहले साफ करें', frequency: 'हर बीमार पौधे के बाद' },
+      { plantType: 'ब्लेड रखरखाव', dosage: 'पोंछकर पिवट स्प्रिंग पर 1 बूंद तेल लगाएं', frequency: 'महीने में 1 बार' },
+    ],
+    bestTime: 'सुबह जल्दी प्रूनिंग करें जब टहनियां ताजी हों।',
+  },
+};
+
+export const PLANT_HI_TAGLINES: Record<string, { tagline: string; placement: string; unit?: string }> = {
+  'rama-tulsi': { tagline: 'भारतीय आंगन व दैनिक हर्बल काढ़े के लिए सुगंधित पवित्र हरी रामा तुलसी', placement: 'आंगन / पूर्व बालकनी', unit: '5" मिट्टी गमला / कोको-प्लग' },
+  'krishna-tulsi': { tagline: 'रोग-प्रतिरोधक क्षमता व प्रातः पूजा हेतु बैंगनी आभा वाली कृष्णा तुलसी', placement: 'आंगन / धूप खिड़की', unit: '5" मिट्टी गमला / कोको-प्लग' },
+  'vana-tulsi': { tagline: 'भारतीय गर्मी में आसानी से बढ़ने वाली लौंग जैसी सुगंध वाली मजबूत वन तुलसी', placement: 'छत / धूप बालकनी', unit: '5" नर्सरी ग्रो बैग' },
+  'kapoor-tulsi': { tagline: 'मच्छरों को प्राकृतिक रूप से दूर रखने वाली शांत कपूर सुगंध की तुलसी', placement: 'बालकनी / रसोई खिड़की', unit: '4.5" कोको-प्लग पैक' },
+  'lucky-bamboo-glass-bowl': { tagline: 'सफेद नदी कंकड़ व आरओ पानी में तैयार 3-लेयर शुभ लकी बैंबू अरेंजमेंट', placement: 'लिविंग रूम / स्टडी डेस्क', unit: '6.5" कांच बाउल + कंकड़' },
+  'jade-kuber-plant': { tagline: 'कम पानी में पनपने वाला सिक्के जैसी मोटी पत्तियों वाला शुभ कुबेर जेड प्लांट', placement: 'प्रवेश द्वार / वर्क डेस्क', unit: '4" सिरेमिक / कोको-प्लग' },
+  'parijat-harsingar': { tagline: 'भोर में केसरिया डंठल वाले सुगंधित सफेद फूल गिराने वाला पवित्र पारिजात पौधा', placement: 'छत / गार्डन आंगन', unit: '6" जड़युक्त पौधा पैक' },
+  'shami-plant': { tagline: 'सकारात्मकता व कम पानी सहन करने वाला पवित्र व मजबूत वास्तु शमी पौधा', placement: 'छत / मुख्य द्वार धूप', unit: '6" नर्सरी ग्रो बैग' },
+  'bel-patra-sapling': { tagline: 'बिना किसी रासायनिक बूस्टर के उगाया गया शुद्ध तीन-पत्तियों वाला बेल पत्र पौधा', placement: 'छत / आंगन', unit: '6" सैपलिंग ग्रो बैग' },
+  'peepal-bonsai-indore': { tagline: 'इंदौर आंगन कोनों के लिए प्रशिक्षित उथले गमले का शांत पीपल बोनसाई', placement: 'आंगन / छत', unit: '7" टेराकोटा ट्रे (इंदौर)' },
+  'kela-dwarf-courtyard': { tagline: 'गृह पूजा व बड़े छत ड्रमों के लिए हरे चमकदार पत्तों वाला ड्वार्फ केला पौधा', placement: 'आंगन / छत', unit: '8" नर्सरी बैग (इंदौर)' },
+  'ashoka-sapling': { tagline: 'तांबे रंग के नए पत्तों व सिंदूरी फूलों के गुच्छों वाला सुंदर सीता अशोक पौधा', placement: 'गेट / जमीन / बड़ा गमला', unit: '6" नर्सरी पैक' },
+  'rudraksha-sapling': { tagline: 'भारतीय मौसम के अनुकूल जड़युक्त दुर्लभ पवित्र रुद्राक्ष पौधा', placement: 'छत / आंगन', unit: '6" नर्सरी पैक' },
+  'genda-puja-marigold': { tagline: 'पूजा के लिए केसरिया व हल्दी रंग का देसी गेंदा जो सफेद मक्खी को भी रोकता है', placement: 'बालकनी / किनारा', unit: '2 जीवित कोको-प्लग' },
+
+  'meethi-neem-kadi-patta': { tagline: 'दैनिक रसोई तड़के के लिए गहरी जड़ों वाला सुगंधित देसी ड्वार्फ कड़ी पत्ता', placement: 'धूप बालकनी / छत', unit: '5" गमला / डीप रूट पैक' },
+  'desi-pudina-pot': { tagline: 'ताजी चटनी व गर्मियों के पेय के लिए तेजी से फैलने वाला सुगंधित देसी पुदीना', placement: 'रसोई खिड़की / बालकनी', unit: '4.5" घना कोको-पॉट' },
+  'ajwain-oregano-leaf': { tagline: 'पकौड़ों व पाचक काढ़े के लिए तेज अजवाइन सुगंध वाली मखमली पत्तियां', placement: 'रसोई खिड़की / बालकनी', unit: '4.5" जड़युक्त पॉट' },
+  'lemongrass-gavati-chaha': { tagline: 'सुबह की हर्बल चाय व ताजगी के लिए नींबू सुगंध वाली देसी लेमनग्रास', placement: 'बालकनी / छत', unit: '5" जड़ गुच्छा पैक' },
+  'kali-mirch-vine': { tagline: 'छनी रोशनी वाली बालकनी में बढ़ने वाली चमकदार दिल-नुमा काली मिर्च बेल', placement: 'छांवदार बालकनी / पिलर', unit: '5" ट्रेलिस कोको-पैक' },
+  'maghai-paan-bel': { tagline: 'पूजा व आयुर्वेदिक उपयोग के लिए मुलायम चमकदार पत्तों वाली मगही पान बेल', placement: 'छांव बालकनी / पूजा स्थान', unit: '5" जड़युक्त बेल पैक' },
+  'long-coriander-culantro': { tagline: 'तेज गर्मी में भी सुगंधित पत्तियां देने वाला ऑल-सीजन लंबा धनिया', placement: 'रसोई खिड़की / अर्ध-छांव', unit: '4.5" ग्रो पॉट' },
+  'meethi-tulsi-stevia': { tagline: 'बिना चीनी हर्बल चाय को मीठा बनाने वाली प्राकृतिक मीठी तुलसी (स्टीविया)', placement: 'रसोई बालकनी', unit: '4.5" कोको-प्लग पैक' },
+  'living-ginger-adrak': { tagline: 'मिट्टी के नीचे ताजा जैविक अदरक तैयार करने वाले हरे अंकुरित अदरक पौधे', placement: 'बालकनी ग्रो बैग', unit: '5" अंकुरित राइजोम पॉट' },
+  'haldi-turmeric-pot': { tagline: 'सर्दियों में कच्ची जैविक हल्दी देने वाला चौड़े हरे पत्तों का हल्दी पौधा', placement: 'छत / बालकनी', unit: '5" राइजोम ग्रो पॉट' },
+  'elaichi-cardamom-indore': { tagline: 'हर्बल चाय व ठंडी छांव के लिए सुगंधित पत्तियों वाला छोटी इलायची पौधा', placement: 'बरामदा / ठंडी बालकनी', unit: '6" नर्सरी बैग (इंदौर)' },
+  'tej-patta-bayleaf': { tagline: 'बड़े छत गमलों के लिए चमकदार त्रि-शिरा सुगंधित देसी तेज पत्ता पौधा', placement: 'छत / बालकनी', unit: '6" नर्सरी ग्रो बैग' },
+  'desi-oregano-pot': { tagline: 'ताजे सॉस, सूप व टेरास प्लांटर्स के लिए फैलने वाली सुगंधित ऑरेगैनो हर्ब', placement: 'रसोई खिड़की', unit: '4.5" कोको-प्लग' },
+  'rosemary-herb-pot': { tagline: 'बालों के तेल व रसोई स्वाद के लिए भारतीय मिट्टी के अनुकूल ताजा रोज़मेरी पौधा', placement: 'धूप रसोई खिड़की', unit: '4.5" वेल-ड्रेन्ड पॉट' },
+  'marua-sweet-basil': { tagline: 'ताजे सलाद, पेस्टो व सब्जा बीज के लिए चमकदार मीठी मरुआ तुलसी', placement: 'रसोई खिड़की / बालकनी', unit: '4.5" नर्सरी पॉट' },
+  'lahsun-patta-chives': { tagline: 'पराठे व सब्जियों के लिए हल्के लहसुन स्वाद वाले कट-एंड-ग्रो लहसुन पत्ते', placement: 'रसोई खिड़की / बालकनी', unit: '4.5" क्लम्प पॉट' },
+
+  'aloe-vera-ghritkumari': { tagline: 'त्वचा, बालों व प्राथमिक उपचार के लिए ताजे गूदे से भरा देसी एलोवेरा', placement: 'बालकनी / खिड़की सिल', unit: '5" गमला / बेयर-रूट' },
+  'giloy-guduchi-vine': { tagline: 'मौसमी काढ़े व प्रतिरोधक शक्ति के लिए मजबूत दिल-नुमा पत्तों की गिलोय बेल', placement: 'छत / बालकनी ग्रिल', unit: '5" जड़युक्त स्टेम पैक' },
+  'ashwagandha-sapling': { tagline: 'मालवा जलवायु में पनपने वाला पारंपरिक आयुर्वेदिक अश्वगंधा पौधा', placement: 'धूपदार छत', unit: '5" नर्सरी बैग' },
+  'brahmi-bacopa-pot': { tagline: 'हेयर टॉनिक व शांत हर्बल चाय के लिए नमी-प्रेमी जल ब्राह्मी पौधा', placement: 'छांवदार बालकनी / ट्रे', unit: '4.5" नमी पॉट' },
+  'insulin-plant-pot': { tagline: 'भारतीय बालकनी वेलनेस केयर के लिए स्पाइरल तने वाला इंसुलिन प्लांट', placement: 'बालकनी / अर्ध-छांव', unit: '5" नर्सरी पैक' },
+  'patharchatta-plant': { tagline: 'कम देखभाल में आसानी से बढ़ने वाला आयुर्वेदिक पत्थरचट्टा पौधा', placement: 'बालकनी / खिड़की', unit: '4.5" नर्सरी पॉट' },
+  'sadabahar-vinca-desi': { tagline: 'तेज भारतीय गर्मी में भी बारहमासी खिलने वाला गुलाबी व सफेद देसी सदाबहार', placement: 'बालकनी / आंगन', unit: '4.5" गुलाबी + सफेद पैक' },
+  'desi-neem-sapling': { tagline: 'आंगन या बड़े बोनसाई रखरखाव के लिए शुद्ध देसी नीम पौधा', placement: 'आंगन / वृक्षारोपण', unit: '6" डीप ग्रो बैग' },
+  'shatavari-vine': { tagline: 'नीचे पौष्टिक कंद समेटे कोमल सुई-नुमा हरी पत्तियों की शतावरी बेल', placement: 'बालकनी / ट्रेलिस', unit: '5" नर्सरी पैक' },
+  'shankhpushpi-creeper': { tagline: 'शास्त्रीय आयुर्वेद में प्रसिद्ध नाजुक सफेद-नीले फूलों वाली शंखपुष्पी बेल', placement: 'छत हैंगिंग पॉट', unit: '4.5" पॉट' },
+  'mulethi-licorice-sapling': { tagline: 'गहरे वर्मीकम्पोस्ट गमलों के लिए मीठी जड़ वाली आयुर्वेदिक मुलेठी', placement: 'छत गहरा कंटेनर', unit: '5" डीप रूट बैग' },
+  'kalmegh-herb': { tagline: 'बिना रासायनिक स्प्रे के उगाई गई पारंपरिक मानसून इम्युनिटी कालमेघ बूटी', placement: 'बालकनी / छत', unit: '4.5" ग्रो पॉट' },
+  'ardusa-vasaka': { tagline: 'चमकदार पत्तियों व सफेद फूलों वाला पारंपरिक सदाबहार अडूसा पौधा', placement: 'छत / बाड़', unit: '5" नर्सरी बैग' },
+  'bhringraj-pot': { tagline: 'घरेलू नारियल-गुड़हल हेयर ऑयल के लिए ताजे जैविक भृंगराज के पत्ते', placement: 'धूप बालकनी', unit: '4.5" नमी पॉट' },
+  'mandukaparni-gotukola': { tagline: 'ठंडी सुबह की रोशनी में बढ़ने वाले सिक्के-नुमा मंडूकपर्णी (गोटू कोला) पत्ते', placement: 'अर्ध-छांव बालकनी', unit: '4.5" हैंगिंग / ट्रे पॉट' },
+
+  'motia-mogra': { tagline: 'शाम के गजरों व पूजा के लिए मनमोहक खुशबूदार सफेद मोतिया मोगरा', placement: 'धूप बालकनी / छत', unit: '5" कलियों वाला पैक' },
+  'bela-mogra-double': { tagline: 'गुलाब जैसी कई परतों वाले सफेद सुगंधित फूलों वाला डबल बेला मोगरा', placement: 'छत / बालकनी', unit: '5" कलियों वाला पैक' },
+  'desi-pink-gulab': { tagline: 'पूजा, गुलाबजल व गुलकंद के लिए कोमल पंखुड़ियों वाला खुशबूदार देसी गुलाब', placement: 'धूप बालकनी / छत', unit: '5" जड़युक्त गमला पैक' },
+  'kashmiri-red-gulab': { tagline: 'मजबूत देसी जड़ पर ग्राफ्टेड गहरा मखमली लाल कश्मीरी गुलाब', placement: 'धूपदार छत', unit: '5" ग्राफ्टेड पैक' },
+  'red-panchmukhi-gudhal': { tagline: 'दैनिक पूजा व हेयर ऑयल के लिए शुभ पांच-पंखुड़ी लाल देसी गुड़हल', placement: 'छत / आंगन', unit: '5" जड़युक्त बुश पैक' },
+  'yellow-peach-gudhal': { tagline: 'साल भर बालकनी को रोशन करने वाले बड़े सुनहरे-पीच रंग के गुड़हल', placement: 'धूप बालकनी', unit: '5" ग्राफ्टेड पैक' },
+  'blue-aparajita': { tagline: 'शिव पूजा व शांत नीली हर्बल चाय देने वाली शुभ नील अपराजिता बेल', placement: 'बालकनी ग्रिल / ट्रेलिस', unit: '4.5" ट्रेलिस रेडी' },
+  'white-aparajita': { tagline: 'बालकनी ग्रिल पर आसानी से चढ़ने वाली दुर्लभ शुद्ध सफेद अपराजिता बेल', placement: 'बालकनी ग्रिल / आंगन', unit: '4.5" ट्रेलिस रेडी' },
+  'raat-ki-rani': { tagline: 'गर्मियों व मानसून की शाम को मीठी सुगंध से महकाने वाली रात की रानी', placement: 'छत / खुला आंगन', unit: '5" नर्सरी पैक' },
+  'madhumalti-rangoon': { tagline: 'सफेद से गुलाबी व सिंदूरी रंग बदलने वाले झूमते फूलों की मधुमालती बेल', placement: 'बालकनी आर्च / गेट', unit: '5" ड्वार्फ क्लाइम्बर' },
+  'chameli-jasmine': { tagline: 'धूप वाली रेलिंग पर गिरते तारों जैसे सफेद सुगंधित चमेली के फूल', placement: 'छत ट्रेलिस / रेलिंग', unit: '5" क्लाइम्बर पैक' },
+  'white-champa-indore': { tagline: 'कम पानी में खिलने वाला सुगंधित सफेद-पीले केंद्र वाला नाग चंपा पौधा', placement: 'छत / आंगन', unit: '7" बैग (इंदौर लोकल)' },
+  'sonchafa-indore': { tagline: 'अद्वितीय पारंपरिक मंदिर सुगंध वाला ग्राफ्टेड सुनहरा सोनचाफा पौधा', placement: 'बड़ी छत / लॉन', unit: '8" ग्राफ्टेड बैग (इंदौर)' },
+  'single-chandni': { tagline: 'चमकदार हरी झाड़ी पर रोज खिलने वाले सफेद मिनी चांदनी फूल', placement: 'बालकनी / छत', unit: '5" कॉम्पैक्ट झाड़ी' },
+  'double-tagar-chandni': { tagline: 'माला व शाम की खुशबू के लिए गार्डेनिया जैसे दोहरे सफेद तगर फूल', placement: 'छत / आंगन', unit: '5" नर्सरी पैक' },
+  'pink-kaner-oleander': { tagline: 'कड़ी धूप वाली छतों पर भी लगातार खिलने वाला मजबूत गुलाबी कनेर', placement: 'छत / खुली धूप', unit: '5" नर्सरी बैग' },
+  'rajnigandha-tuberose': { tagline: 'गोधूलि बेला में मनमोहक खुशबू बिखेरने वाली रजनीगंधा फूलों की डंडी', placement: 'धूप बालकनी', unit: '5" मल्टी-बल्ब पॉट' },
+  'kamini-orange-jasmine': { tagline: 'बारिश के बाद शहद जैसी मीठी खुशबू से भरने वाली मधु कामिनी झाड़ी', placement: 'बालकनी / प्रवेश द्वार', unit: '5" घना पॉट' },
+
+  'bougainvillea-rani-pink': { tagline: 'कम देखभाल व तेज धूप में खिलने वाली चटक रानी गुलाबी बोगनवेलिया', placement: 'धूप रेलिंग / छत', unit: '5" मजबूत नर्सरी पैक' },
+  'bougainvillea-sunset-orange': { tagline: 'धूप वाली रेलिंग को रोशन करने वाली टेराकोटा-केसरिया बोगनवेलिया', placement: 'छत पैरापेट', unit: '5" मजबूत पैक' },
+  'bougainvillea-white-cascade': { tagline: 'मिट्टी व चूना दीवारों पर बेहद खूबसूरत दिखने वाली सफेद बोगनवेलिया', placement: 'छत पर्गोला', unit: '5" मजबूत पैक' },
+  'portulaca-9-oclock': { tagline: 'सुबह 9 बजे के बाद गुलाब जैसे रंग-बिरंगे फूल खिलाने वाली हैंगिंग बेल', placement: 'हैंंगिंग बास्केट / रेलिंग', unit: '5 रंग कटिंग्स' },
+  'purslane-sun-rose': { tagline: 'कम पानी व गर्मी में खिलने वाला रंगीन पर्सलेन सन रोज़ कारपेट', placement: 'बालकनी हैंगिंग पॉट', unit: '3 लटकते रंग' },
+  'ixora-red-rukmini': { tagline: 'चमकदार पत्तियों पर हफ्तों टिके रहने वाले सिंदूरी इक्सोरा फूलों के गुच्छे', placement: 'बालकनी / आंगन', unit: '5" घना पॉट' },
+  'ixora-dwarf-peach': { tagline: 'छोटे गमलों के लिए पेस्टल पीच-कोरल फूलों वाला मिनी ड्वार्फ इक्सोरा', placement: 'टेबल / बालकनी किनारा', unit: '4.5" ड्वार्फ पॉट' },
+  'adenium-desert-rose-indore': { tagline: 'खूबसूरत मोटे तने व गुलाबी-सफेद फूलों वाला अडेनियम डेजर्ट रोज़', placement: 'धूपदार बालकनी सिल', unit: '6" टेराकोटा डिश (इंदौर)' },
+  'tecoma-yellow-bells': { tagline: 'चिड़ियों व तितलियों को आकर्षित करने वाले सुनहरे पीले घंटी जैसे फूल', placement: 'छत / धूप बालकनी', unit: '5" ड्वार्फ फ्लावरिंग बैग' },
+  'petunia-winter-mix': { tagline: 'सर्दियों में बालकनी रेलिंग से झरने वाले मखमली रंग-बिरंगे पिटुनिया फूल', placement: 'रेलिंग प्लांटर', unit: '3 मिक्स्ड प्लग' },
+  'dianthus-sweet-william': { tagline: 'लौंग जैसी हल्की महक वाले कटावदार गुलाबी-लाल डायंथस फूल', placement: 'विंडो बॉक्स / बालकनी', unit: '2 फूलदार प्लग' },
+  'calendula-golden-pot': { tagline: 'धूप किनारे व हर्बल त्वचा देखभाल के लिए सुनहरे कैलेंडुला फूल', placement: 'बालकनी / रसोई किनारा', unit: '4.5" ग्रो पॉट' },
+  'zinnia-patio-mix': { tagline: 'गर्मियों में तितलियों को बुलाने वाले बोल्ड रंगीन ड्वार्फ ज़िनिया फूल', placement: 'छत / पॉलिनेटर कोना', unit: '2 कलियों वाले प्लग' },
+  'guldaudi-chrysanthemum': { tagline: 'सर्दियों में माला व घर सजावट के लिए सुनहरे पॉम-पॉम गुलदाउदी फूल', placement: 'बालकनी / छत', unit: '5" मल्टी-बड पॉट' },
+  'lantana-trailing-gold': { tagline: 'बहुत कम पानी में फैलने वाला तितली-प्रिय सुनहरा लैंटाना पौधा', placement: 'धूप रेलिंग / बास्केट', unit: '4.5" हैंगिंग पैक' },
+
+  'golden-money-plant': { tagline: 'कमरे या पानी की बोतल में आसानी से बढ़ने वाला सुनहरा मनी प्लांट', placement: 'लिविंग रूम / स्टडी शेल्फ', unit: '4.5" नर्सरी पॉट' },
+  'marble-queen-pothos': { tagline: 'क्रीम-हरे संगमरमरी पत्तों वाला शांत और सुंदर मार्बल क्वीन मनी प्लांट', placement: 'उजला इनडोर कोना', unit: '4.5" नर्सरी पॉट' },
+  'neon-pothos': { tagline: 'कम रोशनी वाले कमरों में चमक बिखेरने वाला नियॉन लाइम मनी प्लांट', placement: 'बेडरूम / छांवदार हॉल', unit: '4.5" हैंगिंग / टेबल पॉट' },
+  'areca-palm-indore': { tagline: 'घर की हवा को प्राकृतिक नमी व ऑक्सीजन देने वाला घना एरेका पाम', placement: 'लिविंग रूम / फ़ोयर', unit: '8" नर्सरी पॉट (इंदौर)' },
+  'snake-plant-zeylanica': { tagline: 'रात में भी ऑक्सीजन देने वाला कम-पानी का मजबूत स्नेक प्लांट', placement: 'बेडरूम / वर्क डेस्क', unit: '5" बेयर-रूट / पॉट' },
+  'moonshine-snake-plant': { tagline: 'सिल्वर-सेज रंगत वाली आधुनिक व मिनिमल मूनशाइन स्नेक प्लांट किस्म', placement: 'बेडसाइड / डेस्क', unit: '4.5" पॉट पैक' },
+  'dwarf-hahnii-snake': { tagline: 'स्टडी टेबल और कॉफी टेबल के लिए कमल जैसा छोटा ड्वार्फ स्नेक प्लांट', placement: 'ऑफिस डेस्क / कॉफी टेबल', unit: '4" डेस्क पॉट' },
+  'peace-lily-spathiphyllum': { tagline: 'कमरे की हवा शुद्ध करने वाले सफेद फूलों वाला शांत पीस लिली पौधा', placement: 'लिविंग रूम / छांव हॉल', unit: '5" कोको-रूट पैक' },
+  'zz-plant-zamioculcas': { tagline: 'एसी कमरे और बहुत कम रोशनी में भी चमकदार रहने वाला ज़ेड-ज़ेड प्लांट', placement: 'एसी रूम / हॉलवे', unit: '5" जड़युक्त बल्ब पैक' },
+  'spider-plant-chlorophytum': { tagline: 'पालतू-सुरक्षित और हवा शुद्ध करने वाला धारीदार स्पाइडर प्लांट', placement: 'किचन शेल्फ / हैंगिंग', unit: '4.5" हैंगिंग / शेल्फ पॉट' },
+  'burgundy-rubber-plant': { tagline: 'कमरे में गहरी बरगंडी-ऑलिव सुंदरता जोड़ने वाला रबर प्लांट', placement: 'रोशन कोना / बालकनी', unit: '6" नर्सरी पैक' },
+  'syngonium-pink-arrowhead': { tagline: 'कम रोशनी में आसानी से बढ़ने वाला कोमल गुलाबी सिंघोनियम पौधा', placement: 'डेस्क / छांवदार शेल्फ', unit: '4.5" टेबल पॉट' },
+  'monstera-deliciosa-indore': { tagline: 'इंदौर लिविंग रूम के लिए कटे हुए बड़े पत्तों वाला मॉन्स्टेरा शोपीस', placement: 'लिविंग रूम सेंटरपीस', unit: '7" नर्सरी पॉट (इंदौर)' },
+  'aglaonema-red-valentine': { tagline: 'टेराकोटा-लाल पत्तों वाला कम रोशनी में पनपने वाला एग्लोनिमा पौधा', placement: 'ड्राइंग रूम टेबल', unit: '5" पॉट पैक' },
+  'boston-hanging-fern': { tagline: 'बालकनी और बरामदे में प्राकृतिक ठंडक देने वाला घना बोस्टन फर्न', placement: 'छांवदार बालकनी', unit: '5" हैंगिंग रेडी' },
+  'indoor-bamboo-palm': { tagline: 'छोटे इनडोर कोनों के लिए पालतू-सुरक्षित कॉम्पैक्ट बैंबू पाम', placement: 'बेडरूम / स्टडी', unit: '5" जड़युक्त क्लस्टर' },
+
+  'kagzi-nimbu-grafted': { tagline: 'छत के गमलों में जल्दी फल देने वाला पतले छिलके का बारहमासी कागज़ी नींबू', placement: 'धूप छत / 18" गमला', unit: '6" ग्राफ्टेड पौधा' },
+  'seedless-nimbu': { tagline: 'रसीले और बीज-रहित फलों वाली सुगंधित नींबू की ग्राफ्टेड किस्म', placement: 'छत ड्रम / गमला', unit: '6" ग्राफ्टेड पैक' },
+  'bhagwa-anar-dwarf': { tagline: '16–18 इंच छत ग्रो-बैग में गहरे लाल फल देने वाला ड्वार्फ भगवा अनार', placement: 'धूपदार छत', unit: '6" ग्राफ्टेड पौधा' },
+  'allahabad-amrud-indore': { tagline: 'छत के बड़े टब में मीठे अमरूद देने वाला एयर-लेयर्ड सफेदा अमरूद', placement: 'छत / आंगन', unit: '8" ग्राफ्टेड बैग (इंदौर)' },
+  'kalipatti-chiku-indore': { tagline: 'इंदौर आंगन में शहद जैसे मीठे फल देने वाला सदाबहार ग्राफ्टेड चीकू', placement: 'छत / लॉन', unit: '8" ग्राफ्टेड बैग (इंदौर)' },
+  'dwarf-cavendish-banana-indore': { tagline: 'जैविक खाद व मल्चिंग से छत ड्रम में फल देने वाला जी-9 ड्वार्फ केला', placement: 'आंगन / गहरा ड्रम', unit: '8" नर्सरी बैग (इंदौर)' },
+  'karonda-bush': { tagline: 'अचार व चटनी के लिए खट्टे-मीठे गुलाबी बेर देने वाली मजबूत करौंदा झाड़ी', placement: 'छत / बाउंड्री', unit: '5" नर्सरी पैक' },
+  'kamrakh-starfruit-indore': { tagline: 'सुनहरे स्टार फ्रूट फल देने वाला सुंदर ग्राफ्टेड कमरख पौधा', placement: 'छत / आंगन', unit: '8" ग्राफ्टेड बैग (इंदौर)' },
+  'cherry-tomato-vine': { tagline: '12 इंच गमले में गुच्छों में मीठे चेरी टमाटर देने वाला स्वस्थ पौधा', placement: 'धूपदार बालकनी', unit: '4.5" स्वस्थ प्लग' },
+  'desi-hari-mirch-pot': { tagline: 'रसोई के बाहर ताजी तीखी मिर्च देने वाला भारी फलदार देसी मिर्च पौधा', placement: 'किचन बालकनी', unit: '4.5" कलियों वाला प्लग' },
+  'kitchen-baingan-pot': { tagline: 'शुद्ध वर्मीकम्पोस्ट में तैयार देसी भर्ता बैंगन का मजबूत पौधा', placement: 'छत ग्रो बैग', unit: '4.5" स्वस्थ प्लग' },
+  'red-strawberry-pot': { tagline: 'हल्की भारतीय सर्दियों में ताजे लाल फल देने वाला हैंगिंग स्ट्रॉबेरी पॉट', placement: 'हैंंगिंग बास्केट / बालकनी', unit: '4.5" रनर पॉट' },
+  'krishna-kamal-passionfruit': { tagline: 'पवित्र बैंगनी-सफेद कृष्ण कमल फूल और सुगंधित पैशन फ्रूट देने वाली बेल', placement: 'छत पर्गोला / ग्रिल', unit: '5" ट्रेलिस क्लाइम्बर' },
+  'dwarf-anjeer-fig': { tagline: 'धूपदार छत गमले में मीठे जैविक अंजीर देने वाला पूना ड्वार्फ अंजीर', placement: 'छत / 18" ड्रम', unit: '6" जड़युक्त पौधा' },
+};
+
+export interface LocalizedProductView {
+  displayName: string;
+  secondaryName?: string;
+  unit: string;
+  categoryLabel: string;
+  badge: string;
+  sunlight?: string;
+  water?: string;
+  placement?: string;
+  tags?: string[];
+  tagline: string;
+  description: string;
+  ingredients: string[];
+  dosageGuide: DosageRow[];
+  bestTime: string;
+}
+
+export function localizeProduct(product: Product, lang: Language): LocalizedProductView {
+  if (lang === 'en') {
+    return {
+      displayName: product.name,
+      secondaryName: product.hindiName,
+      unit: product.unit,
+      categoryLabel: product.plantCategory ?? product.category,
+      badge: product.badge,
+      sunlight: product.sunlight,
+      water: product.water,
+      placement: product.placement,
+      tags: product.tags,
+      tagline: product.tagline,
+      description: product.description,
+      ingredients: product.ingredients,
+      dosageGuide: product.dosageGuide,
+      bestTime: product.bestTime,
+    };
+  }
+
+  const apoth = APOTHECARY_HI[product.id];
+  if (apoth) {
+    return {
+      displayName: apoth.name,
+      secondaryName: product.shortName,
+      unit: apoth.unit,
+      categoryLabel: STORE_CATEGORY_HI[product.category],
+      badge: BADGE_HI[product.badge] ?? product.badge,
+      tagline: apoth.tagline,
+      description: apoth.description,
+      ingredients: apoth.ingredients,
+      dosageGuide: apoth.dosageGuide,
+      bestTime: apoth.bestTime,
+    };
+  }
+
+  const hiPlant = PLANT_HI_TAGLINES[product.id];
+  const sunLabel = product.sunlight ? SUNLIGHT_HI[product.sunlight] : undefined;
+  const waterLabel = product.water ? WATER_HI[product.water] : undefined;
+  const placementLabel = hiPlant?.placement ?? product.placement;
+  const isBowl = product.id === 'lucky-bamboo-glass-bowl';
+
+  const waterInstructionHi =
+    product.water === 'Daily Light'
+      ? 'सुबह हल्का पानी दें ताकि मिट्टी नम रहे, पानी जमा न हो'
+      : product.water === 'Every 2-3 Days'
+        ? 'ऊपरी 1.5 इंच मिट्टी सूखने पर अच्छी तरह पानी दें'
+        : 'पानी देने से पहले ऊपरी 2–3 इंच मिट्टी पूरी तरह सूखने दें';
+
+  return {
+    displayName: product.hindiName ?? product.shortName,
+    secondaryName: product.shortName,
+    unit: hiPlant?.unit ?? product.unit,
+    categoryLabel: product.plantCategory
+      ? PLANT_CATEGORY_HI[product.plantCategory]
+      : STORE_CATEGORY_HI[product.category],
+    badge: BADGE_HI[product.badge] ?? product.badge,
+    sunlight: sunLabel,
+    water: waterLabel,
+    placement: placementLabel,
+    tags: product.tags?.map((t) => TAG_HI[t]),
+    tagline: hiPlant?.tagline ?? product.tagline,
+    description: isBowl
+      ? 'इंदौर में आरओ पानी से तैयार हमारा सिग्नेचर इनडोर लकी बैंबू अरेंजमेंट ताकि पत्तियों के सिरे भूरे न हों। इसमें मोटा बोरोसिलिकेट ग्लास बाउल, सफेद नदी कंकड़ और देखभाल कार्ड शामिल है।'
+      : `${hiPlant?.tagline ?? product.tagline}। माली इंडिया की इंदौर नर्सरी में बिना सिंथेटिक हार्मोन के जैविक रूप से तैयार और सुरक्षित कोको-मॉस पैक में भेजा जाता है।`,
+    ingredients: isBowl
+      ? [
+          '19-डंठल 3-लेयर स्वस्थ Dracaena sanderiana (इंदौर में अनुकूलित)',
+          'क्रिस्टल-क्लियर गोल बोरोसिलिकेट कांच का बाउल (6.5 इंच)',
+          'धुले हुए प्राकृतिक सफेद नदी कंकड़ + क्रिमसन सिल्क रिबन',
+        ]
+      : [
+          `नर्सरी में तैयार स्वस्थ ${product.hindiName ?? product.shortName} (${product.botanicalName ?? ''})`,
+          '100% रसायन-मुक्त वर्मीकम्पोस्ट + नीम खली मिट्टी मिश्रण में पोषित',
+          'प्रिंटेड मौसमी देखभाल व पानी गाइड कार्ड साथ में',
+        ],
+    dosageGuide: isBowl
+      ? [
+          { plantType: 'पानी की गहराई नियम', dosage: 'कंकड़ों के ऊपर केवल 1 इंच आरओ / फिल्टर पानी रखें', frequency: 'हर 4–5 दिन में टॉप-अप' },
+          { plantType: 'बाउल की सफाई', dosage: 'कंकड़ व बाउल सादे पानी से धोएं (साबुन न लगाएं)', frequency: 'हर 10–14 दिन में' },
+          { plantType: 'रोशनी का स्थान', dosage: 'तेज छनी इनडोर रोशनी; सीधी दोपहर की धूप से बचाएं', frequency: 'साप्ताहिक बाउल घुमाएं' },
+        ]
+      : [
+          { plantType: 'धूप व स्थान', dosage: `${sunLabel ?? ''} • उपयुक्त स्थान: ${placementLabel ?? ''}`, frequency: 'साप्ताहिक गमला घुमाएं' },
+          { plantType: 'पानी देने की विधि', dosage: waterInstructionHi, frequency: waterLabel ?? '' },
+          { plantType: `जैविक पोषण (${product.hindiName ?? product.shortName})`, dosage: '100 ग्राम वर्मीकम्पोस्ट + नीम खली और हर 15 दिन में शाम को नीम स्प्रे', frequency: 'हर 20–25 दिन में' },
+        ],
+    bestTime: product.indoreOnly
+      ? 'विजय नगर, पलासिया, साकेत, बायपास व इंदौर (452xxx) में सीधे हमारे क्लिनिक वैन से ताजी डिलीवरी।'
+      : 'हवादार कोको-प्लग स्लीव में पूरे भारत में 3–5 दिन में डिलीवरी और इंदौर में सेम-डे सेवा।',
+  };
+}

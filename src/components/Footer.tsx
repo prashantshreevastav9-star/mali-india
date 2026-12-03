@@ -1,6 +1,8 @@
 import React from 'react';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/legal';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute } from '../types';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 import { InstagramIcon } from './InstagramIcon';
@@ -10,25 +12,29 @@ interface FooterProps {
   onNavigate: (route: AppRoute) => void;
 }
 
-const POLICY_PAGE_LINKS: { route: AppRoute; label: string }[] = [
-  { route: '/about', label: 'About Us' },
-  { route: '/contact', label: 'Contact Us' },
-  { route: '/privacy', label: 'Privacy Policy' },
-  { route: '/terms', label: 'Terms & Conditions' },
-  { route: '/refund-shipping', label: 'Refund, Cancellation & Shipping Policy' },
+const SITE_ROUTES: AppRoute[] = [
+  '/',
+  '/plants',
+  '/shop',
+  '/clinic',
+  '/consult',
+  '/indore-care',
+  '/guides',
 ];
 
-const SITE_PAGE_LINKS: { route: AppRoute; label: string }[] = [
-  { route: '/', label: 'Home Courtyard' },
-  { route: '/plants', label: '108+ Indian Plants Nursery' },
-  { route: '/shop', label: 'Organic Khaad & Desi Seeds' },
-  { route: '/clinic', label: 'Interactive Plant Clinic' },
-  { route: '/consult', label: 'Book ₹99 Video Checkup' },
-  { route: '/indore-care', label: 'Indore Home Mali Service' },
-  { route: '/guides', label: 'Care Journal & FAQs' },
+const POLICY_ROUTES: AppRoute[] = [
+  '/about',
+  '/contact',
+  '/privacy',
+  '/terms',
+  '/refund-shipping',
 ];
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang];
+  const f = t.footer;
+
   const quickChatLink = buildWhatsAppLink(
     'Namaste Mali India! I have a question about Indian plants, video checkup, or orders.'
   );
@@ -48,8 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <MaliIndiaLogo variant="inverted" layout="horizontal" showTagline />
             </button>
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-[#EDEAE0]/85 sm:text-[13px]">
-              Indore’s 100% organic gardening consultancy, digital Plant Clinic, and heritage nursery
-              of 108+ Indian home plants. Pure soil stewardship with zero synthetic chemicals.
+              {f.taglineCopy}
             </p>
             <button
               type="button"
@@ -57,24 +62,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#F7F5EE]/30 bg-[#F7F5EE]/10 px-4 py-2 text-xs font-medium text-[#F7F5EE] transition-colors hover:bg-[#F7F5EE] hover:text-[#0C472D]"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
-              <span>Book ₹99 Video Checkup</span>
+              <span>{t.bookCheckupCta}</span>
             </button>
           </div>
 
           {/* Dedicated Site Pages */}
           <div className="lg:col-span-3">
             <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
-              Explore Pages
+              {f.exploreHeading}
             </h4>
             <ul className="mt-4 space-y-2.5 text-xs text-[#EDEAE0]/90">
-              {SITE_PAGE_LINKS.map((link) => (
-                <li key={link.route}>
+              {SITE_ROUTES.map((route) => (
+                <li key={route}>
                   <button
                     type="button"
-                    onClick={() => onNavigate(link.route)}
+                    onClick={() => onNavigate(route)}
                     className="text-left hover:text-white hover:underline"
                   >
-                    {link.label}
+                    {f.siteLinks[route]}
                   </button>
                 </li>
               ))}
@@ -84,17 +89,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Mandatory Compliance Pages */}
           <div className="lg:col-span-2">
             <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
-              Compliance Pages
+              {f.complianceHeading}
             </h4>
             <ul className="mt-4 space-y-2.5 text-xs text-[#EDEAE0]/90">
-              {POLICY_PAGE_LINKS.map((link) => (
-                <li key={link.route}>
+              {POLICY_ROUTES.map((route) => (
+                <li key={route}>
                   <button
                     type="button"
-                    onClick={() => onNavigate(link.route)}
+                    onClick={() => onNavigate(route)}
                     className="text-left hover:text-white hover:underline"
                   >
-                    {link.label}
+                    {f.policyLinks[route]}
                   </button>
                 </li>
               ))}
@@ -104,7 +109,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Exact Indore Business & Contact Details */}
           <div className="lg:col-span-3">
             <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
-              Indore Plant Clinic Desk
+              {f.deskHeading}
             </h4>
             <ul className="mt-4 space-y-3 text-xs text-[#EDEAE0]/90">
               <li className="flex items-start gap-2.5">
@@ -134,7 +139,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   rel="noopener noreferrer"
                   className="hover:text-white hover:underline"
                 >
-                  WhatsApp Desk ({BUSINESS_INFO.phoneDisplay})
+                  {f.whatsappDesk} ({BUSINESS_INFO.phoneDisplay})
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
@@ -158,10 +163,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         <div className="mt-6 flex flex-col items-start justify-between gap-3 text-[11px] text-[#EDEAE0]/75 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {BUSINESS_INFO.brandName} ({BUSINESS_INFO.tagline}).
-            Indore, Madhya Pradesh, India.
+            © {new Date().getFullYear()} {BUSINESS_INFO.brandName} ({BUSINESS_INFO.tagline}).{' '}
+            {f.rightsSuffix}
           </p>
-          <p>All prices in INR (₹) • Secure UPI &amp; Payment Gateway Ready</p>
+          <p>{f.bottomNote}</p>
         </div>
       </div>
     </footer>

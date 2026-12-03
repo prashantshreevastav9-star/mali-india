@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Languages,
   Menu,
   Phone,
   Search,
@@ -9,23 +10,20 @@ import {
   X,
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/legal';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute } from '../types';
 import { MaliIndiaLogo } from './MaliIndiaLogo';
 
-interface NavLinkItem {
-  route: AppRoute;
-  label: string;
-}
-
-const NAV_LINKS: NavLinkItem[] = [
-  { route: '/', label: 'Home' },
-  { route: '/plants', label: '108+ Plants' },
-  { route: '/shop', label: 'Organic Shop' },
-  { route: '/clinic', label: 'Plant Clinic' },
-  { route: '/consult', label: 'Consult (₹99)' },
-  { route: '/indore-care', label: 'Indore Mali' },
-  { route: '/guides', label: 'Care Guides' },
-  { route: '/about', label: 'About' },
+const NAV_ROUTES: AppRoute[] = [
+  '/',
+  '/plants',
+  '/shop',
+  '/clinic',
+  '/consult',
+  '/indore-care',
+  '/guides',
+  '/about',
 ];
 
 interface HeaderProps {
@@ -42,6 +40,8 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCart,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { lang, toggleLang } = useLanguage();
+  const t = UI_TEXT[lang];
 
   const handleLinkClick = (route: AppRoute) => {
     setMobileMenuOpen(false);
@@ -53,9 +53,9 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Subtle Top Indore & Pan-India Courtyard Strip (Desktop & Tablet) */}
       <div className="hidden sm:block border-b border-[#DCD6C8]/70 bg-[#0C472D] px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-[#EDEAE0]">
         <span>
-          100% Chemical-Free Apothecary •{' '}
-          <strong className="text-[#DF9D26]">108+ Indian Plants</strong> • Free Shipping Above
-          ₹499 • Vijay Nagar, Indore
+          {t.topStripPrefix}{' '}
+          <strong className="text-[#DF9D26]">{t.topStripHighlight}</strong>{' '}
+          {t.topStripSuffix}
         </span>
       </div>
 
@@ -72,20 +72,20 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Desktop Multi-Page Navigation */}
         <nav aria-label="Primary Page Navigation" className="hidden xl:flex items-center gap-0.5">
-          {NAV_LINKS.map((item) => {
-            const isActive = currentRoute === item.route;
+          {NAV_ROUTES.map((route) => {
+            const isActive = currentRoute === route;
             return (
               <button
-                key={item.route}
+                key={route}
                 type="button"
-                onClick={() => handleLinkClick(item.route)}
+                onClick={() => handleLinkClick(route)}
                 className={`relative rounded-full px-3 py-2 text-[12.5px] font-medium tracking-wide transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-[#EDEAE0] text-[#0C472D] font-semibold'
                     : 'text-[#4A5951] hover:bg-[#EDEAE0]/60 hover:text-[#0C472D]'
                 }`}
               >
-                {item.label}
+                {t.nav[route]}
                 {isActive && (
                   <span
                     aria-hidden="true"
@@ -98,11 +98,22 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Instant Language Switch Button (EN <-> हिंदी) */}
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label={t.langToggleAria}
+            className="inline-flex h-9 items-center gap-1 rounded-full border border-[#0C472D]/35 bg-[#EDEAE0]/70 px-2.5 text-[11px] font-semibold text-[#0C472D] transition-colors hover:border-[#0C472D] hover:bg-[#EDEAE0]"
+          >
+            <Languages className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.75} />
+            <span>{t.langToggleLabel}</span>
+          </button>
+
           <button
             type="button"
             onClick={() => handleLinkClick('/plants')}
-            aria-label="Search 108+ Indian plants"
+            aria-label={t.browseAllPlantsBtn}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] transition-colors hover:border-[#0C472D] hover:text-[#0C472D]"
           >
             <Search className="h-4 w-4" strokeWidth={1.5} />
@@ -111,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenCart}
-            aria-label={`Open shopping bag (${cartCount} items)`}
+            aria-label={`${t.cart.title} (${cartCount})`}
             className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] transition-colors hover:border-[#0C472D] hover:text-[#0C472D]"
           >
             <ShoppingBag className="h-4 w-4" strokeWidth={1.5} />
@@ -128,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({
             className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-xs font-medium tracking-wide text-[#F7F5EE] transition-colors hover:bg-[#083521]"
           >
             <Stethoscope className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
-            <span>Book ₹99 Checkup</span>
+            <span>{t.bookCheckupCta}</span>
           </button>
 
           {/* Mobile & Tablet Menu Button */}
@@ -152,20 +163,20 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileMenuOpen && (
         <div className="border-t border-[#DCD6C8] bg-[#F7F5EE] px-4 py-4 xl:hidden">
           <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-            {NAV_LINKS.map((item) => {
-              const isActive = currentRoute === item.route;
+            {NAV_ROUTES.map((route) => {
+              const isActive = currentRoute === route;
               return (
                 <button
-                  key={item.route}
+                  key={route}
                   type="button"
-                  onClick={() => handleLinkClick(item.route)}
+                  onClick={() => handleLinkClick(route)}
                   className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition-colors ${
                     isActive
                       ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
                       : 'border-[#DCD6C8] bg-[#EDEAE0]/50 text-[#1C2621] hover:border-[#0C472D]'
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span>{t.nav[route]}</span>
                   {isActive && <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />}
                 </button>
               );
@@ -179,7 +190,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#0C472D] bg-[#EDEAE0]/60 px-4 py-2.5 text-xs font-semibold text-[#0C472D]"
             >
               <Sprout className="h-4 w-4" strokeWidth={1.5} />
-              <span>Browse 108+ Indian Plants</span>
+              <span>{t.browseAllPlantsBtn}</span>
             </button>
 
             <a
@@ -187,7 +198,9 @@ export const Header: React.FC<HeaderProps> = ({
               className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-4 py-2.5 text-xs font-medium text-[#4A5951]"
             >
               <Phone className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.5} />
-              <span>Indore Clinic: {BUSINESS_INFO.phoneDisplay}</span>
+              <span>
+                {t.indoreClinicLabel} {BUSINESS_INFO.phoneDisplay}
+              </span>
             </a>
           </div>
         </div>

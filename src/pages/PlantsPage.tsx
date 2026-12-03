@@ -2,6 +2,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Filter, Search, Sprout, X } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { INDIAN_PLANTS, PLANT_CATEGORIES } from '../data/indianPlants';
+import { PLANT_CATEGORY_HI, SUNLIGHT_HI, TAG_HI } from '../i18n/catalogHi';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/ui';
 import type { PlantCategory, PlantTag, Product, SunlightLevel } from '../types';
 
 interface PlantsPageProps {
@@ -32,16 +35,16 @@ const TAG_OPTIONS: ('All' | PlantTag)[] = [
 ];
 
 const QUICK_SEARCH_CHIPS = [
-  'Tulsi',
-  'Meethi Neem',
-  'Mogra',
-  'Aparajita',
-  'Gudhal',
-  'Gulab',
-  'Money Plant',
-  'Snake Plant',
-  'Aloe Vera',
-  'Nimbu',
+  { query: 'Tulsi', en: 'Tulsi', hi: 'तुलसी' },
+  { query: 'Meethi Neem', en: 'Meethi Neem', hi: 'मीठी नीम' },
+  { query: 'Mogra', en: 'Mogra', hi: 'मोगरा' },
+  { query: 'Aparajita', en: 'Aparajita', hi: 'अपराजिता' },
+  { query: 'Gudhal', en: 'Gudhal', hi: 'गुड़हल' },
+  { query: 'Gulab', en: 'Gulab', hi: 'गुलाब' },
+  { query: 'Money Plant', en: 'Money Plant', hi: 'मनी प्लांट' },
+  { query: 'Snake Plant', en: 'Snake Plant', hi: 'स्नेक प्लांट' },
+  { query: 'Aloe Vera', en: 'Aloe Vera', hi: 'एलोवेरा' },
+  { query: 'Nimbu', en: 'Nimbu', hi: 'नींबू' },
 ];
 
 const PAGE_SIZE = 24;
@@ -52,6 +55,9 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
   onQuickView,
   onAddToCart,
 }) => {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].plantsPage;
+
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState<PlantCategory>(initialCategory);
   const [sunlightFilter, setSunlightFilter] = useState<'All' | SunlightLevel>('All');
@@ -146,21 +152,22 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#A84A2D]/25 bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
                 <Sprout className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
-                <span>{INDIAN_PLANTS.length} Authentic Indian Home Plants</span>
+                <span>
+                  {INDIAN_PLANTS.length} {t.badgeSuffix}
+                </span>
               </div>
               <h1 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-[#0C472D] sm:text-4xl">
-                Indian Home Nursery &amp; Sacred Courtyard Plants
+                {t.title}
               </h1>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
-                Search by Hindi or English names (<em>Tulsi, Meethi Neem, Kadi Patta, Parijat, Mogra</em>).
-                Hardy Coco-Plug plants ship Pan-India; heavy terrace &amp; glass-bowl specimens
-                deliver Same-Day in Indore.
+                {t.subtitle}
               </p>
             </div>
 
             <div className="text-left lg:text-right">
               <span className="inline-block rounded-full bg-[#0C472D] px-3.5 py-1.5 text-xs font-semibold text-[#F7F5EE]">
-                Showing {filteredPlants.length} of {INDIAN_PLANTS.length} plants
+                {t.showingPrefix} {filteredPlants.length} {t.ofWord} {INDIAN_PLANTS.length}{' '}
+                {t.plantsWord}
               </span>
             </div>
           </div>
@@ -179,7 +186,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                   setSearchQuery(e.target.value);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                placeholder="Search Tulsi, Meethi Neem, Aparajita, Gulab, Indoor, Vastu..."
+                placeholder={t.searchPlaceholder}
                 className="w-full rounded-full border border-[#0C472D]/35 bg-[#FFFDF8] py-2.5 pr-10 pl-10 text-xs sm:text-sm text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none"
               />
               {searchQuery && (
@@ -205,7 +212,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                 }`}
               >
                 <Filter className="h-3.5 w-3.5" strokeWidth={1.6} />
-                <span>Filters</span>
+                <span>{t.filtersBtn}</span>
               </button>
 
               <select
@@ -216,24 +223,26 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                 }
                 className="rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-xs font-medium text-[#1C2621] focus:border-[#0C472D] focus:outline-none"
               >
-                <option value="featured">Sort: Popular</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
+                <option value="featured">{t.sortPopular}</option>
+                <option value="price-asc">{t.sortPriceAsc}</option>
+                <option value="price-desc">{t.sortPriceDesc}</option>
               </select>
             </div>
           </div>
 
           {/* Quick Hindi/English Search Shortcuts */}
           <div className="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-            <span className="shrink-0 text-[10.5px] font-medium text-[#4A5951]">Quick Find:</span>
+            <span className="shrink-0 text-[10.5px] font-medium text-[#4A5951]">
+              {t.quickFind}
+            </span>
             {QUICK_SEARCH_CHIPS.map((chip) => {
-              const active = searchQuery.toLowerCase() === chip.toLowerCase();
+              const active = searchQuery.toLowerCase() === chip.query.toLowerCase();
               return (
                 <button
-                  key={chip}
+                  key={chip.query}
                   type="button"
                   onClick={() => {
-                    setSearchQuery(active ? '' : chip);
+                    setSearchQuery(active ? '' : chip.query);
                     setVisibleCount(PAGE_SIZE);
                   }}
                   className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
@@ -242,7 +251,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                       : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
                   }`}
                 >
-                  {chip}
+                  {lang === 'hi' ? chip.hi : chip.en}
                 </button>
               );
             })}
@@ -254,7 +263,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
                   <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-[#0C472D]">
-                    Sunlight Condition
+                    {t.sunlightLabel}
                   </label>
                   <select
                     value={sunlightFilter}
@@ -263,7 +272,11 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                   >
                     {SUNLIGHT_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt === 'All' ? 'All Sunlight Types' : opt}
+                        {opt === 'All'
+                          ? t.allSunlight
+                          : lang === 'hi'
+                            ? SUNLIGHT_HI[opt]
+                            : opt}
                       </option>
                     ))}
                   </select>
@@ -271,7 +284,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
 
                 <div>
                   <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-[#0C472D]">
-                    Benefit / Purpose
+                    {t.benefitLabel}
                   </label>
                   <select
                     value={tagFilter}
@@ -280,7 +293,11 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                   >
                     {TAG_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt === 'All' ? 'All Benefits (Vastu, Herbal...)' : opt}
+                        {opt === 'All'
+                          ? t.allBenefits
+                          : lang === 'hi'
+                            ? TAG_HI[opt]
+                            : opt}
                       </option>
                     ))}
                   </select>
@@ -288,7 +305,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
 
                 <div>
                   <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-[#0C472D]">
-                    Delivery Availability
+                    {t.deliveryLabel}
                   </label>
                   <select
                     value={deliveryFilter}
@@ -297,9 +314,9 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                     }
                     className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
                   >
-                    <option value="all">All Plants (Pan-India + Indore)</option>
-                    <option value="pan-india">Pan-India Coco-Plug Shipping</option>
-                    <option value="indore">Indore Same-Day Large Pots / Bowls</option>
+                    <option value="all">{t.deliveryAll}</option>
+                    <option value="pan-india">{t.deliveryPanIndia}</option>
+                    <option value="indore">{t.deliveryIndore}</option>
                   </select>
                 </div>
               </div>
@@ -336,7 +353,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                     : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D] hover:text-[#0C472D]'
                 }`}
               >
-                <span>{category}</span>
+                <span>{lang === 'hi' ? PLANT_CATEGORY_HI[category] : category}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] ${
                     active ? 'bg-[#F7F5EE]/15 text-[#F7F5EE]' : 'bg-[#EDEAE0] text-[#4A5951]'
@@ -354,7 +371,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
               onClick={resetAllFilters}
               className="shrink-0 rounded-full border border-[#A84A2D]/40 bg-[#A84A2D]/10 px-3 py-2 text-xs font-semibold text-[#A84A2D]"
             >
-              Reset All
+              {t.resetAll}
             </button>
           )}
         </div>
@@ -373,11 +390,11 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
               ))}
             </div>
 
-            {/* Pagination / Load More */}
             {visibleCount < filteredPlants.length && (
               <div className="mt-8 flex flex-col items-center gap-3 text-center">
                 <p className="text-xs text-[#4A5951]">
-                  Showing {visiblePlants.length} of {filteredPlants.length} matching Indian plants
+                  {t.showingMatchesPrefix} {visiblePlants.length} {t.ofWord}{' '}
+                  {filteredPlants.length} {t.matchingPlants}
                 </p>
                 <div className="flex flex-wrap justify-center gap-2.5">
                   <button
@@ -385,14 +402,15 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                     onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
                     className="rounded-full bg-[#0C472D] px-6 py-3 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
                   >
-                    Load {Math.min(PAGE_SIZE, filteredPlants.length - visibleCount)} More Plants
+                    {t.loadWord} {Math.min(PAGE_SIZE, filteredPlants.length - visibleCount)}{' '}
+                    {t.morePlantsWord}
                   </button>
                   <button
                     type="button"
                     onClick={() => setVisibleCount(filteredPlants.length)}
                     className="rounded-full border border-[#0C472D] px-5 py-3 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
                   >
-                    Show All ({filteredPlants.length})
+                    {t.showAll} ({filteredPlants.length})
                   </button>
                 </div>
               </div>
@@ -402,18 +420,15 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
           <div className="mt-8 rounded-3xl border border-[#DCD6C8] bg-[#EDEAE0]/50 p-10 text-center">
             <Sprout className="mx-auto h-10 w-10 text-[#4A5951]" strokeWidth={1.4} />
             <h2 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
-              No plants matched those exact filters
+              {t.emptyTitle}
             </h2>
-            <p className="mt-1.5 text-xs text-[#4A5951]">
-              Try searching a broader Hindi/English term like “Tulsi”, “Neem”, or clear active
-              sunlight/tag filters.
-            </p>
+            <p className="mt-1.5 text-xs text-[#4A5951]">{t.emptyDesc}</p>
             <button
               type="button"
               onClick={resetAllFilters}
               className="mt-5 rounded-full bg-[#0C472D] px-6 py-2.5 text-xs font-semibold text-[#F7F5EE]"
             >
-              Reset Search &amp; Filters
+              {t.resetFiltersBtn}
             </button>
           </div>
         )}

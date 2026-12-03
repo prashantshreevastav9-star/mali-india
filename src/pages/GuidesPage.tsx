@@ -7,12 +7,16 @@ import {
   ShoppingBag,
   Stethoscope,
 } from 'lucide-react';
-import { ProductPhoto } from '../components/ProductPhoto';
 import { InstagramIcon } from '../components/InstagramIcon';
+import { ProductPhoto } from '../components/ProductPhoto';
 import { FAQ_ITEMS } from '../data/community';
 import { CARE_GUIDES } from '../data/guides';
 import { BUSINESS_INFO } from '../data/legal';
 import { PRODUCTS } from '../data/products';
+import { localizeProduct } from '../i18n/catalogHi';
+import { CARE_GUIDES_HI, FAQ_ITEMS_HI } from '../i18n/contentHi';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/ui';
 import type { Product } from '../types';
 import { formatINR } from '../utils/format';
 
@@ -25,12 +29,18 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
   onAddToCart,
   onBookCheckup,
 }) => {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].guides;
+  const guides = lang === 'hi' ? CARE_GUIDES_HI : CARE_GUIDES;
+  const faqs = lang === 'hi' ? FAQ_ITEMS_HI : FAQ_ITEMS;
+
   const [selectedGuideId, setSelectedGuideId] = useState<string>(CARE_GUIDES[0].id);
   const [openFaqId, setOpenFaqId] = useState<string>(FAQ_ITEMS[0].id);
 
-  const activeGuide = CARE_GUIDES.find((g) => g.id === selectedGuideId) ?? CARE_GUIDES[0];
+  const activeGuide = guides.find((g) => g.id === selectedGuideId) ?? guides[0];
   const relatedProduct =
     PRODUCTS.find((p) => p.id === activeGuide.relatedProductId) ?? PRODUCTS[0];
+  const relView = localizeProduct(relatedProduct, lang);
 
   return (
     <div className="py-6 sm:py-12">
@@ -40,10 +50,10 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
                 <BookOpen className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
-                <span>Care Journal &amp; Clinic Protocols</span>
+                <span>{t.badge}</span>
               </div>
               <h1 className="mt-2.5 font-serif text-3xl font-medium text-[#0C472D] sm:text-4xl">
-                Practical Indian Home Gardening Guides
+                {t.title}
               </h1>
             </div>
 
@@ -54,7 +64,9 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
               className="inline-flex items-center gap-2 self-start rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-4 py-2 text-xs font-semibold text-[#0C472D] hover:border-[#0C472D]"
             >
               <InstagramIcon className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-              <span>Watch Reels on {BUSINESS_INFO.instagramHandle}</span>
+              <span>
+                {t.watchReels} {BUSINESS_INFO.instagramHandle}
+              </span>
             </a>
           </div>
         </div>
@@ -63,7 +75,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left Guide Tabs */}
           <div className="lg:col-span-4 space-y-3">
-            {CARE_GUIDES.map((guide) => {
+            {guides.map((guide) => {
               const active = guide.id === activeGuide.id;
               return (
                 <button
@@ -150,9 +162,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
             <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#0C472D]/20 bg-[#EDEAE0]/60 p-4 text-xs">
               <Leaf className="mt-0.5 h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.5} />
               <div>
-                <strong className="uppercase tracking-wider text-[#0C472D]">
-                  Clinic Field Tip:
-                </strong>{' '}
+                <strong className="uppercase tracking-wider text-[#0C472D]">{t.fieldTip}</strong>{' '}
                 <span className="text-[#4A5951]">{activeGuide.proTip}</span>
               </div>
             </div>
@@ -165,7 +175,8 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
               >
                 <ShoppingBag className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
                 <span>
-                  Add {relatedProduct.shortName} ({formatINR(relatedProduct.price)})
+                  {t.addWord} {lang === 'hi' ? relView.displayName : relatedProduct.shortName} (
+                  {formatINR(relatedProduct.price)})
                 </span>
               </button>
 
@@ -175,7 +186,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#0C472D] px-5 py-3 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
               >
                 <Stethoscope className="h-4 w-4" strokeWidth={1.5} />
-                <span>Book ₹99 Live Checkup</span>
+                <span>{t.bookCheckup}</span>
               </button>
             </div>
           </article>
@@ -184,10 +195,10 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
         {/* FAQ Accordion */}
         <section className="mt-12 rounded-3xl border border-[#DCD6C8] bg-[#F7F5EE] p-6 sm:p-10">
           <h2 className="font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
-            Frequently Asked Questions
+            {t.faqTitle}
           </h2>
           <div className="mt-5 divide-y divide-[#DCD6C8]">
-            {FAQ_ITEMS.map((faq) => {
+            {faqs.map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
                 <div key={faq.id} className="py-4">

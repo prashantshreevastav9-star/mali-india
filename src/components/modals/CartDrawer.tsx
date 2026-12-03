@@ -1,6 +1,9 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
+import { localizeProduct } from '../../i18n/catalogHi';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { UI_TEXT } from '../../i18n/ui';
 import type { CartItem } from '../../types';
 import { formatINR } from '../../utils/format';
 import { ProductPhoto } from '../ProductPhoto';
@@ -27,6 +30,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onProceedToCheckout,
   onBrowseShop,
 }) => {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].cart;
+
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -55,9 +61,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           className="fixed inset-0 z-50 flex justify-end"
           role="dialog"
           aria-modal="true"
-          aria-label="Organic Store Shopping Cart"
+          aria-label={t.title}
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -66,7 +71,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             className="fixed inset-0 bg-[#1C2621]/50 backdrop-blur-xs"
           />
 
-          {/* Slide-out Panel */}
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -79,11 +83,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <div className="flex items-center gap-2.5">
                 <ShoppingBag className="h-5 w-5 text-[#0C472D]" strokeWidth={1.5} />
                 <div>
-                  <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
-                    Your Apothecary Bag
-                  </h2>
+                  <h2 className="font-serif text-xl font-semibold text-[#0C472D]">{t.title}</h2>
                   <p className="text-[11px] text-[#4A5951]">
-                    {items.reduce((acc, i) => acc + i.quantity, 0)} item(s) • 100% Organic
+                    {items.reduce((acc, i) => acc + i.quantity, 0)} {t.itemsSuffix}
                   </p>
                 </div>
               </div>
@@ -102,15 +104,14 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <div className="flex items-center gap-2 text-xs text-[#1C2621]">
                 <Truck className="h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.5} />
                 {items.length === 0 ? (
-                  <span>Free Pan-India shipping on orders above ₹499</span>
+                  <span>{t.emptyFreeShip}</span>
                 ) : qualifiesFreeShipping ? (
-                  <span className="font-medium text-[#0C472D]">
-                    Unlocked: Free Pan-India Shipping!
-                  </span>
+                  <span className="font-medium text-[#0C472D]">{t.unlockedFreeShip}</span>
                 ) : (
                   <span>
-                    Add <strong className="text-[#0C472D]">{formatINR(remainingForFree)}</strong>{' '}
-                    more for Free Shipping (above ₹499)
+                    {t.addWord}{' '}
+                    <strong className="text-[#0C472D]">{formatINR(remainingForFree)}</strong>{' '}
+                    {t.moreForFree}
                   </span>
                 )}
               </div>
@@ -130,11 +131,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <ShoppingBag className="h-7 w-7 text-[#4A5951]" strokeWidth={1.5} />
                   </div>
                   <h3 className="mt-4 font-serif text-xl font-semibold text-[#0C472D]">
-                    Your Apothecary Bag Is Empty
+                    {t.emptyTitle}
                   </h3>
                   <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#4A5951]">
-                    Explore our small-batch vermicompost, cold-pressed neem oil, microgreens starter
-                    kits, and desi vegetable seeds.
+                    {t.emptyDesc}
                   </p>
                   <button
                     type="button"
@@ -144,71 +144,75 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     }}
                     className="mt-5 rounded-full bg-[#0C472D] px-5 py-2.5 text-xs font-medium text-[#F7F5EE] hover:bg-[#083521]"
                   >
-                    Browse Organic Store
+                    {t.browseBtn}
                   </button>
                 </div>
               ) : (
                 <ul className="divide-y divide-[#DCD6C8]">
-                  {items.map(({ product, quantity }) => (
-                    <li key={product.id} className="flex gap-3.5 py-4">
-                      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/50">
-                        <ProductPhoto
-                          productId={product.id}
-                          alt={product.shortName}
-                          fallbackIllustration={product.illustration}
-                        />
-                      </div>
-
-                      <div className="flex flex-1 flex-col justify-between">
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <h4 className="font-serif text-base font-semibold leading-snug text-[#0C472D]">
-                              {product.shortName}
-                            </h4>
-                            <p className="text-[11px] text-[#4A5951]">
-                              {formatINR(product.price)} • {product.unit}
-                            </p>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => onRemoveItem(product.id)}
-                            aria-label={`Remove ${product.shortName}`}
-                            className="rounded-full p-1 text-[#4A5951] hover:bg-[#EDEAE0] hover:text-[#8E1B24]"
-                          >
-                            <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-                          </button>
+                  {items.map(({ product, quantity }) => {
+                    const view = localizeProduct(product, lang);
+                    const title = lang === 'hi' ? view.displayName : product.shortName;
+                    return (
+                      <li key={product.id} className="flex gap-3.5 py-4">
+                        <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/50">
+                          <ProductPhoto
+                            productId={product.id}
+                            alt={title}
+                            fallbackIllustration={product.illustration}
+                          />
                         </div>
 
-                        <div className="mt-2.5 flex items-center justify-between">
-                          <div className="inline-flex items-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE]">
+                        <div className="flex flex-1 flex-col justify-between">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <h4 className="font-serif text-base font-semibold leading-snug text-[#0C472D]">
+                                {title}
+                              </h4>
+                              <p className="text-[11px] text-[#4A5951]">
+                                {formatINR(product.price)} • {view.unit}
+                              </p>
+                            </div>
                             <button
                               type="button"
-                              aria-label={`Decrease quantity of ${product.shortName}`}
-                              onClick={() => onUpdateQuantity(product.id, -1)}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#1C2621] hover:bg-[#EDEAE0]"
+                              onClick={() => onRemoveItem(product.id)}
+                              aria-label={`Remove ${title}`}
+                              className="rounded-full p-1 text-[#4A5951] hover:bg-[#EDEAE0] hover:text-[#8E1B24]"
                             >
-                              <Minus className="h-3 w-3" strokeWidth={1.75} />
+                              <Trash2 className="h-4 w-4" strokeWidth={1.5} />
                             </button>
-                            <span className="w-7 text-center text-xs font-semibold">
-                              {quantity}
+                          </div>
+
+                          <div className="mt-2.5 flex items-center justify-between">
+                            <div className="inline-flex items-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE]">
+                              <button
+                                type="button"
+                                aria-label={`Decrease quantity of ${title}`}
+                                onClick={() => onUpdateQuantity(product.id, -1)}
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#1C2621] hover:bg-[#EDEAE0]"
+                              >
+                                <Minus className="h-3 w-3" strokeWidth={1.75} />
+                              </button>
+                              <span className="w-7 text-center text-xs font-semibold">
+                                {quantity}
+                              </span>
+                              <button
+                                type="button"
+                                aria-label={`Increase quantity of ${title}`}
+                                onClick={() => onUpdateQuantity(product.id, 1)}
+                                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#1C2621] hover:bg-[#EDEAE0]"
+                              >
+                                <Plus className="h-3 w-3" strokeWidth={1.75} />
+                              </button>
+                            </div>
+
+                            <span className="font-serif text-lg font-semibold text-[#1C2621]">
+                              {formatINR(product.price * quantity)}
                             </span>
-                            <button
-                              type="button"
-                              aria-label={`Increase quantity of ${product.shortName}`}
-                              onClick={() => onUpdateQuantity(product.id, 1)}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#1C2621] hover:bg-[#EDEAE0]"
-                            >
-                              <Plus className="h-3 w-3" strokeWidth={1.75} />
-                            </button>
                           </div>
-
-                          <span className="font-serif text-lg font-semibold text-[#1C2621]">
-                            {formatINR(product.price * quantity)}
-                          </span>
                         </div>
-                      </div>
-                    </li>
-                  ))}
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>
@@ -218,17 +222,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <div className="border-t border-[#DCD6C8] bg-[#EDEAE0]/55 px-5 py-4 space-y-3">
                 <div className="space-y-1.5 text-xs">
                   <div className="flex justify-between text-[#4A5951]">
-                    <span>Subtotal (GST inclusive)</span>
+                    <span>{t.subtotal}</span>
                     <span className="font-medium text-[#1C2621]">{formatINR(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-[#4A5951]">
-                    <span>Eco Packaging &amp; Shipping</span>
+                    <span>{t.shipping}</span>
                     <span className="font-medium text-[#0C472D]">
-                      {shipping === 0 ? 'FREE' : formatINR(shipping)}
+                      {shipping === 0 ? t.free : formatINR(shipping)}
                     </span>
                   </div>
                   <div className="flex justify-between border-t border-[#DCD6C8] pt-2 text-sm font-semibold text-[#0C472D]">
-                    <span>Total Payable</span>
+                    <span>{t.totalPayable}</span>
                     <span className="font-serif text-xl">{formatINR(total)}</span>
                   </div>
                 </div>
@@ -238,7 +242,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   onClick={onProceedToCheckout}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3.5 text-xs font-semibold tracking-wide text-[#F7F5EE] transition-colors hover:bg-[#083521]"
                 >
-                  <span>Proceed to Checkout</span>
+                  <span>{t.checkoutBtn}</span>
                   <ArrowRight className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
                 </button>
               </div>

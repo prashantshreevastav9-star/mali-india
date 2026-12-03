@@ -1,6 +1,8 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/ui';
 
 interface ToastProps {
   message: string | null;
@@ -13,8 +15,11 @@ export const Toast: React.FC<ToastProps> = ({
   message,
   onDismiss,
   onAction,
-  actionLabel = 'View Cart',
+  actionLabel,
 }) => {
+  const { lang } = useLanguage();
+  const resolvedLabel = actionLabel ?? UI_TEXT[lang].toast.viewCart;
+
   return (
     <div
       className="pointer-events-none fixed right-4 bottom-20 z-50 md:bottom-6"
@@ -39,7 +44,7 @@ export const Toast: React.FC<ToastProps> = ({
                 onClick={onAction}
                 className="rounded-full bg-[#F7F5EE]/15 px-2.5 py-1 text-[11px] font-semibold text-[#F7F5EE] hover:bg-[#F7F5EE]/25"
               >
-                {actionLabel}
+                {resolvedLabel}
               </button>
             )}
             <button

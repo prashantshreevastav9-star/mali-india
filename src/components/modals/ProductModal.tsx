@@ -10,6 +10,9 @@ import {
   Sun,
   Truck,
 } from 'lucide-react';
+import { localizeProduct } from '../../i18n/catalogHi';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { UI_TEXT } from '../../i18n/ui';
 import type { Product } from '../../types';
 import { formatINR } from '../../utils/format';
 import { checkIndianPincode, type PincodeResult } from '../../utils/pincode';
@@ -29,6 +32,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   onAddToCart,
   onBookForProduct,
 }) => {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].productModal;
+
   const [pincodeInput, setPincodeInput] = useState('');
   const [pincodeResult, setPincodeResult] = useState<PincodeResult | null>(null);
   const [quantity, setQuantity] = useState(1);
@@ -36,7 +42,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   useEffect(() => {
     setPincodeResult(null);
     setQuantity(1);
-  }, [product?.id]);
+  }, [product?.id, lang]);
 
   if (!product) {
     return (
@@ -46,19 +52,21 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     );
   }
 
+  const view = localizeProduct(product, lang);
+
   const handleCheckPincode = (e: React.FormEvent) => {
     e.preventDefault();
-    setPincodeResult(checkIndianPincode(pincodeInput, Boolean(product.indoreOnly)));
+    setPincodeResult(checkIndianPincode(pincodeInput, Boolean(product.indoreOnly), lang));
   };
 
   return (
     <ModalShell
       open={Boolean(product)}
       onClose={onClose}
-      title={product.name}
-      subtitle={`${product.hindiName ? `${product.hindiName} • ` : ''}${
+      title={view.displayName}
+      subtitle={`${view.secondaryName ? `${view.secondaryName} • ` : ''}${
         product.botanicalName ? `${product.botanicalName} • ` : ''
-      }${product.unit}`}
+      }${view.unit}`}
       maxWidthClass="max-w-3xl"
     >
       <div className="space-y-6">
@@ -68,14 +76,14 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             <div className="aspect-square w-full overflow-hidden rounded-t-[120px] rounded-b-xl border border-[#DCD6C8]/80">
               <ProductPhoto
                 productId={product.id}
-                alt={product.name}
+                alt={view.displayName}
                 fallbackIllustration={product.illustration}
                 priority
               />
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[11px] font-medium text-[#0C472D]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
-              100% Chemical-Free Guarantee
+              {t.guarantee}
             </span>
           </div>
 
@@ -86,7 +94,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   <span className="font-serif text-3xl font-semibold text-[#0C472D]">
                     {formatINR(product.price)}
                   </span>
-                  <span className="ml-2 text-xs text-[#4A5951]">(GST incl.)</span>
+                  <span className="ml-2 text-xs text-[#4A5951]">{t.gstIncl}</span>
                 </div>
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
@@ -95,35 +103,35 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                       : 'bg-[#0C472D]/10 text-[#0C472D]'
                   }`}
                 >
-                  {product.badge}
+                  {view.badge}
                 </span>
               </div>
 
               {/* Plant Environment Badges */}
-              {product.isLivePlant && product.sunlight && product.water && (
+              {product.isLivePlant && view.sunlight && view.water && (
                 <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
                   <span className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#EDEAE0]/60 px-2.5 py-1 text-[#1C2621]">
                     <Sun className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
-                    {product.sunlight}
+                    {view.sunlight}
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#EDEAE0]/60 px-2.5 py-1 text-[#1C2621]">
                     <Droplets className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
-                    {product.water}
+                    {view.water}
                   </span>
-                  {product.placement && (
+                  {view.placement && (
                     <span className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#EDEAE0]/60 px-2.5 py-1 text-[#4A5951]">
-                      Ideal: {product.placement}
+                      {t.idealPrefix} {view.placement}
                     </span>
                   )}
                 </div>
               )}
 
-              <p className="mt-3 text-sm leading-relaxed text-[#1C2621]">{product.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#1C2621]">{view.description}</p>
 
               {/* Benefit Tags */}
-              {product.tags && product.tags.length > 0 && (
+              {view.tags && view.tags.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {product.tags.map((tag) => (
+                  {view.tags.map((tag) => (
                     <span
                       key={tag}
                       className="rounded-full bg-[#DF9D26]/20 px-2.5 py-0.5 text-[10px] font-semibold text-[#1C2621]"
@@ -137,10 +145,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               {/* Ingredients / Pack Contents */}
               <div className="mt-4">
                 <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
-                  {product.isLivePlant ? 'What You Receive' : 'Pure Ingredients & Contents'}
+                  {product.isLivePlant ? t.whatYouReceive : t.ingredientsHeading}
                 </h4>
                 <ul className="mt-2 space-y-1.5">
-                  {product.ingredients.map((ing) => (
+                  {view.ingredients.map((ing) => (
                     <li key={ing} className="flex items-start gap-2 text-xs text-[#4A5951]">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0C472D]" strokeWidth={2} />
                       <span>{ing}</span>
@@ -181,18 +189,23 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0C472D] px-5 py-3 text-xs font-semibold text-[#F7F5EE] transition-colors hover:bg-[#083521]"
               >
                 <ShoppingBag className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-                <span>Add to Bag • {formatINR(product.price * quantity)}</span>
+                <span>
+                  {t.addToBag} • {formatINR(product.price * quantity)}
+                </span>
               </button>
             </div>
 
             {onBookForProduct && (
               <button
                 type="button"
-                onClick={() => onBookForProduct(product.shortName)}
+                onClick={() => onBookForProduct(view.displayName)}
                 className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0C472D] hover:underline"
               >
                 <Stethoscope className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
-                <span>Need help with {product.shortName}? Book ₹99 Online Checkup →</span>
+                <span>
+                  {t.needHelp} {lang === 'hi' ? view.displayName : product.shortName}
+                  {t.bookOnlineSuffix}
+                </span>
               </button>
             )}
           </div>
@@ -202,13 +215,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
         <div className="rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/45 p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="font-serif text-xl font-semibold text-[#0C472D]">
-              {product.isLivePlant
-                ? 'Care & Organic Feeding Guide'
-                : '“How & When to Use” Dosage Chart'}
+              {product.isLivePlant ? t.careGuideTitle : t.dosageChartTitle}
             </h4>
             <span className="inline-flex items-center gap-1 text-xs text-[#4A5951]">
               <Leaf className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.5} />
-              {product.bestTime}
+              {view.bestTime}
             </span>
           </div>
 
@@ -216,13 +227,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             <table className="w-full border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[#DCD6C8] text-[11px] uppercase tracking-wider text-[#4A5951]">
-                  <th className="py-2 pr-3 font-semibold">Aspect / Pot Size</th>
-                  <th className="py-2 pr-3 font-semibold">Recommended Practice</th>
-                  <th className="py-2 font-semibold">Schedule</th>
+                  <th className="py-2 pr-3 font-semibold">{t.colAspect}</th>
+                  <th className="py-2 pr-3 font-semibold">{t.colPractice}</th>
+                  <th className="py-2 font-semibold">{t.colSchedule}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#DCD6C8]/70 text-[#1C2621]">
-                {product.dosageGuide.map((row) => (
+                {view.dosageGuide.map((row) => (
                   <tr key={row.plantType}>
                     <td className="py-2.5 pr-3 font-medium">{row.plantType}</td>
                     <td className="py-2.5 pr-3 text-[#4A5951]">{row.dosage}</td>
@@ -238,7 +249,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
         <div className="rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-4 sm:p-5">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
             <Truck className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-            <span>Check Indian Pincode Delivery Timeline</span>
+            <span>{t.pinTitle}</span>
           </div>
 
           <form onSubmit={handleCheckPincode} className="mt-3 flex flex-col gap-2.5 sm:flex-row">
@@ -248,14 +259,14 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               maxLength={6}
               value={pincodeInput}
               onChange={(e) => setPincodeInput(e.target.value.replace(/\D/g, ''))}
-              placeholder="Enter 6-digit pincode (e.g. 452010 or 411038)"
+              placeholder={t.pinPlaceholder}
               className="flex-1 rounded-full border border-[#DCD6C8] bg-[#EDEAE0]/40 px-4 py-2.5 text-xs text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none"
             />
             <button
               type="submit"
               className="rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-2.5 text-xs font-semibold text-[#0C472D] transition-colors hover:bg-[#0C472D] hover:text-[#F7F5EE]"
             >
-              Check Delivery
+              {t.pinBtn}
             </button>
           </form>
 

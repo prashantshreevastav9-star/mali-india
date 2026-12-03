@@ -9,24 +9,20 @@ import {
   Stethoscope,
   Video,
 } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/ui';
 import { getNextSevenDays, TIME_SLOTS } from '../utils/dates';
 import { generateReferenceId } from '../utils/format';
 import { buildConsultationWhatsApp } from '../utils/whatsapp';
-
-const PLANT_CATEGORIES = [
-  'Indoor',
-  'Flowering',
-  'Fruit Trees',
-  'Vegetables',
-  'Microgreens',
-] as const;
 
 interface ConsultPageProps {
   initialIssue?: string;
 }
 
 export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) => {
-  const days = useMemo(() => getNextSevenDays(), []);
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].consult;
+  const days = useMemo(() => getNextSevenDays(lang), [lang]);
 
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['Indoor']);
   const [selectedDayIso, setSelectedDayIso] = useState<string>(days[0]?.iso ?? '');
@@ -40,9 +36,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
   const [bookingRef, setBookingRef] = useState<string>('');
 
   useEffect(() => {
-    if (initialIssue) {
-      setIssueNotes(initialIssue);
-    }
+    setIssueNotes(initialIssue);
   }, [initialIssue]);
 
   const toggleCategory = (cat: string) => {
@@ -56,15 +50,15 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
   const handleProceed = (e: React.FormEvent) => {
     e.preventDefault();
     if (selectedCategories.length === 0) {
-      setErrorMsg('Please select at least one plant category.');
+      setErrorMsg(t.errCategory);
       return;
     }
     if (!name.trim() || !city.trim()) {
-      setErrorMsg('Please enter your name and city.');
+      setErrorMsg(t.errNameCity);
       return;
     }
     if (phone.replace(/\D/g, '').length < 10) {
-      setErrorMsg('Please enter a valid 10-digit WhatsApp number.');
+      setErrorMsg(t.errPhone);
       return;
     }
     setErrorMsg(null);
@@ -91,29 +85,18 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
             <div className="courtyard-card rounded-3xl p-6 sm:p-7">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
                 <Video className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
-                <span>Pan-India Video Clinic</span>
+                <span>{t.badge}</span>
               </div>
 
               <div className="mt-4 flex items-baseline justify-between">
-                <h1 className="font-serif text-3xl font-medium text-[#0C472D]">
-                  Live Video Garden Checkup
-                </h1>
+                <h1 className="font-serif text-3xl font-medium text-[#0C472D]">{t.title}</h1>
                 <span className="font-serif text-3xl font-semibold text-[#A84A2D]">₹99</span>
               </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-[#4A5951]">
-                India ke kisi bhi kone se ₹99 mein 1-on-1 live video checkup book karein. Ham aapko
-                har plant problem ka poora solution batate hain —{' '}
-                <strong>Kya Kare, Kya Na Kare, Kyu ho raha hai aur Kaise thik kare.</strong>
-              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[#4A5951]">{t.description}</p>
 
               <ul className="mt-5 space-y-3 border-t border-[#DCD6C8] pt-4 text-xs sm:text-sm text-[#1C2621]">
-                {[
-                  '15-min 1-on-1 live camera inspection: Kyu patte peele pad rahe hain ya phool nahi aa rahe',
-                  'Kya Kare & Kya Na Kare: exact organic khaad, neem & mitti do’s & don’ts',
-                  'Kaise Thik Kare: written seasonal watering, sunlight & pruning schedule on WhatsApp',
-                  'Free 1-time slot rescheduling up to 4 hours prior to call',
-                ].map((pt) => (
+                {t.inclusions.map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
                     <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0C472D]/10 text-[#0C472D]">
                       <Check className="h-3 w-3" strokeWidth={2} />
@@ -132,10 +115,10 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                 <form onSubmit={handleProceed} className="space-y-5">
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
-                      1. Select Plant Categories
+                      {t.step1}
                     </label>
                     <div className="mt-2.5 flex flex-wrap gap-2">
-                      {PLANT_CATEGORIES.map((cat) => {
+                      {t.categories.map((cat) => {
                         const active = selectedCategories.includes(cat);
                         return (
                           <button
@@ -149,7 +132,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                             }`}
                           >
                             {active && <Check className="h-3 w-3 text-[#DF9D26]" strokeWidth={2.5} />}
-                            <span>{cat}</span>
+                            <span>{t.categoryLabels[cat] ?? cat}</span>
                           </button>
                         );
                       })}
@@ -158,7 +141,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
 
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
-                      2. Select Date
+                      {t.step2}
                     </label>
                     <div className="mt-2.5 grid grid-cols-4 gap-2 sm:grid-cols-7">
                       {days.map((day) => {
@@ -193,7 +176,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
 
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
-                      3. Time Slot (IST)
+                      {t.step3}
                     </label>
                     <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
                       {TIME_SLOTS.map((slot) => {
@@ -209,7 +192,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                                 : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
                             }`}
                           >
-                            {slot}
+                            {t.timeSlots[slot] ?? slot}
                           </button>
                         );
                       })}
@@ -219,40 +202,40 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
                     <div>
                       <label htmlFor="c-name" className="block text-xs font-medium text-[#1C2621]">
-                        Your Name *
+                        {t.nameLabel}
                       </label>
                       <input
                         id="c-name"
                         type="text"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g., Aarav Sharma"
+                        placeholder={t.namePlaceholder}
                         className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
                     <div>
                       <label htmlFor="c-city" className="block text-xs font-medium text-[#1C2621]">
-                        City *
+                        {t.cityLabel}
                       </label>
                       <input
                         id="c-city"
                         type="text"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        placeholder="Indore / Mumbai / Jaipur"
+                        placeholder={t.cityPlaceholder}
                         className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
                     <div>
                       <label htmlFor="c-phone" className="block text-xs font-medium text-[#1C2621]">
-                        WhatsApp Number *
+                        {t.phoneLabel}
                       </label>
                       <input
                         id="c-phone"
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="10-digit mobile"
+                        placeholder={t.phonePlaceholder}
                         className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
@@ -260,14 +243,14 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
 
                   <div>
                     <label htmlFor="c-issue" className="block text-xs font-medium text-[#1C2621]">
-                      Plant Symptoms / Questions (Optional)
+                      {t.issueLabel}
                     </label>
                     <textarea
                       id="c-issue"
                       rows={2}
                       value={issueNotes}
                       onChange={(e) => setIssueNotes(e.target.value)}
-                      placeholder="e.g., Tulsi drying out, Meethi Neem white spots, or balcony terrace setup"
+                      placeholder={t.issuePlaceholder}
                       className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                     />
                   </div>
@@ -281,13 +264,13 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                   <div className="flex flex-col gap-3 border-t border-[#DCD6C8] pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs text-[#4A5951]">
                       <ShieldCheck className="h-4 w-4 text-[#0C472D]" strokeWidth={1.5} />
-                      ₹99 only • Free reschedule up to 4 hrs prior
+                      {t.feeNote}
                     </span>
                     <button
                       type="submit"
                       className="rounded-full bg-[#0C472D] px-6 py-3 text-sm font-semibold text-[#F7F5EE] hover:bg-[#083521]"
                     >
-                      Review ₹99 Slot
+                      {t.reviewBtn}
                     </button>
                   </div>
                 </form>
@@ -299,10 +282,10 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                     <div className="flex items-center justify-between border-b border-[#DCD6C8] pb-3">
                       <div>
                         <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4A5951]">
-                          Appointment Summary
+                          {t.summaryTag}
                         </span>
                         <p className="font-serif text-xl font-semibold text-[#0C472D]">
-                          15-Min Live Video Diagnosis
+                          {t.summaryTitle}
                         </p>
                       </div>
                       <span className="font-serif text-3xl font-semibold text-[#0C472D]">₹99</span>
@@ -310,25 +293,25 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
 
                     <dl className="mt-4 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
                       <div>
-                        <dt className="text-[#4A5951]">Plant Parent</dt>
+                        <dt className="text-[#4A5951]">{t.plantParentLabel}</dt>
                         <dd className="mt-0.5 font-semibold text-[#1C2621]">
                           {name} ({city})
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[#4A5951]">WhatsApp Number</dt>
+                        <dt className="text-[#4A5951]">{t.whatsappLabel}</dt>
                         <dd className="mt-0.5 font-semibold text-[#1C2621]">{phone}</dd>
                       </div>
                       <div>
-                        <dt className="text-[#4A5951]">Selected Slot</dt>
+                        <dt className="text-[#4A5951]">{t.selectedSlotLabel}</dt>
                         <dd className="mt-0.5 font-semibold text-[#0C472D]">
-                          {selectedDayObj?.fullLabel} • {selectedSlot}
+                          {selectedDayObj?.fullLabel} • {t.timeSlots[selectedSlot] ?? selectedSlot}
                         </dd>
                       </div>
                       <div>
-                        <dt className="text-[#4A5951]">Categories</dt>
+                        <dt className="text-[#4A5951]">{t.categoriesLabel}</dt>
                         <dd className="mt-0.5 font-semibold text-[#1C2621]">
-                          {selectedCategories.join(', ')}
+                          {selectedCategories.map((c) => t.categoryLabels[c] ?? c).join(', ')}
                         </dd>
                       </div>
                     </dl>
@@ -341,7 +324,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-5 py-3.5 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
                     >
                       <CreditCard className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-                      <span>Reserve ₹99 Slot &amp; Request UPI Link</span>
+                      <span>{t.reserveBtn}</span>
                     </button>
 
                     <a
@@ -351,7 +334,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                       className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-3.5 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
                     >
                       <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-                      <span>Confirm Directly on WhatsApp</span>
+                      <span>{t.confirmWaBtn}</span>
                     </a>
                   </div>
 
@@ -361,7 +344,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4A5951] hover:text-[#0C472D]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>Edit slot or details</span>
+                    <span>{t.editSlotBtn}</span>
                   </button>
                 </div>
               )}
@@ -373,13 +356,13 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                   </div>
                   <div>
                     <span className="rounded-full bg-[#DF9D26]/20 px-3 py-1 text-[11px] font-semibold text-[#1C2621]">
-                      Slot Request Reserved • Fee ₹99
+                      {t.reservedPill}
                     </span>
                     <h2 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
-                      Send Slot on WhatsApp to Receive ₹99 UPI Link
+                      {t.reservedTitle}
                     </h2>
                     <p className="mt-1 text-sm text-[#4A5951]">
-                      Reference ID: <strong className="text-[#1C2621]">{bookingRef}</strong>
+                      {t.refLabel} <strong className="text-[#1C2621]">{bookingRef}</strong>
                     </p>
                   </div>
 
@@ -387,14 +370,10 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                     <div className="flex items-center gap-2 font-semibold text-[#0C472D]">
                       <Calendar className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
                       <span>
-                        {selectedDayObj?.fullLabel} • {selectedSlot}
+                        {selectedDayObj?.fullLabel} • {t.timeSlots[selectedSlot] ?? selectedSlot}
                       </span>
                     </div>
-                    <p className="mt-2 leading-relaxed text-[#4A5951]">
-                      Tap below to message our Indore Plant Clinic on WhatsApp (+91 7610232411) for
-                      your ₹99 UPI payment link. During the call we cover Kya Kare, Kya Na Kare,
-                      Kyu aur Kaise step-by-step.
-                    </p>
+                    <p className="mt-2 leading-relaxed text-[#4A5951]">{t.reservedBody}</p>
                   </div>
 
                   <div className="flex flex-col justify-center gap-3 sm:flex-row">
@@ -405,14 +384,14 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3 text-xs font-medium text-[#F7F5EE]"
                     >
                       <MessageCircle className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-                      <span>Send Booking &amp; Get ₹99 UPI Link</span>
+                      <span>{t.sendGetUpiBtn}</span>
                     </a>
                     <button
                       type="button"
                       onClick={() => setStep('form')}
                       className="rounded-full border border-[#DCD6C8] px-6 py-3 text-xs font-medium text-[#1C2621]"
                     >
-                      Book Another Slot
+                      {t.bookAnotherBtn}
                     </button>
                   </div>
                 </div>

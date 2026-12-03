@@ -20,50 +20,35 @@ import {
 } from '@react-three/drei';
 import * as THREE from 'three';
 import { Pause, Play, RotateCcw, Sparkles, ArrowRight, X, Eye } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_TEXT } from '../i18n/ui';
 import { ProductPhoto } from './ProductPhoto';
 
 export type HotspotId = 'leaves' | 'water' | 'roots';
 
-interface HotspotData {
+interface HotspotGeoData {
   id: HotspotId;
   number: string;
-  label: string;
-  title: string;
-  summary: string;
-  actionLabel?: string;
   position3D: [number, number, number];
   position2D: { top: string; left: string };
 }
 
-const HOTSPOTS: HotspotData[] = [
+const HOTSPOT_COORDS: HotspotGeoData[] = [
   {
     id: 'leaves',
     number: '01',
-    label: 'Glossy Leaves',
-    title: 'Bright Indirect Light & Organic Leaf Care',
-    summary:
-      'Keep near an east or north-facing window with filtered daylight. Wipe foliage every 10 days with a damp cotton cloth and mist lightly with diluted cold-pressed neem water once a month.',
     position3D: [0.58, 1.32, 0.24],
     position2D: { top: '26%', left: '66%' },
   },
   {
     id: 'water',
     number: '02',
-    label: '1-Inch Water & Pebbles',
-    title: 'The 1-Inch RO Water Rule & Algae Prevention',
-    summary:
-      'Maintain only 1 inch of RO or filtered drinking water covering the white river pebbles—never tap water high in chlorine. Rinse pebbles gently under plain water every 10–14 days without soap.',
     position3D: [-0.74, -0.52, 0.46],
     position2D: { top: '63%', left: '29%' },
   },
   {
     id: 'roots',
     number: '03',
-    label: 'Roots & Nutrition',
-    title: 'Roots & Pure Organic Nutrition',
-    summary:
-      'Noticing yellowing stalks, cloudy water, or mushy lower nodes? Skip synthetic blue drops—get a 15-minute live video checkup for exact root trimming and natural revival guidance.',
-    actionLabel: 'Book ₹99 Live Plant Checkup',
     position3D: [0.46, -0.92, 0.56],
     position2D: { top: '76%', left: '63%' },
   },
@@ -536,10 +521,18 @@ const ProceduralLuckyBamboo: React.FC = () => {
   );
 };
 
+interface LocalizedHotspot extends HotspotGeoData {
+  label: string;
+  title: string;
+  summary: string;
+  actionLabel?: string;
+}
+
 interface SceneContentProps {
   modelUrl?: string;
   autoRotate: boolean;
   activeHotspot: HotspotId | null;
+  hotspots: LocalizedHotspot[];
   onSelectHotspot: (id: HotspotId) => void;
   controlsRef: React.RefObject<ComponentRef<typeof OrbitControls> | null>;
 }
@@ -548,6 +541,7 @@ const SceneContent: React.FC<SceneContentProps> = ({
   modelUrl,
   autoRotate,
   activeHotspot,
+  hotspots,
   onSelectHotspot,
   controlsRef,
 }) => {
@@ -605,7 +599,7 @@ const SceneContent: React.FC<SceneContentProps> = ({
       )}
 
       {/* 3 Clickable 3D Botanical Hotspots */}
-      {HOTSPOTS.map((spot) => {
+      {hotspots.map((spot) => {
         const isActive = activeHotspot === spot.id;
         return (
           <Html
@@ -681,6 +675,9 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
   modelUrl,
   onBookCheckup,
 }) => {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].hero3D;
+
   const [webGLAvailable] = useState<boolean>(() => detectWebGLSupport());
   const [prefer2DMode, setPrefer2DMode] = useState<boolean>(false);
   const [autoRotate, setAutoRotate] = useState<boolean>(() => {
@@ -690,9 +687,24 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
   const [activeHotspot, setActiveHotspot] = useState<HotspotId | null>(null);
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
 
+  const localizedHotspots = useMemo<LocalizedHotspot[]>(
+    () =>
+      HOTSPOT_COORDS.map((coord) => {
+        const copy = t.hotspots[coord.id];
+        return {
+          ...coord,
+          label: copy.label,
+          title: copy.title,
+          summary: copy.summary,
+          actionLabel: 'actionLabel' in copy ? copy.actionLabel : undefined,
+        };
+      }),
+    [t]
+  );
+
   const selectedSpot = useMemo(
-    () => HOTSPOTS.find((h) => h.id === activeHotspot) ?? null,
-    [activeHotspot]
+    () => localizedHotspots.find((h) => h.id === activeHotspot) ?? null,
+    [localizedHotspots, activeHotspot]
   );
 
   const handleToggleHotspot = (id: HotspotId) => {
@@ -714,7 +726,7 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
           fallbackIllustration="lucky-bamboo"
           priority
         />
-        {HOTSPOTS.map((spot) => {
+        {localizedHotspots.map((spot) => {
           const isActive = activeHotspot === spot.id;
           return (
             <button
@@ -747,7 +759,7 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
         <div className="pointer-events-none absolute top-5 left-1/2 z-10 -translate-x-1/2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#F7F5EE]/85 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.18em] text-[#4A5951] backdrop-blur-sm whitespace-nowrap">
             <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
-            3-Tier Lucky Bamboo Specimen
+            {t.specimenBadge}
           </span>
         </div>
 
@@ -767,6 +779,7 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
                   modelUrl={modelUrl}
                   autoRotate={autoRotate}
                   activeHotspot={activeHotspot}
+                  hotspots={localizedHotspots}
                   onSelectHotspot={handleToggleHotspot}
                   controlsRef={controlsRef}
                 />
@@ -783,7 +796,7 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="rounded-full bg-[#DF9D26]/20 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#1C2621]">
-                      SPOT {selectedSpot.number}
+                      {t.spotWord} {selectedSpot.number}
                     </span>
                     <span className="text-[11px] font-medium uppercase tracking-wider text-[#4A5951]">
                       {selectedSpot.label}
@@ -810,7 +823,9 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
                   type="button"
                   onClick={() =>
                     onBookCheckup(
-                      'Lucky Bamboo root nutrition, yellow stalks, or indoor RO water care'
+                      lang === 'hi'
+                        ? 'लकी बैंबू जड़ पोषण, पीले डंठल या इनडोर आरओ पानी देखभाल'
+                        : 'Lucky Bamboo root nutrition, yellow stalks, or indoor RO water care'
                     )
                   }
                   className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-3.5 py-1.5 text-xs font-medium text-[#F7F5EE] transition-colors hover:bg-[#083521]"
@@ -827,9 +842,7 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
         {/* Clean Controls & Instruction Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#DCD6C8] bg-[#EDEAE0]/60 px-4 py-2.5 text-[11px] text-[#4A5951]">
           <span className="font-medium">
-            {show3D
-              ? 'Drag to rotate 360° • Tap dots to inspect'
-              : 'Interactive specimen • Tap dots to inspect'}
+            {show3D ? t.dragHint : t.staticHint}
           </span>
 
           <div className="flex items-center gap-1.5">
@@ -843,12 +856,12 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
                   {autoRotate ? (
                     <>
                       <Pause className="h-3 w-3" strokeWidth={1.5} />
-                      <span>Pause Rotation</span>
+                      <span>{t.pauseBtn}</span>
                     </>
                   ) : (
                     <>
                       <Play className="h-3 w-3" strokeWidth={1.5} />
-                      <span>Resume</span>
+                      <span>{t.resumeBtn}</span>
                     </>
                   )}
                 </button>
@@ -858,7 +871,7 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
                   className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-2.5 py-1 text-[11px] font-medium text-[#1C2621] transition-colors hover:border-[#0C472D] hover:text-[#0C472D]"
                 >
                   <RotateCcw className="h-3 w-3" strokeWidth={1.5} />
-                  <span>Reset View</span>
+                  <span>{t.resetBtn}</span>
                 </button>
               </>
             )}
@@ -871,7 +884,7 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
                 className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-2.5 py-1 text-[11px] font-medium text-[#4A5951] transition-colors hover:border-[#0C472D] hover:text-[#0C472D]"
               >
                 <Eye className="h-3 w-3" strokeWidth={1.5} />
-                <span>{prefer2DMode ? '3D View' : '2D Eco'}</span>
+                <span>{prefer2DMode ? t.view3D : t.view2D}</span>
               </button>
             )}
           </div>

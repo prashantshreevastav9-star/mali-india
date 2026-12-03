@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Filter, Search, Sprout, X } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { INDIAN_PLANTS, PLANT_CATEGORIES } from '../data/indianPlants';
-import { PLANT_CATEGORY_HI, SUNLIGHT_HI, TAG_HI } from '../i18n/catalogHi';
+import { getPlantCategoryLabel, getSunlightLabel, getTagLabel } from '../i18n/catalogHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { PlantCategory, PlantTag, Product, SunlightLevel } from '../types';
@@ -35,16 +35,16 @@ const TAG_OPTIONS: ('All' | PlantTag)[] = [
 ];
 
 const QUICK_SEARCH_CHIPS = [
-  { query: 'Tulsi', en: 'Tulsi', hi: 'तुलसी' },
-  { query: 'Meethi Neem', en: 'Meethi Neem', hi: 'मीठी नीम' },
-  { query: 'Mogra', en: 'Mogra', hi: 'मोगरा' },
-  { query: 'Aparajita', en: 'Aparajita', hi: 'अपराजिता' },
-  { query: 'Gudhal', en: 'Gudhal', hi: 'गुड़हल' },
-  { query: 'Gulab', en: 'Gulab', hi: 'गुलाब' },
-  { query: 'Money Plant', en: 'Money Plant', hi: 'मनी प्लांट' },
-  { query: 'Snake Plant', en: 'Snake Plant', hi: 'स्नेक प्लांट' },
-  { query: 'Aloe Vera', en: 'Aloe Vera', hi: 'एलोवेरा' },
-  { query: 'Nimbu', en: 'Nimbu', hi: 'नींबू' },
+  { query: 'Tulsi', en: 'Holy Basil', hi: 'तुलसी', hinglish: 'Tulsi' },
+  { query: 'Meethi Neem', en: 'Curry Leaf', hi: 'मीठी नीम', hinglish: 'Meethi Neem' },
+  { query: 'Mogra', en: 'Jasmine', hi: 'मोगरा', hinglish: 'Mogra' },
+  { query: 'Aparajita', en: 'Butterfly Pea', hi: 'अपराजिता', hinglish: 'Aparajita' },
+  { query: 'Gudhal', en: 'Hibiscus', hi: 'गुड़हल', hinglish: 'Gudhal' },
+  { query: 'Gulab', en: 'Damask Rose', hi: 'गुलाब', hinglish: 'Desi Gulab' },
+  { query: 'Money Plant', en: 'Money Plant', hi: 'मनी प्लांट', hinglish: 'Money Plant' },
+  { query: 'Snake Plant', en: 'Snake Plant', hi: 'स्नेक प्लांट', hinglish: 'Snake Plant' },
+  { query: 'Aloe Vera', en: 'Aloe Vera', hi: 'एलोवेरा', hinglish: 'Aloe Vera' },
+  { query: 'Nimbu', en: 'Key Lime', hi: 'नींबू', hinglish: 'Kagzi Nimbu' },
 ];
 
 const PAGE_SIZE = 24;
@@ -251,7 +251,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                       : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
                   }`}
                 >
-                  {lang === 'hi' ? chip.hi : chip.en}
+                  {chip[lang]}
                 </button>
               );
             })}
@@ -272,11 +272,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                   >
                     {SUNLIGHT_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt === 'All'
-                          ? t.allSunlight
-                          : lang === 'hi'
-                            ? SUNLIGHT_HI[opt]
-                            : opt}
+                        {opt === 'All' ? t.allSunlight : getSunlightLabel(opt, lang)}
                       </option>
                     ))}
                   </select>
@@ -293,11 +289,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                   >
                     {TAG_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
-                        {opt === 'All'
-                          ? t.allBenefits
-                          : lang === 'hi'
-                            ? TAG_HI[opt]
-                            : opt}
+                        {opt === 'All' ? t.allBenefits : getTagLabel(opt, lang)}
                       </option>
                     ))}
                   </select>
@@ -353,7 +345,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                     : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D] hover:text-[#0C472D]'
                 }`}
               >
-                <span>{lang === 'hi' ? PLANT_CATEGORY_HI[category] : category}</span>
+                <span>{getPlantCategoryLabel(category, lang)}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] ${
                     active ? 'bg-[#F7F5EE]/15 text-[#F7F5EE]' : 'bg-[#EDEAE0] text-[#4A5951]'

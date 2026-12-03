@@ -151,7 +151,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <ul className="divide-y divide-[#DCD6C8]">
                   {items.map(({ product, quantity }) => {
                     const view = localizeProduct(product, lang);
-                    const title = lang === 'hi' ? view.displayName : product.shortName;
+                    const title = view.displayName;
                     return (
                       <li key={product.id} className="flex gap-3.5 py-4">
                         <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/50">

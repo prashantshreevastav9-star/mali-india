@@ -1,113 +1,448 @@
 import type { AppRoute } from '../types';
+import type { Language } from './LanguageContext';
 
-export const UI_TEXT = {
+export interface UiDictionary {
+  topStripPrefix: string;
+  topStripHighlight: string;
+  topStripSuffix: string;
+  nav: Partial<Record<AppRoute, string>>;
+  mobileNav: {
+    home: string;
+    plants: string;
+    clinic: string;
+    shop: string;
+    bag: string;
+  };
+  bookCheckupCta: string;
+  browseAllPlantsBtn: string;
+  indoreClinicLabel: string;
+  langToggleLabel: string;
+  langToggleAria: string;
+  langOptions: { code: Language; short: string; label: string }[];
+  productCard: {
+    organic: string;
+    care: string;
+    addToBag: string;
+  };
+  home: {
+    heroPill: string;
+    heroTitleStart: string;
+    heroTitleHighlight: string;
+    heroSub: string;
+    searchPlaceholder: string;
+    findPlantsBtn: string;
+    popularLabel: string;
+    explorePlantsBtn: string;
+    bookVideoBtn: string;
+    trustMetrics: { value: string; label: string }[];
+    khaadBadge: string;
+    khaadTitle: string;
+    khaadDesc: string;
+    khaadPoints: string[];
+    khaadBtn: string;
+    consultBadge: string;
+    consultTitle: string;
+    consultDesc: string;
+    consultGrid: { title: string; desc: string }[];
+    consultBtn: string;
+    collectionEyebrow: string;
+    collectionTitle: string;
+    viewAllPlants: string;
+    varietiesSuffix: string;
+    favoritesEyebrow: string;
+    favoritesTitle: string;
+    allPlantsBtn: string;
+    shopKhaadBtn: string;
+    hubClinicBadge: string;
+    hubClinicTitle: string;
+    hubClinicDesc: string;
+    hubClinicBtn: string;
+    hubIndoreBadge: string;
+    hubIndoreTitle: string;
+    hubIndoreDesc: string;
+    hubIndoreBtn: string;
+    hubGuidesBadge: string;
+    hubGuidesTitle: string;
+    hubGuidesDesc: string;
+    hubGuidesBtn: string;
+    testimonialsTitle: string;
+    ourStoryLink: string;
+    needHelpPick: string;
+    bookLiveCheckupLink: string;
+    heroShowcase: {
+      specimenBadge: string;
+      captionTitle: string;
+      captionSub: string;
+      pills: [string, string, string];
+      inspectBtn: string;
+      bookBtn: string;
+    };
+  };
+  plantsPage: {
+    badgeSuffix: string;
+    title: string;
+    subtitle: string;
+    showingPrefix: string;
+    ofWord: string;
+    plantsWord: string;
+    searchPlaceholder: string;
+    filtersBtn: string;
+    sortPopular: string;
+    sortPriceAsc: string;
+    sortPriceDesc: string;
+    quickFind: string;
+    sunlightLabel: string;
+    allSunlight: string;
+    benefitLabel: string;
+    allBenefits: string;
+    deliveryLabel: string;
+    deliveryAll: string;
+    deliveryPanIndia: string;
+    deliveryIndore: string;
+    resetAll: string;
+    showingMatchesPrefix: string;
+    matchingPlants: string;
+    loadWord: string;
+    morePlantsWord: string;
+    showAll: string;
+    emptyTitle: string;
+    emptyDesc: string;
+    resetFiltersBtn: string;
+  };
+  shopPage: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    browseAllBtn: string;
+    guaranteeBar: string;
+    liveBannerBtn: string;
+  };
+  clinicPage: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    assessmentTag: string;
+    rootCauseHeading: string;
+    homeActionHeading: string;
+    bookCta: string;
+    prefillPrefix: string;
+    prefillSuffix: string;
+    recommendedHeading: string;
+    organicBadge: string;
+    dosageCareBtn: string;
+    addToBagBtn: string;
+    calendarEyebrow: string;
+    calendarTitle: string;
+  };
+  seasons: { season: string; tips: string[] }[];
+  consult: {
+    badge: string;
+    title: string;
+    modalTitle: string;
+    modalSub: string;
+    description: string;
+    inclusions: string[];
+    step1: string;
+    step2: string;
+    step3: string;
+    categories: string[];
+    categoryLabels: Record<string, string>;
+    timeSlots: Record<string, string>;
+    nameLabel: string;
+    namePlaceholder: string;
+    cityLabel: string;
+    cityPlaceholder: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
+    issueLabel: string;
+    issuePlaceholder: string;
+    errCategory: string;
+    errNameCity: string;
+    errPhone: string;
+    feeNote: string;
+    reviewBtn: string;
+    summaryTag: string;
+    summaryTitle: string;
+    plantParentLabel: string;
+    whatsappLabel: string;
+    selectedSlotLabel: string;
+    categoriesLabel: string;
+    focusLabel: string;
+    reserveBtn: string;
+    confirmWaBtn: string;
+    editSlotBtn: string;
+    reservedPill: string;
+    reservedTitle: string;
+    refLabel: string;
+    reservedBody: string;
+    sendGetUpiBtn: string;
+    bookAnotherBtn: string;
+    backHomeBtn: string;
+  };
+  indore: {
+    badge: string;
+    title: string;
+    desc: string;
+    bullets: string[];
+    areasTitle: string;
+    formTitle: string;
+    localityLabel: string;
+    spaceLabel: string;
+    spaces: Record<string, string>;
+    nameLabel: string;
+    namePlaceholder: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    errMsg: string;
+    submitBtn: string;
+    refPrefix: string;
+    successTitle: string;
+    successDescPrefix: string;
+    successDescSuffix: string;
+    confirmWaBtn: string;
+    anotherBtn: string;
+  };
+  guides: {
+    badge: string;
+    title: string;
+    watchReels: string;
+    fieldTip: string;
+    addWord: string;
+    bookCheckup: string;
+    faqTitle: string;
+  };
+  legal: {
+    sendMsgTitle: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    reachLabel: string;
+    reachPlaceholder: string;
+    topicLabel: string;
+    topics: string[];
+    msgLabel: string;
+    msgPlaceholder: string;
+    errMsg: string;
+    submitBtn: string;
+    loggedPrefix: string;
+    loggedNote: string;
+    loggedHours: string;
+    openWa: string;
+    anotherMsg: string;
+  };
+  footer: {
+    taglineCopy: string;
+    exploreHeading: string;
+    complianceHeading: string;
+    deskHeading: string;
+    whatsappDesk: string;
+    rightsSuffix: string;
+    bottomNote: string;
+    siteLinks: Partial<Record<AppRoute, string>>;
+    policyLinks: Partial<Record<AppRoute, string>>;
+  };
+  cart: {
+    title: string;
+    itemsSuffix: string;
+    emptyFreeShip: string;
+    unlockedFreeShip: string;
+    addWord: string;
+    moreForFree: string;
+    emptyTitle: string;
+    emptyDesc: string;
+    browseBtn: string;
+    subtotal: string;
+    shipping: string;
+    free: string;
+    totalPayable: string;
+    checkoutBtn: string;
+  };
+  checkout: {
+    titleForm: string;
+    titleDone: string;
+    subForm: string;
+    subDone: string;
+    itemsInBag: string;
+    subtotal: string;
+    shippingWord: string;
+    gstIncl: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
+    addressLabel: string;
+    addressPlaceholder: string;
+    cityLabel: string;
+    cityPlaceholder: string;
+    stateLabel: string;
+    statePlaceholder: string;
+    pinLabel: string;
+    pinPlaceholder: string;
+    indoreWarn: string;
+    payModeLabel: string;
+    payModes: readonly [string, string];
+    courierNote: string;
+    placeOrder: string;
+    orderLogged: string;
+    oneTapTitle: string;
+    oneTapBody: string;
+    deliveryAddress: string;
+    itemsOrdered: string;
+    sendWaPay: string;
+    continueBtn: string;
+    errName: string;
+    errPhone: string;
+    errAddr: string;
+    errIndorePin: string;
+  };
+  productModal: {
+    guarantee: string;
+    gstIncl: string;
+    idealPrefix: string;
+    whatYouReceive: string;
+    ingredientsHeading: string;
+    addToBag: string;
+    needHelp: string;
+    bookOnlineSuffix: string;
+    careGuideTitle: string;
+    dosageChartTitle: string;
+    colAspect: string;
+    colPractice: string;
+    colSchedule: string;
+    pinTitle: string;
+    pinPlaceholder: string;
+    pinBtn: string;
+  };
+  toast: {
+    addedPrefix: string;
+    addedSuffix: string;
+    viewCart: string;
+  };
+}
+
+const LANG_OPTIONS: { code: Language; short: string; label: string }[] = [
+  { code: 'en', short: 'EN', label: 'English' },
+  { code: 'hi', short: 'हिं', label: 'हिंदी' },
+  { code: 'hinglish', short: 'Hing', label: 'Hinglish' },
+];
+
+export const UI_TEXT: Record<Language, UiDictionary> = {
   en: {
-    topStripPrefix: '100% Chemical-Free Apothecary •',
-    topStripHighlight: '108+ Indian Plants',
+    topStripPrefix: '100% Chemical-Free Nursery & Compost •',
+    topStripHighlight: '108+ Indian Home Plants',
     topStripSuffix: '• Free Shipping Above ₹499 • Vijay Nagar, Indore',
     nav: {
       '/': 'Home',
       '/plants': '108+ Plants',
-      '/shop': 'Organic Shop',
+      '/shop': 'Organic Store',
       '/clinic': 'Plant Clinic',
       '/consult': 'Consult (₹99)',
-      '/indore-care': 'Indore Mali',
+      '/indore-care': 'Indore Home Care',
       '/guides': 'Care Guides',
       '/about': 'About',
-    } as Partial<Record<AppRoute, string>>,
+    },
     mobileNav: {
       home: 'Home',
       plants: 'Plants',
       clinic: 'Clinic',
-      shop: 'Shop',
+      shop: 'Store',
       bag: 'Bag',
     },
     bookCheckupCta: 'Book ₹99 Checkup',
     browseAllPlantsBtn: 'Browse 108+ Indian Plants',
     indoreClinicLabel: 'Indore Clinic:',
-    langToggleLabel: 'हिंदी',
-    langToggleAria: 'Switch website language to Hindi',
+    langToggleLabel: 'English',
+    langToggleAria: 'Select website language',
+    langOptions: LANG_OPTIONS,
     productCard: {
       organic: 'Organic',
       care: 'Care',
       addToBag: 'Add to Bag',
     },
     home: {
-      heroPill: 'Indore’s Courtyard Nursery • 108+ Indian Plants',
+      heroPill: 'Indore Courtyard Nursery • 108+ Indian Plants',
       heroTitleStart: 'Pure Indian Plants,',
       heroTitleHighlight: 'Organic Care.',
       heroSub:
-        'From auspicious Rama Tulsi & Meethi Neem to 108+ balcony & courtyard plants, 100% pure zero-kachra khaad, and ₹99 1-on-1 live video diagnosis across India.',
-      searchPlaceholder: 'Search 108+ plants (Tulsi, Kadi Patta, Mogra...)',
+        'From sacred Holy Basil & Curry Leaf to 108+ balcony and indoor plants, 100% pure zero-filler organic compost, and ₹99 1-on-1 live video plant diagnosis across India.',
+      searchPlaceholder: 'Search 108+ plants (Holy Basil, Curry Leaf, Jasmine...)',
       findPlantsBtn: 'Find Plants',
       popularLabel: 'Popular:',
       explorePlantsBtn: 'Explore 108+ Indian Plants',
       bookVideoBtn: 'Book ₹99 Video Checkup',
       trustMetrics: [
         { value: '108+', label: 'Indian Home Plants' },
-        { value: '100% Real', label: 'Zero-Kachra Khaad' },
+        { value: '100% Pure', label: 'Zero-Filler Organic Compost' },
         { value: '₹99 Online', label: 'Pan-India Plant Clinic' },
-        { value: '72.7K+', label: 'Plant Lovers Trust Us' },
+        { value: '72.7K+', label: 'Plant Parents Trust Us' },
       ],
-      khaadBadge: 'Real Organic Khaad • Zero Kachra Guarantee',
-      khaadTitle: 'Asli Khaad, Koi Kachra Ya Fake Filler Nahi',
+      khaadBadge: 'Real Organic Compost • Zero-Filler Guarantee',
+      khaadTitle: '100% Pure Organic Compost & Manures — Zero Waste Fillers',
       khaadDesc:
-        'Cheap black-dyed sawdust or municipal kachra compost in the market burns plant roots. Mali India gives you 100% pure, sieved, microbe-rich cow-dung vermicompost, cold-pressed neem khali & real bone meal.',
+        'Commercial charcoal-dyed sawdust and urban waste compost silently burn delicate roots. Mali India crafts 100% pure, fine-sieved cow-dung vermicompost, cold-pressed neem cake, and steamed bone meal.',
       khaadPoints: [
-        'Zero municipal garbage / city sludge, zero charcoal dye',
-        'Zero chemical urea, DAP, or synthetic growth hormones',
+        'Zero municipal waste, city sludge, or artificial black dye',
+        'Zero synthetic urea, DAP, or chemical growth hormones',
         'Pan-India 3–5 day dispatch in moisture-sealed kraft pouches',
       ],
-      khaadBtn: 'Shop Real Organic Khaad & Fertilizers',
+      khaadBtn: 'Shop Organic Compost & Fertilizers',
       consultBadge: 'All-India Online Consultation • Just ₹99',
-      consultTitle: 'Kya Kare, Kya Na Kare, Kyu Aur Kaise — Sab Live Samjhein',
+      consultTitle: 'What to Do, What to Avoid, Why & How — Explained Live',
       consultDesc:
-        'From anywhere in India, show your plants on a 15-min 1-on-1 live video call at just ₹99 and get exact organic solutions for every problem.',
+        'From anywhere in India, show your plants on a 15-minute 1-on-1 live video call at just ₹99 and get clear organic solutions tailored to your pots and local climate.',
       consultGrid: [
-        { title: 'Kyu (Root Cause)', desc: 'Exact reason in water, soil, sunlight or pests' },
-        { title: 'Kya Kare (Action)', desc: 'Exact organic khaad, neem & pruning steps' },
-        { title: 'Kya Na Kare (Avoid)', desc: 'Mistakes that silently dry out potted plants' },
-        { title: 'Kaise (Schedule)', desc: 'Written WhatsApp watering & feeding chart' },
+        { title: 'Why (Root Cause)', desc: 'Pinpoint water, soil, sunlight, or pest triggers' },
+        { title: 'What to Do (Action)', desc: 'Exact organic compost, neem, and pruning steps' },
+        { title: 'What to Avoid', desc: 'Common watering & soil mistakes that dry pots' },
+        { title: 'How (Schedule)', desc: 'Written WhatsApp watering & feeding timetable' },
       ],
       consultBtn: 'Book ₹99 Online Consultation',
-      collectionEyebrow: 'Curated For Indian Homes',
-      collectionTitle: 'Shop by Indian Courtyard Collection',
+      collectionEyebrow: 'Curated For Every Home',
+      collectionTitle: 'Browse by Courtyard Collection',
       viewAllPlants: 'View all 108+ plants',
       varietiesSuffix: 'varieties →',
       favoritesEyebrow: 'Most Loved Across India',
-      favoritesTitle: 'Home Garden Favorites & Organic Khaad',
+      favoritesTitle: 'Home Garden Favorites & Pure Compost',
       allPlantsBtn: 'All 108+ Plants',
-      shopKhaadBtn: 'Organic Khaad & Kits',
-      hubClinicBadge: 'Plant Clinic Triage',
+      shopKhaadBtn: 'Organic Compost & Kits',
+      hubClinicBadge: 'Interactive Plant Clinic',
       hubClinicTitle: 'What Is Your Plant Telling You?',
       hubClinicDesc:
-        'Diagnose yellowing leaves, bud drop, mealybugs, or winter indoor stress with instant home remedies & ₹99 live specialist calls.',
+        'Diagnose yellowing leaves, bud drop, mealybugs, or winter indoor stress with immediate home steps and ₹99 live specialist video calls.',
       hubClinicBtn: 'Open Plant Clinic',
-      hubIndoreBadge: 'Indore Home Mali',
-      hubIndoreTitle: '15-Day Recurring Care in Indore',
+      hubIndoreBadge: 'Indore Home Gardener Service',
+      hubIndoreTitle: '15-Day Scheduled Care in Indore',
       hubIndoreDesc:
-        'Hands-on pruning, gudai, organic compost feeding & kitchen setups across Vijay Nagar, Palasia, Saket & Bypass townships.',
+        'Hands-on pruning, soil aeration, pure vermicompost feeding & seasonal balcony setups across Vijay Nagar, Palasia, Saket & Bypass.',
       hubIndoreBtn: 'Explore Indore Service',
       hubGuidesBadge: 'Care Journal & Guides',
-      hubGuidesTitle: 'Seasonal Indian Care Protocols',
+      hubGuidesTitle: 'Seasonal Botanical Protocols',
       hubGuidesDesc:
-        'Step-by-step organic formulas for Lucky Bamboo, Desi Rose, Tulsi, Kadi Patta, and 7-day balcony microgreens.',
+        'Step-by-step organic formulas for Lucky Bamboo, Heritage Roses, Holy Basil, Curry Leaf, and 7-day balcony microgreens.',
       hubGuidesBtn: 'Read Care Guides',
       testimonialsTitle: 'Trusted by Indian Plant Parents',
       ourStoryLink: 'Our Indore Story →',
-      needHelpPick: 'Need help picking the right balcony plants?',
+      needHelpPick: 'Need help selecting the right balcony plants?',
       bookLiveCheckupLink: 'Book a ₹99 Live Checkup',
-      loading3D: 'Loading interactive 3D botanical view…',
+      heroShowcase: {
+        specimenBadge: 'Signature 3-Tier Lucky Bamboo Bowl',
+        captionTitle: 'Indoor Vastu & Clean-Water Centerpiece',
+        captionSub: '19 healthy emerald stalks in ribbed glass bowl with river pebbles',
+        pills: ['East / Desk Ideal', 'Bright Indirect Light', '1-Inch RO Water'],
+        inspectBtn: 'Inspect Care & Price',
+        bookBtn: '₹99 Care Help',
+      },
     },
     plantsPage: {
       badgeSuffix: 'Authentic Indian Home Plants',
       title: 'Indian Home Nursery & Sacred Courtyard Plants',
       subtitle:
-        'Search by Hindi or English names (Tulsi, Meethi Neem, Kadi Patta, Parijat, Mogra). Hardy Coco-Plug plants ship Pan-India; heavy terrace & glass-bowl specimens deliver Same-Day in Indore.',
+        'Filter by category, sunlight, or purpose. Hardy Coco-Plug plants ship Pan-India; heavy courtyard pots and glass bowls deliver Same-Day in Indore.',
       showingPrefix: 'Showing',
       ofWord: 'of',
       plantsWord: 'plants',
-      searchPlaceholder: 'Search Tulsi, Meethi Neem, Aparajita, Gulab, Indoor, Vastu...',
+      searchPlaceholder: 'Search Holy Basil, Curry Leaf, Jasmine, Rose, Indoor, Vastu...',
       filtersBtn: 'Filters',
       sortPopular: 'Sort: Popular',
       sortPriceAsc: 'Price: Low to High',
@@ -129,60 +464,60 @@ export const UI_TEXT = {
       showAll: 'Show All',
       emptyTitle: 'No plants matched those exact filters',
       emptyDesc:
-        'Try searching a broader Hindi/English term like “Tulsi”, “Neem”, or clear active sunlight/tag filters.',
+        'Try searching a broader term like “Basil”, “Neem”, or clear active sunlight and tag filters.',
       resetFiltersBtn: 'Reset Search & Filters',
     },
     shopPage: {
-      badge: '100% Organic Apothecary Store',
-      title: 'Pure Organic Khaad, Desi Seeds & Microgreens Kits',
+      badge: '100% Organic Botanical Store',
+      title: 'Pure Organic Compost, Heirloom Seeds & Care Kits',
       subtitle:
-        'Small-batch organic nutrition crafted for Indian pots & kitchen gardens. Free Pan-India courier above ₹499.',
-      browseAllBtn: 'Browse All 108+ Live Indian Plants',
+        'Small-batch organic nutrition crafted for potted gardens and kitchen balconies. Complimentary Pan-India courier above ₹499.',
+      browseAllBtn: 'Browse All 108+ Live Plants',
       guaranteeBar:
-        '100% Real Organic Khaad (Zero Kachra / Zero Urea Fillers) • Pan-India dispatch in 24–48 hrs (Free shipping above ₹499)',
+        '100% Pure Organic Compost (Zero Waste Fillers / Zero Synthetic Urea) • Dispatched within 24–48 hrs across India',
       liveBannerBtn: 'Viewing 4 featured — See all 108+ Live Plants →',
     },
     clinicPage: {
       badge: 'Mali India Interactive Plant Clinic',
       title: 'What Is Your Plant Telling You?',
       subtitle:
-        'Tap the symptom matching your plant below for an evidence-based organic root-cause diagnosis, chemical-free home action, and direct ₹99 video checkup booking.',
+        'Select your plant symptom below for an evidence-based organic root-cause analysis, safe home remedies, and instant ₹99 live video checkup booking.',
       assessmentTag: 'Organic Clinic Assessment',
       rootCauseHeading: 'Likely Root Cause',
       homeActionHeading: 'Immediate Chemical-Free Home Action',
       bookCta: 'Book ₹99 Live Video Diagnosis',
       prefillPrefix: 'Pre-fills',
       prefillSuffix: 'on your booking form',
-      recommendedHeading: 'Clinic Recommended Input',
+      recommendedHeading: 'Clinic Recommended Solution',
       organicBadge: '100% Organic',
       dosageCareBtn: 'Dosage & Care',
       addToBagBtn: 'Add to Bag',
       calendarEyebrow: 'Indian Climate Calendar',
-      calendarTitle: 'Seasonal Care Across Garmi, Baarish & Sardi',
+      calendarTitle: 'Seasonal Care Across Summer, Monsoon & Winter',
     },
     seasons: [
       {
-        season: 'Garmi (Summer: Mar–Jun)',
+        season: 'Summer Heat (Mar–Jun)',
         tips: [
-          'Shift Tulsi, Money Plant & ferns under 50% green shade net or morning-only sun',
-          'Mulch pot tops with dry leaves or coco peat to prevent afternoon root baking',
-          'Water early 6–8 AM or after 6 PM; avoid wetting hot mid-day leaves',
+          'Shift Holy Basil, Pothos & Ferns under 50% shade net or morning-only sun',
+          'Mulch container tops with dry leaves or coco peat to protect surface roots from heat',
+          'Water early 6–8 AM or after 6 PM; never wet foliage under harsh noon glare',
         ],
       },
       {
-        season: 'Baarish (Monsoon: Jul–Sep)',
+        season: 'Monsoon Humidity (Jul–Sep)',
         tips: [
-          'Unblock pot drainage holes and remove saucers under outdoor planters',
-          'Add a spoon of pure Neem Khali to soil every 20 days to prevent root fungus',
-          'Ideal window for softwood pruning of Mogra, Gudhal, and Curry Leaf bushes',
+          'Clear pot drainage holes promptly and remove water-trapping saucers outdoors',
+          'Mix a spoon of pure neem cake into topsoil every 20 days to prevent fungal root rot',
+          'Ideal humid window for softwood pruning of Jasmine, Hibiscus & Curry Leaf',
         ],
       },
       {
-        season: 'Sardi (Winter: Nov–Feb)',
+        season: 'Winter Chill (Nov–Feb)',
         tips: [
-          'Cut indoor watering by 40%—touch top 2 inches of soil before watering',
-          'Cover outdoor Tulsi lightly with cotton cloth during chilly night frost',
-          'Feed Gulab, Guldaudi & Petunia with Rose & Gudhal Potash Booster',
+          'Cut indoor watering by 40%—always feel top 2 inches of soil before watering',
+          'Shield outdoor Holy Basil with breathable muslin cloth during chilly nights',
+          'Feed Roses, Chrysanthemums & winter annuals with organic potash booster',
         ],
       },
     ],
@@ -190,51 +525,51 @@ export const UI_TEXT = {
       badge: 'Pan-India Video Clinic',
       title: 'Live Video Garden Checkup',
       modalTitle: '₹99 Live Video Garden Checkup',
-      modalSub: '15-minute 1-on-1 visual diagnosis (Kya Kare, Kya Na Kare, Kyu aur Kaise) • Pan-India',
+      modalSub: '15-minute 1-on-1 visual diagnosis (Why, What to Do, What to Avoid & How) • Pan-India',
       description:
-        'From anywhere in India, book a 1-on-1 live video checkup at ₹99. We explain complete solutions for every plant problem — Kya Kare, Kya Na Kare, Kyu ho raha hai aur Kaise thik kare.',
+        'From any city in India, book a 1-on-1 live video consultation at ₹99. Our specialist evaluates your real plants on camera and explains the exact organic fix — What to Do, What to Avoid, Why it happens & How to schedule care.',
       inclusions: [
-        '15-min 1-on-1 live camera inspection: Kyu leaves yellow or buds drop',
-        'Kya Kare & Kya Na Kare: exact organic khaad, neem & soil do’s & don’ts',
-        'Kaise Thik Kare: written seasonal watering, sunlight & pruning chart on WhatsApp',
-        'Free 1-time slot rescheduling up to 4 hours prior to call',
+        '15-min live camera diagnosis: pinpointing why leaves yellow or buds drop',
+        'Do’s & Don’ts checklist: exact organic compost, neem oil & soil ratios',
+        'Personal schedule: written seasonal watering, sunlight & pruning chart via WhatsApp',
+        'Free 1-time slot rescheduling up to 4 hours prior to appointment',
       ],
       step1: '1. Select Plant Categories',
       step2: '2. Select Date',
       step3: '3. Time Slot (IST)',
       categories: ['Indoor', 'Flowering', 'Fruit Trees', 'Vegetables', 'Microgreens'],
       categoryLabels: {
-        Indoor: 'Indoor',
-        Flowering: 'Flowering',
-        'Fruit Trees': 'Fruit Trees',
-        Vegetables: 'Vegetables',
+        Indoor: 'Indoor Plants',
+        Flowering: 'Flowering Plants',
+        'Fruit Trees': 'Fruit Plants',
+        Vegetables: 'Kitchen Vegetables',
         Microgreens: 'Microgreens',
-      } as Record<string, string>,
+      },
       timeSlots: {
         'Morning 9–11 AM': 'Morning 9–11 AM',
         'Afternoon 3–5 PM': 'Afternoon 3–5 PM',
         'Evening 6–8 PM': 'Evening 6–8 PM',
-      } as Record<string, string>,
+      },
       nameLabel: 'Your Name *',
       namePlaceholder: 'e.g., Aarav Sharma',
       cityLabel: 'City *',
       cityPlaceholder: 'Indore / Mumbai / Jaipur',
       phoneLabel: 'WhatsApp Number *',
-      phonePlaceholder: '10-digit mobile',
+      phonePlaceholder: '10-digit mobile number',
       issueLabel: 'Plant Symptoms / Questions (Optional)',
-      issuePlaceholder: 'e.g., Tulsi drying out, Meethi Neem white spots, or balcony terrace setup',
+      issuePlaceholder: 'e.g., Holy Basil drying out, Curry Leaf white pests, or balcony planning',
       errCategory: 'Please select at least one plant category.',
       errNameCity: 'Please enter your name and city.',
       errPhone: 'Please enter a valid 10-digit WhatsApp number.',
-      feeNote: '₹99 only • Free reschedule up to 4 hrs prior',
+      feeNote: 'Consultation fee ₹99 only • Free reschedule up to 4 hrs prior',
       reviewBtn: 'Review ₹99 Slot',
       summaryTag: 'Appointment Summary',
       summaryTitle: '15-Min Live Video Diagnosis',
-      plantParentLabel: 'Plant Parent',
+      plantParentLabel: 'Resident',
       whatsappLabel: 'WhatsApp Number',
       selectedSlotLabel: 'Selected Slot',
       categoriesLabel: 'Categories',
-      focusLabel: 'Diagnosing Focus',
+      focusLabel: 'Diagnosis Focus',
       reserveBtn: 'Reserve ₹99 Slot & Request UPI Link',
       confirmWaBtn: 'Confirm Directly on WhatsApp',
       editSlotBtn: 'Edit slot or details',
@@ -242,43 +577,43 @@ export const UI_TEXT = {
       reservedTitle: 'Send Slot on WhatsApp to Receive ₹99 UPI Link',
       refLabel: 'Reference ID:',
       reservedBody:
-        'Tap below to message our Indore Plant Clinic on WhatsApp (+91 7610232411) for your ₹99 UPI payment link. During the call we cover Kya Kare, Kya Na Kare, Kyu aur Kaise step-by-step.',
+        'Tap below to message our Indore Plant Clinic on WhatsApp (+91 7610232411) to receive your ₹99 UPI link. On the call we cover What to Do, What to Avoid, Why & How step-by-step.',
       sendGetUpiBtn: 'Send Booking & Get ₹99 UPI Link',
       bookAnotherBtn: 'Book Another Slot',
       backHomeBtn: 'Back to Mali India',
     },
     indore: {
-      badge: 'Indore Exclusive • 15-Day Recurring Care',
-      title: 'Indore Home Mali Service',
-      desc: 'Trusted by 200+ homes across Indore. Our trained organic malis visit twice every month so your balconies, kitchen gardens, and lawns stay vibrant without chemicals.',
+      badge: 'Indore Exclusive • 15-Day Recurring Visits',
+      title: 'Indore Home Gardener Service',
+      desc: 'Trusted by 200+ homes across Indore. Our trained botanical specialists visit twice monthly so your balconies, kitchen gardens, and lawns flourish organically.',
       bullets: [
-        'Bi-monthly scheduled visits (every 15 days) with consistent specialist care',
-        'Topsoil loosening (gudai), deadheading & scientific 45° pruning',
-        'Pure Vermicompost + Neem Khali feeding & sunset organic Neem shield',
-        'Seasonal kitchen vegetable, Tulsi, Kadi Patta & flowering setups',
+        'Scheduled bi-monthly visits (every 15 days) with consistent specialist care',
+        'Gentle soil aeration, deadheading & precision 45° pruning',
+        'Pure Vermicompost + Neem Cake nutrition & sunset organic pest protection',
+        'Seasonal vegetables, Holy Basil, Curry Leaf & ornamental pot maintenance',
       ],
       areasTitle: 'Covered Indore Neighbourhoods (452xxx)',
       formTitle: 'Request an Indore Home Visit',
       localityLabel: 'Select Your Indore Locality',
       spaceLabel: 'Garden Space Size',
-      spaces: { Balcony: 'Balcony', Terrace: 'Terrace', Lawn: 'Lawn' } as Record<string, string>,
+      spaces: { Balcony: 'Balcony', Terrace: 'Terrace', Lawn: 'Lawn' },
       nameLabel: 'Resident Name *',
       namePlaceholder: 'Your full name',
       phoneLabel: 'WhatsApp / Phone *',
       phonePlaceholder: '10-digit Indore mobile',
-      notesLabel: 'Approximate Pot Count / Garden Goals (Optional)',
-      notesPlaceholder: 'e.g., 30 terrace pots, want new Tulsi & Kadi Patta + 15-day maintenance',
+      notesLabel: 'Approximate Pot Count / Goals (Optional)',
+      notesPlaceholder: 'e.g., 30 terrace pots, looking for 15-day organic maintenance',
       errMsg: 'Please enter your name and valid 10-digit Indore mobile number.',
       submitBtn: 'Submit Indore Visit Request',
       refPrefix: 'Request Reference:',
-      successTitle: 'Indore Home Mali Request Ready',
+      successTitle: 'Indore Home Visit Request Ready',
       successDescPrefix: 'Tap below to confirm your',
       successDescSuffix: 'visit window on WhatsApp (+91 7610232411).',
       confirmWaBtn: 'Confirm on WhatsApp',
       anotherBtn: 'Submit Another Request',
     },
     guides: {
-      badge: 'Care Journal & Clinic Protocols',
+      badge: 'Care Journal & Protocols',
       title: 'Practical Indian Home Gardening Guides',
       watchReels: 'Watch Reels on',
       fieldTip: 'Clinic Field Tip:',
@@ -296,7 +631,7 @@ export const UI_TEXT = {
       topics: [
         '₹99 Consultation / Plant Clinic',
         '108+ Live Plants Order Enquiry',
-        'Indore Home Mali Service',
+        'Indore Home Gardener Service',
         'Reschedule / Refund / Unboxing Support',
       ],
       msgLabel: 'Message *',
@@ -311,40 +646,40 @@ export const UI_TEXT = {
     },
     footer: {
       taglineCopy:
-        'Indore’s 100% organic gardening consultancy, digital Plant Clinic, and heritage nursery of 108+ Indian home plants. Pure soil stewardship with zero synthetic chemicals.',
+        'Indore’s 100% organic gardening consultancy, digital Plant Clinic, and nursery of 108+ Indian home plants. Pure soil stewardship with zero synthetic chemicals.',
       exploreHeading: 'Explore Pages',
       complianceHeading: 'Compliance Pages',
       deskHeading: 'Indore Plant Clinic Desk',
       whatsappDesk: 'WhatsApp Desk',
       rightsSuffix: 'Indore, Madhya Pradesh, India.',
-      bottomNote: 'All prices in INR (₹) • Secure UPI & Payment Gateway Ready',
+      bottomNote: 'All prices in INR (₹) • Transparent UPI & Payment Links Ready',
       siteLinks: {
         '/': 'Home Courtyard',
         '/plants': '108+ Indian Plants Nursery',
-        '/shop': 'Organic Khaad & Desi Seeds',
+        '/shop': 'Organic Compost & Heirloom Seeds',
         '/clinic': 'Interactive Plant Clinic',
         '/consult': 'Book ₹99 Video Checkup',
-        '/indore-care': 'Indore Home Mali Service',
+        '/indore-care': 'Indore Home Gardener Service',
         '/guides': 'Care Journal & FAQs',
-      } as Partial<Record<AppRoute, string>>,
+      },
       policyLinks: {
         '/about': 'About Us',
         '/contact': 'Contact Us',
         '/privacy': 'Privacy Policy',
         '/terms': 'Terms & Conditions',
         '/refund-shipping': 'Refund, Cancellation & Shipping Policy',
-      } as Partial<Record<AppRoute, string>>,
+      },
     },
     cart: {
-      title: 'Your Apothecary Bag',
+      title: 'Your Botanical Bag',
       itemsSuffix: 'item(s) • 100% Organic',
       emptyFreeShip: 'Free Pan-India shipping on orders above ₹499',
       unlockedFreeShip: 'Unlocked: Free Pan-India Shipping!',
       addWord: 'Add',
       moreForFree: 'more for Free Shipping (above ₹499)',
-      emptyTitle: 'Your Apothecary Bag Is Empty',
+      emptyTitle: 'Your Botanical Bag Is Empty',
       emptyDesc:
-        'Explore our 108+ Indian home plants, real vermicompost, cold-pressed neem oil, microgreens kits, and desi seeds.',
+        'Explore our 108+ Indian home plants, pure vermicompost, cold-pressed neem oil, microgreens kits, and heirloom seeds.',
       browseBtn: 'Browse 108+ Plants & Store',
       subtotal: 'Subtotal (GST inclusive)',
       shipping: 'Eco Packaging & Shipping',
@@ -356,7 +691,7 @@ export const UI_TEXT = {
       titleForm: 'Secure Organic Store Checkout',
       titleDone: 'Order Logged',
       subForm: 'Transparent INR (₹) pricing • Dispatched from Vijay Nagar, Indore',
-      subDone: 'Thank you for choosing chemical-free home gardening with Mali India',
+      subDone: 'Thank you for choosing chemical-free gardening with Mali India',
       itemsInBag: 'Item(s) in Bag',
       subtotal: 'Subtotal',
       shippingWord: 'Shipping',
@@ -373,15 +708,15 @@ export const UI_TEXT = {
       statePlaceholder: 'e.g., Madhya Pradesh',
       pinLabel: '6-Digit Pincode *',
       pinPlaceholder: 'e.g., 452010',
-      indoreWarn: 'Indore-exclusive pots/glass bowls require an Indore (452xxx) pincode.',
+      indoreWarn: 'Indore-exclusive pots and glass bowls require an Indore (452xxx) pincode.',
       payModeLabel: 'Select Payment Mode',
-      payModes: ['UPI Payment Link via WhatsApp', 'Confirm Order via WhatsApp'] as const,
+      payModes: ['UPI Payment Link via WhatsApp', 'Confirm Order via WhatsApp'],
       courierNote: '3–5 day Pan-India courier • 5–7 day refund policy',
       placeOrder: 'Place Order',
       orderLogged: 'Order Logged',
       oneTapTitle: 'One Tap Left: Send Order to Indore Desk',
       oneTapBody:
-        'To finalize dispatch & receive your UPI payment link, tap the WhatsApp button below so your pre-filled order reaches our team immediately.',
+        'Tap below to send your pre-filled order summary directly on WhatsApp and receive your official ₹ UPI payment link.',
       deliveryAddress: 'Delivery Address',
       itemsOrdered: 'Items Ordered',
       sendWaPay: 'Send Order on WhatsApp & Pay',
@@ -390,7 +725,7 @@ export const UI_TEXT = {
       errPhone: 'Please enter a valid 10-digit mobile / WhatsApp number.',
       errAddr: 'Please complete your street address, city, and state.',
       errIndorePin:
-        'Your bag contains an Indore-exclusive specimen (such as our Glass Bowl or 8" Heavy Potted plant), which delivers only within Indore pincodes (452xxx). Hardy Coco-Plug plants, Organic Khaad & Seeds ship Pan-India.',
+        'Your bag contains an Indore-exclusive specimen (Glass Bowl or Heavy 8" Pot), delivered within Indore (452xxx). Hardy Coco-Plug plants, Organic Compost & Seeds ship Pan-India.',
     },
     productModal: {
       guarantee: '100% Chemical-Free Guarantee',
@@ -410,38 +745,6 @@ export const UI_TEXT = {
       pinPlaceholder: 'Enter 6-digit pincode (e.g. 452010 or 411038)',
       pinBtn: 'Check Delivery',
     },
-    hero3D: {
-      specimenBadge: '3-Tier Lucky Bamboo Specimen',
-      dragHint: 'Drag to rotate 360° • Tap dots to inspect',
-      staticHint: 'Interactive specimen • Tap dots to inspect',
-      pauseBtn: 'Pause Rotation',
-      resumeBtn: 'Resume',
-      resetBtn: 'Reset View',
-      view2D: '2D Eco',
-      view3D: '3D View',
-      spotWord: 'SPOT',
-      hotspots: {
-        leaves: {
-          label: 'Glossy Leaves',
-          title: 'Bright Indirect Light & Organic Leaf Care',
-          summary:
-            'Keep near an east or north-facing window with filtered daylight. Wipe foliage every 10 days with a damp cotton cloth and mist lightly with diluted cold-pressed neem water once a month.',
-        },
-        water: {
-          label: '1-Inch Water & Pebbles',
-          title: 'The 1-Inch RO Water Rule & Algae Prevention',
-          summary:
-            'Maintain only 1 inch of RO or filtered drinking water covering the white river pebbles—never tap water high in chlorine. Rinse pebbles gently under plain water every 10–14 days without soap.',
-        },
-        roots: {
-          label: 'Roots & Nutrition',
-          title: 'Roots & Pure Organic Nutrition',
-          summary:
-            'Noticing yellowing stalks, cloudy water, or mushy lower nodes? Skip synthetic blue drops—get a 15-minute live video checkup for exact root trimming and natural revival guidance.',
-          actionLabel: 'Book ₹99 Live Plant Checkup',
-        },
-      },
-    },
     toast: {
       addedPrefix: 'Added',
       addedSuffix: 'to bag',
@@ -449,7 +752,7 @@ export const UI_TEXT = {
     },
   },
   hi: {
-    topStripPrefix: '100% रसायन-मुक्त औषधालय •',
+    topStripPrefix: '100% रसायन-मुक्त नर्सरी व खाद •',
     topStripHighlight: '108+ भारतीय पौधे',
     topStripSuffix: '• ₹499 से ऊपर मुफ्त शिपिंग • विजय नगर, इंदौर',
     nav: {
@@ -461,7 +764,7 @@ export const UI_TEXT = {
       '/indore-care': 'इंदौर माली',
       '/guides': 'देखभाल गाइड',
       '/about': 'हमारे बारे में',
-    } as Partial<Record<AppRoute, string>>,
+    },
     mobileNav: {
       home: 'होम',
       plants: 'पौधे',
@@ -472,8 +775,9 @@ export const UI_TEXT = {
     bookCheckupCta: '₹99 जांच बुक करें',
     browseAllPlantsBtn: '108+ भारतीय पौधे देखें',
     indoreClinicLabel: 'इंदौर क्लिनिक:',
-    langToggleLabel: 'English',
-    langToggleAria: 'वेबसाइट की भाषा अंग्रेज़ी में बदलें',
+    langToggleLabel: 'हिंदी',
+    langToggleAria: 'वेबसाइट की भाषा चुनें',
+    langOptions: LANG_OPTIONS,
     productCard: {
       organic: 'जैविक',
       care: 'देखभाल',
@@ -544,7 +848,14 @@ export const UI_TEXT = {
       ourStoryLink: 'हमारी इंदौर कहानी →',
       needHelpPick: 'बालकनी के लिए सही पौधे चुनने में मदद चाहिए?',
       bookLiveCheckupLink: '₹99 लाइव जांच बुक करें',
-      loading3D: 'इंटरैक्टिव 3डी पौधा दृश्य लोड हो रहा है…',
+      heroShowcase: {
+        specimenBadge: 'सिग्नेचर 3-लेयर लकी बैंबू बाउल',
+        captionTitle: 'इनडोर वास्तु व ताज़ा हरियाली सेंटरपीस',
+        captionSub: 'नदी कंकड़ व आरओ पानी के साथ 19 स्वस्थ हरे डंठलों वाला कांच बाउल',
+        pills: ['पूर्व / स्टडी डेस्क उपयुक्त', 'छनी हुई रोशनी', '1-इंच आरओ पानी नियम'],
+        inspectBtn: 'देखभाल व कीमत देखें',
+        bookBtn: '₹99 सहायता',
+      },
     },
     plantsPage: {
       badgeSuffix: 'प्रमाणित भारतीय घरेलू पौधे',
@@ -656,12 +967,12 @@ export const UI_TEXT = {
         'Fruit Trees': 'फलों के पौधे',
         Vegetables: 'सब्जियां',
         Microgreens: 'माइक्रोग्रीन्स',
-      } as Record<string, string>,
+      },
       timeSlots: {
         'Morning 9–11 AM': 'सुबह 9–11 बजे',
         'Afternoon 3–5 PM': 'दोपहर 3–5 बजे',
         'Evening 6–8 PM': 'शाम 6–8 बजे',
-      } as Record<string, string>,
+      },
       nameLabel: 'आपका नाम *',
       namePlaceholder: 'जैसे: आरव शर्मा',
       cityLabel: 'शहर *',
@@ -708,7 +1019,7 @@ export const UI_TEXT = {
       formTitle: 'इंदौर होम विजिट बुक करें',
       localityLabel: 'अपना इंदौर क्षेत्र चुनें',
       spaceLabel: 'गार्डन का प्रकार',
-      spaces: { Balcony: 'बालकनी', Terrace: 'छत (टेरेस)', Lawn: 'लॉन' } as Record<string, string>,
+      spaces: { Balcony: 'बालकनी', Terrace: 'छत (टेरेस)', Lawn: 'लॉन' },
       nameLabel: 'निवासी का नाम *',
       namePlaceholder: 'आपका पूरा नाम',
       phoneLabel: 'व्हाट्सएप / मोबाइल *',
@@ -773,17 +1084,17 @@ export const UI_TEXT = {
         '/consult': '₹99 वीडियो जांच बुक करें',
         '/indore-care': 'इंदौर होम माली सेवा',
         '/guides': 'देखभाल गाइड व FAQ',
-      } as Partial<Record<AppRoute, string>>,
+      },
       policyLinks: {
         '/about': 'हमारे बारे में',
         '/contact': 'संपर्क करें',
         '/privacy': 'गोपनीयता नीति',
         '/terms': 'नियम व शर्तें',
         '/refund-shipping': 'रिफंड, कैंसिलेशन व शिपिंग नीति',
-      } as Partial<Record<AppRoute, string>>,
+      },
     },
     cart: {
-      title: 'आपका औषधालय बैग',
+      title: 'आपका बैग',
       itemsSuffix: 'आइटम • 100% जैविक',
       emptyFreeShip: '₹499 से ऊपर के ऑर्डर पर मुफ्त पैन-इंडिया शिपिंग',
       unlockedFreeShip: 'अनलॉक: मुफ्त पैन-इंडिया शिपिंग!',
@@ -822,7 +1133,7 @@ export const UI_TEXT = {
       pinPlaceholder: 'जैसे: 452010',
       indoreWarn: 'इंदौर-विशेष गमले/कांच बाउल के लिए इंदौर (452xxx) पिनकोड आवश्यक है।',
       payModeLabel: 'भुगतान का तरीका चुनें',
-      payModes: ['व्हाट्सएप द्वारा यूपीआई पेमेंट लिंक', 'व्हाट्सएप पर ऑर्डर कन्फर्म करें'] as const,
+      payModes: ['व्हाट्सएप द्वारा यूपीआई पेमेंट लिंक', 'व्हाट्सएप पर ऑर्डर कन्फर्म करें'],
       courierNote: '3–5 दिन पैन-इंडिया कूरियर • 5–7 दिन रिफंड नीति',
       placeOrder: 'ऑर्डर दर्ज करें',
       orderLogged: 'ऑर्डर संख्या',
@@ -857,42 +1168,433 @@ export const UI_TEXT = {
       pinPlaceholder: '6-अंकीय पिनकोड लिखें (जैसे 452010 या 411038)',
       pinBtn: 'डिलीवरी जांचें',
     },
-    hero3D: {
-      specimenBadge: '3-लेयर लकी बैंबू नमूना',
-      dragHint: '360° घुमाने के लिए ड्रैग करें • बिंदुओं पर टैप करें',
-      staticHint: 'इंटरैक्टिव नमूना • जानकारी के लिए बिंदुओं पर टैप करें',
-      pauseBtn: 'घुमाव रोकें',
-      resumeBtn: 'शुरू करें',
-      resetBtn: 'व्यू रीसेट',
-      view2D: '2डी ईको',
-      view3D: '3डी व्यू',
-      spotWord: 'बिंदु',
-      hotspots: {
-        leaves: {
-          label: 'चमकदार पत्तियां',
-          title: 'तेज छनी रोशनी व जैविक पत्ती देखभाल',
-          summary:
-            'पूर्व या उत्तर की खिड़की के पास छनी रोशनी में रखें। हर 10 दिन में गीले सूती कपड़े से धूल पोंछें और महीने में एक बार हल्के नीम पानी का स्प्रे करें।',
-        },
-        water: {
-          label: '1-इंच पानी व कंकड़',
-          title: '1-इंच आरओ पानी नियम व काई से बचाव',
-          summary:
-            'सफेद नदी कंकड़ों के ऊपर केवल 1 इंच आरओ या फिल्टर पानी रखें—नल का क्लोरीन वाला पानी न डालें। हर 10–14 दिन में बिना साबुन कंकड़ धोएं।',
-        },
-        roots: {
-          label: 'जड़ें व पोषण',
-          title: 'जड़ें व शुद्ध जैविक पोषण',
-          summary:
-            'पीले डंठल, गंदा पानी या नरम जड़ें दिख रही हैं? केमिकल बूंदें छोड़ें—सही कटाई व प्राकृतिक सुधार के लिए 15 मिनट की लाइव वीडियो जांच बुक करें।',
-          actionLabel: '₹99 लाइव जांच बुक करें',
-        },
-      },
-    },
     toast: {
       addedPrefix: 'बैग में जुड़ा:',
       addedSuffix: '',
       viewCart: 'बैग देखें',
     },
   },
-} as const;
+  hinglish: {
+    topStripPrefix: '100% Organic Nursery & Asli Khaad •',
+    topStripHighlight: '108+ Indian Paudhe',
+    topStripSuffix: '• ₹499+ Free Shipping • Vijay Nagar, Indore',
+    nav: {
+      '/': 'Home',
+      '/plants': '108+ Paudhe',
+      '/shop': 'Organic Store',
+      '/clinic': 'Plant Clinic',
+      '/consult': 'Consult (₹99)',
+      '/indore-care': 'Indore Mali',
+      '/guides': 'Care Guides',
+      '/about': 'About',
+    },
+    mobileNav: {
+      home: 'Home',
+      plants: 'Paudhe',
+      clinic: 'Clinic',
+      shop: 'Store',
+      bag: 'Bag',
+    },
+    bookCheckupCta: '₹99 Checkup Book Karein',
+    browseAllPlantsBtn: '108+ Indian Paudhe Dekhein',
+    indoreClinicLabel: 'Indore Clinic:',
+    langToggleLabel: 'Hinglish',
+    langToggleAria: 'Website language badlein',
+    langOptions: LANG_OPTIONS,
+    productCard: {
+      organic: 'Organic',
+      care: 'Care Tips',
+      addToBag: 'Bag Me Daalein',
+    },
+    home: {
+      heroPill: 'Indore Ki Aangan Nursery • 108+ Indian Paudhe',
+      heroTitleStart: 'Shuddh Desi Paudhe,',
+      heroTitleHighlight: 'Asli Organic Care.',
+      heroSub:
+        'Shubh Rama Tulsi aur Meethi Neem se lekar 108+ balcony & aangan plants, 100% asli zero-kachra khaad, aur pure India me sirf ₹99 me 1-on-1 live video plant checkup.',
+      searchPlaceholder: '108+ paudhe khojein (Tulsi, Kadi Patta, Mogra...)',
+      findPlantsBtn: 'Khojein',
+      popularLabel: 'Trending:',
+      explorePlantsBtn: '108+ Indian Paudhe Dekhein',
+      bookVideoBtn: '₹99 Video Checkup Book Karein',
+      trustMetrics: [
+        { value: '108+', label: 'Indian Ghar Ke Paudhe' },
+        { value: '100% Asli', label: 'Zero-Kachra Organic Khaad' },
+        { value: '₹99 Online', label: 'All-India Plant Clinic' },
+        { value: '72.7K+', label: 'Insta Parivaar (@mali_india777)' },
+      ],
+      khaadBadge: 'Asli Organic Khaad • Zero Kachra Guarantee',
+      khaadTitle: 'Asli Gobar & Neem Khaad — Koi Kachra Ya Fake Filler Nahi',
+      khaadDesc:
+        'Bazaar me milne wali sasti kaali rangi lakdi-bhusi ya city kachra compost paudhon ki jadein jala deti hai. Mali India deta hai 100% pure, chhana hua kechua vermicompost, kachchi ghani neem khali & asli bone meal.',
+      khaadPoints: [
+        'Zero municipal kachra, zero black charcoal colour',
+        'Zero chemical Urea, DAP, ya fake growth hormone',
+        'Pure India me 3–5 din me sealed kraft pouch delivery',
+      ],
+      khaadBtn: 'Asli Organic Khaad & Fertilizers Dekhein',
+      consultBadge: 'All-India Online Consultation • Sirf ₹99',
+      consultTitle: 'Kya Kare, Kya Na Kare, Kyu Aur Kaise — Sab Live Samjhein',
+      consultDesc:
+        'India ke kisi bhi shehar se sirf ₹99 me 15-min live video call par apne paudhe dikhayein — Didi aur Mali Bhaiya team se har problem ka pakka organic solution paayein.',
+      consultGrid: [
+        { title: 'Kyu (Root Cause)', desc: 'Paani, mitti, dhoop ya keedon ki asli wajah' },
+        { title: 'Kya Kare (Action)', desc: 'Sahi asli khaad, neem oil aur pruning steps' },
+        { title: 'Kya Na Kare (Avoid)', desc: 'Aisi galtiyan jo chupchap gamle sukha deti hain' },
+        { title: 'Kaise (Schedule)', desc: 'WhatsApp par written paani aur khaad chart' },
+      ],
+      consultBtn: '₹99 Online Consultation Book Karein',
+      collectionEyebrow: 'Har Indian Ghar Ke Liye',
+      collectionTitle: 'Aangan Collection Ke Hisab Se Chunein',
+      viewAllPlants: 'Sabhi 108+ paudhe dekhein',
+      varietiesSuffix: 'varieties →',
+      favoritesEyebrow: 'Pure India Me Sabse Loved',
+      favoritesTitle: 'Ghar Ke Favourite Paudhe & Asli Khaad',
+      allPlantsBtn: 'Sabhi 108+ Paudhe',
+      shopKhaadBtn: 'Asli Khaad & Kits',
+      hubClinicBadge: 'Plant Clinic Triage',
+      hubClinicTitle: 'Aapka Paudha Kya Bata Raha Hai?',
+      hubClinicDesc:
+        'Peeli pattiyan, kali girna, safed mealybug ya sardi ki dikkat ka turant gharelu upay aur ₹99 live video call paayein.',
+      hubClinicBtn: 'Plant Clinic Kholein',
+      hubIndoreBadge: 'Indore Home Mali',
+      hubIndoreTitle: 'Indore Me Har 15 Din Mali Visit',
+      hubIndoreDesc:
+        'Vijay Nagar, Palasia, Saket & Bypass areas me pruning, gudai, asli khaad aur balcony garden setup.',
+      hubIndoreBtn: 'Indore Service Dekhein',
+      hubGuidesBadge: 'Care Journal & Nuskhe',
+      hubGuidesTitle: 'Mausami Indian Care Guides',
+      hubGuidesDesc:
+        'Lucky Bamboo, Desi Gulab, Tulsi Ji, Meethi Neem aur 7-din Microgreens ugaane ke pakke organic nuskhe.',
+      hubGuidesBtn: 'Care Guides Padhein',
+      testimonialsTitle: 'Indians Ka Bharosa • Real Reviews',
+      ourStoryLink: 'Hamari Indore Kahani →',
+      needHelpPick: 'Balcony ke liye sahi paudhe chunne me help chahiye?',
+      bookLiveCheckupLink: '₹99 Live Checkup Book Karein',
+      heroShowcase: {
+        specimenBadge: 'Signature 3-Layer Lucky Bamboo Bowl',
+        captionTitle: 'Indoor Vastu & Clean-Water Centerpiece',
+        captionSub: 'Safed nadi kankad & RO water me 19 healthy hari sticks',
+        pills: ['East / Work Desk Best', 'Bright Indoor Light', '1-Inch RO Water'],
+        inspectBtn: 'Care & Price Dekhein',
+        bookBtn: '₹99 Care Help',
+      },
+    },
+    plantsPage: {
+      badgeSuffix: 'Asli Indian Ghar Ke Paudhe',
+      title: 'Desi Home Nursery & Shubh Aangan Paudhe',
+      subtitle:
+        'Hindi ya English naam se khojein (Tulsi, Meethi Neem, Kadi Patta, Parijat, Mogra). Strong Coco-Plug paudhe pure India jaate hain; bade pots Indore me Same-Day milte hain.',
+      showingPrefix: 'Dikha rahe hain',
+      ofWord: 'me se',
+      plantsWord: 'paudhe',
+      searchPlaceholder: 'Search Tulsi, Meethi Neem, Aparajita, Gulab, Indoor, Vastu...',
+      filtersBtn: 'Filters',
+      sortPopular: 'Sort: Popular',
+      sortPriceAsc: 'Price: Kam Se Zyada',
+      sortPriceDesc: 'Price: Zyada Se Kam',
+      quickFind: 'Jaldi Khojein:',
+      sunlightLabel: 'Dhoop Ki Zaroorat',
+      allSunlight: 'Sabhi Dhoop Types',
+      benefitLabel: 'Fayda / Use',
+      allBenefits: 'Sabhi Fayde (Vastu, Aushadhi...)',
+      deliveryLabel: 'Delivery Option',
+      deliveryAll: 'Sabhi Paudhe (Pan-India + Indore)',
+      deliveryPanIndia: 'Pan-India Coco-Plug Shipping',
+      deliveryIndore: 'Indore Same-Day Bade Gamle / Bowls',
+      resetAll: 'Reset Karein',
+      showingMatchesPrefix: 'Mil rahe hain',
+      matchingPlants: 'matching Indian paudhe',
+      loadWord: 'Aur',
+      morePlantsWord: 'Paudhe Dekhein',
+      showAll: 'Sabhi Dikhayein',
+      emptyTitle: 'Is filter me koi paudha nahi mila',
+      emptyDesc:
+        'Kripya “Tulsi”, “Neem” jaisa naam search karein ya active filters reset karein.',
+      resetFiltersBtn: 'Search & Filters Reset Karein',
+    },
+    shopPage: {
+      badge: '100% Organic Store',
+      title: 'Asli Gobar/Neem Khaad, Desi Beej & Microgreens Kits',
+      subtitle:
+        'Ghar ke gamlon aur kitchen balcony ke liye small-batch zero-kachra poshan. ₹499+ par Pan-India free courier.',
+      browseAllBtn: 'Sabhi 108+ Live Paudhe Dekhein',
+      guaranteeBar:
+        '100% Asli Organic Khaad (Zero Kachra / Zero Urea) • 24–48 hrs me Pan-India dispatch (₹499+ Free shipping)',
+      liveBannerBtn: '4 popular paudhe — Sabhi 108+ Live Paudhe dekhein →',
+    },
+    clinicPage: {
+      badge: 'Mali India Interactive Plant Clinic',
+      title: 'Aapka Paudha Kya Bata Raha Hai?',
+      subtitle:
+        'Niche paudhe ki dikkat chunein — turant jaanein dikkat KYU ho rahi hai, KYA gharelu upay karein aur ₹99 live video checkup book karein.',
+      assessmentTag: 'Organic Clinic Check',
+      rootCauseHeading: 'Asli Wajah (Kyu Ho Raha Hai)',
+      homeActionHeading: 'Turant Gharelu Organic Upay (Kya Karein)',
+      bookCta: '₹99 Live Video Checkup Book Karein',
+      prefillPrefix: 'Booking form me',
+      prefillSuffix: 'apne aap bhar jaayega',
+      recommendedHeading: 'Clinic Ki Sahi Sifarish',
+      organicBadge: '100% Organic',
+      dosageCareBtn: 'Matra & Care',
+      addToBagBtn: 'Bag Me Daalein',
+      calendarEyebrow: 'Indian Mausam Guide',
+      calendarTitle: 'Garmi, Baarish & Sardi Me Sahi Care',
+    },
+    seasons: [
+      {
+        season: 'Garmi / Loo (Mar–Jun)',
+        tips: [
+          'Tulsi, Money Plant aur Ferns ko 50% green shade net ya subah ki dhoop me rakhein',
+          'Dopahar ki tapish se jadon ko bachane ke liye upar sukhe patte / coco-peat mulch dalein',
+          'Paani subah 6–8 AM ya shaam 6 PM ke baad hi dein; tez dhoop me patte na bhigoyein',
+        ],
+      },
+      {
+        season: 'Baarish / Monsoon (Jul–Sep)',
+        tips: [
+          'Gamle ke niche ka drainage hole kholein aur bahar ke gamlon ki plate hata dein',
+          'Har 20 din me mitti me 1 spoon pure Neem Khali milayein taaki root rot na ho',
+          'Mogra, Gudhal aur Kadi Patta ki soft pruning ke liye best mausam hai',
+        ],
+      },
+      {
+        season: 'Sardi / Kohra (Nov–Feb)',
+        tips: [
+          'Indoor paani 40% kam karein — mitti upar 2 inch sookhi ho tabhi paani dein',
+          'Tez sardi ki raat me bahar ki Tulsi par patla suuti kapda dhak dein',
+          'Gulab, Guldaudi aur Petunia ko har 15 din me Rose-Gudhal Booster dein',
+        ],
+      },
+    ],
+    consult: {
+      badge: 'Pan-India Video Clinic',
+      title: 'Live Video Garden Checkup',
+      modalTitle: '₹99 Live Video Garden Checkup',
+      modalSub: '15-minute 1-on-1 video call (Kya Kare, Kya Na Kare, Kyu aur Kaise) • All-India',
+      description:
+        'India ke kisi bhi city se sirf ₹99 me 1-on-1 live video checkup book karein. Camera par apne paudhe dikhayein aur paayein har problem ka pakka organic ilaj.',
+      inclusions: [
+        '15-min live video diagnosis: pattiyan peeli kyu aur kaliyan kyu gir rahi hain',
+        'Kya Kare & Kya Na Kare: sahi asli khaad, neem aur mitti ka anupat',
+        'Kaise Thik Kare: WhatsApp par written seasonal paani aur khaad chart',
+        'Call se 4 ghante pehle tak 1 baar bilkul free reschedule facility',
+      ],
+      step1: '1. Paudhon Ki Category Chunein',
+      step2: '2. Date Chunein',
+      step3: '3. Time Slot (IST)',
+      categories: ['Indoor', 'Flowering', 'Fruit Trees', 'Vegetables', 'Microgreens'],
+      categoryLabels: {
+        Indoor: 'Indoor Paudhe',
+        Flowering: 'Phool Wale Paudhe',
+        'Fruit Trees': 'Phal Wale Paudhe',
+        Vegetables: 'Ghar Ki Sabzi',
+        Microgreens: 'Microgreens',
+      },
+      timeSlots: {
+        'Morning 9–11 AM': 'Subah 9–11 AM',
+        'Afternoon 3–5 PM': 'Dopahar 3–5 PM',
+        'Evening 6–8 PM': 'Shaam 6–8 PM',
+      },
+      nameLabel: 'Aapka Naam *',
+      namePlaceholder: 'Jaise: Aarav Sharma',
+      cityLabel: 'Shehar (City) *',
+      cityPlaceholder: 'Indore / Mumbai / Jaipur',
+      phoneLabel: 'WhatsApp Number *',
+      phonePlaceholder: '10-digit mobile number',
+      issueLabel: 'Paudhe Ki Problem / Sawal (Optional)',
+      issuePlaceholder: 'Jaise: Tulsi sookh rahi hai, Kadi Patta par safed keede, ya balcony setup',
+      errCategory: 'Kripya kam se kam ek plant category chunein.',
+      errNameCity: 'Kripya apna naam aur shehar likhein.',
+      errPhone: 'Kripya sahi 10-digit WhatsApp number daalein.',
+      feeNote: 'Fee sirf ₹99 • 4 ghante pehle tak free reschedule',
+      reviewBtn: '₹99 Slot Review Karein',
+      summaryTag: 'Appointment Summary',
+      summaryTitle: '15-Min Live Video Diagnosis',
+      plantParentLabel: 'Plant Parent',
+      whatsappLabel: 'WhatsApp Number',
+      selectedSlotLabel: 'Selected Slot',
+      categoriesLabel: 'Categories',
+      focusLabel: 'Checkup Topic',
+      reserveBtn: '₹99 Slot Reserve Karein & UPI Link Paayein',
+      confirmWaBtn: 'Seedhe WhatsApp Par Confirm Karein',
+      editSlotBtn: 'Time ya details change karein',
+      reservedPill: 'Slot Request Reserved • Fee ₹99',
+      reservedTitle: '₹99 UPI Link Ke Liye WhatsApp Par Bhejein',
+      refLabel: 'Reference ID:',
+      reservedBody:
+        'Niche click karke Indore Plant Clinic (+91 7610232411) ko message bhejein taaki ₹99 UPI payment link mile. Call par hum Kya Kare, Kya Na Kare, Kyu & Kaise detail me batayenge.',
+      sendGetUpiBtn: 'Booking Bhejein & ₹99 UPI Link Paayein',
+      bookAnotherBtn: 'Dusra Slot Book Karein',
+      backHomeBtn: 'Mali India Home Par Jaayein',
+    },
+    indore: {
+      badge: 'Indore Exclusive • 15-Day Home Visit',
+      title: 'Indore Home Mali Service',
+      desc: 'Indore ke 200+ gharon ka bharosa. Hamare trained organic mali mahine me 2 baar aakar aapki balcony, terrace aur lawn ko bina chemical hara-bhara rakhte hain.',
+      bullets: [
+        'Har 15 din me fixed schedule par trained specialist visit',
+        'Halka gudai, sookhe phool hatana & 45° scientific pruning',
+        'Asli Vermicompost + Neem Khali feeding & shaam ko Neem spray',
+        'Seasonal sabzi, Tulsi, Kadi Patta aur phool gamlon ka pura setup',
+      ],
+      areasTitle: 'Indore Service Areas (452xxx)',
+      formTitle: 'Indore Home Visit Request Karein',
+      localityLabel: 'Apna Indore Area Chunein',
+      spaceLabel: 'Garden Size',
+      spaces: { Balcony: 'Balcony', Terrace: 'Terrace (Chhat)', Lawn: 'Lawn' },
+      nameLabel: 'Aapka Naam *',
+      namePlaceholder: 'Pura naam likhein',
+      phoneLabel: 'WhatsApp / Mobile *',
+      phonePlaceholder: '10-digit Indore mobile',
+      notesLabel: 'Gamle Kitne Hain / Zaroorat (Optional)',
+      notesPlaceholder: 'Jaise: 30 terrace gamle, Tulsi & Kadi Patta + 15-din service chahiye',
+      errMsg: 'Kripya apna naam aur 10-digit Indore mobile number likhein.',
+      submitBtn: 'Indore Visit Request Bhejein',
+      refPrefix: 'Request ID:',
+      successTitle: 'Indore Home Mali Request Taiyar Hai',
+      successDescPrefix: 'Niche tap karke apna',
+      successDescSuffix: 'visit time WhatsApp (+91 7610232411) par confirm karein.',
+      confirmWaBtn: 'WhatsApp Par Confirm Karein',
+      anotherBtn: 'Nayi Request Bhejein',
+    },
+    guides: {
+      badge: 'Care Journal & Desi Nuskhe',
+      title: 'Practical Indian Baghbani Guides',
+      watchReels: 'Reels Dekhein:',
+      fieldTip: 'Clinic Tip:',
+      addWord: 'Add Karein:',
+      bookCheckup: '₹99 Live Checkup Book Karein',
+      faqTitle: 'Aksar Puche Jaane Wale Sawal (FAQ)',
+    },
+    legal: {
+      sendMsgTitle: 'Indore Desk Ko Seedha Message Bhejein',
+      nameLabel: 'Aapka Naam *',
+      namePlaceholder: 'Full name',
+      reachLabel: 'Phone ya Email *',
+      reachPlaceholder: '+91 mobile ya email',
+      topicLabel: 'Vishay (Topic)',
+      topics: [
+        '₹99 Consultation / Plant Clinic',
+        '108+ Live Plants Order Enquiry',
+        'Indore Home Mali Service',
+        'Reschedule / Refund / Unboxing Help',
+      ],
+      msgLabel: 'Message *',
+      msgPlaceholder: 'Order ID, plant question ya Indore locality likhein...',
+      errMsg: 'Kripya apna naam, phone/email aur message bhar dein.',
+      submitBtn: 'Message Bhejein',
+      loggedPrefix: 'Message Save Hua',
+      loggedNote: 'Dhanyawad,',
+      loggedHours: 'Hamari Indore team reply karti hai:',
+      openWa: 'WhatsApp Par Kholein',
+      anotherMsg: 'Naya Message Bhejein',
+    },
+    footer: {
+      taglineCopy:
+        'Indore ki 100% organic gardening consultancy, digital Plant Clinic & 108+ Indian home plants nursery — bina chemical aur zero kachra ke.',
+      exploreHeading: 'Sabhi Pages',
+      complianceHeading: 'Policies & Rules',
+      deskHeading: 'Indore Plant Clinic Desk',
+      whatsappDesk: 'WhatsApp Desk',
+      rightsSuffix: 'Indore, Madhya Pradesh, India.',
+      bottomNote: 'Sabhi prices INR (₹) me • Safe UPI & Payment Links Ready',
+      siteLinks: {
+        '/': 'Home Aangan',
+        '/plants': '108+ Indian Paudhe Nursery',
+        '/shop': 'Asli Organic Khaad & Desi Beej',
+        '/clinic': 'Interactive Plant Clinic',
+        '/consult': 'Book ₹99 Video Checkup',
+        '/indore-care': 'Indore Home Mali Service',
+        '/guides': 'Care Guides & FAQs',
+      },
+      policyLinks: {
+        '/about': 'About Us',
+        '/contact': 'Contact Us',
+        '/privacy': 'Privacy Policy',
+        '/terms': 'Terms & Conditions',
+        '/refund-shipping': 'Refund, Cancellation & Shipping',
+      },
+    },
+    cart: {
+      title: 'Aapka Botanical Bag',
+      itemsSuffix: 'item(s) • 100% Organic',
+      emptyFreeShip: '₹499+ orders par pure India me FREE shipping',
+      unlockedFreeShip: 'Unlocked: Free Pan-India Shipping!',
+      addWord: 'Sirf',
+      moreForFree: 'aur daalein FREE shipping ke liye (₹499+)',
+      emptyTitle: 'Aapka Bag Abhi Khaali Hai',
+      emptyDesc:
+        'Hamare 108+ Indian paudhe, Asli Vermicompost, Cold-Pressed Neem Oil, Microgreens Kit aur Desi Beej dekhein.',
+      browseBtn: '108+ Paudhe & Store Dekhein',
+      subtotal: 'Subtotal (GST incl.)',
+      shipping: 'Eco Packing & Shipping',
+      free: 'FREE',
+      totalPayable: 'Total Payable',
+      checkoutBtn: 'Checkout Par Jaayein',
+    },
+    checkout: {
+      titleForm: 'Safe Organic Store Checkout',
+      titleDone: 'Order Save Hua',
+      subForm: 'Clear INR (₹) pricing • Vijay Nagar, Indore se dispatch',
+      subDone: 'Mali India ke saath chemical-free baghbani chunne ke liye shukriya',
+      itemsInBag: 'Bag Me Items',
+      subtotal: 'Subtotal',
+      shippingWord: 'Shipping',
+      gstIncl: '(GST incl.)',
+      nameLabel: 'Full Name *',
+      namePlaceholder: 'Receiver ka pura naam',
+      phoneLabel: 'Mobile / WhatsApp Number *',
+      phonePlaceholder: '10-digit Indian number',
+      addressLabel: 'Flat / House No., Society & Pura Address *',
+      addressPlaceholder: 'House no., Colony, Landmark',
+      cityLabel: 'City *',
+      cityPlaceholder: 'Jaise: Indore',
+      stateLabel: 'State *',
+      statePlaceholder: 'Jaise: Madhya Pradesh',
+      pinLabel: '6-Digit Pincode *',
+      pinPlaceholder: 'Jaise: 452010',
+      indoreWarn: 'Indore-exclusive bowls / 8" gamle sirf Indore (452xxx) me deliver hote hain.',
+      payModeLabel: 'Payment Mode Chunein',
+      payModes: ['WhatsApp par UPI Payment Link', 'WhatsApp par Order Confirm karein'],
+      courierNote: '3–5 din Pan-India courier • 5–7 din refund policy',
+      placeOrder: 'Order Confirm Karein',
+      orderLogged: 'Order ID',
+      oneTapTitle: 'Last Step: Indore Desk Ko WhatsApp Bhejein',
+      oneTapBody:
+        'Niche WhatsApp button par click karke apna pre-filled order bhejein taaki dispatch aur ₹ UPI link turant mil sake.',
+      deliveryAddress: 'Delivery Address',
+      itemsOrdered: 'Ordered Items',
+      sendWaPay: 'WhatsApp Par Order Bhejein & Pay Karein',
+      continueBtn: 'Aur Paudhe Dekhein',
+      errName: 'Kripya apna pura naam likhein.',
+      errPhone: 'Kripya sahi 10-digit mobile / WhatsApp number likhein.',
+      errAddr: 'Kripya address, city aur state pura bharein.',
+      errIndorePin:
+        'Aapke bag me Indore-exclusive item (jaise Glass Bowl ya 8" Pot) hai jo sirf Indore (452xxx) me jata hai. Coco-Plug paudhe, Asli Khaad & Beej pure India me deliver hote hain.',
+    },
+    productModal: {
+      guarantee: '100% Chemical-Free Guarantee',
+      gstIncl: '(GST incl.)',
+      idealPrefix: 'Best Jagah:',
+      whatYouReceive: 'Aapko Kya Milega',
+      ingredientsHeading: 'Asli Samagri & Details',
+      addToBag: 'Bag Me Daalein',
+      needHelp: 'Kya aapko',
+      bookOnlineSuffix: ' ke baare me help chahiye? ₹99 Video Checkup Book Karein →',
+      careGuideTitle: 'Care & Organic Khaad Guide',
+      dosageChartTitle: '“Kab Aur Kitna Daalein” Dosage Chart',
+      colAspect: 'Gamla Size / Type',
+      colPractice: 'Sahi Matra & Tarika',
+      colSchedule: 'Kitne Din Me',
+      pinTitle: 'Apna Pincode Check Karein',
+      pinPlaceholder: '6-digit pincode daalein (e.g. 452010 or 411038)',
+      pinBtn: 'Delivery Check',
+    },
+    toast: {
+      addedPrefix: 'Bag me joda gaya:',
+      addedSuffix: '',
+      viewCart: 'Bag Dekhein',
+    },
+  },
+};

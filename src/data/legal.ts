@@ -34,8 +34,8 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
         ],
         bullets: [
           'Pan-India ₹99 Live Video Checkups: 15-minute 1-on-1 visual diagnosis of soil, drainage, pests, and light with actionable home remedies.',
-          'Indore Recurring 15-Day Home Mali Care: Trained gardeners visiting your home twice a month for pruning, organic feeding, and seasonal crop setup.',
-          '100% Chemical-Free Inputs: Sieved vermicompost, cold-pressed neem oil, wood ash, steamed bone meal, and untreated open-pollinated desi seeds.',
+          'Indore Recurring 15-Day Home Gardener Care: Trained specialists visiting your home twice a month for pruning, organic feeding, and seasonal garden setup.',
+          '100% Chemical-Free Inputs: Sieved vermicompost, cold-pressed neem oil, wood ash, steamed bone meal, and untreated open-pollinated heirloom seeds.',
         ],
       },
       {
@@ -130,7 +130,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '3. Service Availability & Pincode Rules',
         paragraphs: [
-          'Select large heavy pots, glass bowl arrangements (such as our 3-Tier Lucky Bamboo Bowl), and the 15-Day Home Mali service are fulfilled exclusively within eligible Indore pincodes (452xxx). Hardy nursery plants in breathable Coco-Plug packs (including Tulsi, Meethi Neem, Mogra, Money Plant, Aloe Vera, etc.), Organic Khaad, Seeds, and Tools ship across serviceable Indian pincodes.',
+          'Select large heavy pots, glass bowl arrangements (such as our 3-Tier Lucky Bamboo Bowl), and the 15-Day Home Gardener service are fulfilled exclusively within eligible Indore pincodes (452xxx). Hardy nursery plants in breathable Coco-Plug packs (including Holy Basil, Curry Leaf, Jasmine, Money Plant, Aloe Vera, etc.), Organic Compost, Seeds, and Tools ship across serviceable Indian pincodes.',
         ],
       },
       {
@@ -158,7 +158,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '2. Pan-India Dispatch & Delivery Timeline',
         paragraphs: [
-          'Organic Khaad, Cold-Pressed Neem Oil, Microgreens Kits, Desi Seeds, and Pruning Tools are packed securely in plastic-minimized kraft packaging and dispatched within 24–48 business hours. Standard Pan-India courier delivery takes 3–5 business days depending on your Indian pincode (Indore 452xxx orders arrive Same-Day / Next-Day).',
+          'Organic Compost & Manures, Cold-Pressed Neem Oil, Microgreens Kits, Heirloom Vegetable Seeds, and Pruning Tools are packed securely in plastic-minimized kraft packaging and dispatched within 24–48 business hours. Standard Pan-India courier delivery takes 3–5 business days depending on your Indian pincode (Indore 452xxx orders arrive Same-Day / Next-Day).',
           'Shipping is complimentary on all store orders above ₹499; orders of ₹499 or below carry a flat ₹59 packaging & courier fee.',
         ],
       },

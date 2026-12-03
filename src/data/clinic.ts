@@ -8,7 +8,7 @@ export const CLINIC_DIAGNOSES: SymptomDiagnosis[] = [
     rootCause:
       'Most often triggered by overwatering leading to root oxygen stress, tap-water chlorine/salt buildup, or slow nitrogen & magnesium depletion in aging container soil.',
     homeAction:
-      'Pause watering until the top 2 inches of soil feel dry to the touch. Loosen topsoil gently (gudai) for aeration, flush hard-water salts once with filtered water, and top-dress with microbe-rich organic compost.',
+      'Pause watering until the top 2 inches of soil feel dry to the touch. Gently loosen topsoil with a hand fork for root aeration, flush hard-water salts once with filtered water, and top-dress with microbe-rich organic compost.',
     warningNote:
       'Do not add chemical urea immediately—stressed roots burn easily when forced with synthetic salts.',
     recommendedProductId: 'vermicompost-neem-blend',
@@ -19,7 +19,7 @@ export const CLINIC_DIAGNOSES: SymptomDiagnosis[] = [
     label: 'No Flowers or Fruits',
     sublabel: 'Lush leaves but zero buds',
     rootCause:
-      'Excess shade (under 4 hours of direct sun for Rose/Gudhal/Tomato) or a nitrogen-heavy soil mix that keeps pushing green leaves while lacking potassium and phosphorus for bud initiation.',
+      'Excess shade (under 4 hours of direct sun for Rose, Hibiscus, or Tomato) or a nitrogen-heavy soil mix that keeps pushing green leaves while lacking potassium and phosphorus for bud initiation.',
     homeAction:
       'Shift flowering containers to a spot receiving 4–6 hours of gentle morning sun, pinch back leggy blind shoots cleanly above a 5-leaf node, and feed a balanced potash-phosphorus organic booster every 15 days.',
     warningNote:

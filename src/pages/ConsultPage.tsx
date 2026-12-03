@@ -105,6 +105,16 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                   </li>
                 ))}
               </ul>
+
+              {/* Conversational Ambassadors Preview Card */}
+              <div className="mt-5 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE]">
+                <img
+                  src="./ambassadors/duo-consult.jpg"
+                  alt="Mali India Consultation Guides"
+                  loading="lazy"
+                  className="h-56 w-full object-cover object-top"
+                />
+              </div>
             </div>
           </div>
 

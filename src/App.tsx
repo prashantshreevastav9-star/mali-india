@@ -176,7 +176,7 @@ export function App(): React.ReactElement {
     });
     const view = localizeProduct(product, lang);
     const toastT = UI_TEXT[lang].toast;
-    const itemName = lang === 'hi' ? view.displayName : product.shortName;
+    const itemName = view.displayName;
     showToast(
       toastT.addedSuffix
         ? `${toastT.addedPrefix} ${itemName} ${toastT.addedSuffix}`
@@ -254,6 +254,7 @@ export function App(): React.ReactElement {
       case '/guides':
         return (
           <GuidesPage
+            onQuickView={(product) => setQuickViewProduct(product)}
             onAddToCart={(product) => handleAddToCart(product, 1)}
             onBookCheckup={(issue) => handleBookFromAnywhere(issue)}
           />

@@ -321,7 +321,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <ul className="mt-1 space-y-1 text-[#4A5951]">
               {confirmedOrder.items.map((entry) => {
                 const view = localizeProduct(entry.product, lang);
-                const label = lang === 'hi' ? view.displayName : entry.product.shortName;
+                const label = view.displayName;
                 return (
                   <li key={entry.product.id} className="flex justify-between">
                     <span>

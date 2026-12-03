@@ -48,9 +48,9 @@ export const CARE_GUIDES: CareGuide[] = [
           'Before feeding, snip spent rose blooms and criss-crossing dead twigs at a clean 45-degree angle using sanitized bypass shears. This redirects sap toward healthy flowering shoots.',
       },
       {
-        heading: '2. Light Gudai + 15-Day Potash Cycle',
+        heading: '2. Light Topsoil Aeration + 15-Day Potash Cycle',
         detail:
-          'Loosen the top 1.5 inches of soil along the pot rim without disturbing main roots. Mix 2 tablespoons of our Organic Rose & Gudhal Flowering Booster into moist soil every 15 days.',
+          'Loosen the top 1.5 inches of soil along the pot rim without disturbing main roots. Mix 2 tablespoons of our Organic Rose & Hibiscus Flowering Booster into moist soil every 15 days.',
       },
       {
         heading: '3. Sunset Neem Shield Against Thrips & Mealybugs',
@@ -61,38 +61,38 @@ export const CARE_GUIDES: CareGuide[] = [
     proTip:
       'Never apply dry mustard cake directly against the woody main stem in humid weather—always sprinkle it along the outer pot perimeter and water lightly.',
     relatedProductId: 'rose-gudhal-booster',
-    bookingIssue: 'Rose or Gudhal (Hibiscus) bud drop / zero flowering',
+    bookingIssue: 'Rose or Hibiscus bud drop / zero flowering',
   },
   {
     id: 'tulsi-curry-leaf-revival',
-    title: 'Tulsi & Curry Leaf Revival Guide',
+    title: 'Holy Basil (Tulsi) & Curry Leaf Revival Guide',
     categoryLabel: 'Sacred & Kitchen Herbs',
     readTime: '4 min read',
     seasonTag: 'Revival Protocol',
     summary:
-      'How to rescue woody, sparse Tulsi (Holy Basil) and slow-growing Kadi Patta plants with pinching, soil aeration, and gentle buttermilk/vermicompost care.',
+      'How to rescue woody, sparse Holy Basil and slow-growing Curry Leaf plants with pinch pruning, soil aeration, and gentle cultured-milk & vermicompost care.',
     illustration: 'vermicompost',
     steps: [
       {
-        heading: '1. Pinch Manjari (Seed Spikes) Early on Tulsi',
+        heading: '1. Pinch Flower Spikes Early on Holy Basil',
         detail:
-          'Once Tulsi produces tall seed spikes (manjari), the plant believes its lifecycle is complete and foliage turns sparse. Pinch tips cleanly right above a leaf pair to encourage a lush, bushy canopy.',
+          'Once Holy Basil produces tall seed spikes, the plant shifts energy away from leafy growth. Pinch flowering tips cleanly right above a leaf pair to encourage a dense, bushy canopy.',
       },
       {
-        heading: '2. Check Drainage & Repack Tired Soil',
+        heading: '2. Check Drainage & Refresh Tired Soil',
         detail:
-          'Compact clay soil suffocates delicate Tulsi and Kadi Patta roots. Check bottom drainage holes, gently loosen the upper root crust, and top-dress with 150 g Pure Vermicompost & Neem Khali Blend.',
+          'Compacted clay soil suffocates delicate basil and curry leaf roots. Check bottom drainage holes, gently loosen the upper crust, and top-dress with 150 g Pure Vermicompost & Neem Cake Blend.',
       },
       {
-        heading: '3. Diluted Sour Buttermilk Mist for Kadi Patta',
+        heading: '3. Diluted Cultured Buttermilk Tonic for Curry Leaf',
         detail:
-          'For Curry Leaf plants stalling in leaf flush, water monthly with 1 part sour plain buttermilk diluted in 10 parts water to enrich beneficial soil microbes and mild natural iron availability.',
+          'For Curry Leaf plants stalling in leaf flush, water monthly with 1 part sour plain buttermilk diluted in 10 parts water to enrich beneficial soil microbes and mild natural iron uptake.',
       },
     ],
     proTip:
-      'In frosty nights, drape a breathable cotton muslin cloth lightly over balcony Tulsi after sunset and remove it once morning warmth returns.',
+      'On chilly winter nights, drape breathable cotton muslin lightly over outdoor Holy Basil after sunset and uncover once morning warmth returns.',
     relatedProductId: 'vermicompost-neem-blend',
-    bookingIssue: 'Tulsi drying out or Curry Leaf (Kadi Patta) yellowing / stunted',
+    bookingIssue: 'Holy Basil drying out or Curry Leaf plant yellowing',
   },
   {
     id: 'balcony-microgreens-7-days',
@@ -101,7 +101,7 @@ export const CARE_GUIDES: CareGuide[] = [
     readTime: '3 min read',
     seasonTag: 'Beginner Friendly',
     summary:
-      'Grow crisp, nutrient-dense Methi, Rai, Mooli, and Moong shoots right on your kitchen sill in under a week using washed coco peat and zero chemical sprays.',
+      'Grow crisp, nutrient-dense Fenugreek, Mustard, Radish, and Mung shoots right on your kitchen sill in under a week using washed coco peat and zero chemical sprays.',
     illustration: 'microgreens',
     steps: [
       {
@@ -112,7 +112,7 @@ export const CARE_GUIDES: CareGuide[] = [
       {
         heading: '2. Dense Even Sowing + 72-Hour Blackout',
         detail:
-          'Scatter untreated desi seeds evenly without piling them on top of each other, mist gently, and cover with the second tray weighted lightly for 2–3 days. This triggers strong downward root anchoring.',
+          'Scatter untreated heirloom seeds evenly without piling them on top of each other, mist gently, and cover with the second tray weighted lightly for 2–3 days. This triggers strong downward root anchoring.',
       },
       {
         heading: '3. Indirect Daylight & Snip Harvest',

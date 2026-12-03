@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, Leaf, Sprout, Truck } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { FEATURED_STORE_PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
-import { STORE_CATEGORY_HI } from '../i18n/catalogHi';
+import { getStoreCategoryLabel } from '../i18n/catalogHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, Product, StoreCategory } from '../types';
@@ -75,7 +75,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                       : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
                   }`}
                 >
-                  <span>{lang === 'hi' ? STORE_CATEGORY_HI[category] : category}</span>
+                  <span>{getStoreCategoryLabel(category, lang)}</span>
                   <span className="rounded-full bg-black/10 px-1.5 py-0.5 text-[10px]">
                     {count}
                   </span>

@@ -13,10 +13,9 @@ import {
   Sun,
 } from 'lucide-react';
 import { ProductPhoto } from '../components/ProductPhoto';
-import { CLINIC_DIAGNOSES } from '../data/clinic';
 import { PRODUCTS } from '../data/products';
 import { localizeProduct } from '../i18n/catalogHi';
-import { CLINIC_DIAGNOSES_HI } from '../i18n/contentHi';
+import { getClinicDiagnoses } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { Product, SymptomKey } from '../types';
@@ -49,7 +48,7 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].clinicPage;
   const seasons = UI_TEXT[lang].seasons;
-  const diagnoses = lang === 'hi' ? CLINIC_DIAGNOSES_HI : CLINIC_DIAGNOSES;
+  const diagnoses = getClinicDiagnoses(lang);
 
   const [selectedKey, setSelectedKey] = useState<SymptomKey>('yellowing');
 
@@ -61,19 +60,42 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
   return (
     <div className="py-6 sm:py-12">
       <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
-        {/* Header */}
+        {/* Header featuring Conversational Consultation Brand Ambassadors */}
         <div className="courtyard-card rounded-3xl p-5 sm:p-8">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
-              <Stethoscope className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
-              <span>{t.badge}</span>
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
+                <Stethoscope className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+                <span>{t.badge}</span>
+              </div>
+              <h1 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-[#0C472D] sm:text-4xl">
+                {t.title}
+              </h1>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
+                {t.subtitle}
+              </p>
             </div>
-            <h1 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-[#0C472D] sm:text-4xl">
-              {t.title}
-            </h1>
-            <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
-              {t.subtitle}
-            </p>
+
+            <div className="lg:col-span-4 flex items-center gap-3.5 rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-3">
+              <img
+                src="./ambassadors/duo-consult.jpg"
+                alt="Mali India Plant Clinic Advisory Team"
+                className="h-20 w-24 shrink-0 rounded-xl object-cover object-top"
+              />
+              <div className="text-xs">
+                <p className="font-semibold text-[#0C472D]">@mali_india777</p>
+                <p className="mt-0.5 text-[11px] text-[#4A5951] leading-snug">
+                  {t.bookCta}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onBookWithSymptom(diagnosis.bookingPreFill)}
+                  className="mt-2 rounded-full bg-[#0C472D] px-3 py-1 text-[10.5px] font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                >
+                  ₹99 Live Help →
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 

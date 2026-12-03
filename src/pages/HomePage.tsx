@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -15,20 +15,20 @@ import {
   Stethoscope,
   Sun,
 } from 'lucide-react';
+import {
+  AmbassadorSpotlightBand,
+  BudgetShagunAndNatureSection,
+  VastuAndAushadhiSection,
+} from '../components/CulturalHeritageSections';
+import { LiveWeatherCareWidget } from '../components/LiveWeatherCareWidget';
 import { ProductCard } from '../components/ProductCard';
-import { ProductPhoto } from '../components/ProductPhoto';
-import { TESTIMONIALS } from '../data/community';
 import { INDIAN_PLANTS, PLANT_CATEGORIES } from '../data/indianPlants';
 import { PRODUCTS } from '../data/products';
-import { PLANT_CATEGORY_HI } from '../i18n/catalogHi';
-import { TESTIMONIALS_HI } from '../i18n/contentHi';
-import { useLanguage } from '../i18n/LanguageContext';
+import { getPlantCategoryLabel } from '../i18n/catalogHi';
+import { getTestimonials } from '../i18n/contentHi';
+import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, PlantCategory, Product } from '../types';
-
-const BambooHero3D = lazy(() =>
-  import('../components/BambooHero3D').then((m) => ({ default: m.BambooHero3D }))
-);
 
 interface HomePageProps {
   onNavigate: (
@@ -40,15 +40,15 @@ interface HomePageProps {
   onBookCheckup: (prefillIssue?: string) => void;
 }
 
-const TRENDING_SEARCHES = {
+const TRENDING_SEARCHES: Record<Language, { query: string; label: string }[]> = {
   en: [
-    { query: 'Tulsi', label: 'Tulsi' },
-    { query: 'Meethi Neem', label: 'Meethi Neem' },
-    { query: 'Mogra', label: 'Mogra' },
-    { query: 'Aparajita', label: 'Aparajita' },
+    { query: 'Tulsi', label: 'Holy Basil' },
+    { query: 'Meethi Neem', label: 'Curry Leaf' },
+    { query: 'Mogra', label: 'Jasmine' },
+    { query: 'Aparajita', label: 'Butterfly Pea' },
     { query: 'Lucky Bamboo', label: 'Lucky Bamboo' },
     { query: 'Snake Plant', label: 'Snake Plant' },
-    { query: 'Nimbu', label: 'Nimbu' },
+    { query: 'Nimbu', label: 'Key Lime' },
   ],
   hi: [
     { query: 'Tulsi', label: 'तुलसी' },
@@ -58,6 +58,15 @@ const TRENDING_SEARCHES = {
     { query: 'Lucky Bamboo', label: 'लकी बैंबू' },
     { query: 'Snake Plant', label: 'स्नेक प्लांट' },
     { query: 'Nimbu', label: 'नींबू' },
+  ],
+  hinglish: [
+    { query: 'Tulsi', label: 'Tulsi Ji' },
+    { query: 'Meethi Neem', label: 'Meethi Neem' },
+    { query: 'Mogra', label: 'Mogra' },
+    { query: 'Aparajita', label: 'Aparajita' },
+    { query: 'Lucky Bamboo', label: 'Lucky Bamboo' },
+    { query: 'Snake Plant', label: 'Snake Plant' },
+    { query: 'Nimbu', label: 'Nimbu' },
   ],
 };
 
@@ -91,16 +100,18 @@ export const HomePage: React.FC<HomePageProps> = ({
     PRODUCTS.find((p) => p.id === id)
   ).filter((p): p is Product => Boolean(p));
 
+  const luckyBambooProduct = PRODUCTS.find((p) => p.id === 'lucky-bamboo-glass-bowl');
+
   const categoryCards = PLANT_CATEGORIES.filter((c) => c !== 'All Plants').map((cat) => {
     const count = INDIAN_PLANTS.filter((p) => p.plantCategory === cat).length;
     return {
       category: cat,
-      label: lang === 'hi' ? PLANT_CATEGORY_HI[cat] : cat,
+      label: getPlantCategoryLabel(cat, lang),
       count,
     };
   });
 
-  const testimonials = lang === 'hi' ? TESTIMONIALS_HI : TESTIMONIALS;
+  const testimonials = getTestimonials(lang);
 
   return (
     <div>
@@ -145,7 +156,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </button>
                 </div>
 
-                {/* Quick Tap Hindi/English Chips */}
+                {/* Quick Tap Multilingual Search Chips */}
                 <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
                   <span className="shrink-0 text-[10.5px] font-medium text-[#4A5951]">
                     {t.popularLabel}
@@ -186,25 +197,67 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {/* Right Column: Interactive 3D Specimen (Lazy-Loaded for Fast Mobile 4G) */}
+            {/* Right Column: Editorial Sunlit Lucky Bamboo Specimen Photograph */}
             <div className="lg:col-span-6">
-              <Suspense
-                fallback={
-                  <div className="mx-auto flex h-[430px] max-w-[490px] flex-col items-center justify-center overflow-hidden rounded-t-[240px] rounded-b-3xl border border-[#DCD6C8] bg-[#EDEAE0]/70 p-8">
-                    <div className="h-60 w-60 overflow-hidden rounded-t-[140px] rounded-b-2xl border border-[#DCD6C8]">
-                      <ProductPhoto
-                        productId="lucky-bamboo-glass-bowl"
-                        alt="3-Tier Lucky Bamboo Specimen"
-                        fallbackIllustration="lucky-bamboo"
-                        priority
-                      />
-                    </div>
-                    <span className="mt-4 text-xs font-medium text-[#4A5951]">{t.loading3D}</span>
+              <div className="relative mx-auto max-w-[470px]">
+                <div className="relative aspect-[3/3.65] w-full overflow-hidden rounded-t-[235px] rounded-b-3xl border border-[#DCD6C8] bg-[#EDEAE0] shadow-sm">
+                  <img
+                    src="./images/lucky-bamboo-hero.jpg"
+                    alt="Mali India Signature 3-Tier Lucky Bamboo Glass Bowl Specimen"
+                    className="h-full w-full object-cover object-center"
+                  />
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#1C2621]/80 via-[#1C2621]/30 to-transparent"
+                  />
+
+                  <div className="absolute top-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#F7F5EE]/50 bg-[#0C472D]/90 px-3.5 py-1 text-[10.5px] font-semibold tracking-wider text-[#F7F5EE] uppercase backdrop-blur-xs">
+                    {t.heroShowcase.specimenBadge}
                   </div>
-                }
-              >
-                <BambooHero3D onBookCheckup={onBookCheckup} />
-              </Suspense>
+
+                  <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-[#F7F5EE]/25 bg-[#F7F5EE]/94 p-3.5 backdrop-blur-md">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <p className="font-serif text-base font-semibold text-[#0C472D]">
+                          {t.heroShowcase.captionTitle}
+                        </p>
+                        <p className="text-[11px] text-[#4A5951]">{t.heroShowcase.captionSub}</p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        {luckyBambooProduct && (
+                          <button
+                            type="button"
+                            onClick={() => onQuickView(luckyBambooProduct)}
+                            className="rounded-full bg-[#0C472D] px-3 py-1.5 text-[11px] font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                          >
+                            {t.heroShowcase.inspectBtn}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => onBookCheckup('Lucky Bamboo water / yellowing care')}
+                          className="rounded-full border border-[#0C472D]/30 bg-[#EDEAE0] px-3 py-1.5 text-[11px] font-semibold text-[#0C472D] hover:border-[#0C472D]"
+                        >
+                          {t.heroShowcase.bookBtn}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#DCD6C8] pt-2">
+                      {t.heroShowcase.pills.map((pill) => (
+                        <span
+                          key={pill}
+                          className="inline-flex items-center gap-1 rounded-full bg-[#EDEAE0]/80 px-2.5 py-0.5 text-[10px] font-medium text-[#1C2621]"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
+                          {pill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -234,11 +287,21 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Pure Real Khaad & ₹99 All-India Consultation Promise */}
+      {/* Live Location Real Weather Botanical Care Engine */}
+      <LiveWeatherCareWidget
+        onQuickView={onQuickView}
+        onAddToCart={onAddToCart}
+        onBookCheckup={onBookCheckup}
+      />
+
+      {/* Brand Ambassadors Spotlight (@mali_india777) */}
+      <AmbassadorSpotlightBand onBookCheckup={onBookCheckup} />
+
+      {/* Pure Real Compost & ₹99 All-India Consultation Promise */}
       <section className="py-8 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {/* Real Organic Khaad Guarantee */}
+            {/* Real Organic Compost Guarantee */}
             <div className="rounded-3xl border border-[#0C472D]/20 bg-[#0C472D] p-6 sm:p-8 text-[#F7F5EE]">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#F7F5EE]/25 bg-[#F7F5EE]/10 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#DF9D26]">
                 <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -305,6 +368,17 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Interactive Cultural Heritage Sections: Grandmother's Kitchen Pharmacy (Left) + Vastu Compass (Right) */}
+      <VastuAndAushadhiSection onQuickView={onQuickView} onAddToCart={onAddToCart} />
+
+      {/* Every Budget + Living Shagun Gifts (with Studio Cutout Duo) + Native Pollinators */}
+      <BudgetShagunAndNatureSection
+        onQuickView={onQuickView}
+        onAddToCart={onAddToCart}
+        onBookCheckup={onBookCheckup}
+        onNavigate={onNavigate}
+      />
 
       {/* Browse 7 Indian Plant Collections */}
       <section className="py-10 sm:py-14">

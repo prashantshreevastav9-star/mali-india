@@ -203,7 +203,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               >
                 <Stethoscope className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
                 <span>
-                  {t.needHelp} {lang === 'hi' ? view.displayName : product.shortName}
+                  {t.needHelp} {view.displayName}
                   {t.bookOnlineSuffix}
                 </span>
               </button>

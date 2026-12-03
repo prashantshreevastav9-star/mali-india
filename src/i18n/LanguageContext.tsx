@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
-export type Language = 'en' | 'hi';
+export type Language = 'en' | 'hi' | 'hinglish';
 
 const LANG_STORAGE_KEY = 'mali_india_lang_v1';
 
@@ -20,7 +20,7 @@ function loadInitialLanguage(): Language {
   if (typeof window === 'undefined') return 'en';
   try {
     const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-    if (saved === 'hi' || saved === 'en') return saved;
+    if (saved === 'en' || saved === 'hi' || saved === 'hinglish') return saved;
   } catch {
     // Ignore storage errors
   }
@@ -37,7 +37,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       // Ignore storage errors
     }
     if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang;
+      document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
     }
   }, [lang]);
 
@@ -46,7 +46,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   }, []);
 
   const toggleLang = useCallback(() => {
-    setLangState((prev) => (prev === 'en' ? 'hi' : 'en'));
+    setLangState((prev) => (prev === 'en' ? 'hi' : prev === 'hi' ? 'hinglish' : 'en'));
   }, []);
 
   return (

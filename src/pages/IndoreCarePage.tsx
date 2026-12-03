@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Home, MapPin, MessageCircle, Sprout } from 'lucide-react';
-import { INDORE_SERVICE_AREAS } from '../data/community';
-import { INDORE_SERVICE_AREAS_HI } from '../i18n/contentHi';
+import { getIndoreServiceAreas } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import { generateReferenceId } from '../utils/format';
@@ -12,7 +11,7 @@ const GARDEN_SIZES = ['Balcony', 'Terrace', 'Lawn'] as const;
 export const IndoreCarePage: React.FC = () => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].indore;
-  const areas = lang === 'hi' ? INDORE_SERVICE_AREAS_HI : INDORE_SERVICE_AREAS;
+  const areas = getIndoreServiceAreas(lang);
 
   const [areaIndex, setAreaIndex] = useState(0);
   const [gardenSize, setGardenSize] = useState<string>('Balcony');
@@ -84,6 +83,15 @@ export const IndoreCarePage: React.FC = () => {
                     </span>
                   ))}
                 </div>
+              </div>
+
+              <div className="mt-5 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE]">
+                <img
+                  src="./ambassadors/duo-courtyard.jpg"
+                  alt="Mali India Indore Garden Care Team"
+                  loading="lazy"
+                  className="h-48 w-full object-cover object-top"
+                />
               </div>
             </div>
           </div>

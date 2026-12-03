@@ -77,7 +77,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               onClick={() => onQuickView(product)}
               className="text-left hover:underline line-clamp-2"
             >
-              {lang === 'hi' ? view.displayName : product.shortName}
+              {view.displayName}
             </button>
           </h3>
 

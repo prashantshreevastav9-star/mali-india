@@ -16,9 +16,9 @@ export const TESTIMONIALS: Testimonial[] = [
     id: 't1',
     name: 'Ananya Joshi',
     location: 'Vijay Nagar, Indore',
-    serviceUsed: 'Indore Home Mali • 15-Day Care',
+    serviceUsed: 'Indore Home Gardener • 15-Day Care',
     quote:
-      'Our terrace roses and curry leaf plant were struggling every monsoon. Mali India switched our soil completely to vermicompost and neem khali—within three weeks new red shoots and buds came back naturally.',
+      'Our terrace roses and curry leaf plant were struggling every monsoon. Mali India switched our soil completely to pure vermicompost and neem cake—within three weeks new red shoots and buds came back naturally.',
   },
   {
     id: 't2',
@@ -32,9 +32,9 @@ export const TESTIMONIALS: Testimonial[] = [
     id: 't3',
     name: 'Meera & Vivek Kulkarni',
     location: 'Indiranagar, Bengaluru',
-    serviceUsed: 'Microgreens Kit + Desi Seeds',
+    serviceUsed: 'Microgreens Kit + Heirloom Seeds',
     quote:
-      'The Balcony Microgreens Kit had clear 7-day instructions and untreated methi and mustard seeds that sprouted evenly on Day 2. Clean packaging and zero smell.',
+      'The Balcony Microgreens Kit had clear 7-day instructions and untreated fenugreek and mustard seeds that sprouted evenly on Day 2. Clean packaging and zero odour.',
   },
   {
     id: 't4',
@@ -42,7 +42,7 @@ export const TESTIMONIALS: Testimonial[] = [
     location: 'Saket Nagar, Indore',
     serviceUsed: '₹99 Checkup + Neem Oil & Booster',
     quote:
-      'My hibiscus had stubborn white mealybugs for months. Cold-pressed neem oil at dusk plus the 15-day Gudhal booster completely cleared them and brought back bright blooms.',
+      'My hibiscus had stubborn white mealybugs for months. Cold-pressed neem oil at dusk plus the 15-day Hibiscus booster completely cleared them and brought back bright blooms.',
   },
 ];
 
@@ -57,11 +57,11 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-2',
     question: 'Do you guarantee 100% chemical-free products and remedies?',
     answer:
-      'Yes. Everything we recommend and sell—from Vermicompost & Neem Khali to Cold-Pressed Neem Oil and Desi Seeds—is completely free of synthetic urea, DAP, NPK salts, and chemical pesticides, making them safe around children, pets, and kitchen edibles.',
+      'Yes. Everything we recommend and sell—from Pure Vermicompost & Neem Cake to Cold-Pressed Neem Oil and Heirloom Vegetable Seeds—is completely free of synthetic urea, DAP, NPK salts, and chemical pesticides, making them safe around children, pets, and kitchen edibles.',
   },
   {
     id: 'faq-3',
-    question: 'Which areas in Indore do you cover for the 15-Day Home Mali service?',
+    question: 'Which areas in Indore do you cover for the 15-Day Home Gardener service?',
     answer:
       'Our trained gardening team currently serves Vijay Nagar, Palasia, Saket Nagar, Mahalaxmi Nagar, Scheme 78, Bicholi Mardana, Kanadia Road, Bypass townships, and surrounding 452xxx neighbourhoods in Indore.',
   },
@@ -69,7 +69,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-4',
     question: 'Do you deliver live Indian plants outside Indore?',
     answer:
-      'Yes! Over 95+ hardy Indian plants (including Tulsi, Meethi Neem/Kadi Patta, Mogra, Aparajita, Money Plant, Snake Plant, Jade, and Aloe Vera) ship Pan-India in ventilated moisture-balanced Coco-Plug eco packs within 3–5 business days. Fragile glass-bowl specimens (like our 3-Tier Lucky Bamboo Bowl) and tall 8" grafted fruit tubs deliver exclusively via Same-Day / Next-Day hand delivery inside Indore (452xxx).',
+      'Yes! Over 95+ hardy Indian plants (including Holy Basil, Curry Leaf, Jasmine, Butterfly Pea, Pothos, Snake Plant, Jade, and Aloe Vera) ship Pan-India in ventilated moisture-balanced Coco-Plug eco packs within 3–5 business days. Fragile glass-bowl specimens (like our 3-Tier Lucky Bamboo Bowl) and tall 8" grafted fruit tubs deliver exclusively via Same-Day / Next-Day hand delivery inside Indore (452xxx).',
   },
   {
     id: 'faq-5',

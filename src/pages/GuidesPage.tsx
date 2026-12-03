@@ -8,31 +8,34 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { InstagramIcon } from '../components/InstagramIcon';
+import { LiveWeatherCareWidget } from '../components/LiveWeatherCareWidget';
 import { ProductPhoto } from '../components/ProductPhoto';
-import { FAQ_ITEMS } from '../data/community';
 import { CARE_GUIDES } from '../data/guides';
+import { FAQ_ITEMS } from '../data/community';
 import { BUSINESS_INFO } from '../data/legal';
 import { PRODUCTS } from '../data/products';
 import { localizeProduct } from '../i18n/catalogHi';
-import { CARE_GUIDES_HI, FAQ_ITEMS_HI } from '../i18n/contentHi';
+import { getCareGuides, getFaqItems } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { Product } from '../types';
 import { formatINR } from '../utils/format';
 
 interface GuidesPageProps {
+  onQuickView: (product: Product) => void;
   onAddToCart: (product: Product) => void;
   onBookCheckup: (issue: string) => void;
 }
 
 export const GuidesPage: React.FC<GuidesPageProps> = ({
+  onQuickView,
   onAddToCart,
   onBookCheckup,
 }) => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].guides;
-  const guides = lang === 'hi' ? CARE_GUIDES_HI : CARE_GUIDES;
-  const faqs = lang === 'hi' ? FAQ_ITEMS_HI : FAQ_ITEMS;
+  const guides = getCareGuides(lang);
+  const faqs = getFaqItems(lang);
 
   const [selectedGuideId, setSelectedGuideId] = useState<string>(CARE_GUIDES[0].id);
   const [openFaqId, setOpenFaqId] = useState<string>(FAQ_ITEMS[0].id);
@@ -175,8 +178,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
               >
                 <ShoppingBag className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
                 <span>
-                  {t.addWord} {lang === 'hi' ? relView.displayName : relatedProduct.shortName} (
-                  {formatINR(relatedProduct.price)})
+                  {t.addWord} {relView.displayName} ({formatINR(relatedProduct.price)})
                 </span>
               </button>
 
@@ -190,6 +192,15 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
               </button>
             </div>
           </article>
+        </div>
+
+        {/* Real-Time Local Climate Plant Care Advisor */}
+        <div className="mt-8 -mx-4 sm:-mx-6 lg:-mx-8">
+          <LiveWeatherCareWidget
+            onQuickView={onQuickView}
+            onAddToCart={onAddToCart}
+            onBookCheckup={onBookCheckup}
+          />
         </div>
 
         {/* FAQ Accordion */}

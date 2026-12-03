@@ -20,12 +20,39 @@ export const PLANT_CATEGORY_HI: Record<PlantCategory, string> = {
   'Fruits & Edibles': 'फल व सब्जियां',
 };
 
+export const PLANT_CATEGORY_HINGLISH: Record<PlantCategory, string> = {
+  'All Plants': 'Sabhi Paudhe',
+  'Sacred & Vastu': 'Shubh & Vastu Plants',
+  'Kitchen & Spices': 'Rasoi & Masala Herbs',
+  'Medicinal & Ayurvedic': 'Aushadhi & Ayurveda',
+  'Fragrant & Puja Flowers': 'Khushboodar & Puja Phool',
+  'Balcony Blooms': 'Balcony Flowering',
+  'Air-Purifying Indoor': 'Indoor Air-Purifying',
+  'Fruits & Edibles': 'Phal & Sabziyaan',
+};
+
+export const STORE_CATEGORY_EN: Record<StoreCategory, string> = {
+  All: 'All Items',
+  'Organic Khaad': 'Organic Compost & Manures',
+  'Desi Seeds & Microgreens': 'Heirloom Seeds & Microgreens',
+  'Live Plants': 'Live Indian Plants',
+  'Tools & Pots': 'Garden Tools & Pots',
+};
+
 export const STORE_CATEGORY_HI: Record<StoreCategory, string> = {
-  All: 'सभी',
+  All: 'सभी उत्पाद',
   'Organic Khaad': 'जैविक खाद',
   'Desi Seeds & Microgreens': 'देसी बीज व माइक्रोग्रीन्स',
   'Live Plants': 'जीवित पौधे',
   'Tools & Pots': 'औज़ार व गमले',
+};
+
+export const STORE_CATEGORY_HINGLISH: Record<StoreCategory, string> = {
+  All: 'Sabhi Products',
+  'Organic Khaad': 'Asli Organic Khaad',
+  'Desi Seeds & Microgreens': 'Desi Beej & Microgreens',
+  'Live Plants': 'Live Paudhe',
+  'Tools & Pots': 'Garden Tools & Gamle',
 };
 
 export const SUNLIGHT_HI: Record<SunlightLevel, string> = {
@@ -35,10 +62,23 @@ export const SUNLIGHT_HI: Record<SunlightLevel, string> = {
   'Low Light': 'कम रोशनी',
 };
 
+export const SUNLIGHT_HINGLISH: Record<SunlightLevel, string> = {
+  'Full Sun': 'Puri Dhoop',
+  'Morning Sun': 'Subah ki Dhoop',
+  'Bright Indirect': 'Bright Chhani Roshni',
+  'Low Light': 'Kam Roshni',
+};
+
 export const WATER_HI: Record<WaterNeed, string> = {
   'Daily Light': 'रोज़ हल्का पानी',
   'Every 2-3 Days': 'हर 2–3 दिन में',
   Weekly: 'साप्ताहिक',
+};
+
+export const WATER_HINGLISH: Record<WaterNeed, string> = {
+  'Daily Light': 'Roz Halka Paani',
+  'Every 2-3 Days': 'Har 2–3 Din me',
+  Weekly: 'Hafte me 1 Baar',
 };
 
 export const TAG_HI: Record<PlantTag, string> = {
@@ -52,6 +92,21 @@ export const TAG_HI: Record<PlantTag, string> = {
   Flowering: 'फूलदार',
 };
 
+export const TAG_HINGLISH: Record<PlantTag, string> = {
+  Vastu: 'Shubh Vastu',
+  Medicinal: 'Aushadhi',
+  Fragrant: 'Khushboo',
+  'Air Purifier': 'Clean Air',
+  Edible: 'Kitchen Edible',
+  'Pet Safe': 'Pet Safe',
+  'Low Care': 'Easy Care',
+  Flowering: 'Flowering',
+};
+
+export const BADGE_EN: Record<string, string> = {
+  'Open-Pollinated Desi': 'Open-Pollinated Heirloom',
+};
+
 export const BADGE_HI: Record<string, string> = {
   'Pan-India Coco-Plug': 'पैन-इंडिया कोको-प्लग',
   'Indore Same-Day': 'इंदौर सेम-डे',
@@ -63,6 +118,42 @@ export const BADGE_HI: Record<string, string> = {
   'Open-Pollinated Desi': 'शुद्ध देसी बीज',
   'Clean Clinic Cuts': 'साफ प्रूनिंग कट',
 };
+
+export const BADGE_HINGLISH: Record<string, string> = {
+  'Pan-India Coco-Plug': 'Pan-India Coco-Plug',
+  'Indore Same-Day': 'Indore Same-Day',
+  'Clinic Bestseller': 'Clinic Bestseller',
+  'High Bloom Formula': 'Zyada Phool Formula',
+  'Zero-Soil Balcony Kit': 'Zero-Mitti Balcony Kit',
+  '1500+ PPM Azadirachtin': '1500+ PPM Pure Neem',
+  'Root & Fruiting Aid': 'Jadon & Phal Booster',
+  'Open-Pollinated Desi': 'Pure Desi Beej',
+  'Clean Clinic Cuts': 'Saaf Pruning Cut',
+};
+
+export function getStoreCategoryLabel(category: StoreCategory, lang: Language): string {
+  if (lang === 'hi') return STORE_CATEGORY_HI[category];
+  if (lang === 'hinglish') return STORE_CATEGORY_HINGLISH[category];
+  return STORE_CATEGORY_EN[category];
+}
+
+export function getPlantCategoryLabel(category: PlantCategory, lang: Language): string {
+  if (lang === 'hi') return PLANT_CATEGORY_HI[category];
+  if (lang === 'hinglish') return PLANT_CATEGORY_HINGLISH[category];
+  return category;
+}
+
+export function getSunlightLabel(level: SunlightLevel, lang: Language): string {
+  if (lang === 'hi') return SUNLIGHT_HI[level];
+  if (lang === 'hinglish') return SUNLIGHT_HINGLISH[level];
+  return level;
+}
+
+export function getTagLabel(tag: PlantTag, lang: Language): string {
+  if (lang === 'hi') return TAG_HI[tag];
+  if (lang === 'hinglish') return TAG_HINGLISH[tag];
+  return tag;
+}
 
 interface ApothecaryHiEntry {
   name: string;
@@ -330,6 +421,148 @@ export const PLANT_HI_TAGLINES: Record<string, { tagline: string; placement: str
   'dwarf-anjeer-fig': { tagline: 'धूपदार छत गमले में मीठे जैविक अंजीर देने वाला पूना ड्वार्फ अंजीर', placement: 'छत / 18" ड्रम', unit: '6" जड़युक्त पौधा' },
 };
 
+const APOTHECARY_EN: Record<
+  string,
+  Partial<ApothecaryHiEntry> & { secondaryName?: string }
+> = {
+  'vermicompost-neem-blend': {
+    name: 'Mali India Pure Vermicompost & Neem Cake Blend (2 kg)',
+    shortName: 'Vermicompost & Neem Cake (2 kg)',
+    secondaryName: '100% Pure Cow-Manure Earthworm Humus',
+    tagline: 'Sieved slow-release earthworm humus fortified with cold-pressed neem kernel cake',
+  },
+  'rose-gudhal-booster': {
+    name: 'Organic Rose & Hibiscus Flowering Booster Kit',
+    shortName: 'Rose & Hibiscus Flowering Booster',
+    secondaryName: 'Natural Potash & Blossom Micronutrient Mix',
+    tagline: 'Potash-rich banana peel, fermented mustard cake & trace minerals for abundant buds',
+  },
+  'microgreens-starter-kit': {
+    name: 'Balcony Microgreens Starter Kit (Coco Peat + Heirloom Seeds)',
+    shortName: 'Balcony Microgreens Starter Kit',
+    secondaryName: '6-Harvest Zero-Soil Windowsill Box',
+    tagline: 'Harvest fresh, pesticide-free fenugreek, mustard, radish & mung shoots in 7–9 days',
+  },
+  'cold-pressed-neem-oil': {
+    name: 'Cold-Pressed Pure Neem Oil Concentrate (250 ml)',
+    shortName: 'Cold-Pressed Neem Oil (250 ml)',
+    secondaryName: '1500+ PPM Azadirachtin + Soapnut Emulsifier',
+    tagline: 'Pure cold-pressed botanical spray for mealybugs, aphids, whiteflies & mildew',
+  },
+  'bone-meal-wood-ash': {
+    name: 'Organic Bone Meal & Hardwood Ash Root Tonic (1 kg)',
+    shortName: 'Bone Meal & Wood Ash Root Tonic (1 kg)',
+    secondaryName: 'Slow-Release Phosphorus, Calcium & Potash',
+    tagline: 'Balanced phosphorus, calcium & potash boost for sturdy roots, lemons & vegetables',
+  },
+  'desi-vegetable-seed-pack': {
+    name: 'Kitchen Garden Heirloom Vegetable Seed Pack (5 Crops)',
+    shortName: 'Heirloom Vegetable Seeds (5 Packs)',
+    secondaryName: 'Open-Pollinated Non-GMO Indian Seeds',
+    tagline: 'High-germination untreated Bottle Gourd, Okra, Cherry Tomato, Chilli & Spinach seeds',
+  },
+  'stainless-pruning-shears': {
+    name: 'Precision Stainless Steel Garden Pruning Shears',
+    shortName: 'Precision Garden Pruning Shears',
+    secondaryName: 'Bypass Stainless Blades + Safety Lock',
+    tagline: 'Clean 45-degree bypass pruner engineered to prevent bark bruising and stem rot',
+  },
+};
+
+const APOTHECARY_HINGLISH: Record<
+  string,
+  Partial<ApothecaryHiEntry> & { secondaryName?: string }
+> = {
+  'vermicompost-neem-blend': {
+    name: 'Mali India Asli Vermicompost & Neem Khali Khaad (2 kg)',
+    shortName: 'Asli Vermicompost & Neem Khali (2 kg)',
+    secondaryName: 'वर्मीकम्पोस्ट + नीम खली • Zero Kachra Guarantee',
+    tagline: 'Bina kachra, bina charcoal colour wali 100% pure kechua gobar khaad',
+    bestTime: 'Subah ya shaam halka gudai karke mitti me milayein aur paani dein.',
+  },
+  'rose-gudhal-booster': {
+    name: 'Organic Gulab & Gudhal Flowering Booster Kit',
+    shortName: 'Gulab & Gudhal Flowering Kit',
+    secondaryName: 'गुलाब व गुड़हल बूस्टर • Heavy Kali Formula',
+    tagline: 'Kele ke chhilke ka natural potash & Sarson Khali se bharpur kaliyan aayengi',
+    bestTime: 'Subah dhoop me halka gudai karke har 15 din me dein.',
+  },
+  'microgreens-starter-kit': {
+    name: 'Balcony Microgreens Starter Kit (Coco Peat + Desi Beej)',
+    shortName: 'Balcony Microgreens Starter Kit',
+    secondaryName: '7-Din Taaza Rasoi Greens Kit',
+    tagline: 'Methi, Rai, Mooli & Moong ke fresh chemical-free microgreens sirf 7–9 din me',
+  },
+  'cold-pressed-neem-oil': {
+    name: 'Cold-Pressed Pure Neem Oil (250 ml + Reetha Liquid)',
+    shortName: 'Pure Cold-Pressed Neem Oil (250 ml)',
+    secondaryName: 'कच्ची घानी नीम ऑयल • Mealybug Shield',
+    tagline: 'Safed mealybugs, chepa (aphids) & white fungus hatane ka asli kachchi ghani upay',
+    bestTime: 'Hamesha shaam 6 PM ke baad (suraj dhalne par) spray karein.',
+  },
+  'bone-meal-wood-ash': {
+    name: 'Organic Bone Meal & Lakdi Rakh Root Tonic (1 kg)',
+    shortName: 'Bone Meal & Lakdi Rakh Tonic (1 kg)',
+    secondaryName: 'जड़ व फल पोषण • Slow Phosphorus & Potash',
+    tagline: 'Nimbu, Tamatar, Mirch aur jadon ko majboot banane wala pure organic blend',
+  },
+  'desi-vegetable-seed-pack': {
+    name: 'Desi Kitchen Garden Sabzi Beej Pack (5 Crops)',
+    shortName: 'Desi Sabzi Beej Pack (5 Varieties)',
+    secondaryName: 'लौकी, भिंडी, टमाटर, मिर्च, पालक',
+    tagline: 'Ghar ki chhat aur balcony grow-bags ke liye high-germination pure desi beej',
+  },
+  'stainless-pruning-shears': {
+    name: 'Precision Stainless Steel Pruning Cutter (Katni)',
+    shortName: 'Stainless Pruning Cutter',
+    secondaryName: 'साफ 45° कटाई के लिए नर्सरी प्रूनर',
+    tagline: 'Gulab, Tulsi & Kadi Patta ki clean 45-degree cutting ke liye sharp nursery cutter',
+  },
+};
+
+const PLANT_PURE_EN_NAME: Record<string, string> = {
+  'meethi-neem-kadi-patta': 'Curry Leaf Plant (Dwarf Grafted)',
+  'genda-puja-marigold': 'Heritage Marigold Duo (Orange & Yellow)',
+  'desi-pudina-pot': 'Aromatic Spearmint / Pahadi Mint',
+  'ajwain-oregano-leaf': 'Indian Borage / Carom Herb (Container Pot)',
+  'lemongrass-gavati-chaha': 'Fragrant Tea Lemongrass Clump',
+  'long-coriander-culantro': 'Perennial Long Coriander (Culantro)',
+  'meethi-tulsi-stevia': 'Sweet Leaf Stevia (Natural Sugar Plant)',
+  'living-ginger-adrak': 'Sprouted Living Ginger Rhizome',
+  'haldi-turmeric-pot': 'Organic Culinary Turmeric Plant',
+  'elaichi-cardamom-indore': 'Shade Green Cardamom Sapling',
+  'tej-patta-bayleaf': 'Indian Bay Leaf Tree Sapling',
+  'desi-oregano-pot': 'Mediterranean Balcony Oregano',
+  'marua-sweet-basil': 'Fragrant Sweet Basil (Sabja Foliage)',
+  'lahsun-patta-chives': 'Perennial Garlic Chives Clump',
+  'aloe-vera-ghritkumari': 'Thick-Gel Aloe Vera (Barbadensis)',
+  'sadabahar-vinca-desi': 'Hard-Sun Rose Periwinkle Duo',
+  'desi-neem-sapling': 'Sacred Neem Tree Sapling',
+  'shankhpushpi-creeper': 'Morning Glory Ayurvedic Creeper',
+  'mulethi-licorice-sapling': 'Sweet Root Licorice Sapling',
+  'bhringraj-pot': 'Eclipta Prostrata Herbal Foliage',
+  'desi-pink-gulab': 'Heritage Fragrant Pink Damask Rose',
+  'kashmiri-red-gulab': 'Velvet Crimson Grafted Garden Rose',
+  'red-panchmukhi-gudhal': 'Crimson Single-Petal Hibiscus',
+  'yellow-peach-gudhal': 'Golden-Peach Double Hibiscus',
+  'raat-ki-rani': 'Night-Blooming Fragrant Jasmine',
+  'single-chandni': 'Star Pinwheel Jasmine Shrub',
+  'double-tagar-chandni': 'Double Crape Jasmine Bush',
+  'pink-kaner-oleander': 'Blush Hardy Flowering Oleander',
+  'ixora-red-rukmini': 'Crimson Jungle Flame Ixora',
+  'dianthus-sweet-william': 'Ruffled Carnation Pink Cluster',
+  'guldaudi-chrysanthemum': 'Golden Autumn Pom-Pom Mum',
+  'kagzi-nimbu-grafted': 'Thin-Skin All-Season Key Lime',
+  'seedless-nimbu': 'Seedless Juicy Lime (Grafted)',
+  'bhagwa-anar-dwarf': 'Dwarf Pomegranate (Heavy Fruiting)',
+  'allahabad-amrud-indore': 'White Flesh Guava (Air-Layered)',
+  'kalipatti-chiku-indore': 'Sweet Sapota / Chikoo (Grafted)',
+  'karonda-bush': 'Ruby Carissa Sour-Cherry Bush',
+  'kamrakh-starfruit-indore': 'Sweet Starfruit Tree (Grafted)',
+  'desi-hari-mirch-pot': 'Hot Heirloom Bird-Eye Chilli Plant',
+  'kitchen-baingan-pot': 'Heavy-Fruiting Purple Brinjal Plant',
+};
+
 export interface LocalizedProductView {
   displayName: string;
   secondaryName?: string;
@@ -349,21 +582,138 @@ export interface LocalizedProductView {
 
 export function localizeProduct(product: Product, lang: Language): LocalizedProductView {
   if (lang === 'en') {
+    const enApoth = APOTHECARY_EN[product.id];
+    const cleanShort = PLANT_PURE_EN_NAME[product.id] ?? product.shortName;
+    const enDisplay = enApoth?.shortName ?? cleanShort;
+    const cleanSecondary =
+      enApoth?.secondaryName ??
+      product.botanicalName ??
+      (product.placement ? product.placement : undefined);
+
+    const enDosageGuide = product.dosageGuide.map((row) => ({
+      ...row,
+      plantType: row.plantType
+        .replace(/Gudhal \/ Hibiscus/g, 'Hibiscus')
+        .replace(/Gulab & Mogra/g, 'Rose & Arabian Jasmine')
+        .replace(/Nimbu/g, 'Citrus & Lime'),
+      dosage: row.dosage
+        .replace(/Neem Khali/g, 'Neem Cake')
+        .replace(/Desi /g, 'Heirloom ')
+        .replace(/Meethi Neem/g, 'Curry Leaf'),
+    }));
+
     return {
-      displayName: product.name,
-      secondaryName: product.hindiName,
-      unit: product.unit,
-      categoryLabel: product.plantCategory ?? product.category,
-      badge: product.badge,
+      displayName: enDisplay,
+      secondaryName: cleanSecondary,
+      unit: enApoth?.unit ?? product.unit.replace(/Desi /g, 'Heirloom '),
+      categoryLabel: product.plantCategory
+        ? product.plantCategory
+        : getStoreCategoryLabel(product.category, 'en'),
+      badge: BADGE_EN[product.badge] ?? product.badge,
       sunlight: product.sunlight,
       water: product.water,
       placement: product.placement,
       tags: product.tags,
+      tagline:
+        enApoth?.tagline ??
+        product.tagline
+          .replace(/gudai/gi, 'gentle soil loosening')
+          .replace(/tadka/gi, 'daily culinary seasoning')
+          .replace(/gulkand/gi, 'rose preserve')
+          .replace(/desi/gi, 'heritage Indian'),
+      description:
+        enApoth?.description ??
+        product.description
+          .replace(/Neem Khali/g, 'Neem Cake')
+          .replace(/neem khali/g, 'neem cake')
+          .replace(/Sarson Khali/g, 'Mustard Cake')
+          .replace(/lakdi ki rakh/g, 'hardwood ash')
+          .replace(/Gudhal/g, 'Hibiscus')
+          .replace(/Gulab/g, 'Rose')
+          .replace(/Mogra/g, 'Jasmine')
+          .replace(/Desi/g, 'Heirloom')
+          .replace(/desi/g, 'heirloom')
+          .replace(/gudai/g, 'topsoil aeration')
+          .replace(/Meethi Neem/g, 'Curry Leaf'),
+      ingredients: product.ingredients.map((item) =>
+        item
+          .replace(/Neem Khali/g, 'Neem Cake')
+          .replace(/Sarson Khali/g, 'Mustard Cake')
+          .replace(/Desi /g, 'Heirloom ')
+          .replace(/Meethi /g, '')
+      ),
+      dosageGuide: enDosageGuide,
+      bestTime:
+        enApoth?.bestTime ??
+        product.bestTime.replace(/gudai/gi, 'light topsoil loosening'),
+    };
+  }
+
+  if (lang === 'hinglish') {
+    const hingApoth = APOTHECARY_HINGLISH[product.id];
+    if (hingApoth) {
+      return {
+        displayName: hingApoth.shortName ?? product.shortName,
+        secondaryName: hingApoth.secondaryName ?? product.hindiName,
+        unit: hingApoth.unit ?? product.unit,
+        categoryLabel: getStoreCategoryLabel(product.category, 'hinglish'),
+        badge: BADGE_HINGLISH[product.badge] ?? product.badge,
+        tagline: hingApoth.tagline ?? product.tagline,
+        description: product.description,
+        ingredients: product.ingredients,
+        dosageGuide: product.dosageGuide,
+        bestTime: hingApoth.bestTime ?? product.bestTime,
+      };
+    }
+
+    const sunH = product.sunlight ? SUNLIGHT_HINGLISH[product.sunlight] : undefined;
+    const waterH = product.water ? WATER_HINGLISH[product.water] : undefined;
+    const isBowl = product.id === 'lucky-bamboo-glass-bowl';
+
+    return {
+      displayName: product.shortName,
+      secondaryName: product.hindiName ?? product.botanicalName,
+      unit: product.unit,
+      categoryLabel: product.plantCategory
+        ? getPlantCategoryLabel(product.plantCategory, 'hinglish')
+        : getStoreCategoryLabel(product.category, 'hinglish'),
+      badge: BADGE_HINGLISH[product.badge] ?? product.badge,
+      sunlight: sunH,
+      water: waterH,
+      placement: product.placement,
+      tags: product.tags?.map((t) => TAG_HINGLISH[t]),
       tagline: product.tagline,
-      description: product.description,
+      description: isBowl
+        ? 'Indore me RO water se ready hamara signature 3-Tier Lucky Bamboo Glass Bowl — safed nadi ke kankad, borosilicate bowl aur red ribbon ke saath. Ghar ya office desk ke liye best Vastu plant.'
+        : `${product.tagline}. Mali India Indore nursery me bina kisi chemical ya artificial hormone ke organic tareeke se taiyar aur safe coco-peat packing me bheja jaata hai.`,
       ingredients: product.ingredients,
-      dosageGuide: product.dosageGuide,
-      bestTime: product.bestTime,
+      dosageGuide: isBowl
+        ? product.dosageGuide
+        : [
+            {
+              plantType: 'Dhoop & Jagah',
+              dosage: `${sunH ?? ''} • Best spot: ${product.placement ?? ''}`,
+              frequency: 'Hafte me ek baar gamla ghumayein',
+            },
+            {
+              plantType: 'Paani Dene Ka Niyam',
+              dosage:
+                product.water === 'Daily Light'
+                  ? 'Subah halka paani dein, paani jama na hone dein'
+                  : product.water === 'Every 2-3 Days'
+                    ? 'Upar ki 1.5 inch mitti sookhe tabhi ache se paani dein'
+                    : 'Upar ki 2–3 inch mitti sookhne par hi paani dein',
+              frequency: waterH ?? '',
+            },
+            {
+              plantType: `Organic Poshan (${product.shortName})`,
+              dosage: '100 g Asli Vermicompost + Neem Khali + har 15 din me shaam ko Neem spray',
+              frequency: 'Har 20–25 din me',
+            },
+          ],
+      bestTime: product.indoreOnly
+        ? 'Indore (452xxx) — Vijay Nagar, Palasia, Saket & Bypass par clinic van se Same-Day / Next-Day delivery.'
+        : 'Ventilated Coco-Plug sleeve me pure India me 3–5 din me safe courier delivery.',
     };
   }
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { BUSINESS_INFO, LEGAL_DOCUMENTS } from '../data/legal';
-import { LEGAL_DOCUMENTS_HI } from '../i18n/contentHi';
+import { BUSINESS_INFO } from '../data/legal';
+import { getLegalDocument } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, LegalDocKey } from '../types';
@@ -25,7 +25,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].legal;
   const policyLabels = UI_TEXT[lang].footer.policyLinks;
-  const doc = (lang === 'hi' ? LEGAL_DOCUMENTS_HI : LEGAL_DOCUMENTS)[docKey];
+  const doc = getLegalDocument(docKey, lang);
 
   const [contactName, setContactName] = useState('');
   const [contactReach, setContactReach] = useState('');
@@ -84,6 +84,17 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
             </h1>
             <p className="mt-2 text-sm text-[#4A5951]">{doc.subtitle}</p>
           </div>
+
+          {docKey === 'about' && (
+            <div className="mt-6 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]">
+              <img
+                src="./ambassadors/duo-courtyard.jpg"
+                alt="Mali India Plant Clinic & @mali_india777 Ambassadors"
+                loading="lazy"
+                className="h-64 sm:h-80 w-full object-cover object-top"
+              />
+            </div>
+          )}
 
           <div className="mt-6 space-y-6">
             {doc.sections.map((section) => (

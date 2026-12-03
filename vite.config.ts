@@ -12,8 +12,6 @@ export default defineConfig({
         manualChunks: {
           'react-vendor': ['react', 'react-dom'],
           'motion-vendor': ['framer-motion'],
-          'three-core': ['three'],
-          'three-r3f': ['@react-three/fiber', '@react-three/drei'],
         },
       },
     },

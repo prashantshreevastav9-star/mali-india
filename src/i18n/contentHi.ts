@@ -6,7 +6,11 @@ import type {
   SymptomDiagnosis,
   Testimonial,
 } from '../types';
-import { BUSINESS_INFO } from '../data/legal';
+import type { Language } from './LanguageContext';
+import { CLINIC_DIAGNOSES } from '../data/clinic';
+import { FAQ_ITEMS, INDORE_SERVICE_AREAS, TESTIMONIALS } from '../data/community';
+import { CARE_GUIDES } from '../data/guides';
+import { BUSINESS_INFO, LEGAL_DOCUMENTS } from '../data/legal';
 
 export const CLINIC_DIAGNOSES_HI: SymptomDiagnosis[] = [
   {
@@ -418,3 +422,338 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
     ],
   },
 };
+
+
+export const CLINIC_DIAGNOSES_HINGLISH: SymptomDiagnosis[] = [
+  {
+    key: 'yellowing',
+    label: 'Pattiyan Peeli Padna',
+    sublabel: 'Niche ki pattiyan girna ya halka peela rang',
+    rootCause:
+      'Zyadatar overwatering (jadon me hawa na milna), tap-water ke khare namak, ya purani mitti me nitrogen & magnesium ki kami ki wajah se hota hai.',
+    homeAction:
+      'Jab tak upar ki 2 inch mitti sookhi na lage paani rok dein. Halka gudai karke jadon ko hawa dein, ek baar RO water se flush karein aur upar se Asli Vermicompost & Neem Khali daalein.',
+    warningNote:
+      'Turant chemical urea bilkul na daalein — kamzor jadein synthetic salt se turant jal jaati hain.',
+    recommendedProductId: 'vermicompost-neem-blend',
+    bookingPreFill: 'Pattiyan peeli pad rahi hain / overwatering ya poshan ki kami',
+  },
+  {
+    key: 'no-flowers',
+    label: 'Phool Ya Phal Na Aana',
+    sublabel: 'Hare patte to hain par kaliyan zero hain',
+    rootCause:
+      'Kam dhoop (Gulab/Gudhal/Tamatar ko 4 ghante se kam direct sun) ya aisi mitti jisme nitrogen zyada ho par kaliyan banne ke liye Potash & Phosphorus kam ho.',
+    homeAction:
+      'Phool wale gamle ko subah 4–6 ghante ki dhoop me rakhein, bina phool wali lambi tahniyan 5-patti node ke upar se prune karein, aur har 15 din me Potash-rich Flowering Booster daalein.',
+    warningNote:
+      'Shaam ko khili kaliyon ke upar paani mat chhidkein — isse kali sadne wala fungus lagta hai.',
+    recommendedProductId: 'rose-gudhal-booster',
+    bookingPreFill: 'Haryali to hai par phool ya phal nahi aa rahe',
+  },
+  {
+    key: 'pests-fungus',
+    label: 'Keede & Safed Fungus',
+    sublabel: 'Mealybug, chepa ya chipchipi pattiyan',
+    rootCause:
+      'Ruki hui nami aur nayi naram kaliyon par safed rui jaise mealybugs, aphids ya powdery mildew lagte hain — jinhe aksar cheentiyan paudhe par chadhaati hain.',
+    homeAction:
+      'Subah plain paani ki tez dhaar se safed keede dho dein. Shaam 6 PM ke baad (tez dhoop me bilkul nahi) pattiyon ke niche Cold-Pressed Neem Oil + Reetha liquid ka spray karein.',
+    warningNote:
+      'Infected paudhe ko 7 din alag rakhein aur har 5 din me 3 baar neem spray repeat karein.',
+    recommendedProductId: 'cold-pressed-neem-oil',
+    bookingPreFill: 'Safed rui jaise mealybugs, aphids ya fungus attack',
+  },
+  {
+    key: 'winter-indoor',
+    label: 'Sardi & Indoor Care',
+    sublabel: 'Slow growth, brown tips ya murjhana',
+    rootCause:
+      'Sardi me kam dhoop aur thandi hawa ki wajah se paudhe paani kam peete hain — garmi jaisa roz paani dene se jadein sadne lagti hain aur leaves ke tips brown padte hain.',
+    homeAction:
+      'Indoor paani 40–50% kam kar dein, mahine me ek baar geela kapda lekar leaves saaf karein aur Lucky Bamboo me hamesha room-temperature RO water hi daalein.',
+    warningNote:
+      'Jab tak nayi pattiyan na niklein, tez sardi me heavy khaad dena band rakhein.',
+    recommendedProductId: 'lucky-bamboo-glass-bowl',
+    bookingPreFill: 'Sardi me indoor paudhon ki susti ya Lucky Bamboo brown tips',
+  },
+];
+
+export const CARE_GUIDES_HINGLISH: CareGuide[] = [
+  {
+    id: 'lucky-bamboo-care',
+    title: 'Lucky Bamboo Paani & Sardi Care Guide',
+    categoryLabel: 'Indoor Vastu Hydroponics',
+    readTime: '3 min read',
+    seasonTag: 'All-Season Guide',
+    summary:
+      'Kyon sirf 1 inch RO water, saaf safed kankad aur bina tez dhoop wali roshni Lucky Bamboo ko saal bhar hara rakhti hai.',
+    illustration: 'lucky-bamboo',
+    steps: [
+      {
+        heading: '1. Sirf 1-Inch RO Water Rule Apnayein',
+        detail:
+          'Dandiyan aadhe tak nal ke paani me bilkul na duboyein. Kankad ke upar sirf 1 inch RO ya filtered paani rakhein — tap water ke chlorine se leaves ke tips brown ho jaate hain.',
+      },
+      {
+        heading: '2. Har 10–14 Din me Kankad & Bowl Saaf Karein',
+        detail:
+          'Ruke paani me hara kai (algae) jam sakta hai. Bamboo nikaal kar glass bowl aur safed patthar saade paani se dho lein (bina sabun ke) aur fresh RO water bharein.',
+      },
+      {
+        heading: '3. Sardi me AC Vent aur Thandi Khidki Se Door Rakhein',
+        detail:
+          'December–February me seedhi thandi hawa se bachayein aur har 15 din me pattiyon ki dhool geela mulayam kapda pher kar saaf karein.',
+      },
+    ],
+    proTip:
+      'Agar koi ek stick niche se peeli aur naram pad jaaye to use turant nikaal kar alag kar dein taaki baaki healthy sticks me bacterial rot na phaile.',
+    relatedProductId: 'lucky-bamboo-glass-bowl',
+    bookingIssue: 'Lucky Bamboo peela padna ya sardi me care',
+  },
+  {
+    id: 'rose-hibiscus-formula',
+    title: 'Gulab & Gudhal Bhar-Bhar Ke Phool Formula',
+    categoryLabel: 'Balcony Phool',
+    readTime: '4 min read',
+    seasonTag: 'Flowering Rhythm',
+    summary:
+      'Kaliyan girna rokne aur bade phool paane ke liye kele ke chhilke, Sarson Khali aur sahi pruning ka 15-day Indore organic nuskha.',
+    illustration: 'rose-booster',
+    steps: [
+      {
+        heading: '1. Sookhe Phool & Uljhi Tahniyon Ki 45° Cutting',
+        detail:
+          'Khaad dene se pehle purane murjhaye phool aur dry sticks ko saaf bypass cutter se 45° angle par kaat dein taaki nayi flowering shoots niklein.',
+      },
+      {
+        heading: '2. Halka Gudai + Har 15 Din me Potash Booster',
+        detail:
+          'Gamle ke kinare ki 1.5 inch mitti halka gudai karke 2 spoon Rose & Gudhal Flowering Booster (Banana peel potash + Sarson khali) mila dein.',
+      },
+      {
+        heading: '3. Shaam Ko Neem Shield (Thrips & Mealybugs Se Bachav)',
+        detail:
+          'Nayi naram kaliyon par thrips aur aphids lagte hain — har 14 din me shaam 6 PM ke baad 3 ml pure Neem Oil / 1 L water spray karein.',
+      },
+    ],
+    proTip:
+      'Baarish ya nami wale dino me sookhi Sarson Khali seedhe tana ke paas mat daalein — hamesha gamle ke outer kinare par milayein.',
+    relatedProductId: 'rose-gudhal-booster',
+    bookingIssue: 'Gulab ya Gudhal me kali girna ya phool kam aana',
+  },
+  {
+    id: 'tulsi-curry-leaf-revival',
+    title: 'Tulsi Ji & Meethi Neem (Kadi Patta) Revival Guide',
+    categoryLabel: 'Sacred & Kitchen Herbs',
+    readTime: '4 min read',
+    seasonTag: 'Revival Protocol',
+    summary:
+      'Sookh rahi Tulsi aur slow-growing Meethi Neem (Kadi Patta) ko manjari pinching, gudai aur khatti chhachh + vermicompost se wapas ghana banayein.',
+    illustration: 'vermicompost',
+    steps: [
+      {
+        heading: '1. Tulsi Ji Ki Manjari (Beej Dandi) Time Par Pinch Karein',
+        detail:
+          'Tulsi par manjari pakne lage to paudha pattiyan banana kam kar deta hai. Naram pattiyon ke upar se manjari pinch kar dein to guchhedar growth hogi.',
+      },
+      {
+        heading: '2. Drainage Check & Asli Vermicompost Top-Up',
+        detail:
+          'Tight mitti me jadein saans nahi le paatin. Bottom drain hole check karein, upari mitti halka gudai karein aur 150 g Pure Vermicompost & Neem Khali daalein.',
+      },
+      {
+        heading: '3. Meethi Neem Ke Liye Mahine me Ek Baar Khatti Chhachh',
+        detail:
+          'Agar Kadi Patta ki nayi leaves ruk gayi hain, to 1 cup purani khatti chhachh ko 10 cup paani me mila kar mahine me ek baar jadon me dein.',
+      },
+    ],
+    proTip:
+      'Sardi ki raat me khuli balcony ki Tulsi par shaam ko patla suuti kapda (muslin) daal dein aur subah dhoop nikalne par hata lein.',
+    relatedProductId: 'vermicompost-neem-blend',
+    bookingIssue: 'Tulsi sookh rahi hai ya Meethi Neem grow nahi ho raha',
+  },
+  {
+    id: 'balcony-microgreens-7-days',
+    title: '7 Din me Rasoi Balcony Microgreens Kaise Ugayein',
+    categoryLabel: 'Edible Windowsill',
+    readTime: '3 min read',
+    seasonTag: 'Beginner Friendly',
+    summary:
+      'Bina mitti aur bina chemical ke sirf coco peat aur untreated desi beej se 7 din me Methi, Rai, Mooli aur Moong ugaayein.',
+    illustration: 'microgreens',
+    steps: [
+      {
+        heading: '1. Washed Coco Peat Smoothly Spread Karein',
+        detail:
+          'Coco peat block ko plain water me bhigokar tray me 1.5 cm ki barabar layer bicha dein aur haath se halka press karein.',
+      },
+      {
+        heading: '2. Barabar Beej Failayein + 3 Din Blackout Cover',
+        detail:
+          'Methi ya Rai beej ek upar ek pile kiye bina evenly chhidkein, spray karein aur 2–3 din dusre tray se dhak dein taaki jadein neeche pakad banayein.',
+      },
+      {
+        heading: '3. Indirect Dhoop & Day 7–9 Harvest',
+        detail:
+          'Sprouts ~2 cm uthne par cover hata kar khidki ki bright roshni me rakhein — 2 din me pattiyan hari ho jayengi, phir Day 7–9 par kainchi se kaat lein.',
+      },
+    ],
+    proTip:
+      'Bade sprouts ke upar seedhe paani na daalein — hamesha tray ke kinare se halke haath se paani dein taaki white fungal mold na lage.',
+    relatedProductId: 'microgreens-starter-kit',
+    bookingIssue: 'Microgreens me safed root-hair vs fungus confusion',
+  },
+];
+
+export const TESTIMONIALS_HINGLISH: Testimonial[] = [
+  {
+    id: 't1',
+    name: 'Ananya Joshi',
+    location: 'Vijay Nagar, Indore',
+    serviceUsed: 'Indore Home Mali • 15-Day Care',
+    quote:
+      'Hamare chhat ke Gulab aur Kadi Patta har barish me kharab ho jaate the. Mali India ne puri mitti Asli Vermicompost & Neem Khali par shift ki — teen hafte me nayi laal koplon aur kaliyon se bhar gaye.',
+  },
+  {
+    id: 't2',
+    name: 'Rohan Deshmukh',
+    location: 'Kothrud, Pune',
+    serviceUsed: '₹99 Live Video Checkup',
+    quote:
+      'Sirf 15 min ki video call me unhone mere Lucky Bamboo me tap-water namak aur Monstera me overwatering pakad li. Bina kisi mehenge chemical ke ₹3,000 ke indoor plants bach gaye.',
+  },
+  {
+    id: 't3',
+    name: 'Meera & Vivek Kulkarni',
+    location: 'Indiranagar, Bengaluru',
+    serviceUsed: 'Microgreens Kit + Desi Beej',
+    quote:
+      'Balcony Microgreens Kit ki 7-day guide aur untreated Methi-Rai ke beej dusre hi din sprout ho gaye. Packaging bilkul saaf aur zero badboo wali thi.',
+  },
+  {
+    id: 't4',
+    name: 'Priya Patidar',
+    location: 'Saket Nagar, Indore',
+    serviceUsed: '₹99 Checkup + Neem Oil & Booster',
+    quote:
+      'Mere Gudhal par mahinon se safed mealybugs lage the. Shaam ko Cold-Pressed Neem Oil aur 15-day Gudhal booster se saare keede saaf hokar bade phool aaye.',
+  },
+];
+
+export const FAQ_ITEMS_HINGLISH: FaqItem[] = [
+  {
+    id: 'faq-1',
+    question: '₹99 Live Video Checkup me kya kya bataya jaata hai?',
+    answer:
+      'Aapko Mali India expert ke saath WhatsApp Video ya Google Meet par 15-minute ka 1-on-1 live session milta hai. Aap camera par apne paudhe dikhate hain; hum live dekhkar batate hain ki dikkat KYU ho rahi hai, KYA KAREIN, KYA NA KAREIN aur KAISE thik karein — saath me WhatsApp par written watering/khaad chart bhi bhejte hain.',
+  },
+  {
+    id: 'faq-2',
+    question: 'Kya aapki khaad sach me 100% asli aur zero-kachra hoti hai?',
+    answer:
+      'Haan bilkul! Hamari Vermicompost, Neem Khali, Bone Meal aur Cold-Pressed Neem Oil me koi municipal kachra, charcoal rang ya chemical Urea/DAP nahi hota — bachon, pets aur rasoi ke paudhon ke liye bilkul safe hai.',
+  },
+  {
+    id: 'faq-3',
+    question: 'Indore me 15-Day Home Mali service kin areas me milti hai?',
+    answer:
+      'Abhi hamari team Vijay Nagar, Palasia, Saket Nagar, Mahalaxmi Nagar, Scheme 78, Bicholi Mardana, Kanadia Road, Bypass townships aur aas-paas ke 452xxx areas me serve karti hai.',
+  },
+  {
+    id: 'faq-4',
+    question: 'Kya Indore ke bahar pure India me live plants deliver hote hain?',
+    answer:
+      'Haan! 95+ hardy Indian paudhe (Tulsi, Meethi Neem/Kadi Patta, Mogra, Aparajita, Money Plant, Snake Plant, Jade, Aloe Vera) ventilated Coco-Plug pack me pure India me 3–5 din me pahunchte hain. Kaanch ka Lucky Bamboo Bowl aur bade 8" gamle sirf Indore (452xxx) me Same-Day milte hain.',
+  },
+  {
+    id: 'faq-5',
+    question: 'Agar mujhe apna ₹99 video slot reschedule karna ho to?',
+    answer:
+      'Appointment time se 4 ghante pehle tak WhatsApp (+91 7610232411) par message karke aap bilkul free ek baar time change kar sakte hain.',
+  },
+  {
+    id: 'faq-6',
+    question: 'Shipping charge aur damaged plant replacement rule kya hai?',
+    answer:
+      '₹499 se upar sabhi orders par shipping FREE hai (₹499 ya kam par ₹59 flat packing/courier fee). Agar raaste me koi plant ya bottle damage ho, to 24 ghante ke andar uncut unboxing video bhej dein — aapko free replacement ya 5–7 din me refund mil jaayega.',
+  },
+];
+
+export const INDORE_SERVICE_AREAS_HINGLISH = [
+  'Vijay Nagar',
+  'Palasia (New & Old)',
+  'Saket Nagar',
+  'AB Road & Bypass Township',
+  'Scheme 78 & Mahalaxmi Nagar',
+  'Bicholi Mardana & Kanadia Road',
+  'Bhawarkua / LIG / Geeta Bhawan',
+  'Other Indore Area (452xxx)',
+];
+
+export const LEGAL_DOCUMENTS_HINGLISH: Record<LegalDocKey, LegalDocument> = {
+  ...LEGAL_DOCUMENTS,
+  about: {
+    key: 'about',
+    route: '/about',
+    title: 'Mali India Ke Baare Me',
+    subtitle: 'Indore se shuru hua 100% Organic Plant Care, Plant Clinic & Home Gardening Consultancy',
+    lastUpdated: 'Effective 2026',
+    sections: [
+      {
+        heading: 'Hamari Kahani & Asli Organic Mission',
+        paragraphs: [
+          'Mali India ki shuruat Indore, MP se ek pakke bharose ke saath hui: ghar ke paudhon ko hara rakhne ke liye mehenge chemicals, fake charcoal compost ya municipal kachra khaad ki zaroorat nahi hoti.',
+          'Vijay Nagar, Palasia aur Saket Nagar ke 200+ gharon me direct garden care dete hue aaj @mali_india777 family 72.7K+ se zyada plant lovers tak pure India aur bahar pahunch chuki hai.',
+        ],
+      },
+      {
+        heading: 'Hum Pure India Ki Help Kaise Karte Hain',
+        paragraphs: [
+          'Hum purane Bhartiya desh-desi bagwani gyan ko practical container science ke saath jodte hain — Indian dhoop, khare paani, monsoon aur balcony spaces ke hisab se.',
+        ],
+        bullets: [
+          'Pan-India ₹99 Live Video Checkup: 15-min live video par Kya Karein, Kya Na Karein, Kyu & Kaise — pura samadhan WhatsApp chart ke saath.',
+          '100% Asli Zero-Kachra Khaad & 108+ Paudhe: Pure gobar vermicompost, cold-pressed neem oil, desi beej & breathable coco-plug plants.',
+          'Indore 15-Day Home Mali Visits: Har 15 din me trained gardener dwara pruning, gudai aur organic poshan.',
+        ],
+      },
+    ],
+  },
+};
+
+export function getClinicDiagnoses(lang: Language): SymptomDiagnosis[] {
+  if (lang === 'hi') return CLINIC_DIAGNOSES_HI;
+  if (lang === 'hinglish') return CLINIC_DIAGNOSES_HINGLISH;
+  return CLINIC_DIAGNOSES;
+}
+
+export function getCareGuides(lang: Language): CareGuide[] {
+  if (lang === 'hi') return CARE_GUIDES_HI;
+  if (lang === 'hinglish') return CARE_GUIDES_HINGLISH;
+  return CARE_GUIDES;
+}
+
+export function getTestimonials(lang: Language): Testimonial[] {
+  if (lang === 'hi') return TESTIMONIALS_HI;
+  if (lang === 'hinglish') return TESTIMONIALS_HINGLISH;
+  return TESTIMONIALS;
+}
+
+export function getFaqItems(lang: Language): FaqItem[] {
+  if (lang === 'hi') return FAQ_ITEMS_HI;
+  if (lang === 'hinglish') return FAQ_ITEMS_HINGLISH;
+  return FAQ_ITEMS;
+}
+
+export function getIndoreServiceAreas(lang: Language): string[] {
+  if (lang === 'hi') return INDORE_SERVICE_AREAS_HI;
+  if (lang === 'hinglish') return INDORE_SERVICE_AREAS_HINGLISH;
+  return INDORE_SERVICE_AREAS;
+}
+
+export function getLegalDocument(docKey: LegalDocKey, lang: Language): LegalDocument {
+  if (lang === 'hi') return LEGAL_DOCUMENTS_HI[docKey];
+  if (lang === 'hinglish') return LEGAL_DOCUMENTS_HINGLISH[docKey];
+  return LEGAL_DOCUMENTS[docKey];
+}

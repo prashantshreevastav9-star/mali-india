@@ -27,11 +27,15 @@ export function getNextSevenDays(lang: Language = 'en'): ConsultationDay[] {
       i === 0
         ? lang === 'hi'
           ? 'आज'
-          : 'Today'
+          : lang === 'hinglish'
+            ? 'Aaj'
+            : 'Today'
         : i === 1
           ? lang === 'hi'
             ? 'कल'
-            : 'Tomorrow'
+            : lang === 'hinglish'
+              ? 'Kal'
+              : 'Tomorrow'
           : d.toLocaleDateString(locale, { weekday: 'short' });
 
     const dateNum = d.toLocaleDateString('en-IN', { day: '2-digit' });

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Languages,
   Menu,
   Phone,
   Search,
@@ -40,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCart,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { lang, toggleLang } = useLanguage();
+  const { lang, setLang } = useLanguage();
   const t = UI_TEXT[lang];
 
   const handleLinkClick = (route: AppRoute) => {
@@ -59,13 +58,13 @@ export const Header: React.FC<HeaderProps> = ({
         </span>
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-3.5 py-2.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 lg:px-8">
         {/* Clickable Mali India Brand Logo -> Home Page */}
         <button
           type="button"
           onClick={() => handleLinkClick('/')}
           aria-label="Mali India — Home"
-          className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0C472D] rounded-lg"
+          className="shrink-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0C472D] rounded-lg"
         >
           <MaliIndiaLogo variant="default" layout="horizontal" showTagline />
         </button>
@@ -79,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
                 key={route}
                 type="button"
                 onClick={() => handleLinkClick(route)}
-                className={`relative rounded-full px-3 py-2 text-[12.5px] font-medium tracking-wide transition-colors whitespace-nowrap ${
+                className={`relative rounded-full px-2.5 py-2 text-[12px] font-medium tracking-wide transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-[#EDEAE0] text-[#0C472D] font-semibold'
                     : 'text-[#4A5951] hover:bg-[#EDEAE0]/60 hover:text-[#0C472D]'
@@ -98,23 +97,39 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Instant Language Switch Button (EN <-> हिंदी) */}
-          <button
-            type="button"
-            onClick={toggleLang}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* Instant 3-Language Switcher (EN | हिंदी | Hinglish) */}
+          <div
+            role="group"
             aria-label={t.langToggleAria}
-            className="inline-flex h-9 items-center gap-1 rounded-full border border-[#0C472D]/35 bg-[#EDEAE0]/70 px-2.5 text-[11px] font-semibold text-[#0C472D] transition-colors hover:border-[#0C472D] hover:bg-[#EDEAE0]"
+            className="inline-flex items-center rounded-full border border-[#0C472D]/30 bg-[#EDEAE0]/80 p-0.5"
           >
-            <Languages className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.75} />
-            <span>{t.langToggleLabel}</span>
-          </button>
+            {t.langOptions.map((opt) => {
+              const active = lang === opt.code;
+              return (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => setLang(opt.code)}
+                  aria-pressed={active}
+                  className={`rounded-full px-2 py-1 text-[10.5px] sm:text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                    active
+                      ? 'bg-[#0C472D] text-[#F7F5EE] shadow-xs'
+                      : 'text-[#4A5951] hover:text-[#0C472D]'
+                  }`}
+                >
+                  <span className="sm:hidden">{opt.short}</span>
+                  <span className="hidden sm:inline">{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
 
           <button
             type="button"
             onClick={() => handleLinkClick('/plants')}
             aria-label={t.browseAllPlantsBtn}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] transition-colors hover:border-[#0C472D] hover:text-[#0C472D]"
+            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] transition-colors hover:border-[#0C472D] hover:text-[#0C472D]"
           >
             <Search className="h-4 w-4" strokeWidth={1.5} />
           </button>

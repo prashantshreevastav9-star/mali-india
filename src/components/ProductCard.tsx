@@ -1,0 +1,136 @@
+import React from 'react';
+import { Droplets, Eye, Leaf, ShoppingBag, Sun } from 'lucide-react';
+import type { Product } from '../types';
+import { formatINR } from '../utils/format';
+import { BotanicalIllustration } from './BotanicalIllustration';
+
+interface ProductCardProps {
+  product: Product;
+  onQuickView: (product: Product) => void;
+  onAddToCart: (product: Product) => void;
+}
+
+export const ProductCard: React.FC<ProductCardProps> = ({
+  product,
+  onQuickView,
+  onAddToCart,
+}) => {
+  return (
+    <article className="group courtyard-card flex flex-col justify-between rounded-3xl p-3 sm:p-4 transition-all duration-200 hover:border-[#0C472D]/55">
+      <div>
+        {/* Jharokha Arch Botanical Plate */}
+        <button
+          type="button"
+          onClick={() => onQuickView(product)}
+          aria-label={`Inspect ${product.name}`}
+          className="relative block w-full overflow-hidden rounded-t-[105px] rounded-b-2xl border border-[#DCD6C8]/90 bg-gradient-to-b from-[#EDEAE0]/80 via-[#F7F5EE] to-[#F7F5EE] px-2 pt-7 pb-3 transition-colors group-hover:from-[#EDEAE0]"
+        >
+          <div className="mx-auto h-32 w-32 sm:h-40 sm:w-40 transition-transform duration-300 group-hover:scale-[1.04]">
+            <BotanicalIllustration kind={product.illustration} />
+          </div>
+
+          {/* Delivery / Badge Pill */}
+          <span
+            className={`absolute top-2.5 left-2.5 rounded-full border px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold tracking-wide ${
+              product.indoreOnly
+                ? 'border-[#A84A2D]/30 bg-[#A84A2D]/10 text-[#A84A2D]'
+                : 'border-[#DCD6C8] bg-[#F7F5EE]/95 text-[#0C472D]'
+            }`}
+          >
+            {product.badge}
+          </span>
+
+          {/* Top Benefit Micro-Pill */}
+          {product.tags && product.tags[0] && (
+            <span className="absolute top-2.5 right-2.5 hidden sm:inline-flex items-center gap-1 rounded-full bg-[#DF9D26]/20 px-2 py-0.5 text-[9.5px] font-semibold text-[#1C2621]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
+              {product.tags[0]}
+            </span>
+          )}
+        </button>
+
+        {/* Bilingual Metadata */}
+        <div className="mt-3 px-0.5 sm:px-1">
+          <div className="flex items-center justify-between gap-1 text-[10px] font-medium uppercase tracking-wider text-[#4A5951]">
+            <span className="truncate">
+              {product.plantCategory ?? product.category}
+            </span>
+          </div>
+
+          <h3 className="mt-1 font-serif text-base sm:text-lg font-semibold leading-snug text-[#0C472D]">
+            <button
+              type="button"
+              onClick={() => onQuickView(product)}
+              className="text-left hover:underline line-clamp-2"
+            >
+              {product.shortName}
+            </button>
+          </h3>
+
+          {product.hindiName && (
+            <p className="mt-0.5 text-[11px] font-medium text-[#A84A2D] truncate">
+              {product.hindiName}
+            </p>
+          )}
+
+          {/* Care Micro-Specs for Live Plants OR Tagline for Store Items */}
+          {product.isLivePlant && product.sunlight && product.water ? (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] text-[#4A5951]">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-2 py-0.5">
+                <Sun className="h-2.5 w-2.5 text-[#DF9D26]" strokeWidth={1.75} />
+                {product.sunlight}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-2 py-0.5">
+                <Droplets className="h-2.5 w-2.5 text-[#0C472D]" strokeWidth={1.75} />
+                {product.water}
+              </span>
+            </div>
+          ) : (
+            <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-[#4A5951]">
+              {product.tagline}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Price + Mobile-First Actions */}
+      <div className="mt-3 border-t border-[#DCD6C8] px-0.5 pt-3 sm:px-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <div>
+            <span className="font-serif text-xl sm:text-2xl font-semibold text-[#1C2621]">
+              {formatINR(product.price)}
+            </span>
+            <span className="ml-1.5 hidden sm:inline text-[10px] text-[#4A5951]">
+              {product.unit}
+            </span>
+          </div>
+          <span className="inline-flex items-center gap-0.5 text-[10px] text-[#4A5951]">
+            <Leaf className="h-3 w-3 text-[#0C472D]" strokeWidth={1.5} />
+            Organic
+          </span>
+        </div>
+
+        <div className="mt-2.5 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => onQuickView(product)}
+            aria-label={`Care & dosage details for ${product.shortName}`}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE] text-[#0C472D] transition-colors hover:border-[#0C472D] hover:bg-[#EDEAE0] sm:w-auto sm:gap-1 sm:px-3"
+          >
+            <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span className="hidden sm:inline text-[11px] font-medium">Care</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onAddToCart(product)}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0C472D] px-3 text-[11px] font-semibold text-[#F7F5EE] transition-colors hover:bg-[#083521]"
+          >
+            <ShoppingBag className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
+            <span>Add to Bag</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+};

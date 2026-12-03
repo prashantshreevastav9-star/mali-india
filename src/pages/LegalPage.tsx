@@ -1,0 +1,243 @@
+import React, { useState } from 'react';
+import { Check, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { BUSINESS_INFO, LEGAL_DOCUMENTS } from '../data/legal';
+import type { AppRoute, LegalDocKey } from '../types';
+import { generateReferenceId } from '../utils/format';
+import { buildWhatsAppLink } from '../utils/whatsapp';
+
+const DOC_TABS: { key: LegalDocKey; route: AppRoute; label: string }[] = [
+  { key: 'about', route: '/about', label: 'About Us' },
+  { key: 'contact', route: '/contact', label: 'Contact Us' },
+  { key: 'privacy', route: '/privacy', label: 'Privacy Policy' },
+  { key: 'terms', route: '/terms', label: 'Terms & Conditions' },
+  { key: 'refund-shipping', route: '/refund-shipping', label: 'Refund & Shipping' },
+];
+
+interface LegalPageProps {
+  docKey: LegalDocKey;
+  onNavigate: (route: AppRoute) => void;
+}
+
+export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
+  const doc = LEGAL_DOCUMENTS[docKey];
+
+  const [contactName, setContactName] = useState('');
+  const [contactReach, setContactReach] = useState('');
+  const [contactTopic, setContactTopic] = useState('₹99 Consultation / Plant Clinic');
+  const [contactMessage, setContactMessage] = useState('');
+  const [contactError, setContactError] = useState<string | null>(null);
+  const [contactRef, setContactRef] = useState<string | null>(null);
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!contactName.trim() || !contactReach.trim() || !contactMessage.trim()) {
+      setContactError('Please enter your name, phone/email, and enquiry message.');
+      return;
+    }
+    setContactError(null);
+    setContactRef(generateReferenceId('MI-MSG'));
+  };
+
+  const contactWhatsAppUrl = buildWhatsAppLink(
+    `Namaste Mali India! Enquiry (${contactTopic}) from ${contactName || 'Customer'} (${contactReach}): ${contactMessage}`
+  );
+
+  return (
+    <div className="py-6 sm:py-12">
+      <div className="mx-auto max-w-4xl px-3.5 sm:px-6 lg:px-8">
+        {/* Multi-page Policy Switcher Pills */}
+        <div className="mb-5 flex flex-wrap gap-2">
+          {DOC_TABS.map((tab) => {
+            const active = tab.key === docKey;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => onNavigate(tab.route)}
+                className={`rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
+                  active
+                    ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                    : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <article className="courtyard-card rounded-3xl p-6 sm:p-10">
+          <div className="border-b border-[#DCD6C8] pb-5">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
+              {doc.lastUpdated}
+            </span>
+            <h1 className="mt-1.5 font-serif text-3xl font-medium text-[#0C472D] sm:text-4xl">
+              {doc.title}
+            </h1>
+            <p className="mt-2 text-sm text-[#4A5951]">{doc.subtitle}</p>
+          </div>
+
+          <div className="mt-6 space-y-6">
+            {doc.sections.map((section) => (
+              <section key={section.heading} className="space-y-2.5">
+                <h2 className="font-serif text-xl font-semibold text-[#0C472D] sm:text-2xl">
+                  {section.heading}
+                </h2>
+                {section.paragraphs.map((p) => (
+                  <p key={p} className="text-sm leading-relaxed text-[#4A5951]">
+                    {p}
+                  </p>
+                ))}
+                {section.bullets && (
+                  <ul className="mt-2 space-y-2 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-4 text-xs sm:text-sm text-[#1C2621]">
+                    {section.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DF9D26]" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+          </div>
+
+          {/* Interactive Contact Us Enquiry Form */}
+          {docKey === 'contact' && (
+            <div className="mt-8 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-5 sm:p-6">
+              <h2 className="font-serif text-2xl font-semibold text-[#0C472D]">
+                Send a Direct Message to Our Indore Desk
+              </h2>
+
+              {!contactRef ? (
+                <form onSubmit={handleContactSubmit} className="mt-4 space-y-3.5">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="lp-name" className="block text-xs font-medium text-[#1C2621]">
+                        Your Name *
+                      </label>
+                      <input
+                        id="lp-name"
+                        type="text"
+                        value={contactName}
+                        onChange={(e) => setContactName(e.target.value)}
+                        placeholder="Full name"
+                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="lp-reach" className="block text-xs font-medium text-[#1C2621]">
+                        Phone or Email *
+                      </label>
+                      <input
+                        id="lp-reach"
+                        type="text"
+                        value={contactReach}
+                        onChange={(e) => setContactReach(e.target.value)}
+                        placeholder="+91 mobile or email"
+                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="lp-topic" className="block text-xs font-medium text-[#1C2621]">
+                      Topic
+                    </label>
+                    <select
+                      id="lp-topic"
+                      value={contactTopic}
+                      onChange={(e) => setContactTopic(e.target.value)}
+                      className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                    >
+                      <option value="₹99 Consultation / Plant Clinic">₹99 Consultation / Plant Clinic</option>
+                      <option value="108+ Live Plants Order Enquiry">108+ Live Plants Order Enquiry</option>
+                      <option value="Indore Home Mali Service">Indore Home Mali Service</option>
+                      <option value="Reschedule / Refund / Unboxing Support">Reschedule / Refund / Unboxing Support</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="lp-msg" className="block text-xs font-medium text-[#1C2621]">
+                      Message *
+                    </label>
+                    <textarea
+                      id="lp-msg"
+                      rows={3}
+                      value={contactMessage}
+                      onChange={(e) => setContactMessage(e.target.value)}
+                      placeholder="Order ID, plant question, or Indore locality..."
+                      className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                    />
+                  </div>
+
+                  {contactError && (
+                    <p className="text-xs font-medium text-[#8E1B24]">{contactError}</p>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="submit"
+                      className="rounded-full bg-[#0C472D] px-6 py-2.5 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                    >
+                      Submit Enquiry
+                    </button>
+                    <a
+                      href={`mailto:${BUSINESS_INFO.email}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0C472D] hover:underline"
+                    >
+                      <Mail className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <span>{BUSINESS_INFO.email}</span>
+                    </a>
+                  </div>
+                </form>
+              ) : (
+                <div className="mt-4 space-y-3 rounded-xl border border-[#0C472D]/20 bg-[#EDEAE0]/50 p-4">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#0C472D]">
+                    <Check className="h-4 w-4 text-[#DF9D26]" strokeWidth={2} />
+                    <span>Enquiry Logged ({contactRef})</span>
+                  </div>
+                  <p className="text-xs text-[#4A5951]">
+                    Thank you, {contactName}. Our Indore desk responds during {BUSINESS_INFO.hours}.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={contactWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-xs font-medium text-[#F7F5EE]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
+                      <span>Open in WhatsApp</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setContactRef(null);
+                        setContactMessage('');
+                      }}
+                      className="rounded-full border border-[#DCD6C8] px-4 py-2 text-xs font-medium"
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-5 flex flex-wrap gap-4 border-t border-[#DCD6C8] pt-4 text-xs text-[#4A5951]">
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.5} />
+                  Vijay Nagar, Indore (MP)
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Phone className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.5} />
+                  {BUSINESS_INFO.phoneDisplay}
+                </span>
+              </div>
+            </div>
+          )}
+        </article>
+      </div>
+    </div>
+  );
+};

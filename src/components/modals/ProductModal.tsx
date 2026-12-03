@@ -6,6 +6,7 @@ import {
   MapPin,
   ShieldCheck,
   ShoppingBag,
+  Stethoscope,
   Sun,
   Truck,
 } from 'lucide-react';
@@ -19,12 +20,14 @@ interface ProductModalProps {
   product: Product | null;
   onClose: () => void;
   onAddToCart: (product: Product, quantity: number) => void;
+  onBookForProduct?: (productName: string) => void;
 }
 
 export const ProductModal: React.FC<ProductModalProps> = ({
   product,
   onClose,
   onAddToCart,
+  onBookForProduct,
 }) => {
   const [pincodeInput, setPincodeInput] = useState('');
   const [pincodeResult, setPincodeResult] = useState<PincodeResult | null>(null);
@@ -181,6 +184,17 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 <span>Add to Bag • {formatINR(product.price * quantity)}</span>
               </button>
             </div>
+
+            {onBookForProduct && (
+              <button
+                type="button"
+                onClick={() => onBookForProduct(product.shortName)}
+                className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0C472D] hover:underline"
+              >
+                <Stethoscope className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
+                <span>Need help with {product.shortName}? Book ₹99 Online Checkup →</span>
+              </button>
+            )}
           </div>
         </div>
 

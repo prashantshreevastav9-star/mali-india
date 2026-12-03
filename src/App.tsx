@@ -108,6 +108,10 @@ export function App(): React.ReactElement {
         setPlantCategoryPrefill('All Plants');
       }
 
+      if (nextRoute === '/consult') {
+        setBookingInitialIssue('');
+      }
+
       setRoute(nextRoute);
       if (typeof window !== 'undefined') {
         const nextHash = `#${nextRoute}`;
@@ -140,7 +144,13 @@ export function App(): React.ReactElement {
 
   const handleBookFromAnywhere = (prefillIssue = '') => {
     setBookingInitialIssue(prefillIssue);
-    navigate('/consult');
+    setRoute('/consult');
+    if (typeof window !== 'undefined') {
+      if (window.location.hash !== '#/consult') {
+        window.location.hash = '#/consult';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleBookQuickModal = (prefillIssue = '') => {
@@ -301,6 +311,10 @@ export function App(): React.ReactElement {
         product={quickViewProduct}
         onClose={() => setQuickViewProduct(null)}
         onAddToCart={(product, qty) => handleAddToCart(product, qty)}
+        onBookForProduct={(productName) => {
+          setQuickViewProduct(null);
+          handleBookFromAnywhere(`Guidance & care checkup for: ${productName}`);
+        }}
       />
 
       <CartDrawer

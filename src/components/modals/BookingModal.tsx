@@ -327,7 +327,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-5 py-3.5 text-xs font-semibold text-[#F7F5EE] transition-colors hover:bg-[#083521]"
             >
               <CreditCard className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-              <span>Pay ₹99 via UPI / Razorpay (Demo Checkout)</span>
+              <span>Reserve ₹99 Slot &amp; Get UPI Link</span>
             </button>
 
             <a
@@ -337,7 +337,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-3.5 text-xs font-semibold text-[#0C472D] transition-colors hover:bg-[#EDEAE0]"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-              <span>Confirm Slot on WhatsApp</span>
+              <span>Confirm Directly on WhatsApp</span>
             </a>
           </div>
 
@@ -360,10 +360,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
           <div>
             <span className="rounded-full bg-[#DF9D26]/20 px-3 py-1 text-[11px] font-semibold text-[#1C2621]">
-              Demo Payment Verified • ₹99 Paid
+              Slot Request Reserved • Fee ₹99
             </span>
             <h3 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
-              Your Plant Checkup Slot Is Reserved
+              One Last Step: Confirm on WhatsApp for UPI Link
             </h3>
             <p className="mt-1.5 text-sm text-[#4A5951]">
               Reference ID: <strong className="text-[#1C2621]">{bookingRef}</strong>
@@ -378,8 +378,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </span>
             </div>
             <p className="mt-2 leading-relaxed text-[#4A5951]">
-              Our Indore plant specialist will reach out on WhatsApp ({phone}) 15 minutes before
-              your video session. Free 1-time rescheduling is available up to 4 hours prior.
+              Tap below to send your slot request on WhatsApp (+91 7610232411). Our Indore specialist
+              will share the ₹99 UPI link and walk you through Kya Kare, Kya Na Kare, Kyu aur Kaise
+              live on video.
             </p>
           </div>
 
@@ -391,7 +392,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3 text-xs font-medium text-[#F7F5EE] hover:bg-[#083521]"
             >
               <MessageCircle className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-              <span>Share Receipt on WhatsApp</span>
+              <span>Send Booking &amp; Get ₹99 UPI Link</span>
             </a>
 
             <button

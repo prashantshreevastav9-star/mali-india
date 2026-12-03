@@ -1,20 +1,26 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
+  Check,
   Flower2,
   HeartHandshake,
   Home,
   Leaf,
   MapPin,
   Search,
+  ShieldCheck,
   Sparkles,
   Sprout,
   Stethoscope,
   Sun,
 } from 'lucide-react';
-import { BambooHero3D } from '../components/BambooHero3D';
 import { ProductCard } from '../components/ProductCard';
+import { ProductPhoto } from '../components/ProductPhoto';
+
+const BambooHero3D = lazy(() =>
+  import('../components/BambooHero3D').then((m) => ({ default: m.BambooHero3D }))
+);
 import { TESTIMONIALS } from '../data/community';
 import { INDIAN_PLANTS, PLANT_CATEGORIES } from '../data/indianPlants';
 import { PRODUCTS } from '../data/products';
@@ -154,9 +160,27 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {/* Right Column: Interactive 3D Specimen */}
+            {/* Right Column: Interactive 3D Specimen (Lazy-Loaded for Fast Mobile 4G) */}
             <div className="lg:col-span-6">
-              <BambooHero3D onBookCheckup={onBookCheckup} />
+              <Suspense
+                fallback={
+                  <div className="mx-auto flex h-[430px] max-w-[490px] flex-col items-center justify-center overflow-hidden rounded-t-[240px] rounded-b-3xl border border-[#DCD6C8] bg-[#EDEAE0]/70 p-8">
+                    <div className="h-60 w-60 overflow-hidden rounded-t-[140px] rounded-b-2xl border border-[#DCD6C8]">
+                      <ProductPhoto
+                        productId="lucky-bamboo-glass-bowl"
+                        alt="3-Tier Lucky Bamboo Specimen"
+                        fallbackIllustration="lucky-bamboo"
+                        priority
+                      />
+                    </div>
+                    <span className="mt-4 text-xs font-medium text-[#4A5951]">
+                      Loading interactive 3D botanical view…
+                    </span>
+                  </div>
+                }
+              >
+                <BambooHero3D onBookCheckup={onBookCheckup} />
+              </Suspense>
             </div>
           </div>
 
@@ -165,9 +189,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="grid grid-cols-2 gap-y-4 gap-x-6 sm:grid-cols-4">
               {[
                 { value: '108+', label: 'Indian Home Plants' },
-                { value: '72.7K+', label: 'Plant Parents' },
-                { value: '200+', label: 'Indore Homes Served' },
-                { value: '100%', label: 'Chemical-Free Care' },
+                { value: '100% Real', label: 'Zero-Kachra Khaad' },
+                { value: '₹99 Online', label: 'Pan-India Plant Clinic' },
+                { value: '72.7K+', label: 'Plant Lovers Trust Us' },
               ].map((stat, idx) => (
                 <div
                   key={stat.label}
@@ -186,6 +210,92 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pure Real Khaad & ₹99 All-India Consultation Promise */}
+      <section className="py-8 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {/* Real Organic Khaad Guarantee */}
+            <div className="rounded-3xl border border-[#0C472D]/20 bg-[#0C472D] p-6 sm:p-8 text-[#F7F5EE]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#F7F5EE]/25 bg-[#F7F5EE]/10 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#DF9D26]">
+                <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.6} />
+                <span>Real Organic Khaad • Zero Kachra Guarantee</span>
+              </div>
+              <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium">
+                Asli Khaad, Koi Kachra Ya Fake Filler Nahi
+              </h2>
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#EDEAE0]/85">
+                Market mein milne wali sasti black-dyed sawdust ya municipal kachra compost aapke
+                paudhon ki jadein jala deti hai. Mali India aapko deta hai 100% pure, sieved,
+                microbe-rich cow-dung vermicompost, cold-pressed neem khali &amp; real bone meal.
+              </p>
+              <ul className="mt-4 space-y-2 text-xs text-[#EDEAE0]">
+                {[
+                  'Zero municipal garbage / city sludge, zero charcoal dye',
+                  'Zero chemical urea, DAP, or synthetic growth hormones',
+                  'Pan-India 3–5 day dispatch in moisture-sealed kraft pouches',
+                ].map((pt) => (
+                  <li key={pt} className="flex items-center gap-2">
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#DF9D26]" strokeWidth={2.2} />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+              <button
+                type="button"
+                onClick={() => onNavigate('/shop')}
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#F7F5EE] px-5 py-2.5 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
+              >
+                <span>Shop Real Organic Khaad &amp; Fertilizers</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </button>
+            </div>
+
+            {/* ₹99 All-India Online Plant Consultation */}
+            <div className="courtyard-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#A84A2D]/30 bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
+                  <Stethoscope className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+                  <span>All-India Online Consultation • Just ₹99</span>
+                </div>
+                <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-[#0C472D]">
+                  Kya Kare, Kya Na Kare, Kyu Aur Kaise — Sab Live Samjhein
+                </h2>
+                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
+                  India ke kisi bhi shehar se sirf ₹99 mein 15-min 1-on-1 live video call par apne
+                  har paudhe ki problem dikhayein aur exact organic solution paayein.
+                </p>
+                <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
+                  {[
+                    { title: 'Kyu (Root Cause)', desc: 'Paani, mitti, dhoop ya pest ki asli wajah' },
+                    { title: 'Kya Kare (Action)', desc: 'Exact organic khaad, neem & pruning steps' },
+                    { title: 'Kya Na Kare (Avoid)', desc: 'Wo galtiyan jo paudhe ko sukha deti hain' },
+                    { title: 'Kaise (Schedule)', desc: 'Written WhatsApp watering & feeding chart' },
+                  ].map((item) => (
+                    <div
+                      key={item.title}
+                      className="rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-3"
+                    >
+                      <p className="font-semibold text-[#0C472D]">{item.title}</p>
+                      <p className="mt-0.5 text-[11px] text-[#4A5951]">{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-5">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/consult')}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0C472D] px-5 py-2.5 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                >
+                  <span>Book ₹99 Online Consultation</span>
+                  <ArrowRight className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -102,15 +102,16 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-[#4A5951]">
-                Stop guessing why leaves yellow or rose buds drop. Show your plants directly on live
-                video to our Indore horticultural specialist.
+                India ke kisi bhi kone se ₹99 mein 1-on-1 live video checkup book karein. Ham aapko
+                har plant problem ka poora solution batate hain —{' '}
+                <strong>Kya Kare, Kya Na Kare, Kyu ho raha hai aur Kaise thik kare.</strong>
               </p>
 
               <ul className="mt-5 space-y-3 border-t border-[#DCD6C8] pt-4 text-xs sm:text-sm text-[#1C2621]">
                 {[
-                  '15-min 1-on-1 live camera inspection of soil, drainage & foliage',
-                  'Custom chemical-free home remedies using kitchen & organic inputs',
-                  'Personalized seasonal watering, sun placement & pruning chart on WhatsApp',
+                  '15-min 1-on-1 live camera inspection: Kyu patte peele pad rahe hain ya phool nahi aa rahe',
+                  'Kya Kare & Kya Na Kare: exact organic khaad, neem & mitti do’s & don’ts',
+                  'Kaise Thik Kare: written seasonal watering, sunlight & pruning schedule on WhatsApp',
                   'Free 1-time slot rescheduling up to 4 hours prior to call',
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
@@ -340,7 +341,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-5 py-3.5 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
                     >
                       <CreditCard className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-                      <span>Pay ₹99 via UPI / Razorpay (Demo Checkout)</span>
+                      <span>Reserve ₹99 Slot &amp; Request UPI Link</span>
                     </button>
 
                     <a
@@ -350,7 +351,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                       className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-3.5 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
                     >
                       <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-                      <span>Confirm Slot on WhatsApp</span>
+                      <span>Confirm Directly on WhatsApp</span>
                     </a>
                   </div>
 
@@ -372,10 +373,10 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                   </div>
                   <div>
                     <span className="rounded-full bg-[#DF9D26]/20 px-3 py-1 text-[11px] font-semibold text-[#1C2621]">
-                      Demo Payment Verified • ₹99 Paid
+                      Slot Request Reserved • Fee ₹99
                     </span>
                     <h2 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
-                      Your Video Checkup Slot Is Reserved
+                      Send Slot on WhatsApp to Receive ₹99 UPI Link
                     </h2>
                     <p className="mt-1 text-sm text-[#4A5951]">
                       Reference ID: <strong className="text-[#1C2621]">{bookingRef}</strong>
@@ -390,7 +391,9 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                       </span>
                     </div>
                     <p className="mt-2 leading-relaxed text-[#4A5951]">
-                      Our Indore specialist will message {phone} 15 minutes before your video call.
+                      Tap below to message our Indore Plant Clinic on WhatsApp (+91 7610232411) for
+                      your ₹99 UPI payment link. During the call we cover Kya Kare, Kya Na Kare,
+                      Kyu aur Kaise step-by-step.
                     </p>
                   </div>
 
@@ -402,7 +405,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3 text-xs font-medium text-[#F7F5EE]"
                     >
                       <MessageCircle className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-                      <span>Share Receipt on WhatsApp</span>
+                      <span>Send Booking &amp; Get ₹99 UPI Link</span>
                     </a>
                     <button
                       type="button"

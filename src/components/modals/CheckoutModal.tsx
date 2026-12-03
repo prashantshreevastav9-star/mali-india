@@ -47,8 +47,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [stateName, setStateName] = useState('');
   const [pincode, setPincode] = useState('');
   const [paymentMethod, setPaymentMethod] = useState<
-    'UPI / Razorpay Ready' | 'Confirm Order via WhatsApp'
-  >('UPI / Razorpay Ready');
+    'UPI Payment Link via WhatsApp' | 'Confirm Order via WhatsApp'
+  >('UPI Payment Link via WhatsApp');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
 
@@ -245,7 +245,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               Select Payment Mode
             </label>
             <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              {(['UPI / Razorpay Ready', 'Confirm Order via WhatsApp'] as const).map((method) => {
+              {(
+                ['UPI Payment Link via WhatsApp', 'Confirm Order via WhatsApp'] as const
+              ).map((method) => {
                 const active = paymentMethod === method;
                 return (
                   <button
@@ -304,14 +306,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
           <div>
             <span className="rounded-full bg-[#DF9D26]/20 px-3 py-1 text-[11px] font-semibold text-[#1C2621]">
-              Order Reference: {confirmedOrder.orderId}
+              Order Logged • {confirmedOrder.orderId}
             </span>
             <h3 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
-              Thank You, {confirmedOrder.customerName}!
+              One Tap Left: Send Order to Indore Desk
             </h3>
-            <p className="mt-1 text-xs text-[#4A5951]">
-              Payment Mode: <strong className="text-[#1C2621]">{confirmedOrder.paymentMethod}</strong>{' '}
-              • Total: <strong className="text-[#0C472D]">{formatINR(confirmedOrder.total)}</strong>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#4A5951]">
+              To finalize dispatch &amp; receive your UPI payment link, tap the WhatsApp button
+              below so your pre-filled order ({formatINR(confirmedOrder.total)}) reaches our team
+              immediately.
             </p>
           </div>
 
@@ -343,7 +346,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3 text-xs font-medium text-[#F7F5EE] hover:bg-[#083521]"
             >
               <MessageCircle className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-              <span>Confirm &amp; Track via WhatsApp</span>
+              <span>Send Order on WhatsApp &amp; Pay</span>
             </a>
 
             <button

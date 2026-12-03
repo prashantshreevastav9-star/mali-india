@@ -81,11 +81,23 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
         </div>
 
-        <div className="mt-4 flex items-center gap-2 rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/50 px-4 py-2.5 text-xs text-[#1C2621]">
-          <Truck className="h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.5} />
-          <span>
-            Dispatched within 24–48 hrs from Vijay Nagar, Indore • 100% Chemical-Free Guarantee
-          </span>
+        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-[#0C472D]/20 bg-[#EDEAE0]/70 px-4 py-3 text-xs text-[#1C2621]">
+          <div className="flex items-start sm:items-center gap-2">
+            <Truck className="mt-0.5 sm:mt-0 h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.5} />
+            <span>
+              <strong>100% Real Organic Khaad (Zero Kachra / Zero Urea Fillers)</strong> • Pan-India
+              dispatch in 24–48 hrs (Free shipping above ₹499)
+            </span>
+          </div>
+          {activeCategory === 'Live Plants' && (
+            <button
+              type="button"
+              onClick={() => onNavigate('/plants')}
+              className="shrink-0 font-semibold text-[#0C472D] underline"
+            >
+              Viewing 4 featured — See all 108+ Live Plants →
+            </button>
+          )}
         </div>
 
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 sm:gap-5">

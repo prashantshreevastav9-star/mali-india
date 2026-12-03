@@ -20,7 +20,6 @@ import {
   BudgetShagunAndNatureSection,
   VastuAndAushadhiSection,
 } from '../components/CulturalHeritageSections';
-import { LiveWeatherCareWidget } from '../components/LiveWeatherCareWidget';
 import { ProductCard } from '../components/ProductCard';
 import { INDIAN_PLANTS, PLANT_CATEGORIES } from '../data/indianPlants';
 import { PRODUCTS } from '../data/products';
@@ -286,13 +285,6 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
-
-      {/* Live Location Real Weather Botanical Care Engine */}
-      <LiveWeatherCareWidget
-        onQuickView={onQuickView}
-        onAddToCart={onAddToCart}
-        onBookCheckup={onBookCheckup}
-      />
 
       {/* Brand Ambassadors Spotlight (@mali_india777) */}
       <AmbassadorSpotlightBand onBookCheckup={onBookCheckup} />

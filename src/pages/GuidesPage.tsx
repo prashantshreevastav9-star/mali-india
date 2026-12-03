@@ -8,7 +8,6 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import { InstagramIcon } from '../components/InstagramIcon';
-import { LiveWeatherCareWidget } from '../components/LiveWeatherCareWidget';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { CARE_GUIDES } from '../data/guides';
 import { FAQ_ITEMS } from '../data/community';
@@ -22,13 +21,11 @@ import type { Product } from '../types';
 import { formatINR } from '../utils/format';
 
 interface GuidesPageProps {
-  onQuickView: (product: Product) => void;
   onAddToCart: (product: Product) => void;
   onBookCheckup: (issue: string) => void;
 }
 
 export const GuidesPage: React.FC<GuidesPageProps> = ({
-  onQuickView,
   onAddToCart,
   onBookCheckup,
 }) => {
@@ -192,15 +189,6 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
               </button>
             </div>
           </article>
-        </div>
-
-        {/* Real-Time Local Climate Plant Care Advisor */}
-        <div className="mt-8 -mx-4 sm:-mx-6 lg:-mx-8">
-          <LiveWeatherCareWidget
-            onQuickView={onQuickView}
-            onAddToCart={onAddToCart}
-            onBookCheckup={onBookCheckup}
-          />
         </div>
 
         {/* FAQ Accordion */}

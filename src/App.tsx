@@ -254,7 +254,6 @@ export function App(): React.ReactElement {
       case '/guides':
         return (
           <GuidesPage
-            onQuickView={(product) => setQuickViewProduct(product)}
             onAddToCart={(product) => handleAddToCart(product, 1)}
             onBookCheckup={(issue) => handleBookFromAnywhere(issue)}
           />

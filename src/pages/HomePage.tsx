@@ -157,7 +157,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
 
                 {/* Quick Tap Multilingual Search Chips */}
-                <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar pb-1">
                   <span className="shrink-0 text-[10.5px] font-medium text-[#4A5951]">
                     {t.popularLabel}
                   </span>
@@ -199,37 +199,37 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* Right Column: Editorial Sunlit Lucky Bamboo Specimen Photograph */}
             <div className="lg:col-span-6">
-              <div className="relative mx-auto max-w-[470px]">
-                <div className="relative aspect-[3/3.65] w-full overflow-hidden rounded-t-[235px] rounded-b-3xl border border-[#DCD6C8] bg-[#EDEAE0] shadow-sm">
-                  <img
-                    src="./images/lucky-bamboo-hero.jpg"
-                    alt="Mali India Signature 3-Tier Lucky Bamboo Glass Bowl Specimen"
-                    className="h-full w-full object-cover object-center"
-                  />
-
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#1C2621]/80 via-[#1C2621]/30 to-transparent"
-                  />
-
-                  <div className="absolute top-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#F7F5EE]/50 bg-[#0C472D]/90 px-3.5 py-1 text-[10.5px] font-semibold tracking-wider text-[#F7F5EE] uppercase backdrop-blur-xs">
-                    {t.heroShowcase.specimenBadge}
+              <div className="relative mx-auto max-w-[460px]">
+                <div className="overflow-hidden rounded-t-[230px] rounded-b-3xl border border-[#DCD6C8] bg-[#FFFDF8] shadow-sm">
+                  {/* Unobstructed full photo showing crown leaves, ribbon, crystal bowl & pebbles */}
+                  <div className="relative aspect-[4/4.35] w-full overflow-hidden bg-[#EDEAE0]">
+                    <img
+                      src="./images/lucky-bamboo-hero.jpg"
+                      alt="Mali India Signature 3-Tier Lucky Bamboo Glass Bowl Specimen"
+                      className="h-full w-full object-cover object-center"
+                    />
                   </div>
 
-                  <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-[#F7F5EE]/25 bg-[#F7F5EE]/94 p-3.5 backdrop-blur-md">
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  {/* Attached Botanical Specimen Placard cleanly below bowl */}
+                  <div className="border-t border-[#DCD6C8] bg-[#F7F5EE] p-4 sm:p-5">
+                    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <p className="font-serif text-base font-semibold text-[#0C472D]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#0C472D] uppercase">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
+                          {t.heroShowcase.specimenBadge}
+                        </span>
+                        <p className="mt-1.5 font-serif text-lg font-semibold leading-snug text-[#0C472D]">
                           {t.heroShowcase.captionTitle}
                         </p>
                         <p className="text-[11px] text-[#4A5951]">{t.heroShowcase.captionSub}</p>
                       </div>
+
                       <div className="flex shrink-0 items-center gap-1.5">
                         {luckyBambooProduct && (
                           <button
                             type="button"
                             onClick={() => onQuickView(luckyBambooProduct)}
-                            className="rounded-full bg-[#0C472D] px-3 py-1.5 text-[11px] font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                            className="rounded-full bg-[#0C472D] px-3.5 py-2 text-[11px] font-semibold text-[#F7F5EE] hover:bg-[#083521] whitespace-nowrap"
                           >
                             {t.heroShowcase.inspectBtn}
                           </button>
@@ -237,18 +237,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                         <button
                           type="button"
                           onClick={() => onBookCheckup('Lucky Bamboo water / yellowing care')}
-                          className="rounded-full border border-[#0C472D]/30 bg-[#EDEAE0] px-3 py-1.5 text-[11px] font-semibold text-[#0C472D] hover:border-[#0C472D]"
+                          className="rounded-full border border-[#0C472D]/30 bg-[#FFFDF8] px-3.5 py-2 text-[11px] font-semibold text-[#0C472D] hover:border-[#0C472D] whitespace-nowrap"
                         >
                           {t.heroShowcase.bookBtn}
                         </button>
                       </div>
                     </div>
 
-                    <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#DCD6C8] pt-2">
+                    <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[#DCD6C8] pt-2.5">
                       {t.heroShowcase.pills.map((pill) => (
                         <span
                           key={pill}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#EDEAE0]/80 px-2.5 py-0.5 text-[10px] font-medium text-[#1C2621]"
+                          className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8]/70 bg-[#FFFDF8] px-2.5 py-0.5 text-[10px] font-medium text-[#1C2621]"
                         >
                           <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
                           {pill}

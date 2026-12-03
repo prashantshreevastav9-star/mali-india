@@ -24,6 +24,7 @@
     color: #1C2621;
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
   }
 
   body {
@@ -34,7 +35,7 @@
     background-size: 28px 28px;
     background-position: 0 0, 14px 14px;
     color: #1C2621;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-editorial {

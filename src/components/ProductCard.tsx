@@ -39,26 +39,26 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             className="transition-transform duration-500 group-hover:scale-105"
           />
 
-          {/* Subtle top/bottom vignette for badge legibility */}
+          {/* Subtle bottom vignette for unobstructed pill legibility */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#1C2621]/30 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#1C2621]/45 to-transparent"
           />
 
-          {/* Delivery / Badge Pill */}
+          {/* Delivery / Badge Pill aligned on wide flat bottom edge */}
           <span
-            className={`absolute top-2.5 left-2.5 rounded-full border px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold tracking-wide backdrop-blur-xs ${
+            className={`absolute bottom-2 left-2 max-w-[calc(100%-16px)] truncate rounded-full border px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold tracking-wide backdrop-blur-xs ${
               product.indoreOnly
                 ? 'border-[#F7F5EE]/40 bg-[#A84A2D]/90 text-[#F7F5EE]'
-                : 'border-[#DCD6C8]/90 bg-[#F7F5EE]/92 text-[#0C472D]'
+                : 'border-[#DCD6C8]/90 bg-[#F7F5EE]/94 text-[#0C472D]'
             }`}
           >
             {view.badge}
           </span>
 
-          {/* Top Benefit Micro-Pill */}
+          {/* Benefit Micro-Pill */}
           {view.tags && view.tags[0] && (
-            <span className="absolute top-2.5 right-2.5 hidden sm:inline-flex items-center gap-1 rounded-full bg-[#F7F5EE]/92 px-2 py-0.5 text-[9.5px] font-semibold text-[#1C2621] backdrop-blur-xs">
+            <span className="absolute bottom-2 right-2 hidden sm:inline-flex items-center gap-1 rounded-full bg-[#F7F5EE]/94 px-2 py-0.5 text-[9.5px] font-semibold text-[#1C2621] backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
               {view.tags[0]}
             </span>

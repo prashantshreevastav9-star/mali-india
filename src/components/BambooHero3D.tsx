@@ -20,7 +20,7 @@ import {
 } from '@react-three/drei';
 import * as THREE from 'three';
 import { Pause, Play, RotateCcw, Sparkles, ArrowRight, X, Eye } from 'lucide-react';
-import { BotanicalIllustration } from './BotanicalIllustration';
+import { ProductPhoto } from './ProductPhoto';
 
 export type HotspotId = 'leaves' | 'water' | 'roots';
 
@@ -707,8 +707,13 @@ export const BambooHero3D: React.FC<BambooHero3DProps> = ({
 
   const fallback2DScene = (
     <div className="relative flex h-full w-full flex-col items-center justify-center p-6">
-      <div className="relative w-64 h-64 sm:w-72 sm:h-72">
-        <BotanicalIllustration kind="lucky-bamboo" className="w-full h-full" />
+      <div className="relative h-72 w-72 overflow-hidden rounded-t-[150px] rounded-b-3xl border border-[#DCD6C8] bg-[#EDEAE0] sm:h-80 sm:w-80">
+        <ProductPhoto
+          productId="lucky-bamboo-glass-bowl"
+          alt="3-Tier Lucky Bamboo Arrangement"
+          fallbackIllustration="lucky-bamboo"
+          priority
+        />
         {HOTSPOTS.map((spot) => {
           const isActive = activeHotspot === spot.id;
           return (

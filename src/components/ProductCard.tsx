@@ -2,7 +2,7 @@ import React from 'react';
 import { Droplets, Eye, Leaf, ShoppingBag, Sun } from 'lucide-react';
 import type { Product } from '../types';
 import { formatINR } from '../utils/format';
-import { BotanicalIllustration } from './BotanicalIllustration';
+import { ProductPhoto } from './ProductPhoto';
 
 interface ProductCardProps {
   product: Product;
@@ -16,25 +16,34 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   onAddToCart,
 }) => {
   return (
-    <article className="group courtyard-card flex flex-col justify-between rounded-3xl p-3 sm:p-4 transition-all duration-200 hover:border-[#0C472D]/55">
+    <article className="group courtyard-card flex flex-col justify-between rounded-3xl p-2.5 sm:p-3.5 transition-all duration-200 hover:border-[#0C472D]/55">
       <div>
-        {/* Jharokha Arch Botanical Plate */}
+        {/* Jharokha Arch Real Plant Photo Frame */}
         <button
           type="button"
           onClick={() => onQuickView(product)}
           aria-label={`Inspect ${product.name}`}
-          className="relative block w-full overflow-hidden rounded-t-[105px] rounded-b-2xl border border-[#DCD6C8]/90 bg-gradient-to-b from-[#EDEAE0]/80 via-[#F7F5EE] to-[#F7F5EE] px-2 pt-7 pb-3 transition-colors group-hover:from-[#EDEAE0]"
+          className="relative block aspect-[4/4.3] w-full overflow-hidden rounded-t-[110px] rounded-b-2xl border border-[#DCD6C8]/90 bg-[#EDEAE0]"
         >
-          <div className="mx-auto h-32 w-32 sm:h-40 sm:w-40 transition-transform duration-300 group-hover:scale-[1.04]">
-            <BotanicalIllustration kind={product.illustration} />
-          </div>
+          <ProductPhoto
+            productId={product.id}
+            alt={`${product.name}${product.hindiName ? ` (${product.hindiName})` : ''}`}
+            fallbackIllustration={product.illustration}
+            className="transition-transform duration-500 group-hover:scale-105"
+          />
+
+          {/* Subtle top/bottom vignette for badge legibility */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#1C2621]/30 to-transparent"
+          />
 
           {/* Delivery / Badge Pill */}
           <span
-            className={`absolute top-2.5 left-2.5 rounded-full border px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold tracking-wide ${
+            className={`absolute top-2.5 left-2.5 rounded-full border px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold tracking-wide backdrop-blur-xs ${
               product.indoreOnly
-                ? 'border-[#A84A2D]/30 bg-[#A84A2D]/10 text-[#A84A2D]'
-                : 'border-[#DCD6C8] bg-[#F7F5EE]/95 text-[#0C472D]'
+                ? 'border-[#F7F5EE]/40 bg-[#A84A2D]/90 text-[#F7F5EE]'
+                : 'border-[#DCD6C8]/90 bg-[#F7F5EE]/92 text-[#0C472D]'
             }`}
           >
             {product.badge}
@@ -42,7 +51,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* Top Benefit Micro-Pill */}
           {product.tags && product.tags[0] && (
-            <span className="absolute top-2.5 right-2.5 hidden sm:inline-flex items-center gap-1 rounded-full bg-[#DF9D26]/20 px-2 py-0.5 text-[9.5px] font-semibold text-[#1C2621]">
+            <span className="absolute top-2.5 right-2.5 hidden sm:inline-flex items-center gap-1 rounded-full bg-[#F7F5EE]/92 px-2 py-0.5 text-[9.5px] font-semibold text-[#1C2621] backdrop-blur-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
               {product.tags[0]}
             </span>

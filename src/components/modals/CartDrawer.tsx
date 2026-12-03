@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck, X } from 'lucide-react';
 import type { CartItem } from '../../types';
 import { formatINR } from '../../utils/format';
-import { BotanicalIllustration } from '../BotanicalIllustration';
+import { ProductPhoto } from '../ProductPhoto';
 
 export const FREE_SHIPPING_THRESHOLD = 499;
 export const STANDARD_SHIPPING_FEE = 59;
@@ -151,8 +151,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <ul className="divide-y divide-[#DCD6C8]">
                   {items.map(({ product, quantity }) => (
                     <li key={product.id} className="flex gap-3.5 py-4">
-                      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/50 p-1.5">
-                        <BotanicalIllustration kind={product.illustration} />
+                      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/50">
+                        <ProductPhoto
+                          productId={product.id}
+                          alt={product.shortName}
+                          fallbackIllustration={product.illustration}
+                        />
                       </div>
 
                       <div className="flex flex-1 flex-col justify-between">

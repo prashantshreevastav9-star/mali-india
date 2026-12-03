@@ -12,7 +12,7 @@ import {
   Stethoscope,
   Sun,
 } from 'lucide-react';
-import { BotanicalIllustration } from '../components/BotanicalIllustration';
+import { ProductPhoto } from '../components/ProductPhoto';
 import { CLINIC_DIAGNOSES } from '../data/clinic';
 import { PRODUCTS } from '../data/products';
 import type { Product, SymptomKey } from '../types';
@@ -219,8 +219,12 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
                       </div>
 
                       <div className="mt-4 flex items-center gap-4">
-                        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/55 p-1.5">
-                          <BotanicalIllustration kind={recommendedProduct.illustration} />
+                        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/55">
+                          <ProductPhoto
+                            productId={recommendedProduct.id}
+                            alt={recommendedProduct.name}
+                            fallbackIllustration={recommendedProduct.illustration}
+                          />
                         </div>
                         <div>
                           <h3 className="font-serif text-lg font-semibold leading-snug text-[#0C472D]">

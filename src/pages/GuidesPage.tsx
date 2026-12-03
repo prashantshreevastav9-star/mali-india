@@ -7,7 +7,7 @@ import {
   ShoppingBag,
   Stethoscope,
 } from 'lucide-react';
-import { BotanicalIllustration } from '../components/BotanicalIllustration';
+import { ProductPhoto } from '../components/ProductPhoto';
 import { InstagramIcon } from '../components/InstagramIcon';
 import { FAQ_ITEMS } from '../data/community';
 import { CARE_GUIDES } from '../data/guides';
@@ -76,8 +76,12 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
                       : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
                   }`}
                 >
-                  <div className="h-16 w-16 shrink-0 rounded-xl border border-[#DCD6C8]/60 bg-[#F7F5EE] p-1">
-                    <BotanicalIllustration kind={guide.illustration} />
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#DCD6C8]/60 bg-[#F7F5EE]">
+                    <ProductPhoto
+                      productId={guide.relatedProductId}
+                      alt={guide.title}
+                      fallbackIllustration={guide.illustration}
+                    />
                   </div>
                   <div className="min-w-0">
                     <span
@@ -115,8 +119,13 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
                   {activeGuide.title}
                 </h2>
               </div>
-              <div className="h-20 w-20 rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/50 p-1.5">
-                <BotanicalIllustration kind={activeGuide.illustration} />
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/50">
+                <ProductPhoto
+                  productId={activeGuide.relatedProductId}
+                  alt={activeGuide.title}
+                  fallbackIllustration={activeGuide.illustration}
+                  priority
+                />
               </div>
             </div>
 

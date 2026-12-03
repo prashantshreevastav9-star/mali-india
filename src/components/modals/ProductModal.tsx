@@ -12,7 +12,7 @@ import {
 import type { Product } from '../../types';
 import { formatINR } from '../../utils/format';
 import { checkIndianPincode, type PincodeResult } from '../../utils/pincode';
-import { BotanicalIllustration } from '../BotanicalIllustration';
+import { ProductPhoto } from '../ProductPhoto';
 import { ModalShell } from './ModalShell';
 
 interface ProductModalProps {
@@ -61,11 +61,16 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       <div className="space-y-6">
         {/* Top Overview Split */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-12">
-          <div className="sm:col-span-5 flex flex-col items-center justify-center rounded-t-[130px] rounded-b-2xl border border-[#DCD6C8] bg-[#EDEAE0]/60 p-6">
-            <div className="h-44 w-44">
-              <BotanicalIllustration kind={product.illustration} />
+          <div className="sm:col-span-5 flex flex-col items-center justify-between gap-3 rounded-t-[130px] rounded-b-2xl border border-[#DCD6C8] bg-[#EDEAE0]/60 p-3">
+            <div className="aspect-square w-full overflow-hidden rounded-t-[120px] rounded-b-xl border border-[#DCD6C8]/80">
+              <ProductPhoto
+                productId={product.id}
+                alt={product.name}
+                fallbackIllustration={product.illustration}
+                priority
+              />
             </div>
-            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[11px] font-medium text-[#0C472D]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[11px] font-medium text-[#0C472D]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
               100% Chemical-Free Guarantee
             </span>

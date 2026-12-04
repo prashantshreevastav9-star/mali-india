@@ -11,6 +11,7 @@ import { ProductModal } from './components/modals/ProductModal';
 import { localizeProduct } from './i18n/catalogHi';
 import { useLanguage } from './i18n/LanguageContext';
 import { UI_TEXT } from './i18n/ui';
+import { AdminPage } from './pages/AdminPage';
 import { ClinicPage } from './pages/ClinicPage';
 import { ConsultPage } from './pages/ConsultPage';
 import { GuidesPage } from './pages/GuidesPage';
@@ -19,6 +20,7 @@ import { IndoreCarePage } from './pages/IndoreCarePage';
 import { LegalPage } from './pages/LegalPage';
 import { PlantsPage } from './pages/PlantsPage';
 import { ShopPage } from './pages/ShopPage';
+import { TrackOrderPage } from './pages/TrackOrderPage';
 import type { AppRoute, CartItem, PlantCategory, Product } from './types';
 
 const CART_STORAGE_KEY = 'mali_india_cart_v1';
@@ -36,11 +38,13 @@ const VALID_ROUTES = new Set<AppRoute>([
   '/privacy',
   '/terms',
   '/refund-shipping',
+  '/track',
+  '/admin',
 ]);
 
 function parseHashRoute(): AppRoute {
   if (typeof window === 'undefined') return '/';
-  const raw = window.location.hash.replace(/^#/, '');
+  const raw = window.location.hash.replace(/^#/, '').split('?')[0];
   const normalized = (raw.startsWith('/') ? raw : `/${raw}`) as AppRoute;
   return VALID_ROUTES.has(normalized) ? normalized : '/';
 }
@@ -268,6 +272,10 @@ export function App(): React.ReactElement {
         return <LegalPage docKey="terms" onNavigate={(r) => navigate(r)} />;
       case '/refund-shipping':
         return <LegalPage docKey="refund-shipping" onNavigate={(r) => navigate(r)} />;
+      case '/track':
+        return <TrackOrderPage />;
+      case '/admin':
+        return <AdminPage />;
     }
   };
 

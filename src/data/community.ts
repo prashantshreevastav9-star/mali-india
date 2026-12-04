@@ -1,4 +1,4 @@
-import type { FaqItem, Testimonial } from '../types';
+import type { FaqItem } from '../types';
 
 export const INDORE_SERVICE_AREAS = [
   'Vijay Nagar',
@@ -9,41 +9,6 @@ export const INDORE_SERVICE_AREAS = [
   'Bicholi Mardana & Kanadia Road',
   'Bhawarkua / LIG / Geeta Bhawan',
   'Other Indore Area (452xxx)',
-];
-
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    id: 't1',
-    name: 'Ananya Joshi',
-    location: 'Vijay Nagar, Indore',
-    serviceUsed: 'Indore Home Gardener • 15-Day Care',
-    quote:
-      'Our terrace roses and curry leaf plant were struggling every monsoon. Mali India switched our soil completely to pure vermicompost and neem cake—within three weeks new red shoots and buds came back naturally.',
-  },
-  {
-    id: 't2',
-    name: 'Rohan Deshmukh',
-    location: 'Kothrud, Pune',
-    serviceUsed: '₹99 Live Video Checkup',
-    quote:
-      'In a 15-minute video call they spotted hard-water salt buildup on my Lucky Bamboo and overwatering in my Monstera pot. Simple home steps saved ₹3,000 worth of indoor plants without buying fancy chemical sprays.',
-  },
-  {
-    id: 't3',
-    name: 'Meera & Vivek Kulkarni',
-    location: 'Indiranagar, Bengaluru',
-    serviceUsed: 'Microgreens Kit + Heirloom Seeds',
-    quote:
-      'The Balcony Microgreens Kit had clear 7-day instructions and untreated fenugreek and mustard seeds that sprouted evenly on Day 2. Clean packaging and zero odour.',
-  },
-  {
-    id: 't4',
-    name: 'Priya Patidar',
-    location: 'Saket Nagar, Indore',
-    serviceUsed: '₹99 Checkup + Neem Oil & Booster',
-    quote:
-      'My hibiscus had stubborn white mealybugs for months. Cold-pressed neem oil at dusk plus the 15-day Hibiscus booster completely cleared them and brought back bright blooms.',
-  },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [

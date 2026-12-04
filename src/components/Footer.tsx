@@ -20,6 +20,7 @@ const SITE_ROUTES: AppRoute[] = [
   '/consult',
   '/indore-care',
   '/guides',
+  '/track',
 ];
 
 const POLICY_ROUTES: AppRoute[] = [
@@ -166,7 +167,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             © {new Date().getFullYear()} {BUSINESS_INFO.brandName} ({BUSINESS_INFO.tagline}).{' '}
             {f.rightsSuffix}
           </p>
-          <p>{f.bottomNote}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p>{f.bottomNote}</p>
+            <button
+              type="button"
+              onClick={() => onNavigate('/admin')}
+              className="text-[10.5px] text-[#EDEAE0]/60 hover:text-[#DF9D26] hover:underline"
+            >
+              Owner Admin
+            </button>
+          </div>
         </div>
       </div>
     </footer>

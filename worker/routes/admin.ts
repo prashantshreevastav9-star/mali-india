@@ -1,0 +1,226 @@
+import {
+  constantTimeEqual,
+  createAdminToken,
+  verifyAdminRequest,
+} from '../auth';
+import { ensureSchema } from '../db';
+import {
+  BOOKING_STATUSES,
+  cleanMultiline,
+  cleanText,
+  ENQUIRY_STATUSES,
+  errorResponse,
+  jsonResponse,
+  ORDER_STATUSES,
+  parseJsonBody,
+} from '../http';
+import type {
+  BookingRecord,
+  Env,
+  IndoreEnquiryRecord,
+  OrderRecord,
+  ReviewRecord,
+} from '../types';
+
+export async function handleAdminLogin(request: Request, env: Env): Promise<Response> {
+  const secret = env.ADMIN_PASSWORD?.trim();
+  if (!secret) {
+    return errorResponse(
+      'ADMIN_PASSWORD secret is not configured in Cloudflare Worker Settings -> Runtime variables and secrets.',
+      503
+    );
+  }
+
+  const body = await parseJsonBody<{ password?: unknown }>(request);
+  const password = typeof body?.password === 'string' ? body.password.trim() : '';
+  if (!password || !constantTimeEqual(password, secret)) {
+    return errorResponse('Incorrect admin password.', 401);
+  }
+
+  const session = await createAdminToken(secret);
+  return jsonResponse({ ok: true, ...session });
+}
+
+export async function handleAdminOverview(request: Request, env: Env): Promise<Response> {
+  const auth = await verifyAdminRequest(request, env);
+  if (!auth.ok) return errorResponse(auth.error, auth.status);
+
+  const integrations = {
+    databaseConnected: false,
+    telegramConfigured: Boolean(env.TELEGRAM_BOT_TOKEN?.trim() && env.TELEGRAM_CHAT_ID?.trim()),
+    gmbConfigured: Boolean(env.GOOGLE_PLACES_API_KEY?.trim() && env.GMB_PLACE_ID?.trim()),
+  };
+
+  if (!env.DB) {
+    return jsonResponse({
+      ok: true,
+      integrations,
+      stats: {
+        totalOrders: 0,
+        pendingOrders: 0,
+        totalRevenueInr: 0,
+        totalBookings: 0,
+        pendingBookings: 0,
+        totalEnquiries: 0,
+        pendingReviews: 0,
+      },
+      orders: [],
+      bookings: [],
+      enquiries: [],
+      reviews: [],
+    });
+  }
+
+  await ensureSchema(env.DB);
+  integrations.databaseConnected = true;
+
+  const [ordersRes, bookingsRes, enquiriesRes, reviewsRes] = await Promise.all([
+    env.DB.prepare(`SELECT * FROM orders ORDER BY created_at DESC LIMIT 100`).all<OrderRecord>(),
+    env.DB.prepare(`SELECT * FROM bookings ORDER BY created_at DESC LIMIT 100`).all<BookingRecord>(),
+    env.DB.prepare(
+      `SELECT * FROM indore_enquiries ORDER BY created_at DESC LIMIT 100`
+    ).all<IndoreEnquiryRecord>(),
+    env.DB.prepare(`SELECT * FROM reviews ORDER BY created_at DESC LIMIT 100`).all<ReviewRecord>(),
+  ]);
+
+  const orders = (ordersRes.results ?? []).map((row) => ({
+    ...row,
+    items: (() => {
+      try {
+        return JSON.parse(row.items_json);
+      } catch {
+        return [];
+      }
+    })(),
+  }));
+
+  const bookings = (bookingsRes.results ?? []).map((row) => ({
+    ...row,
+    categories: (() => {
+      try {
+        return JSON.parse(row.categories_json);
+      } catch {
+        return [];
+      }
+    })(),
+  }));
+
+  const enquiries = enquiriesRes.results ?? [];
+  const reviews = reviewsRes.results ?? [];
+
+  const stats = {
+    totalOrders: orders.length,
+    pendingOrders: orders.filter((o) => o.status === 'pending').length,
+    totalRevenueInr: orders
+      .filter((o) => o.status !== 'cancelled')
+      .reduce((sum, o) => sum + Number(o.total || 0), 0),
+    totalBookings: bookings.length,
+    pendingBookings: bookings.filter((b) => b.status === 'pending').length,
+    totalEnquiries: enquiries.length,
+    pendingReviews: reviews.filter((r) => Number(r.approved) === 0).length,
+  };
+
+  return jsonResponse({
+    ok: true,
+    integrations,
+    stats,
+    orders,
+    bookings,
+    enquiries,
+    reviews,
+  });
+}
+
+async function handleStatusUpdate(
+  request: Request,
+  env: Env,
+  table: 'orders' | 'bookings' | 'indore_enquiries',
+  id: string,
+  allowedStatuses: readonly string[]
+): Promise<Response> {
+  const auth = await verifyAdminRequest(request, env);
+  if (!auth.ok) return errorResponse(auth.error, auth.status);
+  if (!env.DB) return errorResponse('D1 database is not bound.', 503);
+
+  const body = await parseJsonBody<{ status?: unknown; adminNotes?: unknown }>(request);
+  if (!body) return errorResponse('Invalid JSON payload.');
+
+  const status = cleanText(body.status, 30);
+  if (!allowedStatuses.includes(status)) {
+    return errorResponse(`Invalid status. Expected one of: ${allowedStatuses.join(', ')}`);
+  }
+
+  const adminNotes =
+    body.adminNotes !== undefined ? cleanMultiline(body.adminNotes, 500) : undefined;
+
+  await ensureSchema(env.DB);
+  const now = new Date().toISOString();
+
+  const result =
+    adminNotes !== undefined
+      ? await env.DB.prepare(
+          `UPDATE ${table} SET status = ?, admin_notes = ?, updated_at = ? WHERE id = ?`
+        )
+          .bind(status, adminNotes, now, id)
+          .run()
+      : await env.DB.prepare(`UPDATE ${table} SET status = ?, updated_at = ? WHERE id = ?`)
+          .bind(status, now, id)
+          .run();
+
+  if (!result.meta.changes) return errorResponse('Record not found.', 404);
+  return jsonResponse({ ok: true, id, status, updatedAt: now });
+}
+
+export function handleAdminUpdateOrder(
+  id: string,
+  request: Request,
+  env: Env
+): Promise<Response> {
+  return handleStatusUpdate(request, env, 'orders', id, ORDER_STATUSES);
+}
+
+export function handleAdminUpdateBooking(
+  id: string,
+  request: Request,
+  env: Env
+): Promise<Response> {
+  return handleStatusUpdate(request, env, 'bookings', id, BOOKING_STATUSES);
+}
+
+export function handleAdminUpdateEnquiry(
+  id: string,
+  request: Request,
+  env: Env
+): Promise<Response> {
+  return handleStatusUpdate(request, env, 'indore_enquiries', id, ENQUIRY_STATUSES);
+}
+
+export async function handleAdminReviewAction(
+  id: string,
+  request: Request,
+  env: Env
+): Promise<Response> {
+  const auth = await verifyAdminRequest(request, env);
+  if (!auth.ok) return errorResponse(auth.error, auth.status);
+  if (!env.DB) return errorResponse('D1 database is not bound.', 503);
+
+  await ensureSchema(env.DB);
+
+  if (request.method === 'DELETE') {
+    const res = await env.DB.prepare(`DELETE FROM reviews WHERE id = ?`).bind(id).run();
+    if (!res.meta.changes) return errorResponse('Review not found.', 404);
+    return jsonResponse({ ok: true, id, deleted: true });
+  }
+
+  const body = await parseJsonBody<{ approved?: unknown }>(request);
+  if (typeof body?.approved !== 'boolean') {
+    return errorResponse('Boolean field "approved" is required.');
+  }
+
+  const res = await env.DB.prepare(`UPDATE reviews SET approved = ? WHERE id = ?`)
+    .bind(body.approved ? 1 : 0, id)
+    .run();
+
+  if (!res.meta.changes) return errorResponse('Review not found.', 404);
+  return jsonResponse({ ok: true, id, approved: body.approved });
+}

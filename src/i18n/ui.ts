@@ -661,6 +661,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
         '/consult': 'Book ₹99 Video Checkup',
         '/indore-care': 'Indore Home Gardener Service',
         '/guides': 'Care Journal & FAQs',
+        '/track': 'Track Your Order',
       },
       policyLinks: {
         '/about': 'About Us',
@@ -1084,6 +1085,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
         '/consult': '₹99 वीडियो जांच बुक करें',
         '/indore-care': 'इंदौर होम माली सेवा',
         '/guides': 'देखभाल गाइड व FAQ',
+        '/track': 'अपना ऑर्डर ट्रैक करें',
       },
       policyLinks: {
         '/about': 'हमारे बारे में',
@@ -1507,6 +1509,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
         '/consult': 'Book ₹99 Video Checkup',
         '/indore-care': 'Indore Home Mali Service',
         '/guides': 'Care Guides & FAQs',
+        '/track': 'Apna Order Track Karein',
       },
       policyLinks: {
         '/about': 'About Us',

@@ -1,0 +1,75 @@
+export const ORDER_STATUSES = [
+  'pending',
+  'confirmed',
+  'packed',
+  'dispatched',
+  'delivered',
+  'cancelled',
+] as const;
+
+export const BOOKING_STATUSES = [
+  'pending',
+  'confirmed',
+  'completed',
+  'cancelled',
+] as const;
+
+export const ENQUIRY_STATUSES = [
+  'new',
+  'contacted',
+  'scheduled',
+  'active',
+  'closed',
+] as const;
+
+export function jsonResponse(
+  data: unknown,
+  status = 200,
+  cacheControl = 'no-store'
+): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': cacheControl,
+      'x-content-type-options': 'nosniff',
+    },
+  });
+}
+
+export function errorResponse(
+  message: string,
+  status = 400,
+  extra?: Record<string, unknown>
+): Response {
+  return jsonResponse({ ok: false, error: message, ...extra }, status);
+}
+
+export async function parseJsonBody<T>(request: Request): Promise<T | null> {
+  try {
+    const contentLength = Number(request.headers.get('content-length') ?? '0');
+    if (contentLength > 256_000) return null;
+    const text = await request.text();
+    if (!text || text.length > 256_000) return null;
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
+
+export function cleanText(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value.trim().replace(/\s+/g, ' ').slice(0, maxLen);
+}
+
+export function cleanMultiline(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value.trim().slice(0, maxLen);
+}
+
+export function normalizePhoneLast10(phone: unknown): string {
+  if (typeof phone !== 'string') return '';
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 10) return '';
+  return digits.slice(-10);
+}

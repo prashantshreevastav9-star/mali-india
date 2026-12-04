@@ -1,0 +1,616 @@
+import { PRODUCTS } from '../../src/data/products';
+import { ensureSchema, generateServerRef } from '../db';
+import { getGmbSummary } from '../gmb';
+import {
+  cleanMultiline,
+  cleanText,
+  errorResponse,
+  jsonResponse,
+  normalizePhoneLast10,
+  parseJsonBody,
+} from '../http';
+import { sendTelegramAlert } from '../notify';
+import type {
+  BookingRecord,
+  Env,
+  OrderItemSnapshot,
+  OrderRecord,
+  PublicReviewItem,
+  ReviewRecord,
+} from '../types';
+
+const FREE_SHIPPING_THRESHOLD = 499;
+const STANDARD_SHIPPING_FEE = 59;
+const MAX_ACTIVE_BOOKINGS_PER_SLOT = 1;
+
+const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
+
+export async function handleHealth(env: Env): Promise<Response> {
+  let dbReady = false;
+  if (env.DB) {
+    try {
+      await ensureSchema(env.DB);
+      dbReady = true;
+    } catch {
+      dbReady = false;
+    }
+  }
+
+  return jsonResponse({
+    ok: true,
+    service: 'mali-india-worker',
+    databaseConnected: dbReady,
+    adminConfigured: Boolean(env.ADMIN_PASSWORD?.trim()),
+    telegramConfigured: Boolean(env.TELEGRAM_BOT_TOKEN?.trim() && env.TELEGRAM_CHAT_ID?.trim()),
+    gmbConfigured: Boolean(env.GOOGLE_PLACES_API_KEY?.trim() && env.GMB_PLACE_ID?.trim()),
+    timestamp: new Date().toISOString(),
+  });
+}
+
+interface CreateOrderInput {
+  customerName?: unknown;
+  phone?: unknown;
+  address?: unknown;
+  city?: unknown;
+  stateName?: unknown;
+  pincode?: unknown;
+  paymentMode?: unknown;
+  upiApp?: unknown;
+  upiUtr?: unknown;
+  items?: Array<{ productId?: unknown; quantity?: unknown }>;
+}
+
+export async function handleCreateOrder(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const body = await parseJsonBody<CreateOrderInput>(request);
+  if (!body) return errorResponse('Invalid JSON payload.');
+
+  const customerName = cleanText(body.customerName, 100);
+  const phone = normalizePhoneLast10(body.phone);
+  const address = cleanText(body.address, 240);
+  const city = cleanText(body.city, 80);
+  const stateName = cleanText(body.stateName, 80);
+  const pincode = cleanText(body.pincode, 6);
+  const paymentModeRaw = cleanText(body.paymentMode, 60);
+  const upiApp = cleanText(body.upiApp, 30) || null;
+  const upiUtr = cleanText(body.upiUtr, 40) || null;
+
+  if (!customerName) return errorResponse('Customer name is required.');
+  if (!phone) return errorResponse('Valid 10-digit WhatsApp/mobile number is required.');
+  if (!address || !city || !stateName) {
+    return errorResponse('Complete delivery address, city, and state are required.');
+  }
+  if (!/^\d{6}$/.test(pincode)) {
+    return errorResponse('Valid 6-digit Indian pincode is required.');
+  }
+  if (!Array.isArray(body.items) || body.items.length === 0 || body.items.length > 50) {
+    return errorResponse('Order bag cannot be empty.');
+  }
+
+  const aggregated = new Map<string, number>();
+  for (const raw of body.items) {
+    const productId = cleanText(raw?.productId, 80);
+    const qty = Number(raw?.quantity);
+    if (!productId || !Number.isInteger(qty) || qty < 1 || qty > 50) {
+      return errorResponse('Invalid product or quantity in bag.');
+    }
+    const nextQty = (aggregated.get(productId) ?? 0) + qty;
+    if (nextQty > 50) return errorResponse('Maximum quantity per item is 50.');
+    aggregated.set(productId, nextQty);
+  }
+
+  const snapshotItems: OrderItemSnapshot[] = [];
+  let subtotal = 0;
+  let hasIndoreOnly = false;
+
+  for (const [productId, quantity] of aggregated.entries()) {
+    const product = PRODUCT_BY_ID.get(productId);
+    if (!product) {
+      return errorResponse(`Unknown catalog item: ${productId}`);
+    }
+    if (product.indoreOnly) hasIndoreOnly = true;
+    subtotal += product.price * quantity;
+    snapshotItems.push({
+      productId: product.id,
+      name: product.name,
+      shortName: product.shortName,
+      unit: product.unit,
+      price: product.price,
+      quantity,
+      indoreOnly: Boolean(product.indoreOnly),
+    });
+  }
+
+  if (hasIndoreOnly && !pincode.startsWith('452')) {
+    return errorResponse(
+      'One or more items in your bag are available exclusively for Indore (452xxx) hand delivery.'
+    );
+  }
+
+  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
+  const total = subtotal + shipping;
+  const now = new Date().toISOString();
+  const orderId = generateServerRef('MI-ORD');
+
+  let serverSaved = false;
+  if (env.DB) {
+    await ensureSchema(env.DB);
+    await env.DB.prepare(
+      `INSERT INTO orders (
+        id, customer_name, phone, address, city, state_name, pincode,
+        payment_mode, upi_app, upi_utr, items_json, subtotal, shipping, total,
+        status, admin_notes, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', '', ?, ?)`
+    )
+      .bind(
+        orderId,
+        customerName,
+        phone,
+        address,
+        city,
+        stateName,
+        pincode,
+        paymentModeRaw || 'UPI',
+        upiApp,
+        upiUtr,
+        JSON.stringify(snapshotItems),
+        subtotal,
+        shipping,
+        total,
+        now,
+        now
+      )
+      .run();
+    serverSaved = true;
+  }
+
+  ctx.waitUntil(
+    sendTelegramAlert(env, [
+      `🌿 NEW ORDER: ${orderId}`,
+      `Total: ₹${total} (${paymentModeRaw || 'UPI'}${upiApp ? ` • ${upiApp}` : ''}${upiUtr ? ` • UTR: ${upiUtr}` : ''})`,
+      `Customer: ${customerName} (${phone})`,
+      `Delivery: ${address}, ${city}, ${stateName} - ${pincode}`,
+      `Items: ${snapshotItems.map((i) => `${i.shortName} x${i.quantity}`).join(', ')}`,
+      serverSaved ? 'Saved in D1 Database' : 'Note: D1 Database not linked yet',
+    ])
+  );
+
+  return jsonResponse(
+    {
+      ok: true,
+      serverSaved,
+      order: {
+        orderId,
+        customerName,
+        phone,
+        address,
+        city: `${city}, ${stateName}`,
+        pincode,
+        paymentMethod: paymentModeRaw || 'UPI',
+        upiApp: upiApp ?? undefined,
+        upiUtr: upiUtr ?? undefined,
+        items: snapshotItems,
+        subtotal,
+        shipping,
+        total,
+        status: 'pending',
+        createdAt: now,
+      },
+    },
+    201
+  );
+}
+
+export async function handleTrackOrder(url: URL, env: Env): Promise<Response> {
+  const ref = cleanText(url.searchParams.get('ref'), 32).toUpperCase();
+  const phone = normalizePhoneLast10(url.searchParams.get('phone'));
+
+  if (!ref || !phone) {
+    return errorResponse('Please enter both your Order ID (MI-ORD-...) and 10-digit Phone Number.');
+  }
+
+  if (!env.DB) {
+    return errorResponse(
+      'Order tracking database is not connected yet. Please message our WhatsApp desk with your Order ID.',
+      503
+    );
+  }
+
+  await ensureSchema(env.DB);
+  const row = await env.DB.prepare(
+    `SELECT * FROM orders WHERE UPPER(id) = ? AND phone = ? LIMIT 1`
+  )
+    .bind(ref, phone)
+    .first<OrderRecord>();
+
+  if (!row) {
+    return errorResponse('No matching order found for this Order ID and phone number.', 404);
+  }
+
+  let items: OrderItemSnapshot[] = [];
+  try {
+    items = JSON.parse(row.items_json) as OrderItemSnapshot[];
+  } catch {
+    items = [];
+  }
+
+  return jsonResponse({
+    ok: true,
+    order: {
+      orderId: row.id,
+      customerName: row.customer_name,
+      city: `${row.city}, ${row.state_name}`,
+      pincode: row.pincode,
+      paymentMode: row.payment_mode,
+      upiApp: row.upi_app,
+      items,
+      subtotal: row.subtotal,
+      shipping: row.shipping,
+      total: row.total,
+      status: row.status,
+      trackingNote: row.admin_notes,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at,
+    },
+  });
+}
+
+export async function handleBookedSlots(url: URL, env: Env): Promise<Response> {
+  const date = cleanText(url.searchParams.get('date'), 20);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return errorResponse('Invalid date parameter (expected YYYY-MM-DD).');
+  }
+
+  if (!env.DB) {
+    return jsonResponse({ ok: true, date, bookedSlots: [], databaseConnected: false });
+  }
+
+  await ensureSchema(env.DB);
+  const res = await env.DB.prepare(
+    `SELECT time_slot, COUNT(*) as cnt
+     FROM bookings
+     WHERE booking_date = ? AND status IN ('pending', 'confirmed')
+     GROUP BY time_slot`
+  )
+    .bind(date)
+    .all<{ time_slot: string; cnt: number }>();
+
+  const bookedSlots = (res.results ?? [])
+    .filter((r) => Number(r.cnt) >= MAX_ACTIVE_BOOKINGS_PER_SLOT)
+    .map((r) => r.time_slot);
+
+  return jsonResponse({ ok: true, date, bookedSlots, databaseConnected: true });
+}
+
+interface CreateBookingInput {
+  name?: unknown;
+  city?: unknown;
+  phone?: unknown;
+  categories?: unknown;
+  bookingDate?: unknown;
+  dateLabel?: unknown;
+  timeSlot?: unknown;
+  issueNotes?: unknown;
+  upiApp?: unknown;
+  upiUtr?: unknown;
+}
+
+export async function handleCreateBooking(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const body = await parseJsonBody<CreateBookingInput>(request);
+  if (!body) return errorResponse('Invalid JSON payload.');
+
+  const name = cleanText(body.name, 100);
+  const city = cleanText(body.city, 80);
+  const phone = normalizePhoneLast10(body.phone);
+  const bookingDate = cleanText(body.bookingDate, 20);
+  const dateLabel = cleanText(body.dateLabel, 60) || bookingDate;
+  const timeSlot = cleanText(body.timeSlot, 60);
+  const issueNotes = cleanMultiline(body.issueNotes, 600);
+  const upiApp = cleanText(body.upiApp, 30) || null;
+  const upiUtr = cleanText(body.upiUtr, 40) || null;
+  const categories = Array.isArray(body.categories)
+    ? body.categories
+        .map((c) => cleanText(c, 40))
+        .filter(Boolean)
+        .slice(0, 10)
+    : [];
+
+  if (!name || !city) return errorResponse('Name and city are required.');
+  if (!phone) return errorResponse('Valid 10-digit WhatsApp number is required.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(bookingDate) || !timeSlot) {
+    return errorResponse('Preferred consultation date and time slot are required.');
+  }
+  if (categories.length === 0) {
+    return errorResponse('Please select at least one plant category.');
+  }
+
+  const now = new Date().toISOString();
+  const bookingId = generateServerRef('MI-CALL');
+  let serverSaved = false;
+
+  if (env.DB) {
+    await ensureSchema(env.DB);
+    const existing = await env.DB.prepare(
+      `SELECT COUNT(*) as cnt FROM bookings
+       WHERE booking_date = ? AND time_slot = ? AND status IN ('pending', 'confirmed')`
+    )
+      .bind(bookingDate, timeSlot)
+      .first<{ cnt: number }>();
+
+    if (existing && Number(existing.cnt) >= MAX_ACTIVE_BOOKINGS_PER_SLOT) {
+      return errorResponse(
+        'This time slot is already reserved. Please select another slot or date.',
+        409,
+        { code: 'SLOT_TAKEN' }
+      );
+    }
+
+    await env.DB.prepare(
+      `INSERT INTO bookings (
+        id, name, city, phone, categories_json, booking_date, date_label,
+        time_slot, issue_notes, upi_app, upi_utr, fee_inr, status, admin_notes,
+        created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 99, 'pending', '', ?, ?)`
+    )
+      .bind(
+        bookingId,
+        name,
+        city,
+        phone,
+        JSON.stringify(categories),
+        bookingDate,
+        dateLabel,
+        timeSlot,
+        issueNotes,
+        upiApp,
+        upiUtr,
+        now,
+        now
+      )
+      .run();
+    serverSaved = true;
+  }
+
+  ctx.waitUntil(
+    sendTelegramAlert(env, [
+      `🩺 NEW ₹99 VIDEO CHECKUP: ${bookingId}`,
+      `Slot: ${dateLabel} (${bookingDate}) • ${timeSlot}`,
+      `Customer: ${name} (${city}) • ${phone}`,
+      `Categories: ${categories.join(', ')}`,
+      issueNotes ? `Issue: ${issueNotes}` : '',
+      upiApp ? `UPI: ${upiApp}${upiUtr ? ` • UTR: ${upiUtr}` : ''}` : '',
+      serverSaved ? 'Saved in D1 Database' : 'Note: D1 Database not linked yet',
+    ].filter(Boolean))
+  );
+
+  return jsonResponse(
+    {
+      ok: true,
+      serverSaved,
+      booking: {
+        bookingId,
+        bookingDate,
+        dateLabel,
+        timeSlot,
+        feeInr: 99,
+        status: 'pending',
+        createdAt: now,
+      } satisfies Pick<
+        Record<string, unknown>,
+        never
+      > & {
+        bookingId: string;
+        bookingDate: string;
+        dateLabel: string;
+        timeSlot: string;
+        feeInr: number;
+        status: BookingRecord['status'];
+        createdAt: string;
+      },
+    },
+    201
+  );
+}
+
+interface CreateIndoreEnquiryInput {
+  name?: unknown;
+  phone?: unknown;
+  area?: unknown;
+  gardenSize?: unknown;
+  notes?: unknown;
+}
+
+export async function handleCreateIndoreEnquiry(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const body = await parseJsonBody<CreateIndoreEnquiryInput>(request);
+  if (!body) return errorResponse('Invalid JSON payload.');
+
+  const name = cleanText(body.name, 100);
+  const phone = normalizePhoneLast10(body.phone);
+  const area = cleanText(body.area, 120);
+  const gardenSize = cleanText(body.gardenSize, 40);
+  const notes = cleanMultiline(body.notes, 600);
+
+  if (!name) return errorResponse('Name is required.');
+  if (!phone) return errorResponse('Valid 10-digit phone number is required.');
+  if (!area || !gardenSize) return errorResponse('Locality and garden space are required.');
+
+  const now = new Date().toISOString();
+  const enquiryId = generateServerRef('IND-MALI');
+  let serverSaved = false;
+
+  if (env.DB) {
+    await ensureSchema(env.DB);
+    await env.DB.prepare(
+      `INSERT INTO indore_enquiries (
+        id, name, phone, area, garden_size, notes, status, admin_notes, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, 'new', '', ?, ?)`
+    )
+      .bind(enquiryId, name, phone, area, gardenSize, notes, now, now)
+      .run();
+    serverSaved = true;
+  }
+
+  ctx.waitUntil(
+    sendTelegramAlert(env, [
+      `🏡 NEW INDORE MALI REQUEST: ${enquiryId}`,
+      `Customer: ${name} • ${phone}`,
+      `Area: ${area} (${gardenSize})`,
+      notes ? `Notes: ${notes}` : '',
+      serverSaved ? 'Saved in D1 Database' : 'Note: D1 Database not linked yet',
+    ].filter(Boolean))
+  );
+
+  return jsonResponse(
+    {
+      ok: true,
+      serverSaved,
+      enquiry: {
+        enquiryId,
+        name,
+        area,
+        gardenSize,
+        status: 'new',
+        createdAt: now,
+      },
+    },
+    201
+  );
+}
+
+export async function handleGetReviews(env: Env): Promise<Response> {
+  const gmb = await getGmbSummary(env);
+  let dbReviews: PublicReviewItem[] = [];
+
+  if (env.DB) {
+    try {
+      await ensureSchema(env.DB);
+      const rows = await env.DB.prepare(
+        `SELECT id, author_name, city, service_used, rating, quote, order_or_booking_ref, source, created_at
+         FROM reviews
+         WHERE approved = 1
+         ORDER BY created_at DESC
+         LIMIT 12`
+      ).all<Omit<ReviewRecord, 'phone' | 'approved'>>();
+
+      dbReviews = (rows.results ?? []).map((r) => ({
+        id: r.id,
+        authorName: r.author_name,
+        city: r.city,
+        serviceUsed: r.service_used,
+        rating: r.rating,
+        quote: r.quote,
+        source: r.source,
+        verified: Boolean(r.order_or_booking_ref || r.source === 'google'),
+        createdAt: r.created_at,
+      }));
+    } catch {
+      dbReviews = [];
+    }
+  }
+
+  // Merge GMB reviews first, then approved customer website reviews
+  const reviews = [...gmb.reviews, ...dbReviews].slice(0, 12);
+
+  return jsonResponse(
+    {
+      ok: true,
+      databaseConnected: Boolean(env.DB),
+      gmb: {
+        configured: gmb.configured,
+        placeName: gmb.placeName,
+        rating: gmb.rating,
+        totalRatings: gmb.totalRatings,
+        reviewUrl: gmb.reviewUrl,
+      },
+      reviews,
+    },
+    200,
+    'public, max-age=120'
+  );
+}
+
+interface CreateReviewInput {
+  authorName?: unknown;
+  city?: unknown;
+  serviceUsed?: unknown;
+  rating?: unknown;
+  quote?: unknown;
+  phone?: unknown;
+  orderOrBookingRef?: unknown;
+}
+
+export async function handleCreateReview(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const body = await parseJsonBody<CreateReviewInput>(request);
+  if (!body) return errorResponse('Invalid JSON payload.');
+
+  const authorName = cleanText(body.authorName, 80);
+  const city = cleanText(body.city, 80);
+  const serviceUsed = cleanText(body.serviceUsed, 80) || 'Mali India Plant Care';
+  const quote = cleanMultiline(body.quote, 500);
+  const phone = normalizePhoneLast10(body.phone);
+  const ref = cleanText(body.orderOrBookingRef, 32).toUpperCase();
+  const rating = Math.round(Number(body.rating));
+
+  if (!authorName || !city) return errorResponse('Please enter your name and city.');
+  if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
+    return errorResponse('Rating must be between 1 and 5 stars.');
+  }
+  if (quote.length < 10) {
+    return errorResponse('Please write at least 10 characters sharing your honest experience.');
+  }
+
+  if (!env.DB) {
+    return errorResponse(
+      'Review storage database is not linked yet. You can share your feedback directly via our WhatsApp desk.',
+      503
+    );
+  }
+
+  await ensureSchema(env.DB);
+  const reviewId = generateServerRef('MI-REV');
+  const now = new Date().toISOString();
+
+  await env.DB.prepare(
+    `INSERT INTO reviews (
+      id, author_name, city, service_used, rating, quote, phone,
+      order_or_booking_ref, source, approved, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'website', 0, ?)`
+  )
+    .bind(reviewId, authorName, city, serviceUsed, rating, quote, phone, ref, now)
+    .run();
+
+  ctx.waitUntil(
+    sendTelegramAlert(env, [
+      `⭐ NEW CUSTOMER REVIEW (Pending Approval): ${reviewId}`,
+      `From: ${authorName} (${city}) • ${rating}★`,
+      `Service: ${serviceUsed}${ref ? ` • Ref: ${ref}` : ''}`,
+      `"${quote}"`,
+      `Open #/admin -> Reviews to approve & publish live.`,
+    ])
+  );
+
+  return jsonResponse(
+    {
+      ok: true,
+      reviewId,
+      message:
+        'Thank you! Your review has been received and will appear live after quick verification in our clinic dashboard.',
+    },
+    201
+  );
+}

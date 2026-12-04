@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Check, Home, MapPin, MessageCircle, Sprout } from 'lucide-react';
+import { Check, Home, Loader2, MapPin, MessageCircle, Sprout } from 'lucide-react';
 import { getIndoreServiceAreas } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
+import { createIndoreEnquiryApi } from '../utils/api';
 import { generateReferenceId } from '../utils/format';
 import { buildIndoreVisitWhatsApp } from '../utils/whatsapp';
 
@@ -19,18 +20,44 @@ export const IndoreCarePage: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [serverSaved, setServerSaved] = useState(false);
 
   const selectedArea = areas[areaIndex] ?? areas[0];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     if (!name.trim() || phone.replace(/\D/g, '').length < 10) {
       setErrorMsg(t.errMsg);
       return;
     }
+
+    setSubmitting(true);
     setErrorMsg(null);
-    setSubmittedRef(generateReferenceId('IND-MALI'));
+    const res = await createIndoreEnquiryApi({
+      name: name.trim(),
+      phone: phone.trim(),
+      area: selectedArea,
+      gardenSize: t.spaces[gardenSize] ?? gardenSize,
+      notes: notes.trim(),
+    });
+    setSubmitting(false);
+
+    if (res.ok && res.data) {
+      setSubmittedRef(res.data.enquiry.enquiryId);
+      setServerSaved(res.data.serverSaved);
+      return;
+    }
+
+    if (res.unavailable) {
+      setSubmittedRef(generateReferenceId('IND-MALI'));
+      setServerSaved(false);
+      return;
+    }
+
+    setErrorMsg(res.error || t.errMsg);
   };
 
   const whatsappUrl = buildIndoreVisitWhatsApp({
@@ -206,9 +233,11 @@ export const IndoreCarePage: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-[#0C472D] px-6 py-3.5 text-sm font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                    disabled={submitting}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3.5 text-sm font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
                   >
-                    {t.submitBtn}
+                    {submitting && <Loader2 className="h-4 w-4 animate-spin text-[#DF9D26]" />}
+                    <span>{t.submitBtn}</span>
                   </button>
                 </form>
               ) : (
@@ -220,6 +249,11 @@ export const IndoreCarePage: React.FC = () => {
                     <span className="rounded-full bg-[#EDEAE0] px-3 py-1 text-[11px] font-semibold text-[#0C472D]">
                       {t.refPrefix} {submittedRef}
                     </span>
+                    {serverSaved && (
+                      <p className="mt-1.5 text-[11px] font-medium text-[#0C472D]">
+                        ✓ Saved in Mali India Indore Register
+                      </p>
+                    )}
                     <h3 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
                       {t.successTitle}
                     </h3>

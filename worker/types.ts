@@ -1,0 +1,120 @@
+export interface Env {
+  ASSETS: Fetcher;
+  DB?: D1Database;
+  ADMIN_PASSWORD?: string;
+  TELEGRAM_BOT_TOKEN?: string;
+  TELEGRAM_CHAT_ID?: string;
+  GOOGLE_PLACES_API_KEY?: string;
+  GMB_PLACE_ID?: string;
+  GMB_REVIEW_URL?: string;
+}
+
+export type OrderStatus =
+  | 'pending'
+  | 'confirmed'
+  | 'packed'
+  | 'dispatched'
+  | 'delivered'
+  | 'cancelled';
+
+export type BookingStatus = 'pending' | 'confirmed' | 'completed' | 'cancelled';
+
+export type EnquiryStatus = 'new' | 'contacted' | 'scheduled' | 'active' | 'closed';
+
+export interface OrderItemSnapshot {
+  productId: string;
+  name: string;
+  shortName: string;
+  unit: string;
+  price: number;
+  quantity: number;
+  indoreOnly: boolean;
+}
+
+export interface OrderRecord {
+  id: string;
+  customer_name: string;
+  phone: string;
+  address: string;
+  city: string;
+  state_name: string;
+  pincode: string;
+  payment_mode: string;
+  upi_app: string | null;
+  upi_utr: string | null;
+  items_json: string;
+  subtotal: number;
+  shipping: number;
+  total: number;
+  status: OrderStatus;
+  admin_notes: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BookingRecord {
+  id: string;
+  name: string;
+  city: string;
+  phone: string;
+  categories_json: string;
+  booking_date: string;
+  date_label: string;
+  time_slot: string;
+  issue_notes: string;
+  upi_app: string | null;
+  upi_utr: string | null;
+  fee_inr: number;
+  status: BookingStatus;
+  admin_notes: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface IndoreEnquiryRecord {
+  id: string;
+  name: string;
+  phone: string;
+  area: string;
+  garden_size: string;
+  notes: string;
+  status: EnquiryStatus;
+  admin_notes: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ReviewRecord {
+  id: string;
+  author_name: string;
+  city: string;
+  service_used: string;
+  rating: number;
+  quote: string;
+  phone: string;
+  order_or_booking_ref: string;
+  source: 'website' | 'google';
+  approved: number;
+  created_at: string;
+}
+
+export interface PublicReviewItem {
+  id: string;
+  authorName: string;
+  city: string;
+  serviceUsed: string;
+  rating: number;
+  quote: string;
+  source: 'website' | 'google';
+  verified: boolean;
+  createdAt: string;
+}
+
+export interface GmbSummary {
+  configured: boolean;
+  placeName: string | null;
+  rating: number | null;
+  totalRatings: number;
+  reviewUrl: string | null;
+  reviews: PublicReviewItem[];
+}

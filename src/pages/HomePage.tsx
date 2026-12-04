@@ -4,8 +4,6 @@ import {
   BookOpen,
   Check,
   Flower2,
-  HeartHandshake,
-  Home,
   Leaf,
   MapPin,
   Search,
@@ -15,6 +13,7 @@ import {
   Stethoscope,
   Sun,
 } from 'lucide-react';
+import { CustomerReviewsSection } from '../components/CustomerReviewsSection';
 import {
   AmbassadorSpotlightBand,
   LivingCulturalHubSection,
@@ -25,7 +24,6 @@ import { ProductCard } from '../components/ProductCard';
 import { INDIAN_PLANTS, PLANT_CATEGORIES } from '../data/indianPlants';
 import { PRODUCTS } from '../data/products';
 import { getPlantCategoryLabel } from '../i18n/catalogHi';
-import { getTestimonials } from '../i18n/contentHi';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, PlantCategory, Product } from '../types';
@@ -110,8 +108,6 @@ export const HomePage: React.FC<HomePageProps> = ({
       count,
     };
   });
-
-  const testimonials = getTestimonials(lang);
 
   return (
     <div>
@@ -548,55 +544,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Community Voices */}
-      <section className="border-t border-[#DCD6C8] py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2">
-              <HeartHandshake className="h-5 w-5 text-[#A84A2D]" strokeWidth={1.5} />
-              <h2 className="font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
-                {t.testimonialsTitle}
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('/about')}
-              className="text-xs font-semibold text-[#0C472D] hover:underline"
-            >
-              {t.ourStoryLink}
-            </button>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {testimonials.map((item) => (
-              <blockquote
-                key={item.id}
-                className="courtyard-card flex flex-col justify-between rounded-2xl p-4"
-              >
-                <p className="text-xs leading-relaxed text-[#1C2621]">“{item.quote}”</p>
-                <footer className="mt-3 border-t border-[#DCD6C8] pt-2.5">
-                  <p className="font-serif text-base font-semibold text-[#0C472D]">{item.name}</p>
-                  <p className="text-[11px] text-[#4A5951]">
-                    {item.location} • {item.serviceUsed}
-                  </p>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
-
-          <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#4A5951]">
-            <Home className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.5} />
-            <span>{t.needHelpPick}</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('/consult')}
-              className="font-semibold text-[#0C472D] underline"
-            >
-              {t.bookLiveCheckupLink}
-            </button>
-          </div>
-        </div>
-      </section>
+      {/* Verified Customer & Google Reviews / Quality Guarantees */}
+      <CustomerReviewsSection onNavigate={onNavigate} />
     </div>
   );
 };

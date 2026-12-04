@@ -4,11 +4,10 @@ import type {
   LegalDocKey,
   LegalDocument,
   SymptomDiagnosis,
-  Testimonial,
 } from '../types';
 import type { Language } from './LanguageContext';
 import { CLINIC_DIAGNOSES } from '../data/clinic';
-import { FAQ_ITEMS, INDORE_SERVICE_AREAS, TESTIMONIALS } from '../data/community';
+import { FAQ_ITEMS, INDORE_SERVICE_AREAS } from '../data/community';
 import { CARE_GUIDES } from '../data/guides';
 import { BUSINESS_INFO, LEGAL_DOCUMENTS } from '../data/legal';
 
@@ -191,41 +190,6 @@ export const CARE_GUIDES_HI: CareGuide[] = [
       'अंकुर बड़े होने के बाद पत्तियों पर ऊपर से पानी न डालें—ट्रे के किनारे से हल्की सिंचाई करें ताकि फंगस न लगे।',
     relatedProductId: 'microgreens-starter-kit',
     bookingIssue: 'माइक्रोग्रीन्स में फंगस बनाम रूट हेयर या बुवाई मदद',
-  },
-];
-
-export const TESTIMONIALS_HI: Testimonial[] = [
-  {
-    id: 't1',
-    name: 'अनन्या जोशी',
-    location: 'विजय नगर, इंदौर',
-    serviceUsed: 'इंदौर होम माली • 15-दिवसीय सेवा',
-    quote:
-      'हमारे टेरेस के गुलाब और कड़ी पत्ता हर मानसून में खराब हो जाते थे। माली इंडिया ने पूरी मिट्टी वर्मीकम्पोस्ट और नीम खली पर शिफ्ट की—तीन हफ्तों में नई लाल कोपलें व कलियां आ गईं।',
-  },
-  {
-    id: 't2',
-    name: 'रोहन देशमुख',
-    location: 'कोथरूड, पुणे',
-    serviceUsed: '₹99 लाइव वीडियो जांच',
-    quote:
-      '15 मिनट की वीडियो कॉल में उन्होंने मेरे लकी बैंबू में खारे पानी की समस्या और मॉन्स्टेरा में ओवरवॉटरिंग तुरंत पकड़ ली। बिना महंगे केमिकल के मेरे पौधे बच गए।',
-  },
-  {
-    id: 't3',
-    name: 'मीरा व विवेक कुलकर्णी',
-    location: 'इंदिरानगर, बेंगलुरु',
-    serviceUsed: 'माइक्रोग्रीन्स किट + देसी बीज',
-    quote:
-      'बालकनी माइक्रोग्रीन्स किट में 7-दिन की साफ विधि और शुद्ध देसी मेथी-राई बीज थे जो दूसरे दिन ही अंकुरित हो गए। पैकिंग बिल्कुल साफ और बिना बदबू की थी।',
-  },
-  {
-    id: 't4',
-    name: 'प्रिया पाटीदार',
-    location: 'साकेत नगर, इंदौर',
-    serviceUsed: '₹99 जांच + नीम तेल व बूस्टर',
-    quote:
-      'मेरे गुड़हल पर महीनों से सफेद मिलीबग थे। शाम को कोल्ड-प्रेस्ड नीम तेल और 15-दिन वाले गुड़हल बूस्टर से कीड़े पूरी तरह गायब हो गए और बड़े फूल खिले।',
   },
 ];
 
@@ -606,41 +570,6 @@ export const CARE_GUIDES_HINGLISH: CareGuide[] = [
   },
 ];
 
-export const TESTIMONIALS_HINGLISH: Testimonial[] = [
-  {
-    id: 't1',
-    name: 'Ananya Joshi',
-    location: 'Vijay Nagar, Indore',
-    serviceUsed: 'Indore Home Mali • 15-Day Care',
-    quote:
-      'Hamare chhat ke Gulab aur Kadi Patta har barish me kharab ho jaate the. Mali India ne puri mitti Asli Vermicompost & Neem Khali par shift ki — teen hafte me nayi laal koplon aur kaliyon se bhar gaye.',
-  },
-  {
-    id: 't2',
-    name: 'Rohan Deshmukh',
-    location: 'Kothrud, Pune',
-    serviceUsed: '₹99 Live Video Checkup',
-    quote:
-      'Sirf 15 min ki video call me unhone mere Lucky Bamboo me tap-water namak aur Monstera me overwatering pakad li. Bina kisi mehenge chemical ke ₹3,000 ke indoor plants bach gaye.',
-  },
-  {
-    id: 't3',
-    name: 'Meera & Vivek Kulkarni',
-    location: 'Indiranagar, Bengaluru',
-    serviceUsed: 'Microgreens Kit + Desi Beej',
-    quote:
-      'Balcony Microgreens Kit ki 7-day guide aur untreated Methi-Rai ke beej dusre hi din sprout ho gaye. Packaging bilkul saaf aur zero badboo wali thi.',
-  },
-  {
-    id: 't4',
-    name: 'Priya Patidar',
-    location: 'Saket Nagar, Indore',
-    serviceUsed: '₹99 Checkup + Neem Oil & Booster',
-    quote:
-      'Mere Gudhal par mahinon se safed mealybugs lage the. Shaam ko Cold-Pressed Neem Oil aur 15-day Gudhal booster se saare keede saaf hokar bade phool aaye.',
-  },
-];
-
 export const FAQ_ITEMS_HINGLISH: FaqItem[] = [
   {
     id: 'faq-1',
@@ -732,12 +661,6 @@ export function getCareGuides(lang: Language): CareGuide[] {
   if (lang === 'hi') return CARE_GUIDES_HI;
   if (lang === 'hinglish') return CARE_GUIDES_HINGLISH;
   return CARE_GUIDES;
-}
-
-export function getTestimonials(lang: Language): Testimonial[] {
-  if (lang === 'hi') return TESTIMONIALS_HI;
-  if (lang === 'hinglish') return TESTIMONIALS_HINGLISH;
-  return TESTIMONIALS;
 }
 
 export function getFaqItems(lang: Language): FaqItem[] {

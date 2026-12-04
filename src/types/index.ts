@@ -10,7 +10,9 @@ export type AppRoute =
   | '/contact'
   | '/privacy'
   | '/terms'
-  | '/refund-shipping';
+  | '/refund-shipping'
+  | '/track'
+  | '/admin';
 
 export type PlantCategory =
   | 'All Plants'

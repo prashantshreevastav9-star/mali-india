@@ -8,10 +8,12 @@ import {
   MessageCircle,
   ShieldCheck,
 } from 'lucide-react';
+import { PRODUCTS } from '../../data/products';
 import { localizeProduct } from '../../i18n/catalogHi';
 import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';
 import type { CartItem } from '../../types';
+import { createOrderApi } from '../../utils/api';
 import { formatINR, generateReferenceId } from '../../utils/format';
 import {
   lookupIndianPincode,
@@ -26,6 +28,12 @@ const PIN_CHECKING_COPY: Record<Language, string> = {
   en: 'Verifying pincode & city via India Post...',
   hi: 'इंडिया पोस्ट से पिनकोड व शहर की जांच हो रही है...',
   hinglish: 'India Post se pincode aur city verify ho rahi hai...',
+};
+
+const ORDER_SAVED_COPY: Record<Language, { saved: string; trackBtn: string }> = {
+  en: { saved: 'Order saved in Mali India system', trackBtn: 'Track Order' },
+  hi: { saved: 'ऑर्डर माली इंडिया सिस्टम में सुरक्षित हो गया', trackBtn: 'ऑर्डर ट्रैक करें' },
+  hinglish: { saved: 'Order Mali India system me save ho gaya hai', trackBtn: 'Order Track Karein' },
 };
 
 interface CheckoutModalProps {
@@ -49,6 +57,7 @@ interface ConfirmedOrderSnapshot {
   subtotal: number;
   shipping: number;
   total: number;
+  serverSaved?: boolean;
 }
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
@@ -178,21 +187,73 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       return;
     }
 
-    const snapshot: ConfirmedOrderSnapshot = {
-      orderId: generateReferenceId('MI-ORD'),
+    const paymentMethod = t.payModes[paymentModeIndex];
+    const cleanUpiApp = paymentModeIndex === 0 ? upiApp : undefined;
+    const cleanUpiUtr = paymentModeIndex === 0 && upiUtr.trim() ? upiUtr.trim() : undefined;
+
+    setSubmitting(true);
+    const apiRes = await createOrderApi({
       customerName: customerName.trim(),
       phone: phone.trim(),
       address: address.trim(),
-      city: `${resolvedCity}, ${resolvedState}`,
+      city: resolvedCity,
+      stateName: resolvedState,
       pincode: cleanPin,
-      paymentMethod: t.payModes[paymentModeIndex],
-      upiApp: paymentModeIndex === 0 ? upiApp : undefined,
-      upiUtr: paymentModeIndex === 0 && upiUtr.trim() ? upiUtr.trim() : undefined,
-      items: [...items],
-      subtotal,
-      shipping,
-      total,
-    };
+      paymentMode: paymentMethod,
+      upiApp: cleanUpiApp,
+      upiUtr: cleanUpiUtr,
+      items: items.map((entry) => ({
+        productId: entry.product.id,
+        quantity: entry.quantity,
+      })),
+    });
+    setSubmitting(false);
+
+    if (!apiRes.ok && !apiRes.unavailable) {
+      setErrorMsg(apiRes.error || 'Could not log your order. Please verify details.');
+      return;
+    }
+
+    const productMap = new Map(PRODUCTS.map((p) => [p.id, p]));
+    const snapshot: ConfirmedOrderSnapshot =
+      apiRes.ok && apiRes.data
+        ? {
+            orderId: apiRes.data.order.orderId,
+            customerName: apiRes.data.order.customerName,
+            phone: apiRes.data.order.phone,
+            address: apiRes.data.order.address,
+            city: apiRes.data.order.city,
+            pincode: apiRes.data.order.pincode,
+            paymentMethod: apiRes.data.order.paymentMethod,
+            upiApp: apiRes.data.order.upiApp,
+            upiUtr: apiRes.data.order.upiUtr,
+            items: apiRes.data.order.items
+              .map((srv) => {
+                const prod = productMap.get(srv.productId);
+                return prod ? { product: prod, quantity: srv.quantity } : null;
+              })
+              .filter((x): x is CartItem => x !== null),
+            subtotal: apiRes.data.order.subtotal,
+            shipping: apiRes.data.order.shipping,
+            total: apiRes.data.order.total,
+            serverSaved: apiRes.data.serverSaved,
+          }
+        : {
+            orderId: generateReferenceId('MI-ORD'),
+            customerName: customerName.trim(),
+            phone: phone.trim(),
+            address: address.trim(),
+            city: `${resolvedCity}, ${resolvedState}`,
+            pincode: cleanPin,
+            paymentMethod,
+            upiApp: cleanUpiApp,
+            upiUtr: cleanUpiUtr,
+            items: [...items],
+            subtotal,
+            shipping,
+            total,
+            serverSaved: false,
+          };
 
     setErrorMsg(null);
     setConfirmedOrder(snapshot);
@@ -437,6 +498,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <p className="mt-1.5 text-xs leading-relaxed text-[#4A5951]">
               {t.oneTapBody} ({formatINR(confirmedOrder.total)})
             </p>
+            {confirmedOrder.serverSaved && (
+              <p className="mt-1 text-[11px] font-medium text-[#0C472D]">
+                ✓ {ORDER_SAVED_COPY[lang].saved}
+              </p>
+            )}
           </div>
 
           <div className="mx-auto max-w-md rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/60 p-4 text-left text-xs text-[#1C2621]">
@@ -472,6 +538,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             >
               <MessageCircle className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
               <span>{t.sendWaPay}</span>
+            </a>
+
+            <a
+              href={`#/track?ref=${encodeURIComponent(confirmedOrder.orderId)}`}
+              onClick={onClose}
+              className="inline-flex items-center justify-center rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-3 text-xs font-medium text-[#0C472D] hover:bg-[#EDEAE0]"
+            >
+              {ORDER_SAVED_COPY[lang].trackBtn}
             </a>
 
             <button

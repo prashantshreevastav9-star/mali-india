@@ -1,21 +1,32 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   Check,
   CreditCard,
+  Loader2,
+  MapPin,
   MessageCircle,
   ShieldCheck,
 } from 'lucide-react';
 import { localizeProduct } from '../../i18n/catalogHi';
-import { useLanguage } from '../../i18n/LanguageContext';
+import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';
 import type { CartItem } from '../../types';
 import { formatINR, generateReferenceId } from '../../utils/format';
-import { checkIndianPincode } from '../../utils/pincode';
+import {
+  lookupIndianPincode,
+  type PincodeResult,
+} from '../../utils/pincode';
 import { buildOrderWhatsApp } from '../../utils/whatsapp';
 import { UpiPreferenceBox, type UpiAppOption } from '../UpiPreferenceBox';
 import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_FEE } from './CartDrawer';
 import { ModalShell } from './ModalShell';
+
+const PIN_CHECKING_COPY: Record<Language, string> = {
+  en: 'Verifying pincode & city via India Post...',
+  hi: 'इंडिया पोस्ट से पिनकोड व शहर की जांच हो रही है...',
+  hinglish: 'India Post se pincode aur city verify ho rahi hai...',
+};
 
 interface CheckoutModalProps {
   open: boolean;
@@ -60,6 +71,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [upiUtr, setUpiUtr] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
+  const [pinLookup, setPinLookup] = useState<{ code: string; result: PincodeResult } | null>(null);
+  const [pinLoading, setPinLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const lastAutoCityRef = useRef('');
+  const lastAutoStateRef = useRef('');
 
   useEffect(() => {
     if (open && items.length > 0) {
@@ -72,10 +89,59 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const shipping = subtotal >= FREE_SHIPPING_THRESHOLD || items.length === 0 ? 0 : STANDARD_SHIPPING_FEE;
   const total = subtotal + shipping;
   const hasIndoreOnlyItem = items.some((entry) => entry.product.indoreOnly);
-  const pinCheck = pincode.length === 6 ? checkIndianPincode(pincode, hasIndoreOnlyItem, lang) : null;
 
-  const handleSubmitOrder = (e: React.FormEvent) => {
+  useEffect(() => {
+    const clean = pincode.trim();
+    if (clean.length !== 6) {
+      setPinLookup(null);
+      setPinLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setPinLoading(true);
+
+    lookupIndianPincode(clean, hasIndoreOnlyItem, lang, controller.signal)
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        setPinLookup({ code: clean, result });
+        setPinLoading(false);
+
+        const prevAutoCity = lastAutoCityRef.current;
+        const prevAutoState = lastAutoStateRef.current;
+        if (result.valid) {
+          if (result.city) {
+            setCity((prev) => (!prev.trim() || prev === prevAutoCity ? result.city! : prev));
+            lastAutoCityRef.current = result.city;
+          }
+          if (result.state) {
+            setStateName((prev) =>
+              !prev.trim() || prev === prevAutoState ? result.state! : prev
+            );
+            lastAutoStateRef.current = result.state;
+          }
+        } else {
+          setCity((prev) => (prev === prevAutoCity ? '' : prev));
+          setStateName((prev) => (prev === prevAutoState ? '' : prev));
+          lastAutoCityRef.current = '';
+          lastAutoStateRef.current = '';
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setPinLoading(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, [pincode, hasIndoreOnlyItem, lang]);
+
+  const pinCheck = pincode.length === 6 && pinLookup?.code === pincode ? pinLookup.result : null;
+
+  const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+
     if (!customerName.trim()) {
       setErrorMsg(t.errName);
       return;
@@ -84,12 +150,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       setErrorMsg(t.errPhone);
       return;
     }
-    if (!address.trim() || !city.trim() || !stateName.trim()) {
-      setErrorMsg(t.errAddr);
-      return;
-    }
+
     const cleanPin = pincode.trim();
-    const check = checkIndianPincode(cleanPin, hasIndoreOnlyItem, lang);
+    let check: PincodeResult;
+    if (pinLookup?.code === cleanPin) {
+      check = pinLookup.result;
+    } else {
+      setSubmitting(true);
+      check = await lookupIndianPincode(cleanPin, hasIndoreOnlyItem, lang);
+      setPinLookup({ code: cleanPin, result: check });
+      setSubmitting(false);
+    }
+
     if (!check.valid) {
       setErrorMsg(check.headline);
       return;
@@ -99,12 +171,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       return;
     }
 
+    const resolvedCity = city.trim() || check.city || '';
+    const resolvedState = stateName.trim() || check.state || '';
+    if (!address.trim() || !resolvedCity || !resolvedState) {
+      setErrorMsg(t.errAddr);
+      return;
+    }
+
     const snapshot: ConfirmedOrderSnapshot = {
       orderId: generateReferenceId('MI-ORD'),
       customerName: customerName.trim(),
       phone: phone.trim(),
       address: address.trim(),
-      city: `${city.trim()}, ${stateName.trim()}`,
+      city: `${resolvedCity}, ${resolvedState}`,
       pincode: cleanPin,
       paymentMethod: t.payModes[paymentModeIndex],
       upiApp: paymentModeIndex === 0 ? upiApp : undefined,
@@ -191,6 +270,22 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             <div>
+              <label htmlFor="checkout-pin" className="block text-xs font-medium text-[#1C2621]">
+                {t.pinLabel}
+              </label>
+              <input
+                id="checkout-pin"
+                type="text"
+                inputMode="numeric"
+                maxLength={6}
+                value={pincode}
+                onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
+                placeholder={t.pinPlaceholder}
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+              />
+            </div>
+
+            <div>
               <label htmlFor="checkout-city" className="block text-xs font-medium text-[#1C2621]">
                 {t.cityLabel}
               </label>
@@ -217,30 +312,43 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
               />
             </div>
-
-            <div>
-              <label htmlFor="checkout-pin" className="block text-xs font-medium text-[#1C2621]">
-                {t.pinLabel}
-              </label>
-              <input
-                id="checkout-pin"
-                type="text"
-                inputMode="numeric"
-                maxLength={6}
-                value={pincode}
-                onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
-                placeholder={t.pinPlaceholder}
-                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
-              />
-            </div>
           </div>
 
-          {pinCheck && (
-            <div className="rounded-xl border border-[#DCD6C8] bg-[#EDEAE0]/50 px-3.5 py-2.5 text-xs">
-              <p className="font-semibold text-[#0C472D]">{pinCheck.headline}</p>
-              {hasIndoreOnlyItem && !pinCheck.isIndore && (
-                <p className="mt-1 font-medium text-[#8E1B24]">{t.indoreWarn}</p>
+          {pinLoading && (
+            <div className="flex items-center gap-2 rounded-xl border border-[#DCD6C8] bg-[#EDEAE0]/50 px-3.5 py-2.5 text-xs text-[#4A5951]">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0C472D]" strokeWidth={1.8} />
+              <span>{PIN_CHECKING_COPY[lang]}</span>
+            </div>
+          )}
+
+          {!pinLoading && pinCheck && (
+            <div
+              className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs ${
+                !pinCheck.valid || (hasIndoreOnlyItem && !pinCheck.isIndore)
+                  ? 'border-[#8E1B24]/30 bg-[#8E1B24]/10 text-[#8E1B24]'
+                  : 'border-[#0C472D]/25 bg-[#EDEAE0]/50 text-[#1C2621]'
+              }`}
+            >
+              {!pinCheck.valid || (hasIndoreOnlyItem && !pinCheck.isIndore) ? (
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8E1B24]" strokeWidth={1.6} />
+              ) : (
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.6} />
               )}
+              <div>
+                <p
+                  className={`font-semibold ${
+                    !pinCheck.valid || (hasIndoreOnlyItem && !pinCheck.isIndore)
+                      ? 'text-[#8E1B24]'
+                      : 'text-[#0C472D]'
+                  }`}
+                >
+                  {pinCheck.headline}
+                </p>
+                <p className="mt-0.5 leading-relaxed text-[#4A5951]">{pinCheck.detail}</p>
+                {pinCheck.valid && hasIndoreOnlyItem && !pinCheck.isIndore && (
+                  <p className="mt-1 font-medium text-[#8E1B24]">{t.indoreWarn}</p>
+                )}
+              </div>
             </div>
           )}
 
@@ -306,7 +414,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </span>
             <button
               type="submit"
-              className="inline-flex items-center justify-center rounded-full bg-[#0C472D] px-6 py-3 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+              disabled={submitting}
+              className="inline-flex items-center justify-center rounded-full bg-[#0C472D] px-6 py-3 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
             >
               {t.placeOrder} • {formatINR(total)}
             </button>

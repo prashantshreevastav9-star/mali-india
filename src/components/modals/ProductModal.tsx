@@ -3,7 +3,6 @@ import {
   Check,
   Droplets,
   Leaf,
-  MapPin,
   ShieldCheck,
   ShoppingBag,
   Stethoscope,
@@ -11,13 +10,33 @@ import {
   Truck,
 } from 'lucide-react';
 import { localizeProduct } from '../../i18n/catalogHi';
-import { useLanguage } from '../../i18n/LanguageContext';
+import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';
 import type { Product } from '../../types';
 import { formatINR } from '../../utils/format';
-import { checkIndianPincode, type PincodeResult } from '../../utils/pincode';
 import { ProductPhoto } from '../ProductPhoto';
 import { ModalShell } from './ModalShell';
+
+const DELIVERY_HINT: Record<Language, { indoreOnly: string; panIndia: string }> = {
+  en: {
+    indoreOnly:
+      'Indore Same-Day / Next-Day Hand Delivery (452xxx) — exact pincode verified at final checkout.',
+    panIndia:
+      'Pan-India 3–5 day delivery (Same-Day in Indore 452xxx) — pincode & city ETA verified at checkout.',
+  },
+  hi: {
+    indoreOnly:
+      'केवल इंदौर (452xxx) में सेम-डे / नेक्स्ट-डे हैंड डिलीवरी — अंतिम चेकआउट पर पिनकोड सत्यापित होता है।',
+    panIndia:
+      'पैन-इंडिया 3–5 दिन डिलीवरी (इंदौर 452xxx में सेम-डे) — चेकआउट पर पिनकोड व शहर की पुष्टि होगी।',
+  },
+  hinglish: {
+    indoreOnly:
+      'Sirf Indore (452xxx) me Same-Day / Next-Day hand delivery — final checkout par pincode verify hota hai.',
+    panIndia:
+      'Pan-India 3–5 din delivery (Indore 452xxx me Same-Day) — final checkout par pincode aur city verify hogi.',
+  },
+};
 
 interface ProductModalProps {
   product: Product | null;
@@ -35,12 +54,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].productModal;
 
-  const [pincodeInput, setPincodeInput] = useState('');
-  const [pincodeResult, setPincodeResult] = useState<PincodeResult | null>(null);
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
-    setPincodeResult(null);
     setQuantity(1);
   }, [product?.id, lang]);
 
@@ -53,20 +69,18 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   }
 
   const view = localizeProduct(product, lang);
-
-  const handleCheckPincode = (e: React.FormEvent) => {
-    e.preventDefault();
-    setPincodeResult(checkIndianPincode(pincodeInput, Boolean(product.indoreOnly), lang));
-  };
+  const subtitleParts = [
+    view.secondaryName,
+    product.botanicalName,
+    view.unit,
+  ].filter((part, idx, arr): part is string => Boolean(part) && arr.indexOf(part) === idx);
 
   return (
     <ModalShell
       open={Boolean(product)}
       onClose={onClose}
       title={view.displayName}
-      subtitle={`${view.secondaryName ? `${view.secondaryName} • ` : ''}${
-        product.botanicalName ? `${product.botanicalName} • ` : ''
-      }${view.unit}`}
+      subtitle={subtitleParts.join(' • ')}
       maxWidthClass="max-w-3xl"
     >
       <div className="space-y-6">
@@ -245,46 +259,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           </div>
         </div>
 
-        {/* Working 6-Digit Indian Pincode Delivery Checker */}
-        <div className="rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-4 sm:p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
-            <Truck className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
-            <span>{t.pinTitle}</span>
-          </div>
-
-          <form onSubmit={handleCheckPincode} className="mt-3 flex flex-col gap-2.5 sm:flex-row">
-            <input
-              type="text"
-              inputMode="numeric"
-              maxLength={6}
-              value={pincodeInput}
-              onChange={(e) => setPincodeInput(e.target.value.replace(/\D/g, ''))}
-              placeholder={t.pinPlaceholder}
-              className="flex-1 rounded-full border border-[#DCD6C8] bg-[#EDEAE0]/40 px-4 py-2.5 text-xs text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-2.5 text-xs font-semibold text-[#0C472D] transition-colors hover:bg-[#0C472D] hover:text-[#F7F5EE]"
-            >
-              {t.pinBtn}
-            </button>
-          </form>
-
-          {pincodeResult && (
-            <div
-              className={`mt-3 flex items-start gap-2.5 rounded-xl border p-3 text-xs ${
-                pincodeResult.valid
-                  ? 'border-[#0C472D]/25 bg-[#EDEAE0]/60 text-[#1C2621]'
-                  : 'border-[#8E1B24]/30 bg-[#8E1B24]/10 text-[#8E1B24]'
-              }`}
-            >
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.5} />
-              <div>
-                <p className="font-semibold text-[#0C472D]">{pincodeResult.headline}</p>
-                <p className="mt-0.5 leading-relaxed text-[#4A5951]">{pincodeResult.detail}</p>
-              </div>
-            </div>
-          )}
+        {/* Compact Delivery Timeline Note (Pincode verification runs at Checkout) */}
+        <div className="flex items-center gap-2.5 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] px-4 py-3 text-xs text-[#4A5951]">
+          <Truck className="h-4 w-4 shrink-0 text-[#DF9D26]" strokeWidth={1.6} />
+          <span>
+            {product.indoreOnly ? DELIVERY_HINT[lang].indoreOnly : DELIVERY_HINT[lang].panIndia}
+          </span>
         </div>
       </div>
     </ModalShell>

@@ -9,14 +9,12 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
-  }
-  // Once you create your free D1 database ("mali-india-db") in Cloudflare Dashboard,
-  // share its Database ID or uncomment and fill below:
-  // "d1_databases": [
-  //   {
-  //     "binding": "DB",
-  //     "database_name": "mali-india-db",
-  //     "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
-  //   }
-  // ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mali-india-db",
+      "database_id": "ec7363ec-e5dc-400e-9f79-7f0f2333d1f7"
+    }
+  ]
 }

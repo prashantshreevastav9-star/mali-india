@@ -7,6 +7,8 @@ export interface Env {
   GOOGLE_PLACES_API_KEY?: string;
   GMB_PLACE_ID?: string;
   GMB_REVIEW_URL?: string;
+  INSTAGRAM_ACCESS_TOKEN?: string;
+  INSTAGRAM_USER_ID?: string;
 }
 
 export type OrderStatus =
@@ -117,4 +119,23 @@ export interface GmbSummary {
   totalRatings: number;
   reviewUrl: string | null;
   reviews: PublicReviewItem[];
+}
+
+export interface SocialStatsPublic {
+  username: string;
+  followersCount: number;
+  views90d: number;
+  source: 'instagram_api' | 'manual' | 'fallback';
+  apiConfigured: boolean;
+  fetchedAt: string | null;
+}
+
+export interface SocialStatsAdmin extends SocialStatsPublic {
+  manualFollowers: number | null;
+  manualViews90d: number | null;
+  igUserId: string;
+  hasDbToken: boolean;
+  hasEnvToken: boolean;
+  tokenExpiresAt: string | null;
+  lastError: string;
 }

@@ -16,7 +16,8 @@ import { localizeProduct } from '../i18n/catalogHi';
 import { getCulturalData, type VastuSpot } from '../i18n/culturalData';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import type { AppRoute, PlantCategory, Product } from '../types';
-import { formatINR } from '../utils/format';
+import { formatCompactCount, formatINR } from '../utils/format';
+import type { PublicSocialStats } from '../utils/api';
 import { InstagramIcon } from './InstagramIcon';
 import { ProductPhoto } from './ProductPhoto';
 
@@ -77,10 +78,14 @@ const HUB_LABELS: Record<
 };
 
 export const AmbassadorSpotlightBand: React.FC<{
+  socialStats?: PublicSocialStats;
   onBookCheckup: (issue?: string) => void;
-}> = ({ onBookCheckup }) => {
+}> = ({ socialStats, onBookCheckup }) => {
   const { lang } = useLanguage();
   const { ui } = getCulturalData(lang);
+  const liveFollowers = formatCompactCount(socialStats?.followersCount ?? 72700);
+  const liveFollowersBadge = ui.ambassadorFollowersBadge.replace('72.7K+', liveFollowers);
+  const liveViews90d = socialStats?.views90d ?? 0;
 
   return (
     <section className="py-7 sm:py-10">
@@ -99,11 +104,19 @@ export const AmbassadorSpotlightBand: React.FC<{
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1C2621]/75 via-[#1C2621]/25 to-transparent"
               />
-              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2">
+              <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/45 bg-[#0C472D]/95 px-3 py-1 text-[11px] font-semibold text-[#F7F5EE] backdrop-blur-xs">
                   <span className="h-2 w-2 rounded-full bg-[#DF9D26]" />
-                  {ui.ambassadorFollowersBadge}
+                  {liveFollowersBadge}
                 </span>
+                {liveViews90d > 0 && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/65 bg-[#1C2621]/90 px-3 py-1 text-[11px] font-semibold text-[#DF9D26] backdrop-blur-xs">
+                    <span>
+                      {formatCompactCount(liveViews90d)}{' '}
+                      {lang === 'hi' ? 'व्यूज़ (90 दिन)' : 'Views (Last 90 Days)'}
+                    </span>
+                  </span>
+                )}
               </div>
             </div>
 

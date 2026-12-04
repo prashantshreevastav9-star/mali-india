@@ -9,6 +9,7 @@ import {
   handleAdminUpdateBooking,
   handleAdminUpdateEnquiry,
   handleAdminUpdateOrder,
+  handleAdminUpdateSocialStats,
 } from './routes/admin';
 import {
   handleBookedSlots,
@@ -17,6 +18,7 @@ import {
   handleCreateOrder,
   handleCreateReview,
   handleGetReviews,
+  handleGetSocialStats,
   handleHealth,
   handleTrackOrder,
 } from './routes/public';
@@ -63,6 +65,9 @@ async function routeApiRequest(
   if (pathname === '/api/reviews' && method === 'POST') {
     return handleCreateReview(request, env, ctx);
   }
+  if (pathname === '/api/social-stats' && method === 'GET') {
+    return handleGetSocialStats(env);
+  }
 
   // Admin APIs (Protected by ADMIN_PASSWORD HMAC session)
   if (pathname === '/api/admin/login' && method === 'POST') {
@@ -70,6 +75,9 @@ async function routeApiRequest(
   }
   if (pathname === '/api/admin/overview' && method === 'GET') {
     return handleAdminOverview(request, env);
+  }
+  if (pathname === '/api/admin/social-stats' && method === 'POST') {
+    return handleAdminUpdateSocialStats(request, env);
   }
 
   const orderId = matchPrefixId(pathname, '/api/admin/orders/');

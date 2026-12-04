@@ -241,6 +241,31 @@ export function submitReviewApi(payload: {
   });
 }
 
+export interface PublicSocialStats {
+  username: string;
+  followersCount: number;
+  views90d: number;
+  source: 'instagram_api' | 'manual' | 'fallback';
+  apiConfigured: boolean;
+  fetchedAt: string | null;
+}
+
+export interface AdminSocialStats extends PublicSocialStats {
+  manualFollowers: number | null;
+  manualViews90d: number | null;
+  igUserId: string;
+  hasDbToken: boolean;
+  hasEnvToken: boolean;
+  tokenExpiresAt: string | null;
+  lastError: string;
+}
+
+export function fetchSocialStatsApi(): Promise<
+  ApiResult<{ ok: true; social: PublicSocialStats }>
+> {
+  return requestApi('/api/social-stats');
+}
+
 // --- Admin APIs ---
 
 export interface AdminOrderRow {
@@ -316,7 +341,11 @@ export interface AdminOverviewResponse {
     databaseConnected: boolean;
     telegramConfigured: boolean;
     gmbConfigured: boolean;
+    gmbReviewUrl?: string | null;
+    gmbPlaceId?: string | null;
+    instagramApiConfigured?: boolean;
   };
+  socialStats?: AdminSocialStats;
   stats: {
     totalOrders: number;
     pendingOrders: number;
@@ -397,5 +426,26 @@ export function deleteAdminReviewApi(
   return requestApi(`/api/admin/reviews/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     headers: { authorization: `Bearer ${token}` },
+  });
+}
+
+export function updateAdminSocialStatsApi(
+  token: string,
+  payload: {
+    igUserId?: string;
+    igAccessToken?: string;
+    clearToken?: boolean;
+    manualFollowers?: number | null;
+    manualViews90d?: number | null;
+    syncNow?: boolean;
+  }
+): Promise<ApiResult<{ ok: true; socialStats: AdminSocialStats }>> {
+  return requestApi('/api/admin/social-stats', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
   });
 }

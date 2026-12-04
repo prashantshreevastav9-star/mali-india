@@ -3,6 +3,7 @@ import {
   AlertCircle,
   Check,
   Database,
+  ExternalLink,
   Lock,
   LogOut,
   MessageCircle,
@@ -10,10 +11,11 @@ import {
   RefreshCw,
   Search,
   ShieldCheck,
+  Sparkles,
   Star,
   Trash2,
 } from 'lucide-react';
-import { formatINR } from '../utils/format';
+import { formatCompactCount, formatINR } from '../utils/format';
 import {
   adminLoginApi,
   deleteAdminRecordApi,
@@ -21,6 +23,7 @@ import {
   fetchAdminOverviewApi,
   moderateAdminReviewApi,
   updateAdminRecordApi,
+  updateAdminSocialStatsApi,
   type AdminBookingRow,
   type AdminEnquiryRow,
   type AdminOrderRow,
@@ -34,7 +37,7 @@ const ORDER_STATUSES = ['pending', 'confirmed', 'packed', 'dispatched', 'deliver
 const BOOKING_STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'];
 const ENQUIRY_STATUSES = ['new', 'contacted', 'scheduled', 'active', 'closed'];
 
-type AdminTab = 'orders' | 'bookings' | 'enquiries' | 'reviews';
+type AdminTab = 'orders' | 'bookings' | 'enquiries' | 'reviews' | 'social';
 
 function loadSavedToken(): string {
   try {
@@ -172,6 +175,13 @@ export const AdminPage: React.FC = () => {
     Record<string, { status: string; notes: string }>
   >({});
 
+  // Instagram & Social configuration state
+  const [igTokenInput, setIgTokenInput] = useState('');
+  const [igUserIdInput, setIgUserIdInput] = useState('');
+  const [manualFollowersInput, setManualFollowersInput] = useState('');
+  const [manualViewsInput, setManualViewsInput] = useState('');
+  const [socialSaving, setSocialSaving] = useState(false);
+
   const showNotice = useCallback((msg: string) => {
     setToast(msg);
     if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
@@ -221,6 +231,16 @@ export const AdminPage: React.FC = () => {
           eMap[eq.id] = { status: eq.status, notes: eq.admin_notes || '' };
         });
         setEnquiryDrafts(eMap);
+
+        if (res.data.socialStats) {
+          setIgUserIdInput(res.data.socialStats.igUserId || '');
+          setManualFollowersInput(
+            res.data.socialStats.manualFollowers ? String(res.data.socialStats.manualFollowers) : ''
+          );
+          setManualViewsInput(
+            res.data.socialStats.manualViews90d ? String(res.data.socialStats.manualViews90d) : ''
+          );
+        }
         return;
       }
 
@@ -523,13 +543,29 @@ export const AdminPage: React.FC = () => {
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold ${
                   data.integrations.gmbConfigured
                     ? 'bg-[#0C472D]/10 text-[#0C472D]'
-                    : 'bg-[#EDEAE0] text-[#4A5951]'
+                    : data.integrations.gmbReviewUrl
+                      ? 'bg-[#DF9D26]/25 text-[#1C2621]'
+                      : 'bg-[#EDEAE0] text-[#4A5951]'
                 }`}
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
                 {data.integrations.gmbConfigured
-                  ? 'Google GMB Reviews: Syncing'
-                  : 'Google GMB Sync: Pending Place ID'}
+                  ? 'Google GMB Reviews: Auto-Syncing'
+                  : data.integrations.gmbReviewUrl
+                    ? 'GMB Review Button: Live (Places API Key Optional)'
+                    : 'Google GMB: Pending Place ID'}
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold ${
+                  data.socialStats?.apiConfigured
+                    ? 'bg-[#0C472D]/10 text-[#0C472D]'
+                    : 'bg-[#EDEAE0] text-[#4A5951]'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                {data.socialStats?.apiConfigured
+                  ? `Instagram API: Live (${formatCompactCount(data.socialStats.followersCount)})`
+                  : 'Instagram API: Add Token in Social Tab'}
               </span>
             </div>
 
@@ -578,6 +614,7 @@ export const AdminPage: React.FC = () => {
                     ['bookings', `₹99 Video Calls (${data.bookings.length})`],
                     ['enquiries', `Indore Leads (${data.enquiries.length})`],
                     ['reviews', `Reviews (${data.reviews.length})`],
+                    ['social', 'Instagram & GMB'],
                   ] as const
                 ).map(([tabKey, label]) => (
                   <button
@@ -953,6 +990,270 @@ export const AdminPage: React.FC = () => {
                     );
                   })
                 )}
+              </div>
+            )}
+
+            {activeTab === 'social' && (
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                {/* Instagram Live Stats & Meta API Card */}
+                <div className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 space-y-4 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCD6C8] pb-3">
+                    <div>
+                      <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
+                        Instagram Live Sync (@{data.socialStats?.username ?? 'mali_india777'})
+                      </h2>
+                      <p className="text-[#4A5951]">
+                        Auto-syncs Followers & Last 90 Days Views via Meta Graph API (6h cache)
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-[#EDEAE0] px-2.5 py-0.5 font-semibold text-[#0C472D]">
+                      Source: {data.socialStats?.source ?? 'fallback'}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3">
+                      <p className="text-[10.5px] uppercase tracking-wider text-[#4A5951]">
+                        Website Showing Followers
+                      </p>
+                      <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
+                        {formatCompactCount(data.socialStats?.followersCount ?? 72700)}{' '}
+                        <span className="text-[11px] font-sans font-normal text-[#4A5951]">
+                          ({(data.socialStats?.followersCount ?? 72700).toLocaleString('en-IN')})
+                        </span>
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3">
+                      <p className="text-[10.5px] uppercase tracking-wider text-[#4A5951]">
+                        Last 90 Days Views
+                      </p>
+                      <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
+                        {data.socialStats?.views90d
+                          ? formatCompactCount(data.socialStats.views90d)
+                          : 'Not Set'}{' '}
+                        {data.socialStats?.views90d ? (
+                          <span className="text-[11px] font-sans font-normal text-[#4A5951]">
+                            ({data.socialStats.views90d.toLocaleString('en-IN')})
+                          </span>
+                        ) : null}
+                      </p>
+                    </div>
+                  </div>
+
+                  {data.socialStats?.lastError && (
+                    <div className="rounded-xl border border-[#8E1B24]/30 bg-[#8E1B24]/10 px-3 py-2 text-[#8E1B24]">
+                      Meta API note: {data.socialStats.lastError}
+                    </div>
+                  )}
+
+                  <div className="space-y-3 border-t border-[#DCD6C8] pt-3">
+                    <p className="font-semibold text-[#0C472D]">
+                      1. Meta Creator API Auto-Sync Token
+                    </p>
+                    <input
+                      type="password"
+                      value={igTokenInput}
+                      onChange={(e) => setIgTokenInput(e.target.value)}
+                      placeholder={
+                        data.socialStats?.hasDbToken || data.socialStats?.hasEnvToken
+                          ? 'Token already saved — paste new token only to replace'
+                          : 'Paste Instagram Access Token (IGAA...)'
+                      }
+                      className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
+                    />
+                    <input
+                      type="text"
+                      value={igUserIdInput}
+                      onChange={(e) => setIgUserIdInput(e.target.value)}
+                      placeholder="Optional IG User ID (auto-detected for IG tokens)"
+                      className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        disabled={socialSaving}
+                        onClick={() => {
+                          setSocialSaving(true);
+                          void updateAdminSocialStatsApi(token, {
+                            igUserId: igUserIdInput,
+                            igAccessToken: igTokenInput || undefined,
+                            syncNow: true,
+                          })
+                            .then((res) => {
+                              if (res.ok && res.data) {
+                                setIgTokenInput('');
+                                showNotice(
+                                  res.data.socialStats.lastError
+                                    ? `Saved token (API note: ${res.data.socialStats.lastError})`
+                                    : `Synced @${res.data.socialStats.username}: ${formatCompactCount(
+                                        res.data.socialStats.followersCount
+                                      )} followers`
+                                );
+                                void loadOverview(token);
+                              } else {
+                                showNotice(res.error || 'Could not update Instagram config.');
+                              }
+                            })
+                            .finally(() => setSocialSaving(false));
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
+                      >
+                        <RefreshCw className={`h-3.5 w-3.5 ${socialSaving ? 'animate-spin' : ''}`} />
+                        <span>Save Token & Sync Live</span>
+                      </button>
+
+                      {data.socialStats?.apiConfigured && (
+                        <button
+                          type="button"
+                          disabled={socialSaving}
+                          onClick={() => {
+                            setSocialSaving(true);
+                            void updateAdminSocialStatsApi(token, { syncNow: true })
+                              .then((res) => {
+                                if (res.ok) {
+                                  showNotice('Instagram stats refreshed from Meta');
+                                  void loadOverview(token);
+                                } else {
+                                  showNotice(res.error || 'Sync failed.');
+                                }
+                              })
+                              .finally(() => setSocialSaving(false));
+                          }}
+                          className="rounded-full border border-[#0C472D] px-4 py-2 font-semibold text-[#0C472D]"
+                        >
+                          Sync Now
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-3 border-t border-[#DCD6C8] pt-3">
+                    <p className="font-semibold text-[#0C472D]">
+                      2. Manual Override (Optional Instant Numbers)
+                    </p>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <input
+                        type="number"
+                        value={manualFollowersInput}
+                        onChange={(e) => setManualFollowersInput(e.target.value)}
+                        placeholder="Followers e.g. 72700"
+                        className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
+                      />
+                      <input
+                        type="number"
+                        value={manualViewsInput}
+                        onChange={(e) => setManualViewsInput(e.target.value)}
+                        placeholder="90d Views e.g. 1800000"
+                        className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
+                      />
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        disabled={socialSaving}
+                        onClick={() => {
+                          setSocialSaving(true);
+                          void updateAdminSocialStatsApi(token, {
+                            manualFollowers: manualFollowersInput
+                              ? Number(manualFollowersInput)
+                              : null,
+                            manualViews90d: manualViewsInput ? Number(manualViewsInput) : null,
+                          })
+                            .then((res) => {
+                              if (res.ok) {
+                                showNotice('Saved manual Instagram numbers');
+                                void loadOverview(token);
+                              } else {
+                                showNotice(res.error || 'Save failed.');
+                              }
+                            })
+                            .finally(() => setSocialSaving(false));
+                        }}
+                        className="rounded-full border border-[#0C472D] bg-[#EDEAE0] px-4 py-2 font-semibold text-[#0C472D]"
+                      >
+                        Save Manual Numbers
+                      </button>
+                      <button
+                        type="button"
+                        disabled={socialSaving}
+                        onClick={() => {
+                          setSocialSaving(true);
+                          void updateAdminSocialStatsApi(token, {
+                            manualFollowers: null,
+                            manualViews90d: null,
+                            syncNow: true,
+                          })
+                            .then((res) => {
+                              if (res.ok) {
+                                setManualFollowersInput('');
+                                setManualViewsInput('');
+                                showNotice('Cleared manual override — using auto sync');
+                                void loadOverview(token);
+                              }
+                            })
+                            .finally(() => setSocialSaving(false));
+                        }}
+                        className="rounded-full border border-[#DCD6C8] px-4 py-2 font-semibold text-[#4A5951]"
+                      >
+                        Use Auto Only
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Verified Google Business Profile Card */}
+                <div className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 space-y-4 text-xs">
+                  <div className="border-b border-[#DCD6C8] pb-3">
+                    <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
+                      Google Business Profile (GMB)
+                    </h2>
+                    <p className="text-[#4A5951]">
+                      Connected to MALI INDIA verified listing for Google Reviews & CTA button
+                    </p>
+                  </div>
+
+                  <div className="space-y-2 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3.5">
+                    <p>
+                      <strong className="text-[#0C472D]">Place ID:</strong>{' '}
+                      <code className="font-mono">{data.integrations.gmbPlaceId ?? 'Not Set'}</code>
+                    </p>
+                    <p className="break-all">
+                      <strong className="text-[#0C472D]">Direct Review Link:</strong>{' '}
+                      {data.integrations.gmbReviewUrl ? (
+                        <a
+                          href={data.integrations.gmbReviewUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-[#0C472D] underline"
+                        >
+                          <span>{data.integrations.gmbReviewUrl}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      ) : (
+                        'Not set'
+                      )}
+                    </p>
+                    <p>
+                      <strong className="text-[#0C472D]">Places Auto-Sync API Key:</strong>{' '}
+                      {data.integrations.gmbConfigured ? (
+                        <span className="font-semibold text-[#0C472D]">✓ Active (12h D1 cache)</span>
+                      ) : (
+                        <span className="text-[#A84A2D]">
+                          Optional — Add <code>GOOGLE_PLACES_API_KEY</code> in Cloudflare Worker
+                          Secrets to auto-pull Google review cards & star rating.
+                        </span>
+                      )}
+                    </p>
+                  </div>
+
+                  <p className="leading-relaxed text-[#4A5951]">
+                    Customer website ke homepage review box se seedha{' '}
+                    <strong>“Review on Google”</strong> dabakar aapko 5-star review de sakte hain,
+                    aur jab tak Google Cloud Places API key na lagayein tab tak website ka apna{' '}
+                    <strong>Write a Review → Admin Approve</strong> system 100% free live reviews
+                    dikhata rahega.
+                  </p>
+                </div>
               </div>
             )}
           </>

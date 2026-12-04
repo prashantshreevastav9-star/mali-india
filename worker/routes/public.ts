@@ -1,6 +1,7 @@
 import { PRODUCTS } from '../../src/data/products';
 import { ensureSchema, generateServerRef } from '../db';
 import { getGmbSummary } from '../gmb';
+import { getSocialStats } from '../instagram';
 import {
   cleanMultiline,
   cleanText,
@@ -44,6 +45,8 @@ export async function handleHealth(env: Env): Promise<Response> {
     adminConfigured: Boolean(env.ADMIN_PASSWORD?.trim()),
     telegramConfigured: Boolean(env.TELEGRAM_BOT_TOKEN?.trim() && env.TELEGRAM_CHAT_ID?.trim()),
     gmbConfigured: Boolean(env.GOOGLE_PLACES_API_KEY?.trim() && env.GMB_PLACE_ID?.trim()),
+    gmbReviewConfigured: Boolean(env.GMB_REVIEW_URL?.trim() || env.GMB_PLACE_ID?.trim()),
+    instagramConfigured: Boolean(env.INSTAGRAM_ACCESS_TOKEN?.trim()),
     timestamp: new Date().toISOString(),
   });
 }
@@ -679,4 +682,31 @@ export async function handleCreateReview(
     },
     201
   );
+}
+
+export async function handleGetSocialStats(env: Env): Promise<Response> {
+  try {
+    const { publicStats } = await getSocialStats(env, false);
+    return jsonResponse(
+      { ok: true, social: publicStats },
+      200,
+      'public, max-age=300'
+    );
+  } catch {
+    return jsonResponse(
+      {
+        ok: true,
+        social: {
+          username: 'mali_india777',
+          followersCount: 72700,
+          views90d: 0,
+          source: 'fallback',
+          apiConfigured: false,
+          fetchedAt: null,
+        },
+      },
+      200,
+      'no-store'
+    );
+  }
 }

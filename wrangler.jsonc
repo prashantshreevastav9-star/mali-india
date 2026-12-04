@@ -5,6 +5,10 @@
   "compatibility_date": "2026-12-03",
   "workers_dev": true,
   "keep_vars": true,
+  "vars": {
+    "GMB_PLACE_ID": "ChIJ5aRUpVA14I4RlZ4YNBNQub0",
+    "GMB_REVIEW_URL": "https://g.page/r/CZWeGDQTULm9EBM/review"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

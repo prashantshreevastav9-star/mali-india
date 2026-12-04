@@ -27,8 +27,11 @@ import { getPlantCategoryLabel } from '../i18n/catalogHi';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, PlantCategory, Product } from '../types';
+import type { PublicSocialStats } from '../utils/api';
+import { formatCompactCount } from '../utils/format';
 
 interface HomePageProps {
+  socialStats: PublicSocialStats;
   onNavigate: (
     route: AppRoute,
     options?: { searchQuery?: string; plantCategory?: PlantCategory }
@@ -80,6 +83,7 @@ const CURATED_IDS = [
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({
+  socialStats,
   onNavigate,
   onQuickView,
   onAddToCart,
@@ -260,31 +264,43 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Trust Strip */}
           <div className="mt-10 border-y border-[#DCD6C8] py-4 sm:py-5">
             <div className="grid grid-cols-2 gap-y-4 gap-x-6 sm:grid-cols-4">
-              {t.trustMetrics.map((stat, idx) => (
-                <div
-                  key={stat.label}
-                  className={`flex items-center gap-2.5 ${
-                    idx > 0 ? 'sm:border-l sm:border-[#DCD6C8] sm:pl-6' : ''
-                  }`}
-                >
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#DF9D26]" />
-                  <div>
-                    <p className="font-serif text-xl sm:text-2xl font-semibold leading-none text-[#0C472D]">
-                      {stat.value}
-                    </p>
-                    <p className="mt-1 text-[10.5px] sm:text-xs font-medium uppercase tracking-wider text-[#4A5951]">
-                      {stat.label}
-                    </p>
+              {t.trustMetrics.map((stat, idx) => {
+                const isInstaStat = idx === 3;
+                const displayVal = isInstaStat
+                  ? formatCompactCount(socialStats.followersCount)
+                  : stat.value;
+                return (
+                  <div
+                    key={stat.label}
+                    className={`flex items-center gap-2.5 ${
+                      idx > 0 ? 'sm:border-l sm:border-[#DCD6C8] sm:pl-6' : ''
+                    }`}
+                  >
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-[#DF9D26]" />
+                    <div>
+                      <p className="font-serif text-xl sm:text-2xl font-semibold leading-none text-[#0C472D]">
+                        {displayVal}
+                      </p>
+                      <p className="mt-1 text-[10.5px] sm:text-xs font-medium uppercase tracking-wider text-[#4A5951]">
+                        {stat.label}
+                      </p>
+                      {isInstaStat && socialStats.views90d > 0 && (
+                        <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#DF9D26]/20 px-2 py-0.5 text-[10px] font-semibold text-[#0C472D]">
+                          {formatCompactCount(socialStats.views90d)}{' '}
+                          {lang === 'hi' ? 'व्यूज़ (90 दिन)' : 'views (90 days)'}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
       {/* Brand Ambassadors Spotlight (@mali_india777) */}
-      <AmbassadorSpotlightBand onBookCheckup={onBookCheckup} />
+      <AmbassadorSpotlightBand socialStats={socialStats} onBookCheckup={onBookCheckup} />
 
       {/* Pure Real Compost & ₹99 All-India Consultation Promise */}
       <section className="py-8 sm:py-12">

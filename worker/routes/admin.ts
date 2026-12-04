@@ -4,6 +4,7 @@ import {
   verifyAdminRequest,
 } from '../auth';
 import { ensureSchema } from '../db';
+import { getSocialStats, updateSocialConfig } from '../instagram';
 import {
   BOOKING_STATUSES,
   cleanMultiline,
@@ -45,16 +46,22 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
   const auth = await verifyAdminRequest(request, env);
   if (!auth.ok) return errorResponse(auth.error, auth.status);
 
+  const { adminStats } = await getSocialStats(env, false);
+
   const integrations = {
     databaseConnected: false,
     telegramConfigured: Boolean(env.TELEGRAM_BOT_TOKEN?.trim() && env.TELEGRAM_CHAT_ID?.trim()),
     gmbConfigured: Boolean(env.GOOGLE_PLACES_API_KEY?.trim() && env.GMB_PLACE_ID?.trim()),
+    gmbReviewUrl: env.GMB_REVIEW_URL?.trim() || null,
+    gmbPlaceId: env.GMB_PLACE_ID?.trim() || null,
+    instagramApiConfigured: adminStats.apiConfigured,
   };
 
   if (!env.DB) {
     return jsonResponse({
       ok: true,
       integrations,
+      socialStats: adminStats,
       stats: {
         totalOrders: 0,
         pendingOrders: 0,
@@ -123,12 +130,53 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
   return jsonResponse({
     ok: true,
     integrations,
+    socialStats: adminStats,
     stats,
     orders,
     bookings,
     enquiries,
     reviews,
   });
+}
+
+export async function handleAdminUpdateSocialStats(
+  request: Request,
+  env: Env
+): Promise<Response> {
+  const auth = await verifyAdminRequest(request, env);
+  if (!auth.ok) return errorResponse(auth.error, auth.status);
+  if (!env.DB) return errorResponse('D1 database is not bound.', 503);
+
+  const body = await parseJsonBody<{
+    igUserId?: unknown;
+    igAccessToken?: unknown;
+    clearToken?: unknown;
+    manualFollowers?: unknown;
+    manualViews90d?: unknown;
+    syncNow?: unknown;
+  }>(request);
+
+  if (!body) return errorResponse('Invalid JSON payload.');
+
+  const parseOptInt = (v: unknown): number | null | undefined => {
+    if (v === undefined) return undefined;
+    if (v === null || v === '') return null;
+    const n = Number(v);
+    if (!Number.isFinite(n) || n < 0) return null;
+    return Math.round(n);
+  };
+
+  const socialStats = await updateSocialConfig(env, {
+    igUserId: typeof body.igUserId === 'string' ? cleanText(body.igUserId, 80) : undefined,
+    igAccessToken:
+      typeof body.igAccessToken === 'string' ? body.igAccessToken.trim().slice(0, 600) : undefined,
+    clearToken: body.clearToken === true,
+    manualFollowers: parseOptInt(body.manualFollowers),
+    manualViews90d: parseOptInt(body.manualViews90d),
+    syncNow: body.syncNow === true,
+  });
+
+  return jsonResponse({ ok: true, socialStats });
 }
 
 async function handleStatusUpdate(

@@ -88,3 +88,20 @@ CREATE TABLE IF NOT EXISTS gmb_cache (
   google_maps_uri TEXT NOT NULL DEFAULT '',
   fetched_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS social_stats (
+  id TEXT PRIMARY KEY,
+  username TEXT NOT NULL DEFAULT 'mali_india777',
+  followers_count INTEGER NOT NULL DEFAULT 72700,
+  views_90d INTEGER NOT NULL DEFAULT 0,
+  manual_followers INTEGER,
+  manual_views_90d INTEGER,
+  ig_user_id TEXT NOT NULL DEFAULT '',
+  ig_access_token TEXT NOT NULL DEFAULT '',
+  env_token_digest TEXT NOT NULL DEFAULT '',
+  token_refreshed_at TEXT,
+  token_expires_at TEXT,
+  source TEXT NOT NULL DEFAULT 'fallback',
+  last_error TEXT NOT NULL DEFAULT '',
+  fetched_at TEXT
+);

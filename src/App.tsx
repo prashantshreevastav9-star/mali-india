@@ -22,6 +22,16 @@ import { PlantsPage } from './pages/PlantsPage';
 import { ShopPage } from './pages/ShopPage';
 import { TrackOrderPage } from './pages/TrackOrderPage';
 import type { AppRoute, CartItem, PlantCategory, Product } from './types';
+import { fetchSocialStatsApi, type PublicSocialStats } from './utils/api';
+
+const DEFAULT_SOCIAL_STATS: PublicSocialStats = {
+  username: 'mali_india777',
+  followersCount: 72700,
+  views90d: 0,
+  source: 'fallback',
+  apiConfigured: false,
+  fetchedAt: null,
+};
 
 const CART_STORAGE_KEY = 'mali_india_cart_v1';
 
@@ -81,6 +91,19 @@ export function App(): React.ReactElement {
   // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const [socialStats, setSocialStats] = useState<PublicSocialStats>(DEFAULT_SOCIAL_STATS);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchSocialStatsApi().then((res) => {
+      if (!cancelled && res.ok && res.data?.social) {
+        setSocialStats(res.data.social);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -220,6 +243,7 @@ export function App(): React.ReactElement {
       case '/':
         return (
           <HomePage
+            socialStats={socialStats}
             onNavigate={navigate}
             onQuickView={(product) => setQuickViewProduct(product)}
             onAddToCart={(product) => handleAddToCart(product, 1)}

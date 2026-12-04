@@ -29,8 +29,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         initialIssue={initialIssue}
         resetSignal={open}
         idPrefix="booking-modal"
-        doneButtonLabel={t.backHomeBtn}
-        onDone={onClose}
+        closeLabel={t.backHomeBtn}
+        onClose={onClose}
       />
     </ModalShell>
   );

@@ -195,22 +195,60 @@ export function handleAdminUpdateEnquiry(
   return handleStatusUpdate(request, env, 'indore_enquiries', id, ENQUIRY_STATUSES);
 }
 
-export async function handleAdminReviewAction(
+async function handleDeleteRow(
   id: string,
   request: Request,
-  env: Env
+  env: Env,
+  table: 'orders' | 'bookings' | 'indore_enquiries' | 'reviews'
 ): Promise<Response> {
   const auth = await verifyAdminRequest(request, env);
   if (!auth.ok) return errorResponse(auth.error, auth.status);
   if (!env.DB) return errorResponse('D1 database is not bound.', 503);
 
   await ensureSchema(env.DB);
+  const res = await env.DB.prepare(`DELETE FROM ${table} WHERE id = ?`).bind(id).run();
+  if (!res.meta.changes) return errorResponse('Record not found.', 404);
+  return jsonResponse({ ok: true, id, deleted: true });
+}
 
+export function handleAdminDeleteOrder(
+  id: string,
+  request: Request,
+  env: Env
+): Promise<Response> {
+  return handleDeleteRow(id, request, env, 'orders');
+}
+
+export function handleAdminDeleteBooking(
+  id: string,
+  request: Request,
+  env: Env
+): Promise<Response> {
+  return handleDeleteRow(id, request, env, 'bookings');
+}
+
+export function handleAdminDeleteEnquiry(
+  id: string,
+  request: Request,
+  env: Env
+): Promise<Response> {
+  return handleDeleteRow(id, request, env, 'indore_enquiries');
+}
+
+export async function handleAdminReviewAction(
+  id: string,
+  request: Request,
+  env: Env
+): Promise<Response> {
   if (request.method === 'DELETE') {
-    const res = await env.DB.prepare(`DELETE FROM reviews WHERE id = ?`).bind(id).run();
-    if (!res.meta.changes) return errorResponse('Review not found.', 404);
-    return jsonResponse({ ok: true, id, deleted: true });
+    return handleDeleteRow(id, request, env, 'reviews');
   }
+
+  const auth = await verifyAdminRequest(request, env);
+  if (!auth.ok) return errorResponse(auth.error, auth.status);
+  if (!env.DB) return errorResponse('D1 database is not bound.', 503);
+
+  await ensureSchema(env.DB);
 
   const body = await parseJsonBody<{ approved?: unknown }>(request);
   if (typeof body?.approved !== 'boolean') {

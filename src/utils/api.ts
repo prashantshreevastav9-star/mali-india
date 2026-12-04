@@ -57,6 +57,7 @@ export interface ServerOrderItem {
 export interface CreateOrderResponse {
   ok: true;
   serverSaved: boolean;
+  alreadyPlaced?: boolean;
   order: {
     orderId: string;
     customerName: string;
@@ -133,6 +134,7 @@ export function fetchBookedSlotsApi(
 export interface CreateBookingResponse {
   ok: true;
   serverSaved: boolean;
+  alreadyBooked?: boolean;
   booking: {
     bookingId: string;
     bookingDate: string;
@@ -359,6 +361,17 @@ export function updateAdminRecordApi(
       authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(payload),
+  });
+}
+
+export function deleteAdminRecordApi(
+  token: string,
+  resource: 'orders' | 'bookings' | 'indore-enquiries',
+  id: string
+): Promise<ApiResult<{ ok: true; id: string; deleted: boolean }>> {
+  return requestApi(`/api/admin/${resource}/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${token}` },
   });
 }
 

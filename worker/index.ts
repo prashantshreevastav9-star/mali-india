@@ -1,5 +1,8 @@
 import { errorResponse } from './http';
 import {
+  handleAdminDeleteBooking,
+  handleAdminDeleteEnquiry,
+  handleAdminDeleteOrder,
   handleAdminLogin,
   handleAdminOverview,
   handleAdminReviewAction,
@@ -70,18 +73,21 @@ async function routeApiRequest(
   }
 
   const orderId = matchPrefixId(pathname, '/api/admin/orders/');
-  if (orderId && method === 'PATCH') {
-    return handleAdminUpdateOrder(orderId, request, env);
+  if (orderId) {
+    if (method === 'PATCH') return handleAdminUpdateOrder(orderId, request, env);
+    if (method === 'DELETE') return handleAdminDeleteOrder(orderId, request, env);
   }
 
   const bookingId = matchPrefixId(pathname, '/api/admin/bookings/');
-  if (bookingId && method === 'PATCH') {
-    return handleAdminUpdateBooking(bookingId, request, env);
+  if (bookingId) {
+    if (method === 'PATCH') return handleAdminUpdateBooking(bookingId, request, env);
+    if (method === 'DELETE') return handleAdminDeleteBooking(bookingId, request, env);
   }
 
   const enquiryId = matchPrefixId(pathname, '/api/admin/indore-enquiries/');
-  if (enquiryId && method === 'PATCH') {
-    return handleAdminUpdateEnquiry(enquiryId, request, env);
+  if (enquiryId) {
+    if (method === 'PATCH') return handleAdminUpdateEnquiry(enquiryId, request, env);
+    if (method === 'DELETE') return handleAdminDeleteEnquiry(enquiryId, request, env);
   }
 
   const reviewId = matchPrefixId(pathname, '/api/admin/reviews/');

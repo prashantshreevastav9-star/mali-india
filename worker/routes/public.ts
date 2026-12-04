@@ -21,7 +21,8 @@ import type {
 
 const FREE_SHIPPING_THRESHOLD = 499;
 const STANDARD_SHIPPING_FEE = 59;
-const MAX_ACTIVE_BOOKINGS_PER_SLOT = 1;
+// Each 2-hour consultation window handles up to 6 x 15-min calls cleanly
+const MAX_ACTIVE_BOOKINGS_PER_SLOT = 6;
 
 const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
 
@@ -132,12 +133,49 @@ export async function handleCreateOrder(
 
   const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
   const total = subtotal + shipping;
+  const itemsJson = JSON.stringify(snapshotItems);
   const now = new Date().toISOString();
   const orderId = generateServerRef('MI-ORD');
 
   let serverSaved = false;
   if (env.DB) {
     await ensureSchema(env.DB);
+
+    // Idempotent duplicate guard: avoid duplicate order if user double-taps within 90s
+    const duplicateCutoff = new Date(Date.now() - 90_000).toISOString();
+    const recentDup = await env.DB.prepare(
+      `SELECT id, created_at, status FROM orders
+       WHERE phone = ? AND pincode = ? AND total = ? AND items_json = ? AND created_at >= ?
+       ORDER BY created_at DESC LIMIT 1`
+    )
+      .bind(phone, pincode, total, itemsJson, duplicateCutoff)
+      .first<{ id: string; created_at: string; status: string }>();
+
+    if (recentDup) {
+      return jsonResponse({
+        ok: true,
+        alreadyPlaced: true,
+        serverSaved: true,
+        order: {
+          orderId: recentDup.id,
+          customerName,
+          phone,
+          address,
+          city: `${city}, ${stateName}`,
+          pincode,
+          paymentMethod: paymentModeRaw || 'UPI',
+          upiApp: upiApp ?? undefined,
+          upiUtr: upiUtr ?? undefined,
+          items: snapshotItems,
+          subtotal,
+          shipping,
+          total,
+          status: recentDup.status,
+          createdAt: recentDup.created_at,
+        },
+      });
+    }
+
     await env.DB.prepare(
       `INSERT INTO orders (
         id, customer_name, phone, address, city, state_name, pincode,
@@ -156,7 +194,7 @@ export async function handleCreateOrder(
         paymentModeRaw || 'UPI',
         upiApp,
         upiUtr,
-        JSON.stringify(snapshotItems),
+        itemsJson,
         subtotal,
         shipping,
         total,
@@ -337,6 +375,34 @@ export async function handleCreateBooking(
 
   if (env.DB) {
     await ensureSchema(env.DB);
+
+    // Same-phone idempotent guard: prevent accidental duplicate bookings for the exact same slot
+    const existingOwn = await env.DB.prepare(
+      `SELECT id, booking_date, date_label, time_slot, fee_inr, status, created_at
+       FROM bookings
+       WHERE phone = ? AND booking_date = ? AND time_slot = ? AND status IN ('pending', 'confirmed')
+       LIMIT 1`
+    )
+      .bind(phone, bookingDate, timeSlot)
+      .first<BookingRecord>();
+
+    if (existingOwn) {
+      return jsonResponse({
+        ok: true,
+        alreadyBooked: true,
+        serverSaved: true,
+        booking: {
+          bookingId: existingOwn.id,
+          bookingDate: existingOwn.booking_date,
+          dateLabel: existingOwn.date_label,
+          timeSlot: existingOwn.time_slot,
+          feeInr: existingOwn.fee_inr,
+          status: existingOwn.status,
+          createdAt: existingOwn.created_at,
+        },
+      });
+    }
+
     const existing = await env.DB.prepare(
       `SELECT COUNT(*) as cnt FROM bookings
        WHERE booking_date = ? AND time_slot = ? AND status IN ('pending', 'confirmed')`
@@ -346,7 +412,7 @@ export async function handleCreateBooking(
 
     if (existing && Number(existing.cnt) >= MAX_ACTIVE_BOOKINGS_PER_SLOT) {
       return errorResponse(
-        'This time slot is already reserved. Please select another slot or date.',
+        'This time slot is full for this window. Please select another time slot or date.',
         409,
         { code: 'SLOT_TAKEN' }
       );

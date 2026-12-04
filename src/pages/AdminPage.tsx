@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Check,
@@ -8,6 +8,7 @@ import {
   MessageCircle,
   Phone,
   RefreshCw,
+  Search,
   ShieldCheck,
   Star,
   Trash2,
@@ -15,6 +16,7 @@ import {
 import { formatINR } from '../utils/format';
 import {
   adminLoginApi,
+  deleteAdminRecordApi,
   deleteAdminReviewApi,
   fetchAdminOverviewApi,
   moderateAdminReviewApi,
@@ -42,6 +44,107 @@ function loadSavedToken(): string {
   }
 }
 
+function statusPillClasses(status: string): string {
+  switch (status) {
+    case 'confirmed':
+    case 'packed':
+    case 'scheduled':
+    case 'contacted':
+      return 'bg-[#DF9D26]/25 text-[#1C2621] border-[#DF9D26]/50';
+    case 'dispatched':
+    case 'delivered':
+    case 'completed':
+    case 'active':
+      return 'bg-[#0C472D] text-[#F7F5EE] border-[#0C472D]';
+    case 'cancelled':
+    case 'closed':
+      return 'bg-[#8E1B24]/15 text-[#8E1B24] border-[#8E1B24]/30';
+    default:
+      return 'bg-[#EDEAE0] text-[#A84A2D] border-[#A84A2D]/35';
+  }
+}
+
+interface RecordControlsProps {
+  id: string;
+  draft: { status: string; notes: string };
+  statuses: string[];
+  notesPlaceholder: string;
+  saving: boolean;
+  savedFlash: boolean;
+  confirmDelete: boolean;
+  onChangeDraft: (next: { status: string; notes: string }) => void;
+  onSave: () => void;
+  onRequestDelete: () => void;
+}
+
+const RecordControls: React.FC<RecordControlsProps> = ({
+  draft,
+  statuses,
+  notesPlaceholder,
+  saving,
+  savedFlash,
+  confirmDelete,
+  onChangeDraft,
+  onSave,
+  onRequestDelete,
+}) => (
+  <div className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-12">
+    <select
+      aria-label="Status"
+      value={draft.status}
+      onChange={(e) => onChangeDraft({ ...draft, status: e.target.value })}
+      className="sm:col-span-3 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-semibold text-[#0C472D]"
+    >
+      {statuses.map((st) => (
+        <option key={st} value={st}>
+          {st.toUpperCase()}
+        </option>
+      ))}
+    </select>
+    <input
+      type="text"
+      value={draft.notes}
+      onChange={(e) => onChangeDraft({ ...draft, notes: e.target.value })}
+      placeholder={notesPlaceholder}
+      className="sm:col-span-5 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
+    />
+    <button
+      type="button"
+      disabled={saving}
+      onClick={onSave}
+      className={`sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full px-4 py-2 font-semibold transition-colors disabled:opacity-60 ${
+        savedFlash
+          ? 'bg-[#DF9D26] text-[#1C2621]'
+          : 'bg-[#0C472D] text-[#F7F5EE] hover:bg-[#083521]'
+      }`}
+    >
+      {savedFlash ? (
+        <>
+          <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+          <span>Saved!</span>
+        </>
+      ) : saving ? (
+        <span>Saving...</span>
+      ) : (
+        <span>Save</span>
+      )}
+    </button>
+    <button
+      type="button"
+      disabled={saving}
+      onClick={onRequestDelete}
+      className={`sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full border px-3 py-2 font-semibold transition-colors disabled:opacity-60 ${
+        confirmDelete
+          ? 'border-[#8E1B24] bg-[#8E1B24] text-white'
+          : 'border-[#8E1B24]/30 text-[#8E1B24] hover:bg-[#8E1B24]/10'
+      }`}
+    >
+      <Trash2 className="h-3.5 w-3.5" />
+      <span>{confirmDelete ? 'Confirm?' : 'Delete'}</span>
+    </button>
+  </div>
+);
+
 export const AdminPage: React.FC = () => {
   const [token, setToken] = useState<string>(loadSavedToken);
   const [password, setPassword] = useState('');
@@ -52,8 +155,14 @@ export const AdminPage: React.FC = () => {
   const [loadingData, setLoadingData] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<AdminTab>('orders');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [onlyPending, setOnlyPending] = useState(false);
+
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [savedFlashId, setSavedFlashId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   const [orderDrafts, setOrderDrafts] = useState<Record<string, { status: string; notes: string }>>({});
   const [bookingDrafts, setBookingDrafts] = useState<
@@ -63,10 +172,17 @@ export const AdminPage: React.FC = () => {
     Record<string, { status: string; notes: string }>
   >({});
 
-  const showNotice = (msg: string) => {
+  const showNotice = useCallback((msg: string) => {
     setToast(msg);
-    window.setTimeout(() => setToast(null), 2800);
-  };
+    if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 3200);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   const handleLogout = useCallback(() => {
     setToken('');
@@ -153,16 +269,45 @@ export const AdminPage: React.FC = () => {
     draft: { status: string; notes: string }
   ) => {
     setSavingId(id);
+    setConfirmDeleteId(null);
     const res = await updateAdminRecordApi(token, resource, id, {
       status: draft.status,
       adminNotes: draft.notes,
     });
     setSavingId(null);
     if (res.ok) {
-      showNotice(`Saved ${id} (${draft.status})`);
+      setSavedFlashId(id);
+      window.setTimeout(() => {
+        setSavedFlashId((prev) => (prev === id ? null : prev));
+      }, 2500);
+      showNotice(`Saved ${id} → ${draft.status.toUpperCase()}`);
       void loadOverview(token);
     } else {
       showNotice(res.error || 'Update failed.');
+    }
+  };
+
+  const deleteRecord = async (
+    resource: 'orders' | 'bookings' | 'indore-enquiries',
+    id: string
+  ) => {
+    if (confirmDeleteId !== id) {
+      setConfirmDeleteId(id);
+      window.setTimeout(() => {
+        setConfirmDeleteId((prev) => (prev === id ? null : prev));
+      }, 3500);
+      return;
+    }
+
+    setSavingId(id);
+    setConfirmDeleteId(null);
+    const res = await deleteAdminRecordApi(token, resource, id);
+    setSavingId(null);
+    if (res.ok) {
+      showNotice(`Deleted ${id}`);
+      void loadOverview(token);
+    } else {
+      showNotice(res.error || 'Delete failed.');
     }
   };
 
@@ -179,7 +324,16 @@ export const AdminPage: React.FC = () => {
   };
 
   const handleReviewDelete = async (id: string) => {
+    if (confirmDeleteId !== id) {
+      setConfirmDeleteId(id);
+      window.setTimeout(() => {
+        setConfirmDeleteId((prev) => (prev === id ? null : prev));
+      }, 3500);
+      return;
+    }
+
     setSavingId(id);
+    setConfirmDeleteId(null);
     const res = await deleteAdminReviewApi(token, id);
     setSavingId(null);
     if (res.ok) {
@@ -187,6 +341,52 @@ export const AdminPage: React.FC = () => {
       void loadOverview(token);
     }
   };
+
+  const q = searchQuery.trim().toLowerCase();
+
+  const filteredOrders = useMemo(() => {
+    if (!data) return [];
+    return data.orders.filter((o) => {
+      if (onlyPending && o.status !== 'pending') return false;
+      if (!q) return true;
+      return `${o.id} ${o.customer_name} ${o.phone} ${o.city} ${o.pincode}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [data, q, onlyPending]);
+
+  const filteredBookings = useMemo(() => {
+    if (!data) return [];
+    return data.bookings.filter((b) => {
+      if (onlyPending && b.status !== 'pending') return false;
+      if (!q) return true;
+      return `${b.id} ${b.name} ${b.phone} ${b.city} ${b.date_label} ${b.time_slot}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [data, q, onlyPending]);
+
+  const filteredEnquiries = useMemo(() => {
+    if (!data) return [];
+    return data.enquiries.filter((eq) => {
+      if (onlyPending && eq.status !== 'new') return false;
+      if (!q) return true;
+      return `${eq.id} ${eq.name} ${eq.phone} ${eq.area} ${eq.garden_size}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [data, q, onlyPending]);
+
+  const filteredReviews = useMemo(() => {
+    if (!data) return [];
+    return data.reviews.filter((r) => {
+      if (onlyPending && Number(r.approved) === 1) return false;
+      if (!q) return true;
+      return `${r.id} ${r.author_name} ${r.city} ${r.service_used} ${r.quote}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [data, q, onlyPending]);
 
   if (!token) {
     return (
@@ -243,7 +443,17 @@ export const AdminPage: React.FC = () => {
 
   return (
     <div className="py-6 sm:py-10">
-      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 space-y-6">
+      {/* Floating Always-Visible Toast (works at any mobile scroll position) */}
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#DF9D26]/60 bg-[#0C472D] px-5 py-2.5 text-xs font-semibold text-[#F7F5EE] shadow-lg whitespace-nowrap"
+        >
+          ✓ {toast}
+        </div>
+      )}
+
+      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 space-y-5">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -275,12 +485,6 @@ export const AdminPage: React.FC = () => {
           </div>
         </div>
 
-        {toast && (
-          <div className="rounded-xl border border-[#0C472D]/30 bg-[#0C472D] px-4 py-2.5 text-xs font-semibold text-[#F7F5EE]">
-            ✓ {toast}
-          </div>
-        )}
-
         {dataError && (
           <div className="rounded-xl border border-[#8E1B24]/30 bg-[#8E1B24]/10 px-4 py-3 text-xs font-medium text-[#8E1B24]">
             {dataError}
@@ -301,7 +505,7 @@ export const AdminPage: React.FC = () => {
                 <Database className="h-3.5 w-3.5" />
                 {data.integrations.databaseConnected
                   ? 'D1 Database: Connected'
-                  : 'D1 Database: Pending DB ID in wrangler.jsonc'}
+                  : 'D1 Database: Pending DB ID'}
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold ${
@@ -313,7 +517,7 @@ export const AdminPage: React.FC = () => {
                 <MessageCircle className="h-3.5 w-3.5" />
                 {data.integrations.telegramConfigured
                   ? 'Telegram Alerts: Active'
-                  : 'Telegram Alerts: Optional (Set Secrets)'}
+                  : 'Telegram Alerts: Not Connected'}
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold ${
@@ -347,9 +551,7 @@ export const AdminPage: React.FC = () => {
                 </p>
               </div>
               <div className="courtyard-card rounded-2xl p-4">
-                <p className="text-[11px] uppercase tracking-wider text-[#4A5951]">
-                  ₹99 Consults
-                </p>
+                <p className="text-[11px] uppercase tracking-wider text-[#4A5951]">₹99 Consults</p>
                 <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
                   {data.stats.totalBookings}{' '}
                   <span className="text-xs font-sans font-normal text-[#A84A2D]">
@@ -367,40 +569,66 @@ export const AdminPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Tabs */}
-            <div className="flex flex-wrap gap-2">
-              {(
-                [
-                  ['orders', `Orders (${data.orders.length})`],
-                  ['bookings', `₹99 Video Calls (${data.bookings.length})`],
-                  ['enquiries', `Indore Leads (${data.enquiries.length})`],
-                  ['reviews', `Reviews (${data.reviews.length})`],
-                ] as const
-              ).map(([tabKey, label]) => (
+            {/* Tabs + Search / Pending Filter */}
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    ['orders', `Orders (${data.orders.length})`],
+                    ['bookings', `₹99 Video Calls (${data.bookings.length})`],
+                    ['enquiries', `Indore Leads (${data.enquiries.length})`],
+                    ['reviews', `Reviews (${data.reviews.length})`],
+                  ] as const
+                ).map(([tabKey, label]) => (
+                  <button
+                    key={tabKey}
+                    type="button"
+                    onClick={() => setActiveTab(tabKey)}
+                    className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                      activeTab === tabKey
+                        ? 'bg-[#0C472D] text-[#F7F5EE]'
+                        : 'border border-[#DCD6C8] bg-[#FFFDF8] text-[#1C2621]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <div className="relative flex-1 sm:w-56">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#4A5951]" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search ID, name, phone..."
+                    className="w-full rounded-full border border-[#DCD6C8] bg-[#FFFDF8] py-1.5 pl-8 pr-3 text-xs focus:border-[#0C472D] focus:outline-none"
+                  />
+                </div>
                 <button
-                  key={tabKey}
                   type="button"
-                  onClick={() => setActiveTab(tabKey)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                    activeTab === tabKey
-                      ? 'bg-[#0C472D] text-[#F7F5EE]'
-                      : 'border border-[#DCD6C8] bg-[#FFFDF8] text-[#1C2621]'
+                  onClick={() => setOnlyPending((v) => !v)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
+                    onlyPending
+                      ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                      : 'border-[#DCD6C8] bg-[#FFFDF8] text-[#4A5951]'
                   }`}
                 >
-                  {label}
+                  {onlyPending ? 'Pending Only ✓' : 'All'}
                 </button>
-              ))}
+              </div>
             </div>
 
             {/* Tab Panels */}
             {activeTab === 'orders' && (
               <div className="space-y-4">
-                {data.orders.length === 0 ? (
+                {filteredOrders.length === 0 ? (
                   <p className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-6 text-center text-xs text-[#4A5951]">
-                    No orders recorded yet.
+                    No matching orders found.
                   </p>
                 ) : (
-                  data.orders.map((order: AdminOrderRow) => {
+                  filteredOrders.map((order: AdminOrderRow) => {
                     const draft = orderDrafts[order.id] ?? {
                       status: order.status,
                       notes: order.admin_notes || '',
@@ -412,9 +640,18 @@ export const AdminPage: React.FC = () => {
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#DCD6C8] pb-3">
                           <div>
-                            <p className="font-serif text-lg font-semibold text-[#0C472D]">
-                              {order.id} • {formatINR(order.total)}
-                            </p>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="font-serif text-lg font-semibold text-[#0C472D]">
+                                {order.id} • {formatINR(order.total)}
+                              </p>
+                              <span
+                                className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase ${statusPillClasses(
+                                  order.status
+                                )}`}
+                              >
+                                {order.status}
+                              </span>
+                            </div>
                             <p className="text-[#4A5951]">
                               {order.customer_name} •{' '}
                               <a href={`tel:+91${order.phone}`} className="underline text-[#0C472D]">
@@ -463,45 +700,20 @@ export const AdminPage: React.FC = () => {
                           ))}
                         </ul>
 
-                        <div className="grid grid-cols-1 gap-2.5 pt-2 sm:grid-cols-12">
-                          <select
-                            aria-label="Order Status"
-                            value={draft.status}
-                            onChange={(e) =>
-                              setOrderDrafts((prev) => ({
-                                ...prev,
-                                [order.id]: { ...draft, status: e.target.value },
-                              }))
-                            }
-                            className="sm:col-span-3 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-semibold text-[#0C472D]"
-                          >
-                            {ORDER_STATUSES.map((st) => (
-                              <option key={st} value={st}>
-                                {st.toUpperCase()}
-                              </option>
-                            ))}
-                          </select>
-                          <input
-                            type="text"
-                            value={draft.notes}
-                            onChange={(e) =>
-                              setOrderDrafts((prev) => ({
-                                ...prev,
-                                [order.id]: { ...draft, notes: e.target.value },
-                              }))
-                            }
-                            placeholder="Courier / AWB Tracking Note (visible to customer on #/track)"
-                            className="sm:col-span-7 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
-                          />
-                          <button
-                            type="button"
-                            disabled={savingId === order.id}
-                            onClick={() => void saveRecord('orders', order.id, draft)}
-                            className="sm:col-span-2 rounded-full bg-[#0C472D] px-4 py-2 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
-                          >
-                            {savingId === order.id ? 'Saving...' : 'Save'}
-                          </button>
-                        </div>
+                        <RecordControls
+                          id={order.id}
+                          draft={draft}
+                          statuses={ORDER_STATUSES}
+                          notesPlaceholder="Courier / AWB Tracking Note (visible on #/track)"
+                          saving={savingId === order.id}
+                          savedFlash={savedFlashId === order.id}
+                          confirmDelete={confirmDeleteId === order.id}
+                          onChangeDraft={(next) =>
+                            setOrderDrafts((prev) => ({ ...prev, [order.id]: next }))
+                          }
+                          onSave={() => void saveRecord('orders', order.id, draft)}
+                          onRequestDelete={() => void deleteRecord('orders', order.id)}
+                        />
                       </div>
                     );
                   })
@@ -511,12 +723,12 @@ export const AdminPage: React.FC = () => {
 
             {activeTab === 'bookings' && (
               <div className="space-y-4">
-                {data.bookings.length === 0 ? (
+                {filteredBookings.length === 0 ? (
                   <p className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-6 text-center text-xs text-[#4A5951]">
-                    No ₹99 bookings recorded yet.
+                    No matching ₹99 bookings found.
                   </p>
                 ) : (
-                  data.bookings.map((b: AdminBookingRow) => {
+                  filteredBookings.map((b: AdminBookingRow) => {
                     const draft = bookingDrafts[b.id] ?? {
                       status: b.status,
                       notes: b.admin_notes || '',
@@ -528,9 +740,18 @@ export const AdminPage: React.FC = () => {
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
-                            <p className="font-serif text-lg font-semibold text-[#0C472D]">
-                              {b.id} • {b.date_label} ({b.time_slot})
-                            </p>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="font-serif text-lg font-semibold text-[#0C472D]">
+                                {b.id} • {b.date_label} ({b.time_slot})
+                              </p>
+                              <span
+                                className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase ${statusPillClasses(
+                                  b.status
+                                )}`}
+                              >
+                                {b.status}
+                              </span>
+                            </div>
                             <p className="text-[#4A5951]">
                               {b.name} ({b.city}) •{' '}
                               <a href={`tel:+91${b.phone}`} className="underline text-[#0C472D]">
@@ -568,45 +789,20 @@ export const AdminPage: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
-                          <select
-                            aria-label="Booking Status"
-                            value={draft.status}
-                            onChange={(e) =>
-                              setBookingDrafts((prev) => ({
-                                ...prev,
-                                [b.id]: { ...draft, status: e.target.value },
-                              }))
-                            }
-                            className="sm:col-span-3 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-semibold text-[#0C472D]"
-                          >
-                            {BOOKING_STATUSES.map((st) => (
-                              <option key={st} value={st}>
-                                {st.toUpperCase()}
-                              </option>
-                            ))}
-                          </select>
-                          <input
-                            type="text"
-                            value={draft.notes}
-                            onChange={(e) =>
-                              setBookingDrafts((prev) => ({
-                                ...prev,
-                                [b.id]: { ...draft, notes: e.target.value },
-                              }))
-                            }
-                            placeholder="Call link / doctor notes"
-                            className="sm:col-span-7 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
-                          />
-                          <button
-                            type="button"
-                            disabled={savingId === b.id}
-                            onClick={() => void saveRecord('bookings', b.id, draft)}
-                            className="sm:col-span-2 rounded-full bg-[#0C472D] px-4 py-2 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
-                          >
-                            {savingId === b.id ? 'Saving...' : 'Save'}
-                          </button>
-                        </div>
+                        <RecordControls
+                          id={b.id}
+                          draft={draft}
+                          statuses={BOOKING_STATUSES}
+                          notesPlaceholder="Call link / doctor notes"
+                          saving={savingId === b.id}
+                          savedFlash={savedFlashId === b.id}
+                          confirmDelete={confirmDeleteId === b.id}
+                          onChangeDraft={(next) =>
+                            setBookingDrafts((prev) => ({ ...prev, [b.id]: next }))
+                          }
+                          onSave={() => void saveRecord('bookings', b.id, draft)}
+                          onRequestDelete={() => void deleteRecord('bookings', b.id)}
+                        />
                       </div>
                     );
                   })
@@ -616,12 +812,12 @@ export const AdminPage: React.FC = () => {
 
             {activeTab === 'enquiries' && (
               <div className="space-y-4">
-                {data.enquiries.length === 0 ? (
+                {filteredEnquiries.length === 0 ? (
                   <p className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-6 text-center text-xs text-[#4A5951]">
-                    No Indore Home Mali enquiries yet.
+                    No matching Indore leads found.
                   </p>
                 ) : (
-                  data.enquiries.map((eq: AdminEnquiryRow) => {
+                  filteredEnquiries.map((eq: AdminEnquiryRow) => {
                     const draft = enquiryDrafts[eq.id] ?? {
                       status: eq.status,
                       notes: eq.admin_notes || '',
@@ -633,9 +829,18 @@ export const AdminPage: React.FC = () => {
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
-                            <p className="font-serif text-lg font-semibold text-[#0C472D]">
-                              {eq.id} • {eq.area} ({eq.garden_size})
-                            </p>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="font-serif text-lg font-semibold text-[#0C472D]">
+                                {eq.id} • {eq.area} ({eq.garden_size})
+                              </p>
+                              <span
+                                className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase ${statusPillClasses(
+                                  eq.status
+                                )}`}
+                              >
+                                {eq.status}
+                              </span>
+                            </div>
                             <p className="text-[#4A5951]">
                               {eq.name} •{' '}
                               <a href={`tel:+91${eq.phone}`} className="underline text-[#0C472D]">
@@ -658,45 +863,20 @@ export const AdminPage: React.FC = () => {
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
-                          <select
-                            aria-label="Enquiry Status"
-                            value={draft.status}
-                            onChange={(e) =>
-                              setEnquiryDrafts((prev) => ({
-                                ...prev,
-                                [eq.id]: { ...draft, status: e.target.value },
-                              }))
-                            }
-                            className="sm:col-span-3 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-semibold text-[#0C472D]"
-                          >
-                            {ENQUIRY_STATUSES.map((st) => (
-                              <option key={st} value={st}>
-                                {st.toUpperCase()}
-                              </option>
-                            ))}
-                          </select>
-                          <input
-                            type="text"
-                            value={draft.notes}
-                            onChange={(e) =>
-                              setEnquiryDrafts((prev) => ({
-                                ...prev,
-                                [eq.id]: { ...draft, notes: e.target.value },
-                              }))
-                            }
-                            placeholder="Visit schedule / assigned gardener"
-                            className="sm:col-span-7 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
-                          />
-                          <button
-                            type="button"
-                            disabled={savingId === eq.id}
-                            onClick={() => void saveRecord('indore-enquiries', eq.id, draft)}
-                            className="sm:col-span-2 rounded-full bg-[#0C472D] px-4 py-2 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
-                          >
-                            {savingId === eq.id ? 'Saving...' : 'Save'}
-                          </button>
-                        </div>
+                        <RecordControls
+                          id={eq.id}
+                          draft={draft}
+                          statuses={ENQUIRY_STATUSES}
+                          notesPlaceholder="Visit schedule / assigned gardener"
+                          saving={savingId === eq.id}
+                          savedFlash={savedFlashId === eq.id}
+                          confirmDelete={confirmDeleteId === eq.id}
+                          onChangeDraft={(next) =>
+                            setEnquiryDrafts((prev) => ({ ...prev, [eq.id]: next }))
+                          }
+                          onSave={() => void saveRecord('indore-enquiries', eq.id, draft)}
+                          onRequestDelete={() => void deleteRecord('indore-enquiries', eq.id)}
+                        />
                       </div>
                     );
                   })
@@ -706,12 +886,12 @@ export const AdminPage: React.FC = () => {
 
             {activeTab === 'reviews' && (
               <div className="space-y-4">
-                {data.reviews.length === 0 ? (
+                {filteredReviews.length === 0 ? (
                   <p className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-6 text-center text-xs text-[#4A5951]">
-                    No customer reviews submitted on website yet.
+                    No matching reviews found.
                   </p>
                 ) : (
-                  data.reviews.map((rev: AdminReviewRow) => {
+                  filteredReviews.map((rev: AdminReviewRow) => {
                     const isPublished = Number(rev.approved) === 1;
                     return (
                       <div
@@ -759,10 +939,14 @@ export const AdminPage: React.FC = () => {
                             type="button"
                             disabled={savingId === rev.id}
                             onClick={() => void handleReviewDelete(rev.id)}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#8E1B24]/30 px-3.5 py-1.5 font-semibold text-[#8E1B24] hover:bg-[#8E1B24]/10 disabled:opacity-60"
+                            className={`inline-flex items-center gap-1 rounded-full border px-3.5 py-1.5 font-semibold disabled:opacity-60 ${
+                              confirmDeleteId === rev.id
+                                ? 'border-[#8E1B24] bg-[#8E1B24] text-white'
+                                : 'border-[#8E1B24]/30 text-[#8E1B24] hover:bg-[#8E1B24]/10'
+                            }`}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
-                            <span>Delete</span>
+                            <span>{confirmDeleteId === rev.id ? 'Confirm?' : 'Delete'}</span>
                           </button>
                         </div>
                       </div>

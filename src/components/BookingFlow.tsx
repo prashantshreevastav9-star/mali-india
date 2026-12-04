@@ -6,6 +6,7 @@ import {
   CreditCard,
   Loader2,
   MessageCircle,
+  RotateCcw,
   ShieldCheck,
   Stethoscope,
 } from 'lucide-react';
@@ -17,32 +18,78 @@ import { generateReferenceId } from '../utils/format';
 import { buildConsultationWhatsApp } from '../utils/whatsapp';
 import { UpiPreferenceBox, type UpiAppOption } from './UpiPreferenceBox';
 
+const LATEST_BOOKING_KEY = 'mali_india_latest_booking_v1';
+const RECEIPT_TTL_MS = 24 * 60 * 60 * 1000;
+
+interface SavedBookingReceipt {
+  bookingId: string;
+  dateLabel: string;
+  timeSlot: string;
+  whatsappUrl: string;
+  serverSaved: boolean;
+  alreadyBooked?: boolean;
+  savedAt: number;
+}
+
+function loadSavedBookingReceipt(): SavedBookingReceipt | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(LATEST_BOOKING_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SavedBookingReceipt;
+    if (!parsed?.bookingId || Date.now() - Number(parsed.savedAt || 0) > RECEIPT_TTL_MS) {
+      window.localStorage.removeItem(LATEST_BOOKING_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function persistBookingReceipt(receipt: SavedBookingReceipt | null) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (!receipt) {
+      window.localStorage.removeItem(LATEST_BOOKING_KEY);
+    } else {
+      window.localStorage.setItem(LATEST_BOOKING_KEY, JSON.stringify(receipt));
+    }
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 const SLOT_STATUS_COPY: Record<
   Language,
   {
     booked: string;
     allBooked: string;
     savedCloud: string;
-    idPrefix: string;
+    alreadyBooked: string;
+    bookAnother: string;
   }
 > = {
   en: {
-    booked: 'Booked',
-    allBooked: 'All slots on this date are booked. Please pick another date.',
+    booked: 'Slot Full',
+    allBooked: 'All slots on this date are full. Please pick another date.',
     savedCloud: 'Slot confirmed in Mali India booking register',
-    idPrefix: 'booking-flow',
+    alreadyBooked: 'Your existing confirmed booking for this slot was found and restored.',
+    bookAnother: 'Book Another Consultation',
   },
   hi: {
-    booked: 'बुक हो चुका',
-    allBooked: 'इस तारीख के सभी स्लॉट बुक हो चुके हैं। कृपया दूसरी तारीख चुनें।',
+    booked: 'स्लॉट भरा',
+    allBooked: 'इस तारीख के सभी स्लॉट भर चुके हैं। कृपया दूसरी तारीख चुनें।',
     savedCloud: 'माली इंडिया बुकिंग सिस्टम में स्लॉट सुरक्षित हो गया है',
-    idPrefix: 'booking-flow',
+    alreadyBooked: 'इस स्लॉट के लिए आपकी बुकिंग पहले से दर्ज है।',
+    bookAnother: 'एक और कॉल बुक करें',
   },
   hinglish: {
-    booked: 'Booked',
-    allBooked: 'Is date ke saare slots book ho chuke hain. Kripya dusri date chunein.',
+    booked: 'Slot Full',
+    allBooked: 'Is date ke saare slots bhar chuke hain. Kripya dusri date chunein.',
     savedCloud: 'Mali India booking system me slot save ho gaya hai',
-    idPrefix: 'booking-flow',
+    alreadyBooked: 'Is slot ke liye aapki booking pehle se confirm hai.',
+    bookAnother: 'Ek Aur Consultation Book Karein',
   },
 };
 
@@ -50,21 +97,26 @@ interface BookingFlowProps {
   initialIssue?: string;
   resetSignal?: boolean;
   idPrefix?: string;
-  doneButtonLabel: string;
-  onDone: () => void;
+  closeLabel?: string;
+  onClose?: () => void;
 }
 
 export const BookingFlow: React.FC<BookingFlowProps> = ({
   initialIssue = '',
-  resetSignal = true,
+  resetSignal = false,
   idPrefix = 'bf',
-  doneButtonLabel,
-  onDone,
+  closeLabel,
+  onClose,
 }) => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].consult;
   const copy = SLOT_STATUS_COPY[lang];
   const days = useMemo(() => getNextSevenDays(lang), [lang]);
+
+  const initialReceipt = useMemo(() => {
+    if (initialIssue.trim()) return null;
+    return loadSavedBookingReceipt();
+  }, [initialIssue]);
 
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['Indoor']);
   const [selectedDayIso, setSelectedDayIso] = useState<string>(days[0]?.iso ?? '');
@@ -78,22 +130,36 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const [issueNotes, setIssueNotes] = useState(initialIssue);
   const [upiApp, setUpiApp] = useState<UpiAppOption>('GPay');
   const [upiUtr, setUpiUtr] = useState('');
-  const [step, setStep] = useState<'form' | 'summary' | 'confirmed'>('form');
+  const [step, setStep] = useState<'form' | 'summary' | 'confirmed'>(
+    initialReceipt ? 'confirmed' : 'form'
+  );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [bookingRef, setBookingRef] = useState<string>('');
-  const [serverSaved, setServerSaved] = useState(false);
-  const submittedOnceRef = useRef(false);
+  const [confirmedReceipt, setConfirmedReceipt] = useState<SavedBookingReceipt | null>(
+    initialReceipt
+  );
+  const submittedOnceRef = useRef(Boolean(initialReceipt));
 
   useEffect(() => {
-    if (resetSignal) {
+    if (initialIssue.trim()) {
       setIssueNotes(initialIssue);
       setStep('form');
       setErrorMsg(null);
-      setServerSaved(false);
       submittedOnceRef.current = false;
-    } else {
-      setIssueNotes(initialIssue);
+      return;
+    }
+
+    if (resetSignal) {
+      const saved = loadSavedBookingReceipt();
+      if (saved) {
+        setConfirmedReceipt(saved);
+        setStep('confirmed');
+        submittedOnceRef.current = true;
+      } else {
+        setStep('form');
+        submittedOnceRef.current = false;
+      }
+      setErrorMsg(null);
     }
   }, [resetSignal, initialIssue]);
 
@@ -131,6 +197,18 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const selectedDayObj = days.find((d) => d.iso === selectedDayIso) ?? days[0];
   const allDayBooked = TIME_SLOTS.every((s) => bookedSlots.includes(s));
 
+  const whatsappConfirmUrl = buildConsultationWhatsApp({
+    name: name.trim(),
+    city: city.trim(),
+    phone: phone.trim(),
+    categories: selectedCategories,
+    dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
+    timeSlot: selectedSlot,
+    issueNotes: issueNotes.trim(),
+    upiApp,
+    upiUtr: upiUtr.trim() || undefined,
+  });
+
   const handleProceedToSummary = (e: React.FormEvent) => {
     e.preventDefault();
     if (selectedCategories.length === 0) {
@@ -151,7 +229,6 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     }
     setErrorMsg(null);
     submittedOnceRef.current = false;
-    setBookingRef(generateReferenceId('MI-CALL'));
     setStep('summary');
   };
 
@@ -168,6 +245,25 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     upiUtr: upiUtr.trim() || undefined,
   });
 
+  const finalizeReceipt = (
+    bookingId: string,
+    serverSaved: boolean,
+    alreadyBooked = false
+  ) => {
+    const receipt: SavedBookingReceipt = {
+      bookingId,
+      dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
+      timeSlot: t.timeSlots[selectedSlot] ?? selectedSlot,
+      whatsappUrl: whatsappConfirmUrl,
+      serverSaved,
+      alreadyBooked,
+      savedAt: Date.now(),
+    };
+    persistBookingReceipt(receipt);
+    setConfirmedReceipt(receipt);
+    setStep('confirmed');
+  };
+
   const handleConfirmReserve = async () => {
     if (submitting) return;
     setSubmitting(true);
@@ -178,16 +274,17 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
 
     if (res.ok && res.data) {
       submittedOnceRef.current = true;
-      setBookingRef(res.data.booking.bookingId);
-      setServerSaved(res.data.serverSaved);
-      setStep('confirmed');
+      finalizeReceipt(
+        res.data.booking.bookingId,
+        res.data.serverSaved,
+        Boolean(res.data.alreadyBooked)
+      );
       return;
     }
 
     if (res.unavailable) {
       submittedOnceRef.current = true;
-      setServerSaved(false);
-      setStep('confirmed');
+      finalizeReceipt(generateReferenceId('MI-CALL'), false);
       return;
     }
 
@@ -204,25 +301,38 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const handleWhatsAppDirectClick = () => {
     if (submittedOnceRef.current) return;
     submittedOnceRef.current = true;
+
+    const fallbackId = generateReferenceId('MI-CALL');
+    finalizeReceipt(fallbackId, false);
+
     void createBookingApi(buildPayload(), true).then((res) => {
       if (res.ok && res.data) {
-        setBookingRef(res.data.booking.bookingId);
-        setServerSaved(res.data.serverSaved);
+        finalizeReceipt(
+          res.data.booking.bookingId,
+          res.data.serverSaved,
+          Boolean(res.data.alreadyBooked)
+        );
+      } else if (res.code === 'SLOT_TAKEN') {
+        persistBookingReceipt(null);
+        setConfirmedReceipt(null);
+        setErrorMsg(res.error || copy.allBooked);
+        setStep('form');
       }
     });
   };
 
-  const whatsappConfirmUrl = buildConsultationWhatsApp({
-    name: name.trim(),
-    city: city.trim(),
-    phone: phone.trim(),
-    categories: selectedCategories,
-    dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
-    timeSlot: selectedSlot,
-    issueNotes: issueNotes.trim(),
-    upiApp,
-    upiUtr: upiUtr.trim() || undefined,
-  });
+  const handleBookAnother = () => {
+    persistBookingReceipt(null);
+    submittedOnceRef.current = false;
+    setConfirmedReceipt(null);
+    setName('');
+    setCity('');
+    setPhone('');
+    setIssueNotes('');
+    setUpiUtr('');
+    setErrorMsg(null);
+    setStep('form');
+  };
 
   return (
     <>
@@ -291,7 +401,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
             </div>
           </div>
 
-          {/* Step 3: Time Slot with live booked lock */}
+          {/* Step 3: Time Slot */}
           <div>
             <div className="flex items-center justify-between">
               <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
@@ -518,7 +628,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
         </div>
       )}
 
-      {step === 'confirmed' && (
+      {step === 'confirmed' && confirmedReceipt && (
         <div className="space-y-5 py-2 text-center">
           <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#0C472D]/20 bg-[#0C472D] text-[#DF9D26]">
             <Stethoscope className="h-6 w-6" strokeWidth={1.5} />
@@ -532,10 +642,12 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               {t.reservedTitle}
             </h3>
             <p className="mt-1.5 text-sm text-[#4A5951]">
-              {t.refLabel} <strong className="text-[#1C2621]">{bookingRef}</strong>
+              {t.refLabel} <strong className="text-[#1C2621]">{confirmedReceipt.bookingId}</strong>
             </p>
-            {serverSaved && (
-              <p className="mt-1 text-[11px] font-medium text-[#0C472D]">✓ {copy.savedCloud}</p>
+            {confirmedReceipt.serverSaved && (
+              <p className="mt-1 text-[11px] font-medium text-[#0C472D]">
+                ✓ {confirmedReceipt.alreadyBooked ? copy.alreadyBooked : copy.savedCloud}
+              </p>
             )}
           </div>
 
@@ -543,18 +655,18 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
             <div className="flex items-center gap-2 font-semibold text-[#0C472D]">
               <Calendar className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
               <span>
-                {selectedDayObj?.fullLabel} • {t.timeSlots[selectedSlot] ?? selectedSlot}
+                {confirmedReceipt.dateLabel} • {confirmedReceipt.timeSlot}
               </span>
             </div>
             <p className="mt-2 leading-relaxed text-[#4A5951]">{t.reservedBody}</p>
           </div>
 
-          <div className="flex flex-col justify-center gap-3 sm:flex-row">
+          <div className="flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap">
             <a
-              href={whatsappConfirmUrl}
+              href={confirmedReceipt.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3 text-xs font-medium text-[#F7F5EE] hover:bg-[#083521]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-5 py-3 text-xs font-medium text-[#F7F5EE] hover:bg-[#083521]"
             >
               <MessageCircle className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
               <span>{t.sendGetUpiBtn}</span>
@@ -562,14 +674,22 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
 
             <button
               type="button"
-              onClick={() => {
-                setStep('form');
-                onDone();
-              }}
-              className="inline-flex items-center justify-center rounded-full border border-[#DCD6C8] px-6 py-3 text-xs font-medium text-[#1C2621] hover:border-[#0C472D]"
+              onClick={handleBookAnother}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-3 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
             >
-              {doneButtonLabel}
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>{copy.bookAnother}</span>
             </button>
+
+            {onClose && closeLabel && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center justify-center rounded-full border border-[#DCD6C8] px-5 py-3 text-xs font-medium text-[#1C2621] hover:border-[#0C472D]"
+              >
+                {closeLabel}
+              </button>
+            )}
           </div>
         </div>
       )}

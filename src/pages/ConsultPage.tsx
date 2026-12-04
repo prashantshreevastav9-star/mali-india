@@ -61,8 +61,6 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                 initialIssue={initialIssue}
                 resetSignal={false}
                 idPrefix="consult-page"
-                doneButtonLabel={t.bookAnotherBtn}
-                onDone={() => {}}
               />
             </div>
           </div>

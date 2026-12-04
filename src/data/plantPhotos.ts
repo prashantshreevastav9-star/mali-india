@@ -1,12 +1,12 @@
-// Verified real Wikimedia Commons & Wikipedia botanical photographs (HTTP 200 image/*)
+// Local studio product photos (./images/*) + verified Wikimedia Commons botanical photographs
 export const PRODUCT_PHOTO_URLS: Record<string, string> = {
-  'vermicompost-neem-blend': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Lombri-compostage.JPG/960px-Lombri-compostage.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
-  'rose-gudhal-booster': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Hibiscus_bloom_in_the_A-mazing_Water_Garden.jpg/960px-Hibiscus_bloom_in_the_A-mazing_Water_Garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-  'microgreens-starter-kit': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/11_microgreens.jpg/960px-11_microgreens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-  'cold-pressed-neem-oil': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Extracci%C3%B3n_de_aceite_de_Neem_por_arrastre_de_vapor.jpg/960px-Extracci%C3%B3n_de_aceite_de_Neem_por_arrastre_de_vapor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
-  'bone-meal-wood-ash': 'https://upload.wikimedia.org/wikipedia/commons/8/81/%D0%93%D0%BE%D1%80%D1%81%D1%82%D1%8C_%D0%BA%D0%BE%D1%81%D1%82%D0%BD%D0%BE%D0%B9_%D0%BC%D1%83%D0%BA%D0%B8_2014-05-07_13-57.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled',
-  'desi-vegetable-seed-pack': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D0%B5_%D1%81%D0%B5%D0%BC%D1%8F%D0%BD.jpg/960px-%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%B8%D0%B5_%D1%81%D0%B5%D0%BC%D1%8F%D0%BD.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
-  'stainless-pruning-shears': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Secateur_ouvert.jpg/960px-Secateur_ouvert.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
+  'vermicompost-neem-blend': './images/vermicompost-neem-blend.jpg',
+  'rose-gudhal-booster': './images/rose-gudhal-booster.jpg',
+  'microgreens-starter-kit': './images/microgreens-starter-kit.jpg',
+  'cold-pressed-neem-oil': './images/cold-pressed-neem-oil.jpg',
+  'bone-meal-wood-ash': './images/bone-meal-wood-ash.jpg',
+  'desi-vegetable-seed-pack': './images/desi-vegetable-seed-pack.jpg',
+  'stainless-pruning-shears': './images/stainless-pruning-shears.jpg',
   'rama-tulsi': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Tulsi_or_Tulasi_Holy_basil.jpg/960px-Tulsi_or_Tulasi_Holy_basil.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
   'krishna-tulsi': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Holy_Basil%28Rama%2CKrishna%3BOcimum_tenuiflorum%29.jpg/960px-Holy_Basil%28Rama%2CKrishna%3BOcimum_tenuiflorum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
   'vana-tulsi': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Starr_030202-0053_Ocimum_gratissimum.jpg/960px-Starr_030202-0053_Ocimum_gratissimum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',

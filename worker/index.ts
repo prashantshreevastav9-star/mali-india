@@ -10,6 +10,7 @@ import {
   handleAdminUpdateEnquiry,
   handleAdminUpdateGmbSettings,
   handleAdminUpdateOrder,
+  handleAdminUpdatePaymentSettings,
   handleAdminUpdateSocialStats,
 } from './routes/admin';
 import {
@@ -18,6 +19,7 @@ import {
   handleCreateIndoreEnquiry,
   handleCreateOrder,
   handleCreateReview,
+  handleGetPaymentConfig,
   handleGetReviews,
   handleGetSocialStats,
   handleHealth,
@@ -69,6 +71,9 @@ async function routeApiRequest(
   if (pathname === '/api/social-stats' && method === 'GET') {
     return handleGetSocialStats(env);
   }
+  if (pathname === '/api/payment-config' && method === 'GET') {
+    return handleGetPaymentConfig(env);
+  }
 
   // Admin APIs (Protected by ADMIN_PASSWORD HMAC session)
   if (pathname === '/api/admin/login' && method === 'POST') {
@@ -82,6 +87,9 @@ async function routeApiRequest(
   }
   if (pathname === '/api/admin/gmb-settings' && method === 'POST') {
     return handleAdminUpdateGmbSettings(request, env);
+  }
+  if (pathname === '/api/admin/payment-settings' && method === 'POST') {
+    return handleAdminUpdatePaymentSettings(request, env);
   }
 
   const orderId = matchPrefixId(pathname, '/api/admin/orders/');

@@ -13,7 +13,7 @@ import { localizeProduct } from '../../i18n/catalogHi';
 import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';
 import type { CartItem } from '../../types';
-import { createOrderApi } from '../../utils/api';
+import { createOrderApi, DEFAULT_PAYMENT_CONFIG, type PaymentConfig } from '../../utils/api';
 import { formatINR, generateReferenceId } from '../../utils/format';
 import {
   lookupIndianPincode,
@@ -39,6 +39,7 @@ const ORDER_SAVED_COPY: Record<Language, { saved: string; trackBtn: string }> = 
 interface CheckoutModalProps {
   open: boolean;
   items: CartItem[];
+  paymentConfig?: PaymentConfig;
   onClose: () => void;
   onOrderConfirmed: () => void;
 }
@@ -63,6 +64,7 @@ interface ConfirmedOrderSnapshot {
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   open,
   items,
+  paymentConfig = DEFAULT_PAYMENT_CONFIG,
   onClose,
   onOrderConfirmed,
 }) => {
@@ -76,8 +78,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [stateName, setStateName] = useState('');
   const [pincode, setPincode] = useState('');
   const [paymentModeIndex, setPaymentModeIndex] = useState<0 | 1>(0);
-  const [upiApp, setUpiApp] = useState<UpiAppOption>('GPay');
-  const [upiUtr, setUpiUtr] = useState('');
+  const [upiApp, setUpiApp] = useState<UpiAppOption>('PhonePe');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
   const [pinLookup, setPinLookup] = useState<{ code: string; result: PincodeResult } | null>(null);
@@ -189,7 +190,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
     const paymentMethod = t.payModes[paymentModeIndex];
     const cleanUpiApp = paymentModeIndex === 0 ? upiApp : undefined;
-    const cleanUpiUtr = paymentModeIndex === 0 && upiUtr.trim() ? upiUtr.trim() : undefined;
 
     setSubmitting(true);
     const apiRes = await createOrderApi({
@@ -201,7 +201,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       pincode: cleanPin,
       paymentMode: paymentMethod,
       upiApp: cleanUpiApp,
-      upiUtr: cleanUpiUtr,
       items: items.map((entry) => ({
         productId: entry.product.id,
         quantity: entry.quantity,
@@ -247,7 +246,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             pincode: cleanPin,
             paymentMethod,
             upiApp: cleanUpiApp,
-            upiUtr: cleanUpiUtr,
             items: [...items],
             subtotal,
             shipping,
@@ -454,8 +452,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <UpiPreferenceBox
                   selectedApp={upiApp}
                   onSelectApp={setUpiApp}
-                  utr={upiUtr}
-                  onChangeUtr={setUpiUtr}
+                  amountInr={total}
+                  paymentConfig={paymentConfig}
                 />
               </div>
             )}
@@ -527,6 +525,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 );
               })}
             </ul>
+          </div>
+
+          <div className="mx-auto max-w-md space-y-3">
+            <UpiPreferenceBox
+              compact
+              amountInr={confirmedOrder.total}
+              paymentConfig={paymentConfig}
+            />
           </div>
 
           <div className="flex flex-col justify-center gap-3 sm:flex-row">

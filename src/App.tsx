@@ -22,9 +22,16 @@ import { PlantsPage } from './pages/PlantsPage';
 import { ShopPage } from './pages/ShopPage';
 import { TrackOrderPage } from './pages/TrackOrderPage';
 import type { AppRoute, CartItem, PlantCategory, Product } from './types';
-import { fetchSocialStatsApi, type PublicSocialStats } from './utils/api';
+import {
+  DEFAULT_PAYMENT_CONFIG,
+  fetchPaymentConfigApi,
+  fetchSocialStatsApi,
+  type PaymentConfig,
+  type PublicSocialStats,
+} from './utils/api';
 
 const SOCIAL_STATS_STORAGE_KEY = 'mali_india_social_stats_v1';
+const PAYMENT_CONFIG_STORAGE_KEY = 'mali_india_payment_config_v1';
 
 const DEFAULT_SOCIAL_STATS: PublicSocialStats = {
   username: 'mali_india777',
@@ -48,6 +55,21 @@ function loadCachedSocialStats(): PublicSocialStats {
     // Ignore storage issues
   }
   return DEFAULT_SOCIAL_STATS;
+}
+
+function loadCachedPaymentConfig(): PaymentConfig {
+  if (typeof window === 'undefined') return DEFAULT_PAYMENT_CONFIG;
+  try {
+    const raw = window.localStorage.getItem(PAYMENT_CONFIG_STORAGE_KEY);
+    if (!raw) return DEFAULT_PAYMENT_CONFIG;
+    const parsed = JSON.parse(raw) as Partial<PaymentConfig>;
+    if (parsed.upiId && parsed.payeeName) {
+      return { ...DEFAULT_PAYMENT_CONFIG, ...parsed };
+    }
+  } catch {
+    // Ignore storage issues
+  }
+  return DEFAULT_PAYMENT_CONFIG;
 }
 
 const CART_STORAGE_KEY = 'mali_india_cart_v1';
@@ -109,6 +131,23 @@ export function App(): React.ReactElement {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const [socialStats, setSocialStats] = useState<PublicSocialStats>(loadCachedSocialStats);
+  const [paymentConfig, setPaymentConfig] = useState<PaymentConfig>(loadCachedPaymentConfig);
+
+  const refreshPaymentConfig = useCallback(() => {
+    fetchPaymentConfigApi().then((res) => {
+      if (res.ok && res.data?.payment) {
+        setPaymentConfig(res.data.payment);
+        try {
+          window.localStorage.setItem(
+            PAYMENT_CONFIG_STORAGE_KEY,
+            JSON.stringify(res.data.payment)
+          );
+        } catch {
+          // Ignore storage issues
+        }
+      }
+    });
+  }, []);
 
   const refreshSocialStats = useCallback(() => {
     fetchSocialStatsApi().then((res) => {
@@ -128,6 +167,7 @@ export function App(): React.ReactElement {
 
   useEffect(() => {
     refreshSocialStats();
+    refreshPaymentConfig();
     const onStatsUpdated = (event: Event) => {
       const detail = (event as CustomEvent<PublicSocialStats | undefined>).detail;
       if (detail && typeof detail.followersCount === 'number') {
@@ -141,20 +181,40 @@ export function App(): React.ReactElement {
         refreshSocialStats();
       }
     };
+    const onPaymentUpdated = (event: Event) => {
+      const detail = (event as CustomEvent<PaymentConfig | undefined>).detail;
+      if (detail && detail.upiId) {
+        setPaymentConfig(detail);
+        try {
+          window.localStorage.setItem(PAYMENT_CONFIG_STORAGE_KEY, JSON.stringify(detail));
+        } catch {
+          // Ignore storage issues
+        }
+      } else {
+        refreshPaymentConfig();
+      }
+    };
     const onVisible = () => {
       if (document.visibilityState === 'visible') {
         refreshSocialStats();
+        refreshPaymentConfig();
       }
     };
+    const onFocus = () => {
+      refreshSocialStats();
+      refreshPaymentConfig();
+    };
     window.addEventListener('mali-social-stats-updated', onStatsUpdated);
-    window.addEventListener('focus', refreshSocialStats);
+    window.addEventListener('mali-payment-updated', onPaymentUpdated);
+    window.addEventListener('focus', onFocus);
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       window.removeEventListener('mali-social-stats-updated', onStatsUpdated);
-      window.removeEventListener('focus', refreshSocialStats);
+      window.removeEventListener('mali-payment-updated', onPaymentUpdated);
+      window.removeEventListener('focus', onFocus);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [refreshSocialStats]);
+  }, [refreshSocialStats, refreshPaymentConfig]);
 
   useEffect(() => {
     if (route === '/' || route === '/about') {
@@ -333,7 +393,7 @@ export function App(): React.ReactElement {
           />
         );
       case '/consult':
-        return <ConsultPage initialIssue={bookingInitialIssue} />;
+        return <ConsultPage initialIssue={bookingInitialIssue} paymentConfig={paymentConfig} />;
       case '/indore-care':
         return <IndoreCarePage />;
       case '/guides':
@@ -404,6 +464,7 @@ export function App(): React.ReactElement {
       <BookingModal
         open={bookingModalOpen}
         initialIssue={bookingInitialIssue}
+        paymentConfig={paymentConfig}
         onClose={() => setBookingModalOpen(false)}
       />
 
@@ -431,6 +492,7 @@ export function App(): React.ReactElement {
       <CheckoutModal
         open={checkoutOpen}
         items={cartItems}
+        paymentConfig={paymentConfig}
         onClose={() => setCheckoutOpen(false)}
         onOrderConfirmed={handleOrderConfirmed}
       />

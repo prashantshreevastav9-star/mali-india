@@ -116,7 +116,8 @@ export function buildConsultationWhatsApp(params: {
           payHeading: '💳 *भुगतान प्राथमिकता:*',
           upiApp: 'पसंदीदा UPI ऐप',
           utr: 'UPI UTR नंबर',
-          footer: '🙏 कृपया मुझे ₹99 UPI लिंक व वीडियो कॉल कन्फर्मेशन भेजें।',
+          footer:
+            '📸 *पेमेंट स्क्रीनशॉट:* कृपया भुगतान के बाद स्क्रीनशॉट यहीं भेजें ताकि आपका वीडियो स्लॉट तुरंत कन्फर्म हो जाए।',
         }
       : lang === 'hinglish'
         ? {
@@ -137,7 +138,8 @@ export function buildConsultationWhatsApp(params: {
             payHeading: '💳 *Payment Details:*',
             upiApp: 'Preferred UPI App',
             utr: 'UPI UTR Ref',
-            footer: '🙏 Please ₹99 UPI link aur video call slot confirmation bhej dein.',
+            footer:
+              '📸 *Payment Screenshot:* Pay karne ke baad payment screenshot yahin bhej dein — slot turant confirm ho jayega!',
           }
         : {
             header: '🩺 *Mali India — ₹99 Live Video Checkup*',
@@ -157,7 +159,8 @@ export function buildConsultationWhatsApp(params: {
             payHeading: '💳 *Payment Preference:*',
             upiApp: 'Preferred UPI App',
             utr: 'UPI UTR Ref',
-            footer: '🙏 Please share the ₹99 UPI link & video slot confirmation.',
+            footer:
+              '📸 *Payment Screenshot:* Sharing my ₹99 UPI payment screenshot below for instant slot confirmation.',
           };
 
   const text = waBlock(
@@ -291,6 +294,8 @@ export function buildOrderWhatsApp(params: {
           utr: 'UPI UTR नंबर',
           deliveryHeading: '📍 *डिलीवरी पता:*',
           trackHeading: '🔗 *ऑर्डर लाइव ट्रैक करें:*',
+          screenshotNote:
+            '📸 *पेमेंट स्क्रीनशॉट:* कृपया UPI से भुगतान के बाद स्क्रीनशॉट यहीं भेजें।',
         }
       : lang === 'hinglish'
         ? {
@@ -307,6 +312,8 @@ export function buildOrderWhatsApp(params: {
             utr: 'UPI UTR Ref',
             deliveryHeading: '📍 *Delivery Address:*',
             trackHeading: '🔗 *Order Track Karein:*',
+            screenshotNote:
+              '📸 *Payment Screenshot:* Pay karne ke baad payment screenshot yahin share karein!',
           }
         : {
             header: '🌿 *Mali India — New Organic Store Order*',
@@ -322,6 +329,8 @@ export function buildOrderWhatsApp(params: {
             utr: 'UPI UTR Ref',
             deliveryHeading: '📍 *Delivery Details:*',
             trackHeading: '🔗 *Track Order Live:*',
+            screenshotNote:
+              '📸 *Payment Screenshot:* Please share your UPI payment screenshot here for quick dispatch.',
           };
 
   const itemLines = params.items.map((entry, idx) => {
@@ -332,25 +341,29 @@ export function buildOrderWhatsApp(params: {
 
   const trackUrl = `${getSiteOrigin()}/#/track?ref=${encodeURIComponent(params.orderId)}`;
 
-  const text = waBlock(copy.header, [
-    [`🆔 *${copy.orderId}:* \`${params.orderId}\``],
-    [copy.itemsHeading, ...itemLines],
+  const text = waBlock(
+    copy.header,
     [
-      copy.billHeading,
-      `• *${copy.subtotal}:* ₹${params.subtotal.toLocaleString('en-IN')}`,
-      `• *${copy.shipping}:* ${params.shipping === 0 ? copy.free : `₹${params.shipping}`}`,
-      `• *${copy.total}:* *₹${params.total.toLocaleString('en-IN')}*`,
-      `• *${copy.payMode}:* ${params.paymentMethod}`,
-      params.upiApp ? `• *${copy.upiApp}:* ${params.upiApp}` : '',
-      params.upiUtr ? `• *${copy.utr}:* \`${params.upiUtr}\`` : '',
+      [`🆔 *${copy.orderId}:* \`${params.orderId}\``],
+      [copy.itemsHeading, ...itemLines],
+      [
+        copy.billHeading,
+        `• *${copy.subtotal}:* ₹${params.subtotal.toLocaleString('en-IN')}`,
+        `• *${copy.shipping}:* ${params.shipping === 0 ? copy.free : `₹${params.shipping}`}`,
+        `• *${copy.total}:* *₹${params.total.toLocaleString('en-IN')}*`,
+        `• *${copy.payMode}:* ${params.paymentMethod}`,
+        params.upiApp ? `• *${copy.upiApp}:* ${params.upiApp}` : '',
+        params.upiUtr ? `• *${copy.utr}:* \`${params.upiUtr}\`` : '',
+      ],
+      [
+        copy.deliveryHeading,
+        `• *${params.customerName}* (${params.phone})`,
+        `• ${params.address}, ${params.city} - ${params.pincode}`,
+      ],
+      [copy.trackHeading, trackUrl],
     ],
-    [
-      copy.deliveryHeading,
-      `• *${params.customerName}* (${params.phone})`,
-      `• ${params.address}, ${params.city} - ${params.pincode}`,
-    ],
-    [copy.trackHeading, trackUrl],
-  ]);
+    copy.screenshotNote
+  );
 
   return buildWhatsAppLink(text);
 }

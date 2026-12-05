@@ -133,6 +133,14 @@ export interface GmbAdminStats extends GmbSummary {
   lastError: string;
 }
 
+export interface PaymentConfig {
+  upiId: string;
+  payeeName: string;
+  qrImageUrl: string;
+  showQr: boolean;
+  updatedAt: string | null;
+}
+
 export interface SocialStatsPublic {
   username: string;
   followersCount: number;

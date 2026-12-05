@@ -11,6 +11,7 @@ import {
   parseJsonBody,
 } from '../http';
 import { sendStructuredTelegramAlert } from '../notify';
+import { DEFAULT_PAYMENT_CONFIG, getPaymentConfig } from '../payment';
 import type {
   BookingRecord,
   Env,
@@ -798,5 +799,14 @@ export async function handleGetSocialStats(env: Env): Promise<Response> {
       200,
       'no-store'
     );
+  }
+}
+
+export async function handleGetPaymentConfig(env: Env): Promise<Response> {
+  try {
+    const payment = await getPaymentConfig(env);
+    return jsonResponse({ ok: true, payment }, 200, 'no-store');
+  } catch {
+    return jsonResponse({ ok: true, payment: DEFAULT_PAYMENT_CONFIG }, 200, 'no-store');
   }
 }

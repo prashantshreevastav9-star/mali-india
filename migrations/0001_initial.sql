@@ -98,6 +98,15 @@ CREATE TABLE IF NOT EXISTS gmb_settings (
   updated_at TEXT
 );
 
+CREATE TABLE IF NOT EXISTS payment_settings (
+  id TEXT PRIMARY KEY,
+  upi_id TEXT NOT NULL DEFAULT '7610232411-4@ybl',
+  payee_name TEXT NOT NULL DEFAULT 'PRASHANT SHRIVASTAVA',
+  qr_image_url TEXT NOT NULL DEFAULT './images/mali-india-upi-qr.jpg',
+  show_qr INTEGER NOT NULL DEFAULT 1,
+  updated_at TEXT
+);
+
 CREATE TABLE IF NOT EXISTS social_stats (
   id TEXT PRIMARY KEY,
   username TEXT NOT NULL DEFAULT 'mali_india777',

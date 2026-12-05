@@ -6,6 +6,7 @@ import {
 import { ensureSchema } from '../db';
 import { getGmbDetails, updateGmbConfig } from '../gmb';
 import { getSocialStats, updateSocialConfig } from '../instagram';
+import { getPaymentConfig, updatePaymentConfig } from '../payment';
 import {
   BOOKING_STATUSES,
   cleanMultiline,
@@ -47,9 +48,10 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
   const auth = await verifyAdminRequest(request, env);
   if (!auth.ok) return errorResponse(auth.error, auth.status);
 
-  const [{ adminStats }, { adminSummary: gmbStats }] = await Promise.all([
+  const [{ adminStats }, { adminSummary: gmbStats }, paymentConfig] = await Promise.all([
     getSocialStats(env, false),
     getGmbDetails(env, false),
+    getPaymentConfig(env),
   ]);
 
   const integrations = {
@@ -68,6 +70,7 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
       integrations,
       socialStats: adminStats,
       gmbStats,
+      paymentConfig,
       stats: {
         totalOrders: 0,
         pendingOrders: 0,
@@ -138,12 +141,44 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
     integrations,
     socialStats: adminStats,
     gmbStats,
+    paymentConfig,
     stats,
     orders,
     bookings,
     enquiries,
     reviews,
   });
+}
+
+export async function handleAdminUpdatePaymentSettings(
+  request: Request,
+  env: Env
+): Promise<Response> {
+  const auth = await verifyAdminRequest(request, env);
+  if (!auth.ok) return errorResponse(auth.error, auth.status);
+  if (!env.DB) return errorResponse('D1 database is not bound.', 503);
+
+  const body = await parseJsonBody<{
+    upiId?: unknown;
+    payeeName?: unknown;
+    qrImageUrl?: unknown;
+    showQr?: unknown;
+  }>(request);
+
+  if (!body) return errorResponse('Invalid JSON payload.');
+
+  try {
+    const paymentConfig = await updatePaymentConfig(env, {
+      upiId: typeof body.upiId === 'string' ? cleanText(body.upiId, 120) : undefined,
+      payeeName: typeof body.payeeName === 'string' ? cleanText(body.payeeName, 120) : undefined,
+      qrImageUrl:
+        typeof body.qrImageUrl === 'string' ? cleanText(body.qrImageUrl, 400) : undefined,
+      showQr: typeof body.showQr === 'boolean' ? body.showQr : undefined,
+    });
+    return jsonResponse({ ok: true, paymentConfig });
+  } catch (err) {
+    return errorResponse(err instanceof Error ? err.message : 'Invalid payment settings.');
+  }
 }
 
 export async function handleAdminUpdateGmbSettings(

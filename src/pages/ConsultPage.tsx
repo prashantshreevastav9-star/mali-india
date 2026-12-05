@@ -3,12 +3,17 @@ import { Check, Video } from 'lucide-react';
 import { BookingFlow } from '../components/BookingFlow';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
+import type { PaymentConfig } from '../utils/api';
 
 interface ConsultPageProps {
   initialIssue?: string;
+  paymentConfig?: PaymentConfig;
 }
 
-export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) => {
+export const ConsultPage: React.FC<ConsultPageProps> = ({
+  initialIssue = '',
+  paymentConfig,
+}) => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].consult;
 
@@ -61,6 +66,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({ initialIssue = '' }) =
                 initialIssue={initialIssue}
                 resetSignal={false}
                 idPrefix="consult-page"
+                paymentConfig={paymentConfig}
               />
             </div>
           </div>

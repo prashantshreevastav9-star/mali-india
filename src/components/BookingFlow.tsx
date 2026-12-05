@@ -12,7 +12,12 @@ import {
 } from 'lucide-react';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
-import { createBookingApi, fetchBookedSlotsApi } from '../utils/api';
+import {
+  createBookingApi,
+  DEFAULT_PAYMENT_CONFIG,
+  fetchBookedSlotsApi,
+  type PaymentConfig,
+} from '../utils/api';
 import { getNextSevenDays, TIME_SLOTS } from '../utils/dates';
 import { generateReferenceId } from '../utils/format';
 import { buildConsultationWhatsApp } from '../utils/whatsapp';
@@ -98,6 +103,7 @@ interface BookingFlowProps {
   resetSignal?: boolean;
   idPrefix?: string;
   closeLabel?: string;
+  paymentConfig?: PaymentConfig;
   onClose?: () => void;
 }
 
@@ -106,6 +112,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   resetSignal = false,
   idPrefix = 'bf',
   closeLabel,
+  paymentConfig = DEFAULT_PAYMENT_CONFIG,
   onClose,
 }) => {
   const { lang } = useLanguage();
@@ -128,8 +135,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const [city, setCity] = useState('');
   const [phone, setPhone] = useState('');
   const [issueNotes, setIssueNotes] = useState(initialIssue);
-  const [upiApp, setUpiApp] = useState<UpiAppOption>('GPay');
-  const [upiUtr, setUpiUtr] = useState('');
+  const [upiApp, setUpiApp] = useState<UpiAppOption>('PhonePe');
   const [step, setStep] = useState<'form' | 'summary' | 'confirmed'>(
     initialReceipt ? 'confirmed' : 'form'
   );
@@ -208,7 +214,6 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
       timeSlot: t.timeSlots[selectedSlot] ?? selectedSlot,
       issueNotes: issueNotes.trim(),
       upiApp,
-      upiUtr: upiUtr.trim() || undefined,
       lang,
     });
 
@@ -247,7 +252,6 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     timeSlot: selectedSlot,
     issueNotes: issueNotes.trim(),
     upiApp,
-    upiUtr: upiUtr.trim() || undefined,
   });
 
   const finalizeReceipt = (
@@ -334,7 +338,6 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     setCity('');
     setPhone('');
     setIssueNotes('');
-    setUpiUtr('');
     setErrorMsg(null);
     setStep('form');
   };
@@ -585,8 +588,8 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
           <UpiPreferenceBox
             selectedApp={upiApp}
             onSelectApp={setUpiApp}
-            utr={upiUtr}
-            onChangeUtr={setUpiUtr}
+            amountInr={99}
+            paymentConfig={paymentConfig}
           />
 
           {errorMsg && (
@@ -664,6 +667,10 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               </span>
             </div>
             <p className="mt-2 leading-relaxed text-[#4A5951]">{t.reservedBody}</p>
+          </div>
+
+          <div className="mx-auto max-w-md space-y-3">
+            <UpiPreferenceBox compact amountInr={99} paymentConfig={paymentConfig} />
           </div>
 
           <div className="flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap">

@@ -23,6 +23,7 @@ import {
   fetchAdminOverviewApi,
   moderateAdminReviewApi,
   updateAdminGmbSettingsApi,
+  updateAdminPaymentSettingsApi,
   updateAdminRecordApi,
   updateAdminSocialStatsApi,
   type AdminBookingRow,
@@ -188,6 +189,13 @@ export const AdminPage: React.FC = () => {
   const [gmbPlaceIdInput, setGmbPlaceIdInput] = useState('');
   const [gmbSaving, setGmbSaving] = useState(false);
 
+  // Direct PhonePe / UPI Payment configuration state
+  const [upiIdInput, setUpiIdInput] = useState('7610232411-4@ybl');
+  const [payeeNameInput, setPayeeNameInput] = useState('PRASHANT SHRIVASTAVA');
+  const [qrUrlInput, setQrUrlInput] = useState('./images/mali-india-upi-qr.jpg');
+  const [showQrInput, setShowQrInput] = useState(true);
+  const [paymentSaving, setPaymentSaving] = useState(false);
+
   const showNotice = useCallback((msg: string) => {
     setToast(msg);
     if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
@@ -251,6 +259,12 @@ export const AdminPage: React.FC = () => {
           );
         }
         setGmbPlaceIdInput(res.data.gmbStats?.placeId || res.data.integrations.gmbPlaceId || '');
+        if (res.data.paymentConfig) {
+          setUpiIdInput(res.data.paymentConfig.upiId || '7610232411-4@ybl');
+          setPayeeNameInput(res.data.paymentConfig.payeeName || 'PRASHANT SHRIVASTAVA');
+          setQrUrlInput(res.data.paymentConfig.qrImageUrl ?? '');
+          setShowQrInput(res.data.paymentConfig.showQr);
+        }
         return;
       }
 
@@ -624,7 +638,7 @@ export const AdminPage: React.FC = () => {
                     ['bookings', `₹99 Video Calls (${data.bookings.length})`],
                     ['enquiries', `Indore Leads (${data.enquiries.length})`],
                     ['reviews', `Reviews (${data.reviews.length})`],
-                    ['social', 'Instagram & GMB'],
+                    ['social', 'Instagram, GMB & UPI'],
                   ] as const
                 ).map(([tabKey, label]) => (
                   <button
@@ -1436,6 +1450,123 @@ export const AdminPage: React.FC = () => {
                     upar paste kar dein — Google Maps ke 5-star reviews photo, date &amp; rating ke
                     sath homepage par aa jayenge.
                   </p>
+                </div>
+
+                {/* Direct PhonePe / UPI Payment Settings Card */}
+                <div className="lg:col-span-2 rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 space-y-4 text-xs">
+                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#DCD6C8] pb-3">
+                    <div>
+                      <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
+                        Direct PhonePe / UPI Payment (0% Extra Fee)
+                      </h2>
+                      <p className="text-[#4A5951]">
+                        Checkout (Plants + Khaad) aur ₹99 Video Consultation dono me live dikhta hai
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-[#0C472D] px-3 py-0.5 text-[10.5px] font-semibold text-[#DF9D26]">
+                      Active: {data.paymentConfig?.upiId || upiIdInput}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-3 items-start">
+                    <div className="md:col-span-2 space-y-3">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div>
+                          <label className="block font-semibold text-[#0C472D] mb-1">
+                            UPI ID (PhonePe / GPay / Paytm)
+                          </label>
+                          <input
+                            type="text"
+                            value={upiIdInput}
+                            onChange={(e) => setUpiIdInput(e.target.value)}
+                            placeholder="e.g. 7610232411-4@ybl"
+                            className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-mono"
+                          />
+                        </div>
+                        <div>
+                          <label className="block font-semibold text-[#0C472D] mb-1">
+                            Bank / Account Display Name
+                          </label>
+                          <input
+                            type="text"
+                            value={payeeNameInput}
+                            onChange={(e) => setPayeeNameInput(e.target.value)}
+                            placeholder="e.g. PRASHANT SHRIVASTAVA"
+                            className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block font-semibold text-[#0C472D] mb-1">
+                          QR Image Path / URL (Optional — change if switching UPI ID)
+                        </label>
+                        <input
+                          type="text"
+                          value={qrUrlInput}
+                          onChange={(e) => setQrUrlInput(e.target.value)}
+                          placeholder="./images/mali-india-upi-qr.jpg"
+                          className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
+                        />
+                      </div>
+
+                      <label className="inline-flex items-center gap-2 cursor-pointer text-[#1C2621]">
+                        <input
+                          type="checkbox"
+                          checked={showQrInput}
+                          onChange={(e) => setShowQrInput(e.target.checked)}
+                          className="h-4 w-4 rounded accent-[#0C472D]"
+                        />
+                        <span>Show QR image along with 1-Tap Copy UPI ID</span>
+                      </label>
+
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        <button
+                          type="button"
+                          disabled={paymentSaving}
+                          onClick={() => {
+                            setPaymentSaving(true);
+                            void updateAdminPaymentSettingsApi(token, {
+                              upiId: upiIdInput.trim(),
+                              payeeName: payeeNameInput.trim(),
+                              qrImageUrl: qrUrlInput.trim(),
+                              showQr: showQrInput,
+                            })
+                              .then((res) => {
+                                if (res.ok && res.data) {
+                                  window.dispatchEvent(
+                                    new CustomEvent('mali-payment-updated', {
+                                      detail: res.data.paymentConfig,
+                                    })
+                                  );
+                                  showNotice(`Saved UPI: ${res.data.paymentConfig.upiId}`);
+                                  void loadOverview(token);
+                                } else {
+                                  showNotice(res.error || 'Could not save UPI settings.');
+                                }
+                              })
+                              .finally(() => setPaymentSaving(false));
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
+                        >
+                          <Check className="h-3.5 w-3.5 text-[#DF9D26]" />
+                          <span>{paymentSaving ? 'Saving...' : 'Save UPI Settings'}</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {showQrInput && qrUrlInput.trim() && (
+                      <div className="flex flex-col items-center rounded-xl border border-[#DCD6C8] bg-[#1C2621] p-3 text-center">
+                        <img
+                          src={qrUrlInput.trim()}
+                          alt="Live Mali India UPI QR"
+                          className="w-36 rounded-lg object-contain"
+                        />
+                        <p className="mt-2 font-mono text-[11px] text-[#DF9D26]">{upiIdInput}</p>
+                        <p className="text-[10.5px] text-[#F7F5EE]">{payeeNameInput}</p>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             )}

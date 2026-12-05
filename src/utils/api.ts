@@ -270,6 +270,28 @@ export function fetchSocialStatsApi(): Promise<
   return requestApi('/api/social-stats');
 }
 
+export interface PaymentConfig {
+  upiId: string;
+  payeeName: string;
+  qrImageUrl: string;
+  showQr: boolean;
+  updatedAt?: string | null;
+}
+
+export const DEFAULT_PAYMENT_CONFIG: PaymentConfig = {
+  upiId: '7610232411-4@ybl',
+  payeeName: 'PRASHANT SHRIVASTAVA',
+  qrImageUrl: './images/mali-india-upi-qr.jpg',
+  showQr: true,
+  updatedAt: null,
+};
+
+export function fetchPaymentConfigApi(): Promise<
+  ApiResult<{ ok: true; payment: PaymentConfig }>
+> {
+  return requestApi('/api/payment-config');
+}
+
 // --- Admin APIs ---
 
 export interface AdminOrderRow {
@@ -367,6 +389,7 @@ export interface AdminOverviewResponse {
   };
   socialStats?: AdminSocialStats;
   gmbStats?: GmbAdminStats;
+  paymentConfig?: PaymentConfig;
   stats: {
     totalOrders: number;
     pendingOrders: number;
@@ -481,6 +504,25 @@ export function updateAdminGmbSettingsApi(
   }
 ): Promise<ApiResult<{ ok: true; gmbStats: GmbAdminStats }>> {
   return requestApi('/api/admin/gmb-settings', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateAdminPaymentSettingsApi(
+  token: string,
+  payload: {
+    upiId?: string;
+    payeeName?: string;
+    qrImageUrl?: string;
+    showQr?: boolean;
+  }
+): Promise<ApiResult<{ ok: true; paymentConfig: PaymentConfig }>> {
+  return requestApi('/api/admin/payment-settings', {
     method: 'POST',
     headers: {
       'content-type': 'application/json',

@@ -640,7 +640,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
         )}
 
         {/* Live Google Business Profile Summary Banner + Verified Reviews Grid */}
-        {gmbRating !== null && gmbCount > 0 && (
+        {(gmbPlaceName || (gmbRating !== null && gmbCount > 0)) && (
           <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#DF9D26]/45 bg-[#FFFDF8] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DCD6C8] bg-[#F7F5EE]">
@@ -655,27 +655,35 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                     Google Business Profile
                   </span>
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-[#1C2621]">
-                  <span className="font-serif text-lg font-bold text-[#0C472D]">
-                    {gmbRating.toFixed(1)}
-                  </span>
-                  <span className="inline-flex items-center gap-0.5">
-                    {Array.from({ length: 5 }).map((_, idx) => (
-                      <Star
-                        key={idx}
-                        className={`h-3.5 w-3.5 ${
-                          idx < Math.round(gmbRating)
-                            ? 'fill-[#DF9D26] text-[#DF9D26]'
-                            : 'text-[#DCD6C8]'
-                        }`}
-                      />
-                    ))}
-                  </span>
-                  <span className="text-[#4A5951]">
-                    ({gmbCount}{' '}
-                    {lang === 'hi' ? 'सत्यापित Google रिव्यू' : 'verified Google reviews'})
-                  </span>
-                </div>
+                {gmbRating !== null && gmbCount > 0 ? (
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-[#1C2621]">
+                    <span className="font-serif text-lg font-bold text-[#0C472D]">
+                      {gmbRating.toFixed(1)}
+                    </span>
+                    <span className="inline-flex items-center gap-0.5">
+                      {Array.from({ length: 5 }).map((_, idx) => (
+                        <Star
+                          key={idx}
+                          className={`h-3.5 w-3.5 ${
+                            idx < Math.round(gmbRating)
+                              ? 'fill-[#DF9D26] text-[#DF9D26]'
+                              : 'text-[#DCD6C8]'
+                          }`}
+                        />
+                      ))}
+                    </span>
+                    <span className="text-[#4A5951]">
+                      ({gmbCount}{' '}
+                      {lang === 'hi' ? 'सत्यापित Google रिव्यू' : 'verified Google reviews'})
+                    </span>
+                  </div>
+                ) : (
+                  <p className="mt-1 text-xs text-[#4A5951]">
+                    {lang === 'hi'
+                      ? 'सत्यापित Google प्रोफ़ाइल लिंक हो चुकी है — पहले ग्राहक Google रिव्यू की प्रतीक्षा है'
+                      : 'Verified Google listing connected live — share your first Google review'}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -687,7 +695,15 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D] bg-[#0C472D] px-3.5 py-1.5 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
                 >
-                  <span>{lang === 'hi' ? 'Google पर सभी पढ़ें' : 'See All on Google'}</span>
+                  <span>
+                    {gmbCount > 0
+                      ? lang === 'hi'
+                        ? 'Google पर सभी पढ़ें'
+                        : 'See All on Google'
+                      : lang === 'hi'
+                        ? 'Google Maps पर देखें'
+                        : 'View on Google Maps'}
+                  </span>
                   <ExternalLink className="h-3 w-3" />
                 </a>
               )}

@@ -55,7 +55,7 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
   const integrations = {
     databaseConnected: false,
     telegramConfigured: Boolean(env.TELEGRAM_BOT_TOKEN?.trim() && env.TELEGRAM_CHAT_ID?.trim()),
-    gmbConfigured: Boolean(gmbStats.configured && gmbStats.rating !== null),
+    gmbConfigured: Boolean(gmbStats.configured && gmbStats.fetchedAt !== null),
     gmbKeyConfigured: gmbStats.configured,
     gmbReviewUrl: env.GMB_REVIEW_URL?.trim() || null,
     gmbPlaceId: gmbStats.placeId || env.GMB_PLACE_ID?.trim() || null,

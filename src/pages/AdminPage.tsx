@@ -1244,16 +1244,18 @@ export const AdminPage: React.FC = () => {
                     </div>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
-                        data.gmbStats?.rating !== null && data.gmbStats?.rating !== undefined
+                        data.gmbStats?.fetchedAt && !data.gmbStats?.lastError
                           ? 'bg-[#0C472D] text-[#F7F5EE]'
                           : 'bg-[#EDEAE0] text-[#4A5951]'
                       }`}
                     >
                       {data.gmbStats?.rating !== null && data.gmbStats?.rating !== undefined
                         ? `Live: ★ ${data.gmbStats.rating.toFixed(1)} (${data.gmbStats.totalRatings})`
-                        : data.gmbStats?.hasDbKey || data.gmbStats?.hasEnvKey
-                          ? 'Key Saved'
-                          : 'Key Needed'}
+                        : data.gmbStats?.placeName
+                          ? `Connected (${data.gmbStats.placeName})`
+                          : data.gmbStats?.hasDbKey || data.gmbStats?.hasEnvKey
+                            ? 'Key Saved'
+                            : 'Key Needed'}
                     </span>
                   </div>
 
@@ -1285,6 +1287,10 @@ export const AdminPage: React.FC = () => {
                       {data.gmbStats?.rating !== null && data.gmbStats?.rating !== undefined ? (
                         <span className="font-semibold text-[#0C472D]">
                           ✓ {data.gmbStats.reviews.length} review cards live (12h D1 cache)
+                        </span>
+                      ) : data.gmbStats?.placeName ? (
+                        <span className="font-semibold text-[#0C472D]">
+                          ✓ Connected to {data.gmbStats.placeName} — 0 public Google reviews yet (auto-syncs every 12h as reviews arrive)
                         </span>
                       ) : (
                         <span className="text-[#A84A2D]">
@@ -1340,7 +1346,9 @@ export const AdminPage: React.FC = () => {
                                 showNotice(
                                   res.data.gmbStats.lastError
                                     ? `Saved key (Google note: ${res.data.gmbStats.lastError})`
-                                    : `Synced GMB: ★ ${res.data.gmbStats.rating ?? '-'} (${res.data.gmbStats.reviews.length} cards live)`
+                                    : res.data.gmbStats.rating !== null
+                                      ? `Synced GMB: ★ ${res.data.gmbStats.rating} (${res.data.gmbStats.reviews.length} cards live)`
+                                      : `Connected to ${res.data.gmbStats.placeName || 'MALI INDIA'} (0 reviews on Google yet)`
                                 );
                                 void loadOverview(token);
                               } else {
@@ -1368,7 +1376,9 @@ export const AdminPage: React.FC = () => {
                                   showNotice(
                                     res.data.gmbStats.lastError
                                       ? `Google note: ${res.data.gmbStats.lastError}`
-                                      : `Refreshed ${res.data.gmbStats.reviews.length} Google reviews`
+                                      : res.data.gmbStats.reviews.length > 0
+                                        ? `Refreshed ${res.data.gmbStats.reviews.length} Google reviews`
+                                        : `Connected to ${res.data.gmbStats.placeName || 'MALI INDIA'} — 0 public Google reviews yet`
                                   );
                                   void loadOverview(token);
                                 } else {

@@ -103,6 +103,9 @@ export interface ReviewRecord {
 export interface PublicReviewItem {
   id: string;
   authorName: string;
+  authorPhotoUrl?: string;
+  authorProfileUrl?: string;
+  relativeTime?: string;
   city: string;
   serviceUsed: string;
   rating: number;
@@ -118,7 +121,16 @@ export interface GmbSummary {
   rating: number | null;
   totalRatings: number;
   reviewUrl: string | null;
+  mapsUri: string | null;
   reviews: PublicReviewItem[];
+}
+
+export interface GmbAdminStats extends GmbSummary {
+  placeId: string;
+  hasDbKey: boolean;
+  hasEnvKey: boolean;
+  fetchedAt: string | null;
+  lastError: string;
 }
 
 export interface SocialStatsPublic {

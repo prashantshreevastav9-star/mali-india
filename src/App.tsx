@@ -24,6 +24,8 @@ import { TrackOrderPage } from './pages/TrackOrderPage';
 import type { AppRoute, CartItem, PlantCategory, Product } from './types';
 import { fetchSocialStatsApi, type PublicSocialStats } from './utils/api';
 
+const SOCIAL_STATS_STORAGE_KEY = 'mali_india_social_stats_v1';
+
 const DEFAULT_SOCIAL_STATS: PublicSocialStats = {
   username: 'mali_india777',
   followersCount: 72700,
@@ -32,6 +34,21 @@ const DEFAULT_SOCIAL_STATS: PublicSocialStats = {
   apiConfigured: false,
   fetchedAt: null,
 };
+
+function loadCachedSocialStats(): PublicSocialStats {
+  if (typeof window === 'undefined') return DEFAULT_SOCIAL_STATS;
+  try {
+    const raw = window.localStorage.getItem(SOCIAL_STATS_STORAGE_KEY);
+    if (!raw) return DEFAULT_SOCIAL_STATS;
+    const parsed = JSON.parse(raw) as Partial<PublicSocialStats>;
+    if (typeof parsed.followersCount === 'number' && parsed.followersCount > 0) {
+      return { ...DEFAULT_SOCIAL_STATS, ...parsed };
+    }
+  } catch {
+    // Ignore storage issues
+  }
+  return DEFAULT_SOCIAL_STATS;
+}
 
 const CART_STORAGE_KEY = 'mali_india_cart_v1';
 
@@ -91,19 +108,59 @@ export function App(): React.ReactElement {
   // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
-  const [socialStats, setSocialStats] = useState<PublicSocialStats>(DEFAULT_SOCIAL_STATS);
+  const [socialStats, setSocialStats] = useState<PublicSocialStats>(loadCachedSocialStats);
 
-  useEffect(() => {
-    let cancelled = false;
+  const refreshSocialStats = useCallback(() => {
     fetchSocialStatsApi().then((res) => {
-      if (!cancelled && res.ok && res.data?.social) {
+      if (res.ok && res.data?.social) {
         setSocialStats(res.data.social);
+        try {
+          window.localStorage.setItem(
+            SOCIAL_STATS_STORAGE_KEY,
+            JSON.stringify(res.data.social)
+          );
+        } catch {
+          // Ignore storage issues
+        }
       }
     });
-    return () => {
-      cancelled = true;
-    };
   }, []);
+
+  useEffect(() => {
+    refreshSocialStats();
+    const onStatsUpdated = (event: Event) => {
+      const detail = (event as CustomEvent<PublicSocialStats | undefined>).detail;
+      if (detail && typeof detail.followersCount === 'number') {
+        setSocialStats(detail);
+        try {
+          window.localStorage.setItem(SOCIAL_STATS_STORAGE_KEY, JSON.stringify(detail));
+        } catch {
+          // Ignore storage issues
+        }
+      } else {
+        refreshSocialStats();
+      }
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        refreshSocialStats();
+      }
+    };
+    window.addEventListener('mali-social-stats-updated', onStatsUpdated);
+    window.addEventListener('focus', refreshSocialStats);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('mali-social-stats-updated', onStatsUpdated);
+      window.removeEventListener('focus', refreshSocialStats);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [refreshSocialStats]);
+
+  useEffect(() => {
+    if (route === '/' || route === '/about') {
+      refreshSocialStats();
+    }
+  }, [route, refreshSocialStats]);
 
   useEffect(() => {
     try {
@@ -287,7 +344,7 @@ export function App(): React.ReactElement {
           />
         );
       case '/about':
-        return <LegalPage docKey="about" onNavigate={(r) => navigate(r)} />;
+        return <LegalPage docKey="about" socialStats={socialStats} onNavigate={(r) => navigate(r)} />;
       case '/contact':
         return <LegalPage docKey="contact" onNavigate={(r) => navigate(r)} />;
       case '/privacy':

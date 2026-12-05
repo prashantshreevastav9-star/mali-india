@@ -22,6 +22,7 @@ import {
   deleteAdminReviewApi,
   fetchAdminOverviewApi,
   moderateAdminReviewApi,
+  updateAdminGmbSettingsApi,
   updateAdminRecordApi,
   updateAdminSocialStatsApi,
   type AdminBookingRow,
@@ -182,6 +183,11 @@ export const AdminPage: React.FC = () => {
   const [manualViewsInput, setManualViewsInput] = useState('');
   const [socialSaving, setSocialSaving] = useState(false);
 
+  // Google Business Profile (GMB) configuration state
+  const [gmbKeyInput, setGmbKeyInput] = useState('');
+  const [gmbPlaceIdInput, setGmbPlaceIdInput] = useState('');
+  const [gmbSaving, setGmbSaving] = useState(false);
+
   const showNotice = useCallback((msg: string) => {
     setToast(msg);
     if (toastTimerRef.current !== null) window.clearTimeout(toastTimerRef.current);
@@ -240,7 +246,11 @@ export const AdminPage: React.FC = () => {
           setManualViewsInput(
             res.data.socialStats.manualViews90d ? String(res.data.socialStats.manualViews90d) : ''
           );
+          window.dispatchEvent(
+            new CustomEvent('mali-social-stats-updated', { detail: res.data.socialStats })
+          );
         }
+        setGmbPlaceIdInput(res.data.gmbStats?.placeId || res.data.integrations.gmbPlaceId || '');
         return;
       }
 
@@ -1082,6 +1092,11 @@ export const AdminPage: React.FC = () => {
                             .then((res) => {
                               if (res.ok && res.data) {
                                 setIgTokenInput('');
+                                window.dispatchEvent(
+                                  new CustomEvent('mali-social-stats-updated', {
+                                    detail: res.data.socialStats,
+                                  })
+                                );
                                 showNotice(
                                   res.data.socialStats.lastError
                                     ? `Saved token (API note: ${res.data.socialStats.lastError})`
@@ -1110,7 +1125,12 @@ export const AdminPage: React.FC = () => {
                             setSocialSaving(true);
                             void updateAdminSocialStatsApi(token, { syncNow: true })
                               .then((res) => {
-                                if (res.ok) {
+                                if (res.ok && res.data) {
+                                  window.dispatchEvent(
+                                    new CustomEvent('mali-social-stats-updated', {
+                                      detail: res.data.socialStats,
+                                    })
+                                  );
                                   showNotice('Instagram stats refreshed from Meta');
                                   void loadOverview(token);
                                 } else {
@@ -1160,7 +1180,12 @@ export const AdminPage: React.FC = () => {
                             manualViews90d: manualViewsInput ? Number(manualViewsInput) : null,
                           })
                             .then((res) => {
-                              if (res.ok) {
+                              if (res.ok && res.data) {
+                                window.dispatchEvent(
+                                  new CustomEvent('mali-social-stats-updated', {
+                                    detail: res.data.socialStats,
+                                  })
+                                );
                                 showNotice('Saved manual Instagram numbers');
                                 void loadOverview(token);
                               } else {
@@ -1184,9 +1209,14 @@ export const AdminPage: React.FC = () => {
                             syncNow: true,
                           })
                             .then((res) => {
-                              if (res.ok) {
+                              if (res.ok && res.data) {
                                 setManualFollowersInput('');
                                 setManualViewsInput('');
+                                window.dispatchEvent(
+                                  new CustomEvent('mali-social-stats-updated', {
+                                    detail: res.data.socialStats,
+                                  })
+                                );
                                 showNotice('Cleared manual override — using auto sync');
                                 void loadOverview(token);
                               }
@@ -1203,19 +1233,36 @@ export const AdminPage: React.FC = () => {
 
                 {/* Verified Google Business Profile Card */}
                 <div className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 space-y-4 text-xs">
-                  <div className="border-b border-[#DCD6C8] pb-3">
-                    <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
-                      Google Business Profile (GMB)
-                    </h2>
-                    <p className="text-[#4A5951]">
-                      Connected to MALI INDIA verified listing for Google Reviews & CTA button
-                    </p>
+                  <div className="flex items-start justify-between gap-2 border-b border-[#DCD6C8] pb-3">
+                    <div>
+                      <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
+                        Google Business Profile (GMB)
+                      </h2>
+                      <p className="text-[#4A5951]">
+                        Auto-syncs MALI INDIA stars, photos & verified Google reviews every 12h
+                      </p>
+                    </div>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
+                        data.gmbStats?.rating !== null && data.gmbStats?.rating !== undefined
+                          ? 'bg-[#0C472D] text-[#F7F5EE]'
+                          : 'bg-[#EDEAE0] text-[#4A5951]'
+                      }`}
+                    >
+                      {data.gmbStats?.rating !== null && data.gmbStats?.rating !== undefined
+                        ? `Live: ★ ${data.gmbStats.rating.toFixed(1)} (${data.gmbStats.totalRatings})`
+                        : data.gmbStats?.hasDbKey || data.gmbStats?.hasEnvKey
+                          ? 'Key Saved'
+                          : 'Key Needed'}
+                    </span>
                   </div>
 
                   <div className="space-y-2 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3.5">
                     <p>
                       <strong className="text-[#0C472D]">Place ID:</strong>{' '}
-                      <code className="font-mono">{data.integrations.gmbPlaceId ?? 'Not Set'}</code>
+                      <code className="font-mono">
+                        {data.gmbStats?.placeId || data.integrations.gmbPlaceId || 'Not Set'}
+                      </code>
                     </p>
                     <p className="break-all">
                       <strong className="text-[#0C472D]">Direct Review Link:</strong>{' '}
@@ -1234,24 +1281,116 @@ export const AdminPage: React.FC = () => {
                       )}
                     </p>
                     <p>
-                      <strong className="text-[#0C472D]">Places Auto-Sync API Key:</strong>{' '}
-                      {data.integrations.gmbConfigured ? (
-                        <span className="font-semibold text-[#0C472D]">✓ Active (12h D1 cache)</span>
+                      <strong className="text-[#0C472D]">Places Auto-Sync Status:</strong>{' '}
+                      {data.gmbStats?.rating !== null && data.gmbStats?.rating !== undefined ? (
+                        <span className="font-semibold text-[#0C472D]">
+                          ✓ {data.gmbStats.reviews.length} review cards live (12h D1 cache)
+                        </span>
                       ) : (
                         <span className="text-[#A84A2D]">
-                          Optional — Add <code>GOOGLE_PLACES_API_KEY</code> in Cloudflare Worker
-                          Secrets to auto-pull Google review cards & star rating.
+                          Google Places API Key paste karte hi Google ke reviews & stars live aa jayenge.
                         </span>
                       )}
                     </p>
                   </div>
 
-                  <p className="leading-relaxed text-[#4A5951]">
-                    Customer website ke homepage review box se seedha{' '}
-                    <strong>“Review on Google”</strong> dabakar aapko 5-star review de sakte hain,
-                    aur jab tak Google Cloud Places API key na lagayein tab tak website ka apna{' '}
-                    <strong>Write a Review → Admin Approve</strong> system 100% free live reviews
-                    dikhata rahega.
+                  {data.gmbStats?.lastError && (
+                    <div className="rounded-xl border border-[#8E1B24]/30 bg-[#8E1B24]/10 px-3 py-2 text-[#8E1B24]">
+                      Google API note: {data.gmbStats.lastError}
+                    </div>
+                  )}
+
+                  <div className="space-y-3 border-t border-[#DCD6C8] pt-3">
+                    <p className="font-semibold text-[#0C472D]">
+                      1. Google Places API Key (One-Time Setup)
+                    </p>
+                    <input
+                      type="password"
+                      value={gmbKeyInput}
+                      onChange={(e) => setGmbKeyInput(e.target.value)}
+                      placeholder={
+                        data.gmbStats?.hasDbKey || data.gmbStats?.hasEnvKey
+                          ? 'Google API key saved — paste new key only to replace'
+                          : 'Paste Google Places API Key (AIza...)'
+                      }
+                      className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
+                    />
+                    <input
+                      type="text"
+                      value={gmbPlaceIdInput}
+                      onChange={(e) => setGmbPlaceIdInput(e.target.value)}
+                      placeholder="GMB Place ID (ChIJ...)"
+                      className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        disabled={gmbSaving}
+                        onClick={() => {
+                          setGmbSaving(true);
+                          void updateAdminGmbSettingsApi(token, {
+                            googlePlacesApiKey: gmbKeyInput || undefined,
+                            placeId: gmbPlaceIdInput || undefined,
+                            syncNow: true,
+                          })
+                            .then((res) => {
+                              if (res.ok && res.data) {
+                                setGmbKeyInput('');
+                                window.dispatchEvent(new CustomEvent('mali-reviews-updated'));
+                                showNotice(
+                                  res.data.gmbStats.lastError
+                                    ? `Saved key (Google note: ${res.data.gmbStats.lastError})`
+                                    : `Synced GMB: ★ ${res.data.gmbStats.rating ?? '-'} (${res.data.gmbStats.reviews.length} cards live)`
+                                );
+                                void loadOverview(token);
+                              } else {
+                                showNotice(res.error || 'Could not update Google Places key.');
+                              }
+                            })
+                            .finally(() => setGmbSaving(false));
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
+                      >
+                        <RefreshCw className={`h-3.5 w-3.5 ${gmbSaving ? 'animate-spin' : ''}`} />
+                        <span>Save Key & Sync Google</span>
+                      </button>
+
+                      {(data.gmbStats?.hasDbKey || data.gmbStats?.hasEnvKey) && (
+                        <button
+                          type="button"
+                          disabled={gmbSaving}
+                          onClick={() => {
+                            setGmbSaving(true);
+                            void updateAdminGmbSettingsApi(token, { syncNow: true })
+                              .then((res) => {
+                                if (res.ok && res.data) {
+                                  window.dispatchEvent(new CustomEvent('mali-reviews-updated'));
+                                  showNotice(
+                                    res.data.gmbStats.lastError
+                                      ? `Google note: ${res.data.gmbStats.lastError}`
+                                      : `Refreshed ${res.data.gmbStats.reviews.length} Google reviews`
+                                  );
+                                  void loadOverview(token);
+                                } else {
+                                  showNotice(res.error || 'Google sync failed.');
+                                }
+                              })
+                              .finally(() => setGmbSaving(false));
+                          }}
+                          className="rounded-full border border-[#0C472D] px-4 py-2 font-semibold text-[#0C472D]"
+                        >
+                          Sync Google Now
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="leading-relaxed text-[#4A5951] border-t border-[#DCD6C8] pt-3">
+                    Google Cloud Console (`My Maps Project`) me <strong>Billing ($300 free)</strong>{' '}
+                    &amp; <strong>Places API (New)</strong> Enable karke{' '}
+                    <strong>Keys &amp; Credentials → Create API key</strong> se key copy karein aur
+                    upar paste kar dein — Google Maps ke 5-star reviews photo, date &amp; rating ke
+                    sath homepage par aa jayenge.
                   </p>
                 </div>
               </div>

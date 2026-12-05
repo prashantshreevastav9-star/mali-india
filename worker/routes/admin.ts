@@ -4,6 +4,7 @@ import {
   verifyAdminRequest,
 } from '../auth';
 import { ensureSchema } from '../db';
+import { getGmbDetails, updateGmbConfig } from '../gmb';
 import { getSocialStats, updateSocialConfig } from '../instagram';
 import {
   BOOKING_STATUSES,
@@ -46,14 +47,18 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
   const auth = await verifyAdminRequest(request, env);
   if (!auth.ok) return errorResponse(auth.error, auth.status);
 
-  const { adminStats } = await getSocialStats(env, false);
+  const [{ adminStats }, { adminSummary: gmbStats }] = await Promise.all([
+    getSocialStats(env, false),
+    getGmbDetails(env, false),
+  ]);
 
   const integrations = {
     databaseConnected: false,
     telegramConfigured: Boolean(env.TELEGRAM_BOT_TOKEN?.trim() && env.TELEGRAM_CHAT_ID?.trim()),
-    gmbConfigured: Boolean(env.GOOGLE_PLACES_API_KEY?.trim() && env.GMB_PLACE_ID?.trim()),
+    gmbConfigured: Boolean(gmbStats.configured && gmbStats.rating !== null),
+    gmbKeyConfigured: gmbStats.configured,
     gmbReviewUrl: env.GMB_REVIEW_URL?.trim() || null,
-    gmbPlaceId: env.GMB_PLACE_ID?.trim() || null,
+    gmbPlaceId: gmbStats.placeId || env.GMB_PLACE_ID?.trim() || null,
     instagramApiConfigured: adminStats.apiConfigured,
   };
 
@@ -62,6 +67,7 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
       ok: true,
       integrations,
       socialStats: adminStats,
+      gmbStats,
       stats: {
         totalOrders: 0,
         pendingOrders: 0,
@@ -131,12 +137,43 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
     ok: true,
     integrations,
     socialStats: adminStats,
+    gmbStats,
     stats,
     orders,
     bookings,
     enquiries,
     reviews,
   });
+}
+
+export async function handleAdminUpdateGmbSettings(
+  request: Request,
+  env: Env
+): Promise<Response> {
+  const auth = await verifyAdminRequest(request, env);
+  if (!auth.ok) return errorResponse(auth.error, auth.status);
+  if (!env.DB) return errorResponse('D1 database is not bound.', 503);
+
+  const body = await parseJsonBody<{
+    googlePlacesApiKey?: unknown;
+    placeId?: unknown;
+    clearKey?: unknown;
+    syncNow?: unknown;
+  }>(request);
+
+  if (!body) return errorResponse('Invalid JSON payload.');
+
+  const gmbStats = await updateGmbConfig(env, {
+    googlePlacesApiKey:
+      typeof body.googlePlacesApiKey === 'string'
+        ? body.googlePlacesApiKey.trim().slice(0, 240)
+        : undefined,
+    placeId: typeof body.placeId === 'string' ? cleanText(body.placeId, 120) : undefined,
+    clearKey: body.clearKey === true,
+    syncNow: body.syncNow === true,
+  });
+
+  return jsonResponse({ ok: true, gmbStats });
 }
 
 export async function handleAdminUpdateSocialStats(

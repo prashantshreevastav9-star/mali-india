@@ -8,6 +8,7 @@ import {
   handleAdminReviewAction,
   handleAdminUpdateBooking,
   handleAdminUpdateEnquiry,
+  handleAdminUpdateGmbSettings,
   handleAdminUpdateOrder,
   handleAdminUpdateSocialStats,
 } from './routes/admin';
@@ -78,6 +79,9 @@ async function routeApiRequest(
   }
   if (pathname === '/api/admin/social-stats' && method === 'POST') {
     return handleAdminUpdateSocialStats(request, env);
+  }
+  if (pathname === '/api/admin/gmb-settings' && method === 'POST') {
+    return handleAdminUpdateGmbSettings(request, env);
   }
 
   const orderId = matchPrefixId(pathname, '/api/admin/orders/');

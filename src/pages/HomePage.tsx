@@ -28,7 +28,7 @@ import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, PlantCategory, Product } from '../types';
 import type { PublicSocialStats } from '../utils/api';
-import { formatCompactCount } from '../utils/format';
+import { formatCompactCount, formatViewsCount } from '../utils/format';
 
 interface HomePageProps {
   socialStats: PublicSocialStats;
@@ -286,7 +286,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       </p>
                       {isInstaStat && socialStats.views90d > 0 && (
                         <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#DF9D26]/20 px-2 py-0.5 text-[10px] font-semibold text-[#0C472D]">
-                          {formatCompactCount(socialStats.views90d)}{' '}
+                          {formatViewsCount(socialStats.views90d, lang)}{' '}
                           {lang === 'hi' ? 'व्यूज़ (90 दिन)' : 'views (90 days)'}
                         </p>
                       )}

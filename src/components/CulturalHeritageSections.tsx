@@ -16,7 +16,7 @@ import { localizeProduct } from '../i18n/catalogHi';
 import { getCulturalData, type VastuSpot } from '../i18n/culturalData';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import type { AppRoute, PlantCategory, Product } from '../types';
-import { formatCompactCount, formatINR } from '../utils/format';
+import { formatCompactCount, formatINR, formatViewsCount } from '../utils/format';
 import type { PublicSocialStats } from '../utils/api';
 import { InstagramIcon } from './InstagramIcon';
 import { ProductPhoto } from './ProductPhoto';
@@ -86,6 +86,15 @@ export const AmbassadorSpotlightBand: React.FC<{
   const liveFollowers = formatCompactCount(socialStats?.followersCount ?? 72700);
   const liveFollowersBadge = ui.ambassadorFollowersBadge.replace('72.7K+', liveFollowers);
   const liveViews90d = socialStats?.views90d ?? 0;
+  const liveViewsLabel = formatViewsCount(liveViews90d, lang);
+  const ambassadorHeading =
+    liveViews90d > 0
+      ? lang === 'hi'
+        ? `पिछले 90 दिनों में ${liveViewsLabel} व्यूज़ के पीछे आपका अपना माली इंडिया परिवार`
+        : lang === 'hinglish'
+          ? `${liveViewsLabel} 90-Day Views Ke Peeche Aapke Apne Mali India Guides`
+          : `The Trusted Faces Behind ${liveViewsLabel} 90-Day Views`
+      : ui.ambassadorTitle;
 
   return (
     <section className="py-7 sm:py-10">
@@ -112,7 +121,7 @@ export const AmbassadorSpotlightBand: React.FC<{
                 {liveViews90d > 0 && (
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/65 bg-[#1C2621]/90 px-3 py-1 text-[11px] font-semibold text-[#DF9D26] backdrop-blur-xs">
                     <span>
-                      {formatCompactCount(liveViews90d)}{' '}
+                      {liveViewsLabel}{' '}
                       {lang === 'hi' ? 'व्यूज़ (90 दिन)' : 'Views (Last 90 Days)'}
                     </span>
                   </span>
@@ -128,7 +137,7 @@ export const AmbassadorSpotlightBand: React.FC<{
               </div>
 
               <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-[#0C472D]">
-                {ui.ambassadorTitle}
+                {ambassadorHeading}
               </h2>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
                 {ui.ambassadorDesc}

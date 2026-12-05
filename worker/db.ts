@@ -77,6 +77,14 @@ const SCHEMA_STATEMENTS = [
     google_maps_uri TEXT NOT NULL DEFAULT '',
     fetched_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS gmb_settings (
+    id TEXT PRIMARY KEY,
+    place_id TEXT NOT NULL DEFAULT '',
+    api_key TEXT NOT NULL DEFAULT '',
+    env_key_digest TEXT NOT NULL DEFAULT '',
+    last_error TEXT NOT NULL DEFAULT '',
+    updated_at TEXT
+  )`,
   `CREATE TABLE IF NOT EXISTS social_stats (
     id TEXT PRIMARY KEY,
     username TEXT NOT NULL DEFAULT 'mali_india777',

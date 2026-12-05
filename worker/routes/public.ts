@@ -29,10 +29,22 @@ const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
 
 export async function handleHealth(env: Env): Promise<Response> {
   let dbReady = false;
+  let dbHasInstagramToken = false;
+  let dbHasGmbKey = false;
   if (env.DB) {
     try {
       await ensureSchema(env.DB);
       dbReady = true;
+      const [igRow, gmbRow] = await Promise.all([
+        env.DB.prepare(`SELECT ig_access_token FROM social_stats WHERE id = 'instagram' LIMIT 1`)
+          .first<{ ig_access_token?: string }>()
+          .catch(() => null),
+        env.DB.prepare(`SELECT api_key FROM gmb_settings WHERE id = 'singleton' LIMIT 1`)
+          .first<{ api_key?: string }>()
+          .catch(() => null),
+      ]);
+      dbHasInstagramToken = Boolean(igRow?.ig_access_token?.trim());
+      dbHasGmbKey = Boolean(gmbRow?.api_key?.trim());
     } catch {
       dbReady = false;
     }
@@ -44,9 +56,11 @@ export async function handleHealth(env: Env): Promise<Response> {
     databaseConnected: dbReady,
     adminConfigured: Boolean(env.ADMIN_PASSWORD?.trim()),
     telegramConfigured: Boolean(env.TELEGRAM_BOT_TOKEN?.trim() && env.TELEGRAM_CHAT_ID?.trim()),
-    gmbConfigured: Boolean(env.GOOGLE_PLACES_API_KEY?.trim() && env.GMB_PLACE_ID?.trim()),
+    gmbConfigured: Boolean(
+      (env.GOOGLE_PLACES_API_KEY?.trim() || dbHasGmbKey) && env.GMB_PLACE_ID?.trim()
+    ),
     gmbReviewConfigured: Boolean(env.GMB_REVIEW_URL?.trim() || env.GMB_PLACE_ID?.trim()),
-    instagramConfigured: Boolean(env.INSTAGRAM_ACCESS_TOKEN?.trim()),
+    instagramConfigured: Boolean(env.INSTAGRAM_ACCESS_TOKEN?.trim() || dbHasInstagramToken),
     timestamp: new Date().toISOString(),
   });
 }
@@ -601,6 +615,7 @@ export async function handleGetReviews(env: Env): Promise<Response> {
         rating: gmb.rating,
         totalRatings: gmb.totalRatings,
         reviewUrl: gmb.reviewUrl,
+        mapsUri: gmb.mapsUri,
       },
       reviews,
     },

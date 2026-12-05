@@ -13,6 +13,14 @@ export function formatCompactCount(count: number): string {
   return count.toLocaleString('en-IN');
 }
 
+export function formatViewsCount(count: number, lang: 'en' | 'hi' | 'hinglish'): string {
+  if (!Number.isFinite(count) || count <= 0) return '0';
+  if (lang === 'hi' && count >= 100_000) {
+    return `${(count / 100_000).toFixed(1).replace(/\.0$/, '')} लाख+`;
+  }
+  return formatCompactCount(count);
+}
+
 export function generateReferenceId(prefix: string): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let code = '';

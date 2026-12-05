@@ -12,7 +12,7 @@ async function requestApi<T>(
   options?: RequestInit
 ): Promise<ApiResult<T>> {
   try {
-    const res = await fetch(path, options);
+    const res = await fetch(path, { cache: 'no-store', ...options });
     const contentType = res.headers.get('content-type') ?? '';
     if (!contentType.includes('application/json')) {
       return {
@@ -199,6 +199,9 @@ export function createIndoreEnquiryApi(payload: {
 export interface PublicReview {
   id: string;
   authorName: string;
+  authorPhotoUrl?: string;
+  authorProfileUrl?: string;
+  relativeTime?: string;
   city: string;
   serviceUsed: string;
   rating: number;
@@ -217,6 +220,7 @@ export interface PublicReviewsResponse {
     rating: number | null;
     totalRatings: number;
     reviewUrl: string | null;
+    mapsUri?: string | null;
   };
   reviews: PublicReview[];
 }
@@ -335,17 +339,34 @@ export interface AdminReviewRow {
   created_at: string;
 }
 
+export interface GmbAdminStats {
+  configured: boolean;
+  placeName: string | null;
+  rating: number | null;
+  totalRatings: number;
+  reviewUrl: string | null;
+  mapsUri: string | null;
+  reviews: PublicReview[];
+  placeId: string;
+  hasDbKey: boolean;
+  hasEnvKey: boolean;
+  fetchedAt: string | null;
+  lastError: string;
+}
+
 export interface AdminOverviewResponse {
   ok: true;
   integrations: {
     databaseConnected: boolean;
     telegramConfigured: boolean;
     gmbConfigured: boolean;
+    gmbKeyConfigured?: boolean;
     gmbReviewUrl?: string | null;
     gmbPlaceId?: string | null;
     instagramApiConfigured?: boolean;
   };
   socialStats?: AdminSocialStats;
+  gmbStats?: GmbAdminStats;
   stats: {
     totalOrders: number;
     pendingOrders: number;
@@ -441,6 +462,25 @@ export function updateAdminSocialStatsApi(
   }
 ): Promise<ApiResult<{ ok: true; socialStats: AdminSocialStats }>> {
   return requestApi('/api/admin/social-stats', {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateAdminGmbSettingsApi(
+  token: string,
+  payload: {
+    googlePlacesApiKey?: string;
+    placeId?: string;
+    clearKey?: boolean;
+    syncNow?: boolean;
+  }
+): Promise<ApiResult<{ ok: true; gmbStats: GmbAdminStats }>> {
+  return requestApi('/api/admin/gmb-settings', {
     method: 'POST',
     headers: {
       'content-type': 'application/json',

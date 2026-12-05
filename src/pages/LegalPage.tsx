@@ -5,7 +5,8 @@ import { getLegalDocument } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, LegalDocKey } from '../types';
-import { generateReferenceId } from '../utils/format';
+import type { PublicSocialStats } from '../utils/api';
+import { formatCompactCount, generateReferenceId } from '../utils/format';
 import { buildWhatsAppLink } from '../utils/whatsapp';
 
 const DOC_ROUTE_KEYS: { key: LegalDocKey; route: AppRoute }[] = [
@@ -18,10 +19,11 @@ const DOC_ROUTE_KEYS: { key: LegalDocKey; route: AppRoute }[] = [
 
 interface LegalPageProps {
   docKey: LegalDocKey;
+  socialStats?: PublicSocialStats;
   onNavigate: (route: AppRoute) => void;
 }
 
-export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
+export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNavigate }) => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].legal;
   const policyLabels = UI_TEXT[lang].footer.policyLinks;
@@ -104,7 +106,9 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, onNavigate }) => {
                 </h2>
                 {section.paragraphs.map((p) => (
                   <p key={p} className="text-sm leading-relaxed text-[#4A5951]">
-                    {p}
+                    {socialStats
+                      ? p.replace(/72\.7K\+/g, formatCompactCount(socialStats.followersCount))
+                      : p}
                   </p>
                 ))}
                 {section.bullets && (

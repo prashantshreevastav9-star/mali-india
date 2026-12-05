@@ -1057,7 +1057,7 @@ export const AdminPage: React.FC = () => {
                       placeholder={
                         data.socialStats?.hasDbToken || data.socialStats?.hasEnvToken
                           ? 'Token already saved — paste new token only to replace'
-                          : 'Paste Instagram Access Token (IGAA...)'
+                          : 'Paste Meta Access Token (EAA... or IGAA...)'
                       }
                       className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                     />
@@ -1065,7 +1065,7 @@ export const AdminPage: React.FC = () => {
                       type="text"
                       value={igUserIdInput}
                       onChange={(e) => setIgUserIdInput(e.target.value)}
-                      placeholder="Optional IG User ID (auto-detected for IG tokens)"
+                      placeholder="Optional IG User ID (auto-detected automatically)"
                       className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                     />
                     <div className="flex flex-wrap gap-2">

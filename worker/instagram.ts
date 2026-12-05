@@ -89,6 +89,98 @@ function extractViewsValue(payload: InsightsApiResponse): number | null {
   return null;
 }
 
+interface DiscoveredAccount {
+  id: string;
+  username?: string;
+  followersCount?: number;
+}
+
+function pickPreferredAccount(candidates: DiscoveredAccount[]): DiscoveredAccount | undefined {
+  return candidates.find((c) => c.username?.toLowerCase() === DEFAULT_USERNAME) ?? candidates[0];
+}
+
+async function resolveFacebookGraphTarget(
+  token: string,
+  configuredUserId: string
+): Promise<{ ok: true; account: DiscoveredAccount } | { ok: false; error: string }> {
+  if (configuredUserId) {
+    return { ok: true, account: { id: configuredUserId } };
+  }
+
+  // 1. Unified Login Business Integration System User tokens expose assigned_instagram_accounts
+  try {
+    const assignedRes = await fetch(
+      `https://graph.facebook.com/v21.0/me/assigned_instagram_accounts?fields=id,username,followers_count&access_token=${encodeURIComponent(
+        token
+      )}`
+    );
+    if (assignedRes.ok) {
+      const assignedJson = (await assignedRes.json()) as {
+        data?: Array<{ id?: string; username?: string; followers_count?: number }>;
+      };
+      const preferred = pickPreferredAccount(
+        (assignedJson.data ?? [])
+          .filter((item): item is { id: string; username?: string; followers_count?: number } =>
+            Boolean(item?.id)
+          )
+          .map((item) => ({
+            id: item.id,
+            username: item.username,
+            followersCount: item.followers_count,
+          }))
+      );
+      if (preferred) {
+        return { ok: true, account: preferred };
+      }
+    }
+  } catch {
+    // Fall through to Page-linked lookup
+  }
+
+  // 2. Classic Page-linked EAA tokens expose IG accounts via /me/accounts
+  try {
+    const accountsRes = await fetch(
+      `https://graph.facebook.com/v21.0/me/accounts?fields=id,name,instagram_business_account%7Bid,username,followers_count%7D&access_token=${encodeURIComponent(
+        token
+      )}`
+    );
+    if (accountsRes.ok) {
+      const accountsJson = (await accountsRes.json()) as {
+        data?: Array<{
+          instagram_business_account?: {
+            id?: string;
+            username?: string;
+            followers_count?: number;
+          };
+        }>;
+      };
+      const preferred = pickPreferredAccount(
+        (accountsJson.data ?? [])
+          .map((p) => p?.instagram_business_account)
+          .filter((ig): ig is { id: string; username?: string; followers_count?: number } =>
+            Boolean(ig?.id)
+          )
+          .map((ig) => ({
+            id: ig.id,
+            username: ig.username,
+            followersCount: ig.followers_count,
+          }))
+      );
+      if (preferred) {
+        return { ok: true, account: preferred };
+      }
+    }
+  } catch {
+    // Return explicit guidance below
+  }
+
+  return {
+    ok: false,
+    error:
+      'Could not auto-detect an Instagram account for this Meta token. Ensure the IG account is shared with the app or enter its Instagram User ID.',
+  };
+}
+
 async function fetchLiveFromMeta(
   token: string,
   configuredUserId: string
@@ -104,39 +196,50 @@ async function fetchLiveFromMeta(
     ? 'https://graph.instagram.com/v21.0'
     : 'https://graph.facebook.com/v21.0';
 
-  const profileTarget = configuredUserId || (isInstagramLoginToken ? 'me' : '');
-  if (!profileTarget) {
-    return {
-      ok: false,
-      error: 'Instagram User ID is required when using a Facebook Graph EAA token.',
-    };
-  }
-
   try {
-    const profileUrl = `${host}/${encodeURIComponent(
-      profileTarget
-    )}?fields=id,username,followers_count&access_token=${encodeURIComponent(token)}`;
-    const profileRes = await fetch(profileUrl);
-    const profileJson = (await profileRes.json()) as {
-      id?: string;
-      username?: string;
-      followers_count?: number;
-      error?: { message?: string };
-    };
+    let resolvedId = configuredUserId || (isInstagramLoginToken ? 'me' : '');
+    let profileUsername: string | undefined;
+    let profileFollowers: number | undefined;
 
-    if (!profileRes.ok || profileJson.error) {
-      return {
-        ok: false,
-        error: profileJson.error?.message || `Instagram profile API returned ${profileRes.status}`,
-      };
+    if (!isInstagramLoginToken) {
+      const target = await resolveFacebookGraphTarget(token, configuredUserId);
+      if (!target.ok) {
+        return target;
+      }
+      resolvedId = target.account.id;
+      profileUsername = target.account.username;
+      profileFollowers = target.account.followersCount;
     }
 
-    const resolvedId = profileJson.id || profileTarget;
+    if (profileFollowers === undefined || !profileUsername || resolvedId === 'me') {
+      const profileUrl = `${host}/${encodeURIComponent(
+        resolvedId
+      )}?fields=id,username,followers_count&access_token=${encodeURIComponent(token)}`;
+      const profileRes = await fetch(profileUrl);
+      const profileJson = (await profileRes.json()) as {
+        id?: string;
+        username?: string;
+        followers_count?: number;
+        error?: { message?: string };
+      };
+
+      if (!profileRes.ok || profileJson.error) {
+        return {
+          ok: false,
+          error: profileJson.error?.message || `Instagram profile API returned ${profileRes.status}`,
+        };
+      }
+
+      resolvedId = profileJson.id || resolvedId;
+      profileFollowers = profileJson.followers_count;
+      profileUsername = profileJson.username;
+    }
+
     const followersCount =
-      typeof profileJson.followers_count === 'number' && profileJson.followers_count >= 0
-        ? Math.round(profileJson.followers_count)
+      typeof profileFollowers === 'number' && profileFollowers >= 0
+        ? Math.round(profileFollowers)
         : 0;
-    const username = profileJson.username?.trim() || DEFAULT_USERNAME;
+    const username = profileUsername?.trim() || DEFAULT_USERNAME;
 
     // Fetch last 90 days in three non-overlapping 30-day windows (Meta's insights window limit)
     const nowSec = Math.floor(Date.now() / 1000);
@@ -390,7 +493,7 @@ export async function getSocialStats(
       ...publicStats,
       manualFollowers: row.manual_followers,
       manualViews90d: row.manual_views_90d,
-      igUserId: activeUserId,
+      igUserId: row.ig_user_id?.trim() || activeUserId,
       hasDbToken: Boolean(row.ig_access_token?.trim()),
       hasEnvToken: Boolean(envToken),
       tokenExpiresAt: row.token_expires_at,

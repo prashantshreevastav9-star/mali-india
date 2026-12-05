@@ -191,6 +191,82 @@ export const APOTHECARY_INPUTS: Product[] = [
     illustration: 'bone-meal',
   },
   {
+    id: 'coco-peat-1kg-brick',
+    name: 'Mali India Washed Low-EC Coco Peat Brick (1 kg — Expands to ~15 L)',
+    shortName: 'Washed Coco Peat Brick (1 kg)',
+    category: 'Organic Khaad',
+    price: 99,
+    unit: '1 kg Brick (Expands to 12–15 L)',
+    badge: 'Low-EC Washed Fiber',
+    tagline:
+      'Yes, it expands in water! Soak this 1 kg compressed coir brick in 5 L water for 15–20 mins to get ~15 L (~5 kg) fluffy potting medium',
+    description:
+      'Triple-washed, low-EC (< 0.5 mS/cm) compressed coconut husk brick that holds moisture without turning muddy or suffocating roots. Soaking is the magic step: place the dry 1 kg block in a tub with 4.5–5 litres of clean water and wait 15–20 minutes—it swells up into 12–15 litres of soft, airy coco peat (enough for 5–6 medium 8-inch pots). Zero sea-salt burn, zero weed seeds.',
+    ingredients: [
+      '100% Pure Triple-Washed Low-EC Coconut Coir Pith (Cocos nucifera husk fiber)',
+      'Salt-free buffered pH 5.8–6.5 for gentle root & seedling growth',
+      'Zero sand fillers, chemical binders, or fungus spores',
+    ],
+    dosageGuide: [
+      {
+        plantType: 'Step 1: Water Soaking (Expansion)',
+        dosage: 'Place 1 kg brick in a 20 L bucket + pour 4.5–5 L clean water evenly',
+        frequency: 'Soak 15–20 mins & fluff',
+      },
+      {
+        plantType: 'Balcony Potting Soil Mix',
+        dosage: '30% Fluffed Coco Peat + 40% Garden Soil + 30% Vermicompost Blend',
+        frequency: 'During potting / repotting',
+      },
+      {
+        plantType: 'Seed Starting & Microgreens',
+        dosage: '50% Fluffed Coco Peat + 50% Sieved Vermicompost (squeeze excess water)',
+        frequency: 'Per sowing tray',
+      },
+    ],
+    bestTime:
+      'Always soak and fluff the brick first, squeeze excess dripping water, then blend with soil & vermicompost.',
+    illustration: 'vermicompost',
+  },
+  {
+    id: 'coco-peat-5kg-block',
+    name: 'Mali India Terrace Bulk Coco Peat Block (5 kg — Expands to ~75 L)',
+    shortName: 'Terrace Coco Peat Block (5 kg)',
+    category: 'Organic Khaad',
+    price: 299,
+    unit: '5 kg Bulk Block (Expands to 70–75 L)',
+    badge: 'Terrace Value Pack',
+    tagline:
+      'Terrace gardener pack: soak in 22–25 L water for 20–30 mins to fluff up into ~75 L (~25 kg) lightweight potting medium',
+    description:
+      'Built for terrace gardens and balconies where heavy wet mud strains slab weight. Drop this compact 5 kg compressed coir block into a big tub with 22–25 litres of water for 20–30 minutes—as the fibers hydrate, it expands over 5× into 70–75 litres of breathable, spongy coco peat (fills roughly 25–30 standard 8-inch pots). Prevents summer heat drying in Madhya Pradesh & Indian summers while staying clean indoors.',
+    ingredients: [
+      '100% Sun-Dried Low-EC (< 0.5 mS/cm) Compressed Coco Coir Block (5 kg net)',
+      'Retains up to 8× its dry weight in moisture while keeping air pockets open',
+      '100% Biodegradable, termite-resistant & odourless fiber',
+    ],
+    dosageGuide: [
+      {
+        plantType: 'Step 1: Full Block Expansion',
+        dosage: 'Soak 5 kg block in a large tub/drum with 22–25 L clean water',
+        frequency: 'Wait 20–30 mins & break apart',
+      },
+      {
+        plantType: 'Terrace Vegetables & Fruit Drums',
+        dosage: '35% Coco Peat + 35% Garden Soil + 30% Vermicompost & Neem Blend',
+        frequency: 'New drum / grow-bag setup',
+      },
+      {
+        plantType: 'Summer Mulch Top-Layer',
+        dosage: 'Spread 1" moist coco peat layer over pot topsoil to stop heat baking',
+        frequency: 'April–June heat wave care',
+      },
+    ],
+    bestTime:
+      'Hydrate in a large tub or break pieces with a garden trowel first if you only need half the block at once.',
+    illustration: 'vermicompost',
+  },
+  {
     id: 'desi-vegetable-seed-pack',
     name: 'Desi Kitchen Garden Vegetable Seed Pack (Lauki, Bhindi, Tomato, Chilli, Palak)',
     shortName: 'Desi Vegetable Seed Pack (5 Vars)',
@@ -279,5 +355,5 @@ export const FEATURED_STORE_PRODUCTS: Product[] = [
   ...(mograItem ? [mograItem] : []),
 ];
 
-// Full unified catalog (7 apothecary inputs + 140 Indian live plants = 147 items)
+// Full unified catalog (9 apothecary inputs + 176 Indian live plants = 185 items)
 export const PRODUCTS: Product[] = [...APOTHECARY_INPUTS, ...INDIAN_PLANTS];

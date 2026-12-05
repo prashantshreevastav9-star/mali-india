@@ -36,19 +36,21 @@ const TAG_OPTIONS: ('All' | PlantTag)[] = [
 ];
 
 const QUICK_SEARCH_CHIPS = [
-  { query: 'Crassula', en: 'Jade & Crassula', hi: 'जेड व क्रासुला', hinglish: 'Jade / Crassula' },
-  { query: 'Gulab', en: 'Grafted Roses', hi: 'गुलाब (Gulab)', hinglish: 'Desi & Yellow Gulab' },
+  { query: 'Kamal', en: 'Brahma / Laxmi Kamal', hi: 'ब्रह्म व लक्ष्मी कमल', hinglish: 'Brahma / Laxmi Kamal' },
+  { query: 'Rubber Plant', en: 'Rubber Plants', hi: 'रबर प्लांट', hinglish: 'Rubber Plant' },
+  { query: 'Spider Plant', en: 'Spider Plants', hi: 'स्पाइडर प्लांट', hinglish: 'Spider Plant' },
+  { query: 'Champa', en: 'Champa & Sonchafa', hi: 'चम्पा व सोनचाफा', hinglish: 'Champa & Sonchafa' },
+  { query: 'Mogra', en: 'Mogra / Jasmine', hi: 'मोगरा व खुशबूदार', hinglish: 'Mogra / Khushbu' },
+  { query: 'Chandni', en: 'Chandni & Tagar', hi: 'चांदनी व तगर', hinglish: 'Chandni & Tagar' },
+  { query: 'Crassula', en: 'Jade & Succulents', hi: 'जेड व क्रासुला', hinglish: 'Jade / Crassula' },
+  { query: 'Gulab', en: 'Grafted Roses', hi: 'गुलाब (Gulab)', hinglish: 'Desi & Black Gulab' },
   { query: 'Lucky Bamboo', en: 'Lucky Bamboo', hi: 'लकी बैंबू', hinglish: 'Lucky Bamboo' },
   { query: 'Tulsi', en: 'Holy Basil', hi: 'तुलसी', hinglish: 'Tulsi Ji' },
   { query: 'Meethi Neem', en: 'Curry Leaf', hi: 'मीठी नीम', hinglish: 'Meethi Neem' },
-  { query: 'Mogra', en: 'Jasmine', hi: 'मोगरा', hinglish: 'Mogra' },
   { query: 'Aparajita', en: 'Butterfly Pea', hi: 'अपराजिता', hinglish: 'Aparajita' },
-  { query: 'Gudhal', en: 'Hibiscus', hi: 'गुड़हल', hinglish: 'Gudhal' },
   { query: 'Money Plant', en: 'Money Plant', hi: 'मनी प्लांट', hinglish: 'Money Plant' },
   { query: 'Snake Plant', en: 'Snake Plant', hi: 'स्नेक प्लांट', hinglish: 'Snake Plant' },
-  { query: 'Ficus', en: 'Fiddle & Ficus', hi: 'फिडल व फाइकस', hinglish: 'Fiddle / Ficus' },
-  { query: 'Aloe Vera', en: 'Aloe Vera', hi: 'एलोवेरा', hinglish: 'Aloe Vera' },
-  { query: 'Nimbu', en: 'Key Lime', hi: 'नींबू', hinglish: 'Kagzi Nimbu' },
+  { query: 'Nimbu', en: 'Key Lime & Fruits', hi: 'नींबू व फल', hinglish: 'Nimbu / Amrud / Sitaphal' },
 ];
 
 const PAGE_SIZE = 42;

@@ -330,11 +330,11 @@ const LANG_OPTIONS: { code: Language; short: string; label: string }[] = [
 export const UI_TEXT: Record<Language, UiDictionary> = {
   en: {
     topStripPrefix: '100% Chemical-Free Nursery & Compost •',
-    topStripHighlight: '140+ Indian Home Plants',
+    topStripHighlight: '175+ Indian Home Plants',
     topStripSuffix: '• Free Shipping Above ₹499 • Vijay Nagar, Indore',
     nav: {
       '/': 'Home',
-      '/plants': '140+ Plants',
+      '/plants': '175+ Plants',
       '/shop': 'Organic Store',
       '/clinic': 'Plant Clinic',
       '/consult': 'Consult (₹99)',
@@ -350,7 +350,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       bag: 'Bag',
     },
     bookCheckupCta: 'Book ₹99 Checkup',
-    browseAllPlantsBtn: 'Browse 140+ Indian Plants',
+    browseAllPlantsBtn: 'Browse 175+ Indian Plants',
     indoreClinicLabel: 'Indore Clinic:',
     langToggleLabel: 'English',
     langToggleAria: 'Select website language',
@@ -361,18 +361,18 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       addToBag: 'Add to Bag',
     },
     home: {
-      heroPill: 'Indore Courtyard Nursery • 140+ Indian Plants',
+      heroPill: 'Indore Courtyard Nursery • 175+ Indian Plants',
       heroTitleStart: 'Pure Indian Plants,',
       heroTitleHighlight: 'Organic Care.',
       heroSub:
-        'From sacred Holy Basil & Curry Leaf to 140+ balcony and indoor plants, 100% pure zero-filler organic compost, and ₹99 1-on-1 live video plant diagnosis across India.',
-      searchPlaceholder: 'Search 140+ plants (Holy Basil, Curry Leaf, Jasmine...)',
+        'From sacred Holy Basil & Curry Leaf to 175+ balcony and indoor plants, 100% pure zero-filler organic compost, and ₹99 1-on-1 live video plant diagnosis across India.',
+      searchPlaceholder: 'Search 175+ plants (Holy Basil, Curry Leaf, Jasmine...)',
       findPlantsBtn: 'Find Plants',
       popularLabel: 'Popular:',
-      explorePlantsBtn: 'Explore 140+ Indian Plants',
+      explorePlantsBtn: 'Explore 175+ Indian Plants',
       bookVideoBtn: 'Book ₹99 Video Checkup',
       trustMetrics: [
-        { value: '140+', label: 'Indian Home Plants' },
+        { value: '175+', label: 'Indian Home Plants' },
         { value: '100% Pure', label: 'Zero-Filler Organic Compost' },
         { value: '₹99 Online', label: 'Pan-India Plant Clinic' },
         { value: '72.7K+', label: 'Plant Parents Trust Us' },
@@ -400,11 +400,11 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       consultBtn: 'Book ₹99 Online Consultation',
       collectionEyebrow: 'Curated For Every Home',
       collectionTitle: 'Browse by Courtyard Collection',
-      viewAllPlants: 'View all 140+ plants',
+      viewAllPlants: 'View all 175+ plants',
       varietiesSuffix: 'varieties →',
       favoritesEyebrow: 'Most Loved Across India',
       favoritesTitle: 'Home Garden Favorites & Pure Compost',
-      allPlantsBtn: 'All 140+ Plants',
+      allPlantsBtn: 'All 175+ Plants',
       shopKhaadBtn: 'Organic Compost & Kits',
       hubClinicBadge: 'Interactive Plant Clinic',
       hubClinicTitle: 'What Is Your Plant Telling You?',
@@ -472,10 +472,10 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       title: 'Pure Organic Compost, Heirloom Seeds & Care Kits',
       subtitle:
         'Small-batch organic nutrition crafted for potted gardens and kitchen balconies. Complimentary Pan-India courier above ₹499.',
-      browseAllBtn: 'Browse All 140+ Live Plants',
+      browseAllBtn: 'Browse All 175+ Live Plants',
       guaranteeBar:
         '100% Pure Organic Compost (Zero Waste Fillers / Zero Synthetic Urea) • Dispatched within 24–48 hrs across India',
-      liveBannerBtn: 'Viewing 4 featured — See all 140+ Live Plants →',
+      liveBannerBtn: 'Viewing 4 featured — See all 175+ Live Plants →',
     },
     clinicPage: {
       badge: 'Mali India Interactive Plant Clinic',
@@ -630,7 +630,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       topicLabel: 'Topic',
       topics: [
         '₹99 Consultation / Plant Clinic',
-        '140+ Live Plants Order Enquiry',
+        '175+ Live Plants Order Enquiry',
         'Indore Home Gardener Service',
         'Reschedule / Refund / Unboxing Support',
       ],
@@ -646,7 +646,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     },
     footer: {
       taglineCopy:
-        'Indore’s 100% organic gardening consultancy, digital Plant Clinic, and nursery of 140+ Indian home plants. Pure soil stewardship with zero synthetic chemicals.',
+        'Indore’s 100% organic gardening consultancy, digital Plant Clinic, and nursery of 175+ Indian home plants. Pure soil stewardship with zero synthetic chemicals.',
       exploreHeading: 'Explore Pages',
       complianceHeading: 'Compliance Pages',
       deskHeading: 'Indore Plant Clinic Desk',
@@ -655,7 +655,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       bottomNote: 'All prices in INR (₹) • Transparent UPI & Payment Links Ready',
       siteLinks: {
         '/': 'Home Courtyard',
-        '/plants': '140+ Indian Plants Nursery',
+        '/plants': '175+ Indian Plants Nursery',
         '/shop': 'Organic Compost & Heirloom Seeds',
         '/clinic': 'Interactive Plant Clinic',
         '/consult': 'Book ₹99 Video Checkup',
@@ -680,8 +680,8 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       moreForFree: 'more for Free Shipping (above ₹499)',
       emptyTitle: 'Your Botanical Bag Is Empty',
       emptyDesc:
-        'Explore our 140+ Indian home plants, pure vermicompost, cold-pressed neem oil, microgreens kits, and heirloom seeds.',
-      browseBtn: 'Browse 140+ Plants & Store',
+        'Explore our 175+ Indian home plants, pure vermicompost, cold-pressed neem oil, microgreens kits, and heirloom seeds.',
+      browseBtn: 'Browse 175+ Plants & Store',
       subtotal: 'Subtotal (GST inclusive)',
       shipping: 'Eco Packaging & Shipping',
       free: 'FREE',
@@ -754,11 +754,11 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
   },
   hi: {
     topStripPrefix: '100% रसायन-मुक्त नर्सरी व खाद •',
-    topStripHighlight: '140+ भारतीय पौधे',
+    topStripHighlight: '175+ भारतीय पौधे',
     topStripSuffix: '• ₹499 से ऊपर मुफ्त शिपिंग • विजय नगर, इंदौर',
     nav: {
       '/': 'होम',
-      '/plants': '140+ पौधे',
+      '/plants': '175+ पौधे',
       '/shop': 'जैविक स्टोर',
       '/clinic': 'प्लांट क्लिनिक',
       '/consult': 'परामर्श (₹99)',
@@ -774,7 +774,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       bag: 'बैग',
     },
     bookCheckupCta: '₹99 जांच बुक करें',
-    browseAllPlantsBtn: '140+ भारतीय पौधे देखें',
+    browseAllPlantsBtn: '175+ भारतीय पौधे देखें',
     indoreClinicLabel: 'इंदौर क्लिनिक:',
     langToggleLabel: 'हिंदी',
     langToggleAria: 'वेबसाइट की भाषा चुनें',
@@ -785,18 +785,18 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       addToBag: 'बैग में जोड़ें',
     },
     home: {
-      heroPill: 'इंदौर की आंगन नर्सरी • 140+ भारतीय पौधे',
+      heroPill: 'इंदौर की आंगन नर्सरी • 175+ भारतीय पौधे',
       heroTitleStart: 'शुद्ध भारतीय पौधे,',
       heroTitleHighlight: 'जैविक देखभाल।',
       heroSub:
-        'पवित्र रामा तुलसी व मीठी नीम से लेकर 140+ बालकनी व आंगन के पौधे, 100% असली बिना-कचरा खाद, और पूरे भारत में सिर्फ ₹99 में 1-ऑन-1 लाइव वीडियो जांच।',
-      searchPlaceholder: '140+ पौधे खोजें (तुलसी, कड़ी पत्ता, मोगरा...)',
+        'पवित्र रामा तुलसी व मीठी नीम से लेकर 175+ बालकनी व आंगन के पौधे, 100% असली बिना-कचरा खाद, और पूरे भारत में सिर्फ ₹99 में 1-ऑन-1 लाइव वीडियो जांच।',
+      searchPlaceholder: '175+ पौधे खोजें (तुलसी, कड़ी पत्ता, मोगरा...)',
       findPlantsBtn: 'पौधे खोजें',
       popularLabel: 'प्रमुख:',
-      explorePlantsBtn: '140+ भारतीय पौधे देखें',
+      explorePlantsBtn: '175+ भारतीय पौधे देखें',
       bookVideoBtn: '₹99 वीडियो जांच बुक करें',
       trustMetrics: [
-        { value: '140+', label: 'भारतीय घरेलू पौधे' },
+        { value: '175+', label: 'भारतीय घरेलू पौधे' },
         { value: '100% असली', label: 'बिना-कचरा शुद्ध खाद' },
         { value: '₹99 ऑनलाइन', label: 'पैन-इंडिया प्लांट क्लिनिक' },
         { value: '72.7K+', label: 'पौधा-प्रेमियों का भरोसा' },
@@ -824,11 +824,11 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       consultBtn: '₹99 ऑनलाइन परामर्श बुक करें',
       collectionEyebrow: 'भारतीय घरों के लिए विशेष चयन',
       collectionTitle: 'भारतीय आंगन कलेक्शन के अनुसार चुनें',
-      viewAllPlants: 'सभी 140+ पौधे देखें',
+      viewAllPlants: 'सभी 175+ पौधे देखें',
       varietiesSuffix: 'किस्में →',
       favoritesEyebrow: 'पूरे भारत में सबसे लोकप्रिय',
       favoritesTitle: 'पसंदीदा घरेलू पौधे व असली जैविक खाद',
-      allPlantsBtn: 'सभी 140+ पौधे',
+      allPlantsBtn: 'सभी 175+ पौधे',
       shopKhaadBtn: 'जैविक खाद व किट',
       hubClinicBadge: 'प्लांट क्लिनिक जांच',
       hubClinicTitle: 'आपका पौधा क्या बता रहा है?',
@@ -896,10 +896,10 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       title: 'असली जैविक खाद, देसी बीज व माइक्रोग्रीन्स किट',
       subtitle:
         'भारतीय गमलों व किचन गार्डन के लिए छोटे बैच में तैयार शुद्ध जैविक पोषण। ₹499 से ऊपर मुफ्त पैन-इंडिया डिलीवरी।',
-      browseAllBtn: 'सभी 140+ जीवित भारतीय पौधे देखें',
+      browseAllBtn: 'सभी 175+ जीवित भारतीय पौधे देखें',
       guaranteeBar:
         '100% असली जैविक खाद (शून्य कचरा / शून्य यूरिया मिलावट) • 24–48 घंटे में पैन-इंडिया डिस्पैच (₹499 से ऊपर शिपिंग मुफ्त)',
-      liveBannerBtn: '4 प्रमुख पौधे दिख रहे हैं — सभी 140+ पौधे देखें →',
+      liveBannerBtn: '4 प्रमुख पौधे दिख रहे हैं — सभी 175+ पौधे देखें →',
     },
     clinicPage: {
       badge: 'माली इंडिया इंटरैक्टिव प्लांट क्लिनिक',
@@ -1054,7 +1054,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       topicLabel: 'विषय',
       topics: [
         '₹99 परामर्श / प्लांट क्लिनिक',
-        '140+ जीवित पौधे ऑर्डर पूछताछ',
+        '175+ जीवित पौधे ऑर्डर पूछताछ',
         'इंदौर होम माली सेवा',
         'रिशेड्यूल / रिफंड / अनबॉक्सिंग सहायता',
       ],
@@ -1070,7 +1070,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     },
     footer: {
       taglineCopy:
-        'इंदौर की 100% जैविक बागवानी कंसल्टेंसी, डिजिटल प्लांट क्लिनिक व 140+ भारतीय घरेलू पौधों की नर्सरी। शून्य सिंथेटिक केमिकल के साथ शुद्ध मिट्टी देखभाल।',
+        'इंदौर की 100% जैविक बागवानी कंसल्टेंसी, डिजिटल प्लांट क्लिनिक व 175+ भारतीय घरेलू पौधों की नर्सरी। शून्य सिंथेटिक केमिकल के साथ शुद्ध मिट्टी देखभाल।',
       exploreHeading: 'सभी पेज देखें',
       complianceHeading: 'नीतियां व नियम',
       deskHeading: 'इंदौर प्लांट क्लिनिक डेस्क',
@@ -1079,7 +1079,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       bottomNote: 'सभी मूल्य भारतीय रुपये (₹) में • सुरक्षित यूपीआई व पेमेंट गेटवे रेडी',
       siteLinks: {
         '/': 'होम आंगन',
-        '/plants': '140+ भारतीय पौधे नर्सरी',
+        '/plants': '175+ भारतीय पौधे नर्सरी',
         '/shop': 'असली जैविक खाद व देसी बीज',
         '/clinic': 'इंटरैक्टिव प्लांट क्लिनिक',
         '/consult': '₹99 वीडियो जांच बुक करें',
@@ -1104,8 +1104,8 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       moreForFree: 'और जोड़ें मुफ्त शिपिंग के लिए (₹499+ पर)',
       emptyTitle: 'आपका बैग अभी खाली है',
       emptyDesc:
-        'हमारे 140+ भारतीय घरेलू पौधे, असली वर्मीकम्पोस्ट, कोल्ड-प्रेस्ड नीम तेल, माइक्रोग्रीन्स किट व देसी बीज देखें।',
-      browseBtn: '140+ पौधे व स्टोर देखें',
+        'हमारे 175+ भारतीय घरेलू पौधे, असली वर्मीकम्पोस्ट, कोल्ड-प्रेस्ड नीम तेल, माइक्रोग्रीन्स किट व देसी बीज देखें।',
+      browseBtn: '175+ पौधे व स्टोर देखें',
       subtotal: 'उप-योग (GST सहित)',
       shipping: 'इको पैकिंग व शिपिंग',
       free: 'मुफ्त',
@@ -1178,11 +1178,11 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
   },
   hinglish: {
     topStripPrefix: '100% Organic Nursery & Asli Khaad •',
-    topStripHighlight: '140+ Indian Paudhe',
+    topStripHighlight: '175+ Indian Paudhe',
     topStripSuffix: '• ₹499+ Free Shipping • Vijay Nagar, Indore',
     nav: {
       '/': 'Home',
-      '/plants': '140+ Paudhe',
+      '/plants': '175+ Paudhe',
       '/shop': 'Organic Store',
       '/clinic': 'Plant Clinic',
       '/consult': 'Consult (₹99)',
@@ -1198,7 +1198,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       bag: 'Bag',
     },
     bookCheckupCta: '₹99 Checkup Book Karein',
-    browseAllPlantsBtn: '140+ Indian Paudhe Dekhein',
+    browseAllPlantsBtn: '175+ Indian Paudhe Dekhein',
     indoreClinicLabel: 'Indore Clinic:',
     langToggleLabel: 'Hinglish',
     langToggleAria: 'Website language badlein',
@@ -1209,18 +1209,18 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       addToBag: 'Bag Me Daalein',
     },
     home: {
-      heroPill: 'Indore Ki Aangan Nursery • 140+ Indian Paudhe',
+      heroPill: 'Indore Ki Aangan Nursery • 175+ Indian Paudhe',
       heroTitleStart: 'Shuddh Desi Paudhe,',
       heroTitleHighlight: 'Asli Organic Care.',
       heroSub:
-        'Shubh Rama Tulsi aur Meethi Neem se lekar 140+ balcony & aangan plants, 100% asli zero-kachra khaad, aur pure India me sirf ₹99 me 1-on-1 live video plant checkup.',
-      searchPlaceholder: '140+ paudhe khojein (Tulsi, Kadi Patta, Mogra...)',
+        'Shubh Rama Tulsi aur Meethi Neem se lekar 175+ balcony & aangan plants, 100% asli zero-kachra khaad, aur pure India me sirf ₹99 me 1-on-1 live video plant checkup.',
+      searchPlaceholder: '175+ paudhe khojein (Tulsi, Kadi Patta, Mogra...)',
       findPlantsBtn: 'Khojein',
       popularLabel: 'Trending:',
-      explorePlantsBtn: '140+ Indian Paudhe Dekhein',
+      explorePlantsBtn: '175+ Indian Paudhe Dekhein',
       bookVideoBtn: '₹99 Video Checkup Book Karein',
       trustMetrics: [
-        { value: '140+', label: 'Indian Ghar Ke Paudhe' },
+        { value: '175+', label: 'Indian Ghar Ke Paudhe' },
         { value: '100% Asli', label: 'Zero-Kachra Organic Khaad' },
         { value: '₹99 Online', label: 'All-India Plant Clinic' },
         { value: '72.7K+', label: 'Insta Parivaar (@mali_india777)' },
@@ -1248,11 +1248,11 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       consultBtn: '₹99 Online Consultation Book Karein',
       collectionEyebrow: 'Har Indian Ghar Ke Liye',
       collectionTitle: 'Aangan Collection Ke Hisab Se Chunein',
-      viewAllPlants: 'Sabhi 140+ paudhe dekhein',
+      viewAllPlants: 'Sabhi 175+ paudhe dekhein',
       varietiesSuffix: 'varieties →',
       favoritesEyebrow: 'Pure India Me Sabse Loved',
       favoritesTitle: 'Ghar Ke Favourite Paudhe & Asli Khaad',
-      allPlantsBtn: 'Sabhi 140+ Paudhe',
+      allPlantsBtn: 'Sabhi 175+ Paudhe',
       shopKhaadBtn: 'Asli Khaad & Kits',
       hubClinicBadge: 'Plant Clinic Triage',
       hubClinicTitle: 'Aapka Paudha Kya Bata Raha Hai?',
@@ -1320,10 +1320,10 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       title: 'Asli Gobar/Neem Khaad, Desi Beej & Microgreens Kits',
       subtitle:
         'Ghar ke gamlon aur kitchen balcony ke liye small-batch zero-kachra poshan. ₹499+ par Pan-India free courier.',
-      browseAllBtn: 'Sabhi 140+ Live Paudhe Dekhein',
+      browseAllBtn: 'Sabhi 175+ Live Paudhe Dekhein',
       guaranteeBar:
         '100% Asli Organic Khaad (Zero Kachra / Zero Urea) • 24–48 hrs me Pan-India dispatch (₹499+ Free shipping)',
-      liveBannerBtn: '4 popular paudhe — Sabhi 140+ Live Paudhe dekhein →',
+      liveBannerBtn: '4 popular paudhe — Sabhi 175+ Live Paudhe dekhein →',
     },
     clinicPage: {
       badge: 'Mali India Interactive Plant Clinic',
@@ -1478,7 +1478,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       topicLabel: 'Vishay (Topic)',
       topics: [
         '₹99 Consultation / Plant Clinic',
-        '140+ Live Plants Order Enquiry',
+        '175+ Live Plants Order Enquiry',
         'Indore Home Mali Service',
         'Reschedule / Refund / Unboxing Help',
       ],
@@ -1494,7 +1494,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     },
     footer: {
       taglineCopy:
-        'Indore ki 100% organic gardening consultancy, digital Plant Clinic & 140+ Indian home plants nursery — bina chemical aur zero kachra ke.',
+        'Indore ki 100% organic gardening consultancy, digital Plant Clinic & 175+ Indian home plants nursery — bina chemical aur zero kachra ke.',
       exploreHeading: 'Sabhi Pages',
       complianceHeading: 'Policies & Rules',
       deskHeading: 'Indore Plant Clinic Desk',
@@ -1503,7 +1503,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       bottomNote: 'Sabhi prices INR (₹) me • Safe UPI & Payment Links Ready',
       siteLinks: {
         '/': 'Home Aangan',
-        '/plants': '140+ Indian Paudhe Nursery',
+        '/plants': '175+ Indian Paudhe Nursery',
         '/shop': 'Asli Organic Khaad & Desi Beej',
         '/clinic': 'Interactive Plant Clinic',
         '/consult': 'Book ₹99 Video Checkup',
@@ -1528,8 +1528,8 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       moreForFree: 'aur daalein FREE shipping ke liye (₹499+)',
       emptyTitle: 'Aapka Bag Abhi Khaali Hai',
       emptyDesc:
-        'Hamare 140+ Indian paudhe, Asli Vermicompost, Cold-Pressed Neem Oil, Microgreens Kit aur Desi Beej dekhein.',
-      browseBtn: '140+ Paudhe & Store Dekhein',
+        'Hamare 175+ Indian paudhe, Asli Vermicompost, Cold-Pressed Neem Oil, Microgreens Kit aur Desi Beej dekhein.',
+      browseBtn: '175+ Paudhe & Store Dekhein',
       subtotal: 'Subtotal (GST incl.)',
       shipping: 'Eco Packing & Shipping',
       free: 'FREE',

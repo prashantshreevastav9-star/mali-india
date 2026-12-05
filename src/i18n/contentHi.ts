@@ -265,7 +265,7 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
         ],
         bullets: [
           'पैन-इंडिया ₹99 लाइव वीडियो जांच: 15 मिनट की 1-ऑन-1 कॉल में क्या करें, क्या न करें, क्यों और कैसे का पूरा समाधान।',
-          '100% असली जैविक खाद व 140+ पौधे: बिना म्युनिसिपल कचरा व बिना यूरिया मिलावट वाली शुद्ध खाद, देसी बीज और कोको-प्लग पौधे।',
+          '100% असली जैविक खाद व 175+ पौधे: बिना म्युनिसिपल कचरा व बिना यूरिया मिलावट वाली शुद्ध खाद, देसी बीज और कोको-प्लग पौधे।',
           'इंदौर 15-दिवसीय होम माली सेवा: महीने में दो बार प्रशिक्षित माली द्वारा छंटाई, गुड़ाई व जैविक पोषण।',
         ],
       },
@@ -643,7 +643,7 @@ export const LEGAL_DOCUMENTS_HINGLISH: Record<LegalDocKey, LegalDocument> = {
         ],
         bullets: [
           'Pan-India ₹99 Live Video Checkup: 15-min live video par Kya Karein, Kya Na Karein, Kyu & Kaise — pura samadhan WhatsApp chart ke saath.',
-          '100% Asli Zero-Kachra Khaad & 140+ Paudhe: Pure gobar vermicompost, cold-pressed neem oil, desi beej & breathable coco-plug plants.',
+          '100% Asli Zero-Kachra Khaad & 175+ Paudhe: Pure gobar vermicompost, cold-pressed neem oil, desi beej & breathable coco-plug plants.',
           'Indore 15-Day Home Mali Visits: Har 15 din me trained gardener dwara pruning, gudai aur organic poshan.',
         ],
       },

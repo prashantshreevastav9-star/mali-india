@@ -4,7 +4,7 @@ import { BUSINESS_INFO } from '../data/legal';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute } from '../types';
-import { buildWhatsAppLink } from '../utils/whatsapp';
+import { buildQuickChatWhatsApp } from '../utils/whatsapp';
 import { InstagramIcon } from './InstagramIcon';
 import { MaliIndiaLogo } from './MaliIndiaLogo';
 
@@ -36,9 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const t = UI_TEXT[lang];
   const f = t.footer;
 
-  const quickChatLink = buildWhatsAppLink(
-    'Namaste Mali India! I have a question about Indian plants, video checkup, or orders.'
-  );
+  const quickChatLink = buildQuickChatWhatsApp(lang);
 
   return (
     <footer className="bg-[#0C472D] text-[#F7F5EE] pt-14 pb-24 md:pb-12">

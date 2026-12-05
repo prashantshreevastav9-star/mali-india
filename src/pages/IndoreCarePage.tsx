@@ -61,11 +61,13 @@ export const IndoreCarePage: React.FC = () => {
   };
 
   const whatsappUrl = buildIndoreVisitWhatsApp({
+    enquiryId: submittedRef ?? undefined,
     name: name.trim(),
     phone: phone.trim(),
     area: selectedArea,
     gardenSize: t.spaces[gardenSize] ?? gardenSize,
     notes: notes.trim(),
+    lang,
   });
 
   return (

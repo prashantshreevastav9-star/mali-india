@@ -707,7 +707,19 @@ export const AdminPage: React.FC = () => {
                               •{' '}
                               <a
                                 href={`https://wa.me/91${order.phone}?text=${encodeURIComponent(
-                                  `Namaste ${order.customer_name}, update on your Mali India Order ${order.id}:`
+                                  [
+                                    `Namaste *${order.customer_name}* 🙏`,
+                                    '',
+                                    `🌿 *Mali India Order Update*`,
+                                    `• *Order ID:* \`${order.id}\``,
+                                    `• *Status:* *${order.status.toUpperCase()}*`,
+                                    `• *Total:* ₹${Number(order.total || 0).toLocaleString('en-IN')}`,
+                                    order.admin_notes ? `• *Note / Tracking:* ${order.admin_notes}` : '',
+                                    '',
+                                    `🔗 Track live: ${window.location.origin}/#/track?ref=${encodeURIComponent(order.id)}`,
+                                  ]
+                                    .filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''))
+                                    .join('\n')
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -808,7 +820,17 @@ export const AdminPage: React.FC = () => {
                               •{' '}
                               <a
                                 href={`https://wa.me/91${b.phone}?text=${encodeURIComponent(
-                                  `Namaste ${b.name}! Regarding your Mali India ₹99 Video Checkup (${b.id}) on ${b.date_label} (${b.time_slot}):`
+                                  [
+                                    `Namaste *${b.name}* 🙏`,
+                                    '',
+                                    `🩺 *Mali India ₹99 Video Checkup Update*`,
+                                    `• *Booking ID:* \`${b.id}\``,
+                                    `• *Slot:* ${b.date_label} (${b.time_slot})`,
+                                    `• *Status:* *${b.status.toUpperCase()}*`,
+                                    b.admin_notes ? `• *Call Link / Note:* ${b.admin_notes}` : '',
+                                  ]
+                                    .filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''))
+                                    .join('\n')
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -895,7 +917,19 @@ export const AdminPage: React.FC = () => {
                               </a>{' '}
                               •{' '}
                               <a
-                                href={`https://wa.me/91${eq.phone}`}
+                                href={`https://wa.me/91${eq.phone}?text=${encodeURIComponent(
+                                  [
+                                    `Namaste *${eq.name}* 🙏`,
+                                    '',
+                                    `🏡 *Mali India Indore Home Mali Update*`,
+                                    `• *Enquiry ID:* \`${eq.id}\``,
+                                    `• *Location:* ${eq.area} (${eq.garden_size})`,
+                                    `• *Status:* *${eq.status.toUpperCase()}*`,
+                                    eq.admin_notes ? `• *Visit Note:* ${eq.admin_notes}` : '',
+                                  ]
+                                    .filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''))
+                                    .join('\n')
+                                )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="font-semibold text-[#0C472D] underline"

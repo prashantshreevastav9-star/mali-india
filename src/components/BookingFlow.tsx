@@ -197,17 +197,22 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const selectedDayObj = days.find((d) => d.iso === selectedDayIso) ?? days[0];
   const allDayBooked = TIME_SLOTS.every((s) => bookedSlots.includes(s));
 
-  const whatsappConfirmUrl = buildConsultationWhatsApp({
-    name: name.trim(),
-    city: city.trim(),
-    phone: phone.trim(),
-    categories: selectedCategories,
-    dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
-    timeSlot: selectedSlot,
-    issueNotes: issueNotes.trim(),
-    upiApp,
-    upiUtr: upiUtr.trim() || undefined,
-  });
+  const makeWhatsappUrl = (bookingId?: string) =>
+    buildConsultationWhatsApp({
+      bookingId,
+      name: name.trim(),
+      city: city.trim(),
+      phone: phone.trim(),
+      categories: selectedCategories,
+      dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
+      timeSlot: t.timeSlots[selectedSlot] ?? selectedSlot,
+      issueNotes: issueNotes.trim(),
+      upiApp,
+      upiUtr: upiUtr.trim() || undefined,
+      lang,
+    });
+
+  const whatsappConfirmUrl = makeWhatsappUrl();
 
   const handleProceedToSummary = (e: React.FormEvent) => {
     e.preventDefault();
@@ -254,7 +259,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
       bookingId,
       dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
       timeSlot: t.timeSlots[selectedSlot] ?? selectedSlot,
-      whatsappUrl: whatsappConfirmUrl,
+      whatsappUrl: makeWhatsappUrl(bookingId),
       serverSaved,
       alreadyBooked,
       savedAt: Date.now(),

@@ -260,7 +260,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     onOrderConfirmed();
   };
 
-  const whatsappSummaryUrl = confirmedOrder ? buildOrderWhatsApp(confirmedOrder) : '';
+  const whatsappSummaryUrl = confirmedOrder ? buildOrderWhatsApp({ ...confirmedOrder, lang }) : '';
 
   return (
     <ModalShell

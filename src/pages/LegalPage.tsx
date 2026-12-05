@@ -7,7 +7,7 @@ import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, LegalDocKey } from '../types';
 import type { PublicSocialStats } from '../utils/api';
 import { formatCompactCount, generateReferenceId } from '../utils/format';
-import { buildWhatsAppLink } from '../utils/whatsapp';
+import { buildContactWhatsApp } from '../utils/whatsapp';
 
 const DOC_ROUTE_KEYS: { key: LegalDocKey; route: AppRoute }[] = [
   { key: 'about', route: '/about' },
@@ -48,9 +48,13 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
     setContactRef(generateReferenceId('MI-MSG'));
   };
 
-  const contactWhatsAppUrl = buildWhatsAppLink(
-    `Namaste Mali India! Enquiry (${selectedTopic}) from ${contactName || 'Customer'} (${contactReach}): ${contactMessage}`
-  );
+  const contactWhatsAppUrl = buildContactWhatsApp({
+    topic: selectedTopic,
+    name: contactName.trim(),
+    reach: contactReach.trim(),
+    message: contactMessage.trim(),
+    lang,
+  });
 
   return (
     <div className="py-6 sm:py-12">

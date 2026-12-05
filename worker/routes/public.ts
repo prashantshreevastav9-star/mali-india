@@ -10,7 +10,7 @@ import {
   normalizePhoneLast10,
   parseJsonBody,
 } from '../http';
-import { sendTelegramAlert } from '../notify';
+import { sendStructuredTelegramAlert } from '../notify';
 import type {
   BookingRecord,
   Env,
@@ -223,14 +223,44 @@ export async function handleCreateOrder(
   }
 
   ctx.waitUntil(
-    sendTelegramAlert(env, [
-      `🌿 NEW ORDER: ${orderId}`,
-      `Total: ₹${total} (${paymentModeRaw || 'UPI'}${upiApp ? ` • ${upiApp}` : ''}${upiUtr ? ` • UTR: ${upiUtr}` : ''})`,
-      `Customer: ${customerName} (${phone})`,
-      `Delivery: ${address}, ${city}, ${stateName} - ${pincode}`,
-      `Items: ${snapshotItems.map((i) => `${i.shortName} x${i.quantity}`).join(', ')}`,
-      serverSaved ? 'Saved in D1 Database' : 'Note: D1 Database not linked yet',
-    ])
+    sendStructuredTelegramAlert(env, {
+      title: '🌿 NAYA MALI INDIA ORDER',
+      sections: [
+        {
+          fields: [
+            { label: 'Order ID', value: orderId, code: true },
+            { label: 'Total Amount', value: `₹${total}`, bold: true },
+            {
+              label: 'Shipping',
+              value: shipping === 0 ? 'FREE' : `₹${shipping}`,
+            },
+            {
+              label: 'Payment',
+              value: `${paymentModeRaw || 'UPI'}${upiApp ? ` (${upiApp})` : ''}`,
+            },
+            ...(upiUtr ? [{ label: 'UPI UTR', value: upiUtr, code: true }] : []),
+          ],
+        },
+        {
+          heading: '🛒 Order Items',
+          fields: snapshotItems.map((i) => ({
+            value: `${i.shortName} × ${i.quantity} — ₹${i.price * i.quantity}`,
+            bullet: true,
+          })),
+        },
+        {
+          heading: '📍 Customer & Delivery',
+          fields: [
+            { label: 'Name', value: customerName, bold: true },
+            { label: 'Phone', value: phone, code: true },
+            { label: 'Address', value: `${address}, ${city}, ${stateName} - ${pincode}` },
+          ],
+        },
+      ],
+      footer: serverSaved
+        ? 'Saved in D1 Database • #/admin me status update karein'
+        : 'Note: D1 Database not linked yet',
+    })
   );
 
   return jsonResponse(
@@ -462,15 +492,32 @@ export async function handleCreateBooking(
   }
 
   ctx.waitUntil(
-    sendTelegramAlert(env, [
-      `🩺 NEW ₹99 VIDEO CHECKUP: ${bookingId}`,
-      `Slot: ${dateLabel} (${bookingDate}) • ${timeSlot}`,
-      `Customer: ${name} (${city}) • ${phone}`,
-      `Categories: ${categories.join(', ')}`,
-      issueNotes ? `Issue: ${issueNotes}` : '',
-      upiApp ? `UPI: ${upiApp}${upiUtr ? ` • UTR: ${upiUtr}` : ''}` : '',
-      serverSaved ? 'Saved in D1 Database' : 'Note: D1 Database not linked yet',
-    ].filter(Boolean))
+    sendStructuredTelegramAlert(env, {
+      title: '🩺 NAYA ₹99 VIDEO CHECKUP',
+      sections: [
+        {
+          fields: [
+            { label: 'Booking ID', value: bookingId, code: true },
+            { label: 'Date & Slot', value: `${dateLabel} (${bookingDate}) • ${timeSlot}`, bold: true },
+            { label: 'Fee', value: '₹99 (15-Min Video Diagnosis)' },
+            ...(upiApp ? [{ label: 'UPI App', value: upiApp }] : []),
+            ...(upiUtr ? [{ label: 'UPI UTR', value: upiUtr, code: true }] : []),
+          ],
+        },
+        {
+          heading: '🌱 Patient & Plant Issue',
+          fields: [
+            { label: 'Customer', value: `${name} (${city})`, bold: true },
+            { label: 'WhatsApp', value: phone, code: true },
+            { label: 'Categories', value: categories.join(', ') },
+            ...(issueNotes ? [{ label: 'Issue', value: issueNotes }] : []),
+          ],
+        },
+      ],
+      footer: serverSaved
+        ? 'Saved in D1 Database • #/admin me video slot confirm karein'
+        : 'Note: D1 Database not linked yet',
+    })
   );
 
   return jsonResponse(
@@ -545,13 +592,29 @@ export async function handleCreateIndoreEnquiry(
   }
 
   ctx.waitUntil(
-    sendTelegramAlert(env, [
-      `🏡 NEW INDORE MALI REQUEST: ${enquiryId}`,
-      `Customer: ${name} • ${phone}`,
-      `Area: ${area} (${gardenSize})`,
-      notes ? `Notes: ${notes}` : '',
-      serverSaved ? 'Saved in D1 Database' : 'Note: D1 Database not linked yet',
-    ].filter(Boolean))
+    sendStructuredTelegramAlert(env, {
+      title: '🏡 NAYA INDORE HOME MALI REQUEST',
+      sections: [
+        {
+          fields: [
+            { label: 'Enquiry ID', value: enquiryId, code: true },
+            { label: 'Customer', value: name, bold: true },
+            { label: 'Phone', value: phone, code: true },
+          ],
+        },
+        {
+          heading: '📍 Indore Garden Details',
+          fields: [
+            { label: 'Locality', value: area, bold: true },
+            { label: 'Garden Space', value: gardenSize },
+            ...(notes ? [{ label: 'Notes', value: notes }] : []),
+          ],
+        },
+      ],
+      footer: serverSaved
+        ? 'Saved in D1 Database • #/admin me gardener visit schedule karein'
+        : 'Note: D1 Database not linked yet',
+    })
   );
 
   return jsonResponse(
@@ -679,13 +742,25 @@ export async function handleCreateReview(
     .run();
 
   ctx.waitUntil(
-    sendTelegramAlert(env, [
-      `⭐ NEW CUSTOMER REVIEW (Pending Approval): ${reviewId}`,
-      `From: ${authorName} (${city}) • ${rating}★`,
-      `Service: ${serviceUsed}${ref ? ` • Ref: ${ref}` : ''}`,
-      `"${quote}"`,
-      `Open #/admin -> Reviews to approve & publish live.`,
-    ])
+    sendStructuredTelegramAlert(env, {
+      title: '⭐ NAYA WEBSITE REVIEW (Approval Pending)',
+      sections: [
+        {
+          fields: [
+            { label: 'Review ID', value: reviewId, code: true },
+            { label: 'Rating', value: `${'★'.repeat(rating)} (${rating}/5)`, bold: true },
+            { label: 'From', value: `${authorName} — ${city}` },
+            { label: 'Service', value: serviceUsed },
+            ...(ref ? [{ label: 'Ref ID', value: ref, code: true }] : []),
+          ],
+        },
+        {
+          heading: '💬 Customer Feedback',
+          fields: [{ value: `"${quote}"`, italic: true }],
+        },
+      ],
+      footer: 'Open #/admin -> Reviews to approve & publish live.',
+    })
   );
 
   return jsonResponse(

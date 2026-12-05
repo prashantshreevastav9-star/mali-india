@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mali-india.prashantshreevastav9.workers.dev/sitemap.xml

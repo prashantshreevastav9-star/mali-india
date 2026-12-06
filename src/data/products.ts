@@ -12,19 +12,19 @@ export const PRODUCT_CATEGORIES: StoreCategory[] = [
 export const APOTHECARY_INPUTS: Product[] = [
   {
     id: 'vermicompost-neem-blend',
-    name: 'Mali India Pure Vermicompost & Neem Khali Blend (2 kg)',
-    shortName: 'Vermicompost & Neem Khali (2 kg)',
+    name: 'Mali India Pure Vermicompost (1 kg Pouch)',
+    shortName: 'Pure Vermicompost (1 kg)',
     category: 'Organic Khaad',
-    price: 299,
-    unit: '2 kg Kraft Pouch',
+    price: 149,
+    unit: '1 kg Sealed Pouch',
     badge: 'Clinic Bestseller',
-    tagline: 'Slow-release earthworm humus fortified with cold-pressed neem cake',
+    tagline: 'Fine-sieved, odour-free pure cow-dung earthworm humus — zero black dye or city sludge',
     description:
-      'Sieved, odour-free black vermicompost blended at a balanced 80:20 ratio with pure neem khali (neem cake). Feeds beneficial soil microbes while naturally deterring root nematodes and fungus gnats in potted home gardens.',
+      'Sun-cured, fine-sieved pure Eisenia fetida vermicompost rich in natural NPK, humic acids, and living soil microbes. Zero charcoal colour, zero sawdust, zero municipal sludge—ideal base nutrition for Tulsi, indoor plants, roses, and balcony vegetables.',
     ingredients: [
-      '80% Sun-cured Eisenia fetida Vermicompost (Cow dung & leaf litter base)',
-      '20% Cold-pressed Neem Khali (Azadirachta indica kernel cake)',
-      'Zero synthetic urea, DAP, or city sludge',
+      '100% Pure Sun-Cured Cow-Dung & Leaf-Litter Vermicompost (Eisenia fetida)',
+      'Naturally rich in Humic Acid, Nitrogen, Phosphorus, Potash & beneficial microbes',
+      'Zero synthetic urea, DAP, charcoal black dye, or city sludge',
     ],
     dosageGuide: [
       {
@@ -39,7 +39,7 @@ export const APOTHECARY_INPUTS: Product[] = [
       },
       {
         plantType: 'New Potting Mix Preparation',
-        dosage: '30% blend + 50% garden soil + 20% coco peat',
+        dosage: '30% Vermicompost + 50% Garden Soil + 20% Coco Peat',
         frequency: 'At repotting',
       },
     ],
@@ -157,38 +157,172 @@ export const APOTHECARY_INPUTS: Product[] = [
   },
   {
     id: 'bone-meal-wood-ash',
-    name: 'Organic Bone Meal & Wood Ash Root Tonic (1 kg)',
-    shortName: 'Bone Meal & Wood Ash Tonic (1 kg)',
+    name: 'Mali India Steamed Organic Bone Meal (1 kg Pouch)',
+    shortName: 'Organic Bone Meal (1 kg)',
     category: 'Organic Khaad',
-    price: 279,
+    price: 249,
     unit: '1 kg Sealed Pouch',
     badge: 'Root & Fruiting Aid',
-    tagline: 'Slow phosphorus, calcium & potash boost for sturdy roots, lemons & vegetables',
+    tagline: 'Sterilized slow-release Phosphorus & Calcium for deep roots, Roses, Lemons & Bulbs',
     description:
-      'Steamed organic bone meal paired with finely sieved hardwood ash (lakdi ki rakh). Strengthens root architecture during repotting, corrects blossom-end rot in tomatoes and chillies, and supports fruiting in Nimbu and Guava pots.',
+      'Steamed, low-odour coarse organic bone meal packed with slow-release Phosphorus (P) and bio-available Calcium (Ca). Builds sturdy white feeder roots during repotting, prevents fruit & blossom-end drop in Nimbu/Tomato, and boosts Adenium & Rose blooming.',
     ingredients: [
-      '75% Steamed & Sterilized Organic Bone Meal (Calcium & Phosphorus)',
-      '25% Sieved Hardwood Ash (Natural Potassium & trace minerals)',
+      '100% Steam-Sterilized Pure Organic Bone Meal Granules',
+      'Natural Slow-Release Phosphorus (~15–20% P₂O₅) & Calcium',
     ],
     dosageGuide: [
       {
-        plantType: 'Potted Tomato, Chilli & Brinjal',
-        dosage: '1.5 tbsp mixed in soil before flowering',
-        frequency: 'Every 30 days',
+        plantType: 'Rose, Bulb & Flowering Pots (6–12")',
+        dosage: '1.5–2 tbsp buried 1" into topsoil',
+        frequency: 'Every 40–45 days',
       },
       {
-        plantType: 'Nimbu / Citrus & Fruit Containers',
-        dosage: '50–75 g forked gently into feeder root zone',
+        plantType: 'Nimbu / Citrus & Fruit Drums',
+        dosage: '60–80 g forked gently into feeder root zone',
         frequency: 'Every 45 days',
       },
       {
-        plantType: 'Bulb & Tuber Plants (Lily, Rajnigandha)',
-        dosage: '1 tbsp at bottom soil layer during planting',
-        frequency: 'Per season',
+        plantType: 'Repotting & New Saplings',
+        dosage: '2 tbsp (30 g) mixed into lower potting soil',
+        frequency: 'At planting',
       },
     ],
-    bestTime: 'Apply prior to watering; avoid applying directly onto wet foliage.',
+    bestTime: 'Mix 1 inch below topsoil and water lightly; store sealed away from pets.',
     illustration: 'bone-meal',
+  },
+  {
+    id: 'neem-khali-1kg',
+    name: 'Mali India Pure Cold-Pressed Neem Khali (1 kg Pouch)',
+    shortName: 'Pure Neem Khali (1 kg)',
+    category: 'Organic Khaad',
+    price: 149,
+    unit: '1 kg Sealed Pouch',
+    badge: 'Cold-Pressed Soil Shield',
+    tagline: 'Natural neem kernel cake that blocks root nematodes, fungus gnats, termites & soil rot',
+    description:
+      'Nutrient-dense organic cake left after cold-pressing fresh Neem seed kernels (Azadirachta indica). Slowly releases organic Nitrogen while creating an anti-fungal, pest-repelling barrier in pot soil against fungus gnats, root-knot nematodes, white grubs, and termites.',
+    ingredients: [
+      '100% Pure Cold-Pressed Azadirachta indica Seed Kernel Cake',
+      'Retains natural active Azadirachtin & beneficial bitter limonoids',
+      'Zero sawdust, sand, or chemical filler dilution',
+    ],
+    dosageGuide: [
+      {
+        plantType: '6–10 inch Indoor & Balcony Pots',
+        dosage: '1–2 tbsp (25 g) mixed lightly into top 1" soil',
+        frequency: 'Every 30 days',
+      },
+      {
+        plantType: '12–16 inch Roses, Hibiscus & Veggies',
+        dosage: '40–50 g worked along inner pot rim',
+        frequency: 'Every 25 days',
+      },
+      {
+        plantType: 'New Potting Mix Anti-Fungus Mix',
+        dosage: '100 g Neem Khali per 5 kg potting soil',
+        frequency: 'Before planting',
+      },
+    ],
+    bestTime: 'Mix into moist soil in morning or evening; natural earthy neem scent fades in 48 hours.',
+    illustration: 'neem-oil',
+  },
+  {
+    id: 'sarso-khali-1kg',
+    name: 'Mali India Pure Sarso Khali — Mustard Cake (1 kg Pouch)',
+    shortName: 'Pure Sarso Khali (1 kg)',
+    category: 'Organic Khaad',
+    price: 249,
+    unit: '1 kg Sealed Pouch',
+    badge: 'High-Bloom Mustard Cake',
+    tagline: 'Heavy flowering organic NPK & micronutrient booster for Gulab, Gudhal, Winter Blooms & Veggies',
+    description:
+      'Cold-pressed mustard oilseed cake flakes (4-1-1 natural NPK + micronutrients) prized by Indian gardeners for explosive bud formation. Ideal for brewing diluted 48-hour liquid fertilizer tea for Gulab, Gudhal, Mogra, Petunia, Chrysanthemum, and fruiting vegetables.',
+    ingredients: [
+      '100% Pure Cold-Pressed Indian Mustard Seed Oilcake Flakes (Brassica)',
+      'Rich in organic Nitrogen, Phosphorus, Potash, Sulfur & natural amino proteins',
+      'Zero urea, zero synthetic colour additives',
+    ],
+    dosageGuide: [
+      {
+        plantType: '48-Hr Liquid Tea (RECOMMENDED)',
+        dosage: 'Soak 100 g in 1 L water 2–3 days; DILUTE 1 cup tea into 5 cups plain water',
+        frequency: 'Every 15–20 days',
+      },
+      {
+        plantType: 'Winter Dry Top-Dressing (Oct–Mar)',
+        dosage: '1 tbsp powdered flake 1" deep along rim (keep away from stem)',
+        frequency: 'Once a month',
+      },
+    ],
+    bestTime: 'Strictly dilute liquid tea 1:5 and apply only to moist soil in mild morning light; reduce frequency in peak May–June heat.',
+    illustration: 'rose-booster',
+  },
+  {
+    id: 'epsom-salt-1kg',
+    name: 'Mali India Garden Epsom Salt — MgSO₄ Crystals (1 kg Pouch)',
+    shortName: 'Garden Epsom Salt (1 kg)',
+    category: 'Organic Khaad',
+    price: 199,
+    unit: '1 kg Sealed Pouch',
+    badge: 'Horticultural MgSO₄',
+    tagline: '100% water-soluble Magnesium & Sulfur to fix leaf yellowing, boost chlorophyll & stop transplant shock',
+    description:
+      'Horticultural-grade Magnesium Sulfate (MgSO₄·7H₂O) sparkling crystals that rapidly restore rich green chlorophyll in yellowing leaves, prevent root stress right after repotting, and improve sweetness & bud brightness in Roses, Chillies, Citrus, and Tomatoes.',
+    ingredients: [
+      '100% Soluble Horticultural-Grade Magnesium Sulfate Heptahydrate (MgSO₄·7H₂O)',
+      '~9.8% Bio-available Magnesium & ~12.9% Sulfur',
+      'Strictly for plant & gardening care only (not for food/consumption)',
+    ],
+    dosageGuide: [
+      {
+        plantType: 'Foliar Leaf Spray (Fastest Action)',
+        dosage: 'Dissolve 1 tsp (5 g) in 1 L clean water; spray leaves at dusk',
+        frequency: 'Every 20–30 days',
+      },
+      {
+        plantType: 'Transplant / Repotting Soil Drench',
+        dosage: '1 tbsp (15 g) in 2 L water poured gently around root zone',
+        frequency: 'At repotting / Monthly',
+      },
+      {
+        plantType: 'Roses, Mirch & Tomatoes',
+        dosage: '1 tsp sprinkled lightly on rim, then water deeply',
+        frequency: 'Once a month',
+      },
+    ],
+    bestTime: 'Spray strictly after sunset (never in hot sun) and keep pouch tightly sealed against monsoon humidity.',
+    illustration: 'rose-booster',
+  },
+  {
+    id: 'chiti-powder-1kg',
+    name: 'Mali India Garden Chiti Powder — Ant & Crawler Shield (1 kg Pouch)',
+    shortName: 'Garden Chiti Powder (1 kg)',
+    category: 'Organic Khaad',
+    price: 149,
+    unit: '1 kg Sealed Pouch',
+    badge: 'Pot & Terrace Ant Shield',
+    tagline: 'Effective garden perimeter, pot-rim & terrace ant control powder to protect roots and stop mealybug-farming ants',
+    description:
+      'Formulated for home terraces, balcony railings, and pot outer rims where red or black ants nest inside soil or farm sap-sucking mealybugs and aphids up Hibiscus and Tulsi stems. Forms a fast perimeter barrier around pots, grow bags, and garden corners.',
+    ingredients: [
+      'Fine Garden Ant & Crawler Barrier Powder (1 kg Sealed Pouch)',
+      'Designed specifically for pot rims, terrace trails, corners & non-edible garden boundaries',
+      'Safety Notice: External garden soil & pot-rim use only — keep away from children, pets & kitchen food',
+    ],
+    dosageGuide: [
+      {
+        plantType: 'Pot Rim & Balcony Ant Trails',
+        dosage: 'Dust a thin continuous protective ring around pot bases & wall cracks',
+        frequency: 'Reapply after rain / mopping',
+      },
+      {
+        plantType: 'In-Soil Anthill / Nest Treatment',
+        dosage: '1–2 tsp dusted lightly on active ant mounds along outer pot edge',
+        frequency: 'As needed until clear',
+      },
+    ],
+    bestTime: 'Apply on dry soil/surfaces when calm; keep children and pets away from treated rims and wash hands thoroughly after dusting.',
+    illustration: 'neem-oil',
   },
   {
     id: 'coco-peat-1kg-brick',
@@ -355,5 +489,5 @@ export const FEATURED_STORE_PRODUCTS: Product[] = [
   ...(mograItem ? [mograItem] : []),
 ];
 
-// Full unified catalog (9 apothecary inputs + 176 Indian live plants = 185 items)
+// Full unified catalog (13 apothecary inputs + 176 Indian live plants = 189 items)
 export const PRODUCTS: Product[] = [...APOTHECARY_INPUTS, ...INDIAN_PLANTS];

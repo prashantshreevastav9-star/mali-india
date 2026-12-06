@@ -1,10 +1,14 @@
 // Local studio product photos (./images/*) + verified Wikimedia Commons botanical photographs
 export const PRODUCT_PHOTO_URLS: Record<string, string> = {
-  'vermicompost-neem-blend': './images/vermicompost-neem-blend.jpg',
+  'vermicompost-neem-blend': './images/vermicompost-1kg-pouch.jpg',
   'rose-gudhal-booster': './images/rose-gudhal-booster.jpg',
   'microgreens-starter-kit': './images/microgreens-starter-kit.jpg',
   'cold-pressed-neem-oil': './images/cold-pressed-neem-oil.jpg',
-  'bone-meal-wood-ash': './images/bone-meal-wood-ash.jpg',
+  'bone-meal-wood-ash': './images/bone-meal-1kg-pouch.jpg',
+  'neem-khali-1kg': './images/neem-khali-1kg-pouch.jpg',
+  'sarso-khali-1kg': './images/sarso-khali-1kg-pouch.jpg',
+  'epsom-salt-1kg': './images/epsom-salt-1kg-pouch.jpg',
+  'chiti-powder-1kg': './images/chiti-powder-1kg-pouch.jpg',
   'coco-peat-1kg-brick': './images/coco-peat-1kg-brick.jpg',
   'coco-peat-5kg-block': './images/coco-peat-5kg-block.jpg',
   'desi-vegetable-seed-pack': './images/desi-vegetable-seed-pack.jpg',

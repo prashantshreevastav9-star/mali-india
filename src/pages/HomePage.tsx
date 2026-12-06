@@ -75,18 +75,22 @@ const TRENDING_SEARCHES: Record<Language, { query: string; label: string }[]> = 
 };
 
 const CURATED_IDS = [
+  'vermicompost-neem-blend',
+  'neem-khali-1kg',
+  'sarso-khali-1kg',
+  'bone-meal-wood-ash',
+  'epsom-salt-1kg',
+  'chiti-powder-1kg',
+  'coco-peat-1kg-brick',
+  'cold-pressed-neem-oil',
   'brahma-kamal-night-blooming',
   'laxmi-kamal-succulent',
   'rubber-plant-tineke',
-  'coco-peat-1kg-brick',
   'rama-tulsi',
   'meethi-neem-kadi-patta',
   'lucky-bamboo-glass-bowl',
   'motia-mogra',
-  'blue-aparajita',
   'snake-plant-zeylanica',
-  'vermicompost-neem-blend',
-  'cold-pressed-neem-oil',
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({

@@ -117,6 +117,10 @@ export const BADGE_HI: Record<string, string> = {
   'Root & Fruiting Aid': 'जड़ व फल पोषण',
   'Low-EC Washed Fiber': 'लो-EC धुला कोकोपीट',
   'Terrace Value Pack': 'छत बचत बल्क पैक',
+  'Cold-Pressed Soil Shield': 'कोल्ड-प्रेस्ड जड़ सुरक्षा',
+  'High-Bloom Mustard Cake': 'अधिक फूल सरसों खली',
+  'Horticultural MgSO₄': 'बागवानी मैग्नीशियम क्रिस्टल',
+  'Pot & Terrace Ant Shield': 'गमला व छत चींटी सुरक्षा',
   'Open-Pollinated Desi': 'शुद्ध देसी बीज',
   'Clean Clinic Cuts': 'साफ प्रूनिंग कट',
 };
@@ -131,6 +135,10 @@ export const BADGE_HINGLISH: Record<string, string> = {
   'Root & Fruiting Aid': 'Jadon & Phal Booster',
   'Low-EC Washed Fiber': 'Sahi Salt-Free Coco Peat',
   'Terrace Value Pack': 'Terrace Value Pack',
+  'Cold-Pressed Soil Shield': 'Cold-Pressed Jad Shield',
+  'High-Bloom Mustard Cake': 'Heavy Phool Sarso Khali',
+  'Horticultural MgSO₄': 'Green Leaf MgSO4 Crystals',
+  'Pot & Terrace Ant Shield': 'Gamla Chiti Shield',
   'Open-Pollinated Desi': 'Pure Desi Beej',
   'Clean Clinic Cuts': 'Saaf Pruning Cut',
 };
@@ -172,23 +180,23 @@ interface ApothecaryHiEntry {
 
 export const APOTHECARY_HI: Record<string, ApothecaryHiEntry> = {
   'vermicompost-neem-blend': {
-    name: 'माली इंडिया शुद्ध वर्मीकम्पोस्ट व नीम खली मिश्रण (2 किग्रा)',
-    shortName: 'वर्मीकम्पोस्ट व नीम खली (2 किग्रा)',
-    unit: '2 किग्रा क्राफ्ट पैक',
-    tagline: 'बिना कचरे वाला शुद्ध केंचुआ खाद और कोल्ड-प्रेस्ड नीम खली मिश्रण',
+    name: 'माली इंडिया शुद्ध वर्मीकम्पोस्ट (1 किग्रा पैक)',
+    shortName: 'शुद्ध वर्मीकम्पोस्ट (1 किग्रा)',
+    unit: '1 किग्रा सील्ड पैक',
+    tagline: 'बिना कचरे और बिना काले रंग की मिलावट वाला शुद्ध केंचुआ खाद',
     description:
-      'छना हुआ, बिना बदबू का शुद्ध काला वर्मीकम्पोस्ट जिसमें 80:20 के संतुलित अनुपात में शुद्ध नीम खली मिली है। गमलों में लाभकारी मिट्टी के सूक्ष्मजीव बढ़ाता है और जड़ों के कीड़ों व फंगस को प्राकृतिक रूप से रोकता है।',
+      'छना हुआ, बिना बदबू का शुद्ध काला केंचुआ खाद (Eisenia fetida वर्मीकम्पोस्ट) जो प्राकृतिक NPK, ह्यूमिक एसिड व मिट्टी के लाभकारी सूक्ष्मजीवों से भरपूर है। तुलसी, इनडोर पौधों, गुलाब और छत की सब्जियों के लिए श्रेष्ठ।',
     ingredients: [
-      '80% धूप में पका शुद्ध केंचुआ वर्मीकम्पोस्ट (गोबर व पत्तियों से निर्मित)',
-      '20% कोल्ड-प्रेस्ड शुद्ध नीम खली',
-      'शून्य यूरिया, शून्य डीएपी और शून्य शहरी कचरा मिलावट',
+      '100% धूप में पका शुद्ध देसी गोबर केंचुआ वर्मीकम्पोस्ट (Eisenia fetida)',
+      'प्राकृतिक ह्यूमिक एसिड, नाइट्रोजन, फॉस्फोरस, पोटाश व सूक्ष्म जीव',
+      'शून्य यूरिया, शून्य डीएपी, शून्य चारकोल रंग और शून्य कचरा मिलावट',
     ],
     dosageGuide: [
-      { plantType: '6–8 इंच इनडोर व पत्तेदार गमले', dosage: '100 ग्राम (लगभग 2 मुट्ठी)', frequency: 'हर 25 दिन में' },
-      { plantType: '10–14 इंच फूल व सब्जी गमले', dosage: '200–250 ग्राम ऊपरी 2" मिट्टी में मिलाएं', frequency: 'हर 20 दिन में' },
-      { plantType: 'नया पॉटिंग मिक्स तैयार करना', dosage: '30% खाद + 50% बगीचे की मिट्टी + 20% कोकोपीट', frequency: 'रिपॉटिंग के समय' },
+      { plantType: '6–8 इंच इनडोर व पत्तेदार गमले', dosage: '100 ग्राम (लगभग 2 मुट्ठी) ऊपरी 1" मिट्टी में', frequency: 'हर 25 दिन में' },
+      { plantType: '10–14 इंच फूल व सब्जी गमले', dosage: '200–250 ग्राम गमले के किनारे मिट्टी में', frequency: 'हर 20 दिन में' },
+      { plantType: 'नया पॉटिंग मिक्स तैयार करना', dosage: '30% वर्मीकम्पोस्ट + 50% बगीचा मिट्टी + 20% कोकोपीट', frequency: 'रिपॉटिंग के समय' },
     ],
-    bestTime: 'सुबह जल्दी या शाम को गुड़ाई के बाद डालकर हल्का पानी दें।',
+    bestTime: 'सुबह जल्दी या शाम को हल्की गुड़ाई के बाद डालकर पानी दें।',
   },
   'rose-gudhal-booster': {
     name: 'जैविक गुलाब व गुड़हल फ्लावरिंग बूस्टर किट',
@@ -249,22 +257,92 @@ export const APOTHECARY_HI: Record<string, ApothecaryHiEntry> = {
     bestTime: 'केवल सूर्यास्त के बाद (शाम 6 बजे+) स्प्रे करें ताकि धूप से पत्तियां न जलें।',
   },
   'bone-meal-wood-ash': {
-    name: 'जैविक बोन मील व लकड़ी राख रूट टॉनिक (1 किग्रा)',
-    shortName: 'बोन मील व लकड़ी राख टॉनिक (1 किग्रा)',
+    name: 'माली इंडिया स्टीम्ड जैविक बोन मील (1 किग्रा पैक)',
+    shortName: 'जैविक बोन मील (1 किग्रा)',
     unit: '1 किग्रा सील्ड पैक',
-    tagline: 'मजबूत जड़ों, नींबू व सब्जियों के लिए धीमा फॉस्फोरस, कैल्शियम व पोटाश पोषण',
+    tagline: 'मजबूत जड़ों, गुलाब, नींबू व बल्ब फूलों के लिए धीमा फॉस्फोरस व कैल्शियम पोषण',
     description:
-      'स्टरलाइज्ड जैविक बोन मील और छनी हुई लकड़ी की राख का संतुलित मिश्रण। रिपॉटिंग में जड़ें मजबूत करता है और टमाटर, मिर्च व नींबू में फल टिकने में मदद करता है।',
+      'स्टीम-स्टरलाइज्ड और कम गंध वाला शुद्ध जैविक बोन मील जो प्राकृतिक फॉस्फोरस (P) और कैल्शियम (Ca) देता है। नई जड़ें मजबूत बनाता है और नींबू, टमाटर, गुलाब व अडेनियम में फूल/फल टिकने में मदद करता है।',
     ingredients: [
-      '75% स्टीम-स्टरलाइज्ड जैविक बोन मील (कैल्शियम व फॉस्फोरस)',
-      '25% छनी हुई शुद्ध लकड़ी की राख (प्राकृतिक पोटाश व मिनरल्स)',
+      '100% स्टीम-स्टरलाइज्ड शुद्ध जैविक बोन मील दाने',
+      'प्राकृतिक धीमा फॉस्फोरस (~15–20% P₂O₅) व कैल्शियम स्रोत',
     ],
     dosageGuide: [
-      { plantType: 'टमाटर, मिर्च व बैंगन गमले', dosage: 'फूल आने से पहले 1.5 चम्मच मिट्टी में मिलाएं', frequency: 'हर 30 दिन में' },
-      { plantType: 'नींबू व फलदार गमले', dosage: '50–75 ग्राम जड़ क्षेत्र के किनारे मिलाएं', frequency: 'हर 45 दिन में' },
-      { plantType: 'बल्ब व कंद पौधे (रजनीगंधा, लिली)', dosage: 'रोपाई के समय 1 चम्मच निचली मिट्टी में', frequency: 'प्रति सीजन' },
+      { plantType: 'गुलाब, बल्ब व फूल गमले (6–12")', dosage: '1.5–2 चम्मच 1" मिट्टी में दबाएं', frequency: 'हर 40–45 दिन में' },
+      { plantType: 'नींबू व बड़े फलदार ड्रम', dosage: '60–80 ग्राम जड़ क्षेत्र के किनारे मिलाएं', frequency: 'हर 45 दिन में' },
+      { plantType: 'रिपॉटिंग व नया पौधा लगाते समय', dosage: '2 चम्मच (30 ग्राम) निचली मिट्टी में मिलाएं', frequency: 'रोपाई के समय' },
     ],
-    bestTime: 'पानी देने से पहले मिट्टी में मिलाएं; गीली पत्तियों पर न छिड़कें।',
+    bestTime: 'ऊपरी 1" मिट्टी के नीचे दबाकर हल्का पानी दें; पालतू जानवरों की पहुंच से दूर बंद रखें।',
+  },
+  'neem-khali-1kg': {
+    name: 'माली इंडिया कोल्ड-प्रेस्ड शुद्ध नीम खली (1 किग्रा पैक)',
+    shortName: 'शुद्ध नीम खली (1 किग्रा)',
+    unit: '1 किग्रा सील्ड पैक',
+    tagline: 'जड़ों के कीड़े, फंगस नट्स, दीमक व रूट रॉट रोकने वाली असली नीम खली',
+    description:
+      'ताजी नीम निंबोली (Azadirachta indica) से कोल्ड-प्रेस तेल निकालने के बाद बची शुद्ध पोषक खली। जड़ों की गांठ (नेमाटोड), फंगस मक्खी और दीमक को प्राकृतिक रूप से रोकती है तथा मिट्टी को धीमा जैविक नाइट्रोजन देती है।',
+    ingredients: [
+      '100% शुद्ध कोल्ड-प्रेस्ड नीम बीज खली (Azadirachta indica)',
+      'प्राकृतिक अज़ादिरेक्टिन से भरपूर • शून्य लकड़ी बुरादा या रेत मिलावट',
+    ],
+    dosageGuide: [
+      { plantType: '6–10 इंच इनडोर व बालकनी गमले', dosage: '1–2 चम्मच (25 ग्राम) ऊपरी मिट्टी में मिलाएं', frequency: 'हर 30 दिन में' },
+      { plantType: '12–16 इंच गुलाब, गुड़हल व सब्जी', dosage: '40–50 ग्राम गमले के किनारे मिलाएं', frequency: 'हर 25 दिन में' },
+      { plantType: 'नया पॉटिंग मिक्स सुरक्षा', dosage: 'प्रति 5 किग्रा मिट्टी में 100 ग्राम नीम खली मिलाएं', frequency: 'पौधा लगाने से पहले' },
+    ],
+    bestTime: 'सुबह या शाम नम मिट्टी में मिलाएं; प्राकृतिक नीम गंध शुद्धता की पहचान है और 2 दिन में शांत हो जाती है।',
+  },
+  'sarso-khali-1kg': {
+    name: 'माली इंडिया शुद्ध सरसों खली — मस्टर्ड केक (1 किग्रा पैक)',
+    shortName: 'शुद्ध सरसों खली (1 किग्रा)',
+    unit: '1 किग्रा सील्ड पैक',
+    tagline: 'गुलाब, गुड़हल, मोगरा और सर्दियों के फूलों में भारी कलियों व फूलों का पावरहाउस',
+    description:
+      'कच्ची घानी सरसों से निकाली गई शुद्ध सरसों खली (प्राकृतिक 4-1-1 NPK व सूक्ष्म पोषक)। 48 घंटे की तरल खाद चाय (Liquid Fertilizer Tea) बनाकर देने पर रुके हुए फूलदार पौधे, सब्जियां और मोगरा-गुलाब तेजी से कलियों से भर जाते हैं।',
+    ingredients: [
+      '100% शुद्ध कोल्ड-प्रेस्ड सरसों दाना खली (Brassica oilcake flakes)',
+      'प्राकृतिक नाइट्रोजन, फॉस्फोरस, पोटाश व सल्फर से भरपूर • शून्य यूरिया',
+    ],
+    dosageGuide: [
+      { plantType: '48-घंटे लिक्विड खाद (सर्वश्रेष्ठ विधि)', dosage: '100 ग्राम 1 लीटर पानी में 2–3 दिन भिगोएं; 1 कप घोल को 5 कप सादे पानी में मिलाकर दें', frequency: 'हर 15–20 दिन में' },
+      { plantType: 'सर्दियों में सूखी खाद (अक्टू–मार्च)', dosage: '1 चम्मच पाउडर गमले के किनारे 1" गहराई में मिलाएं', frequency: 'महीने में 1 बार' },
+    ],
+    bestTime: 'सावधान: बिना 1:5 पतला किए गाढ़ा घोल या मई-जून की तेज गर्मी में अधिक मात्रा न दें। केवल नम मिट्टी में सुबह दें।',
+  },
+  'epsom-salt-1kg': {
+    name: 'माली इंडिया गार्डन एप्सम सॉल्ट — MgSO₄ क्रिस्टल (1 किग्रा पैक)',
+    shortName: 'गार्डन एप्सम सॉल्ट (1 किग्रा)',
+    unit: '1 किग्रा सील्ड पैक',
+    tagline: 'पीली पड़ती पत्तियों को हरा करने और रिपॉटिंग शॉक रोकने वाला शुद्ध मैग्नीशियम सल्फेट',
+    description:
+      'बागवानी ग्रेड शुद्ध मैग्नीशियम सल्फेट (MgSO₄·7H₂O) क्रिस्टल जो पानी में तुरंत घुलते हैं। पत्तियों की शिराओं के बीच पीलापन दूर करता है, क्लोरोफिल बढ़ाता है और गुलाब, मिर्च, नींबू व टमाटर में अधिक चमक व फूल लाता है।',
+    ingredients: [
+      '100% जल-घुलनशील बागवानी एप्सम सॉल्ट (MgSO₄·7H₂O)',
+      'नोट: केवल पौधों व बागवानी के उपयोग हेतु (खाने के लिए नहीं)',
+    ],
+    dosageGuide: [
+      { plantType: 'पत्तियों पर स्प्रे (सबसे तेज असर)', dosage: '1 चम्मच (5 ग्राम) 1 लीटर पानी में घोलकर शाम को स्प्रे करें', frequency: 'हर 20–30 दिन में' },
+      { plantType: 'रिपॉटिंग के बाद जड़ उपचार', dosage: '1 बड़ा चम्मच (15 ग्राम) 2 लीटर पानी में घोलकर जड़ों में दें', frequency: 'रिपॉटिंग समय / मासिक' },
+      { plantType: 'गुलाब, मिर्च व टमाटर गमला', dosage: '1 चम्मच किनारे पर छिड़क कर पूरा पानी दें', frequency: 'महीने में 1 बार' },
+    ],
+    bestTime: 'केवल सूर्यास्त के बाद स्प्रे करें (तेज धूप में नहीं); नमी से बचाने हेतु पैक कसकर बंद रखें।',
+  },
+  'chiti-powder-1kg': {
+    name: 'माली इंडिया गार्डन चींटी पाउडर — गमला व मिट्टी सुरक्षा (1 किग्रा पैक)',
+    shortName: 'गार्डन चींटी पाउडर (1 किग्रा)',
+    unit: '1 किग्रा सील्ड पैक',
+    tagline: 'गमलों के किनारे, बालकनी व छत पर चींटियों और मिलीबग फैलाने वाले कीड़ों से बचाव',
+    description:
+      'घरेलू गमलों, ग्रो-बैग किनारों, बालकनी रेलिंग और छत की दीवारों के आसपास लाल-काली चींटियों के बिल और उनके द्वारा पौधों पर चढ़ाए जाने वाले मिलीबग/एफिड्स के रास्ते रोकने के लिए उपयोगी। केवल गमले व बाहरी मिट्टी क्षेत्र में उपयोग हेतु।',
+    ingredients: [
+      'बारीक गार्डन चींटी व क्रॉलर नियंत्रण पाउडर (1 किग्रा पैक)',
+      'सुरक्षा चेतावनी: केवल गमलों के किनारे व बाहरी बागवानी हेतु — बच्चों, पालतू पशुओं व खाद्य सामग्री से दूर रखें',
+    ],
+    dosageGuide: [
+      { plantType: 'गमले का घेरा व बालकनी पगडंडी', dosage: 'गमले की तली/किनारे व दीवार की दरार पर पतली सुरक्षा रेखा छिड़कें', frequency: 'बारिश या धुलाई के बाद दोबारा' },
+      { plantType: 'मिट्टी किनारे चींटी बिल पर', dosage: 'बाहरी गमले के किनारे सक्रिय बिल पर 1–2 चम्मच हल्का छिड़काव', frequency: 'आवश्यकतानुसार' },
+    ],
+    bestTime: 'सूखे समय में उपयोग करें; लगाने के बाद हाथ साबुन से अच्छी तरह धोएं और बच्चों व पालतू जानवरों को दूर रखें।',
   },
   'coco-peat-1kg-brick': {
     name: 'माली इंडिया धुला हुआ लो-ईसी कोकोपीट ब्रिक (1 किग्रा -> ~15 लीटर)',
@@ -536,10 +614,10 @@ const APOTHECARY_EN: Record<
   Partial<ApothecaryHiEntry> & { secondaryName?: string }
 > = {
   'vermicompost-neem-blend': {
-    name: 'Mali India Pure Vermicompost & Neem Cake Blend (2 kg)',
-    shortName: 'Vermicompost & Neem Cake (2 kg)',
+    name: 'Mali India Pure Vermicompost (1 kg Pouch)',
+    shortName: 'Pure Vermicompost (1 kg)',
     secondaryName: '100% Pure Cow-Manure Earthworm Humus',
-    tagline: 'Sieved slow-release earthworm humus fortified with cold-pressed neem kernel cake',
+    tagline: 'Fine-sieved, odour-free pure earthworm castings with zero black dye or city sludge',
   },
   'rose-gudhal-booster': {
     name: 'Organic Rose & Hibiscus Flowering Booster Kit',
@@ -560,10 +638,34 @@ const APOTHECARY_EN: Record<
     tagline: 'Pure cold-pressed botanical spray for mealybugs, aphids, whiteflies & mildew',
   },
   'bone-meal-wood-ash': {
-    name: 'Organic Bone Meal & Hardwood Ash Root Tonic (1 kg)',
-    shortName: 'Bone Meal & Wood Ash Root Tonic (1 kg)',
-    secondaryName: 'Slow-Release Phosphorus, Calcium & Potash',
-    tagline: 'Balanced phosphorus, calcium & potash boost for sturdy roots, lemons & vegetables',
+    name: 'Mali India Steamed Organic Bone Meal (1 kg Pouch)',
+    shortName: 'Organic Bone Meal (1 kg)',
+    secondaryName: 'Slow-Release Phosphorus & Calcium Root Tonic',
+    tagline: 'Sterilized organic phosphorus & calcium boost for sturdy roots, lemons, roses & bulbs',
+  },
+  'neem-khali-1kg': {
+    name: 'Mali India Pure Cold-Pressed Neem Khali (1 kg Pouch)',
+    shortName: 'Pure Neem Khali (1 kg)',
+    secondaryName: 'Neem Seed Kernel Cake • Root Pest & Fungus Shield',
+    tagline: 'Cold-pressed neem kernel cake deterring fungus gnats, nematodes & soil-borne rot naturally',
+  },
+  'sarso-khali-1kg': {
+    name: 'Mali India Pure Sarso Khali — Mustard Cake (1 kg Pouch)',
+    shortName: 'Pure Sarso Khali (1 kg)',
+    secondaryName: '4-1-1 Cold-Pressed Mustard Oilcake • Flowering Booster',
+    tagline: 'Rich cold-pressed mustard seed flakes for 48-hr liquid tea blooms on roses & hibiscus',
+  },
+  'epsom-salt-1kg': {
+    name: 'Mali India Garden Epsom Salt — MgSO₄ Crystals (1 kg Pouch)',
+    shortName: 'Garden Epsom Salt (1 kg)',
+    secondaryName: 'Soluble Horticultural Magnesium Sulfate Crystals',
+    tagline: 'Fixes leaf yellowing, amplifies green foliage & prevents post-repotting transplant shock',
+  },
+  'chiti-powder-1kg': {
+    name: 'Mali India Garden Chiti Powder — Ant Shield (1 kg Pouch)',
+    shortName: 'Garden Chiti Powder (1 kg)',
+    secondaryName: 'Pot Rim & Terrace Crawler Barrier • External Use Only',
+    tagline: 'Effective balcony & pot-rim barrier stopping soil ants & ant-farmed mealybug trails',
   },
   'coco-peat-1kg-brick': {
     name: 'Mali India Washed Low-EC Coco Peat Brick (1 kg -> 15 L Expand)',
@@ -596,10 +698,10 @@ const APOTHECARY_HINGLISH: Record<
   Partial<ApothecaryHiEntry> & { secondaryName?: string }
 > = {
   'vermicompost-neem-blend': {
-    name: 'Mali India Asli Vermicompost & Neem Khali Khaad (2 kg)',
-    shortName: 'Asli Vermicompost & Neem Khali (2 kg)',
-    secondaryName: 'वर्मीकम्पोस्ट + नीम खली • Zero Kachra Guarantee',
-    tagline: 'Bina kachra, bina charcoal colour wali 100% pure kechua gobar khaad',
+    name: 'Mali India Pure Vermicompost (1 kg Pouch)',
+    shortName: 'Pure Vermicompost (1 kg)',
+    secondaryName: 'शुद्ध वर्मीकम्पोस्ट • Zero Kachra Guarantee',
+    tagline: 'Bina kachra, bina charcoal kaale rang wali 100% asli desi gobar kechua khaad',
     bestTime: 'Subah ya shaam halka gudai karke mitti me milayein aur paani dein.',
   },
   'rose-gudhal-booster': {
@@ -623,10 +725,38 @@ const APOTHECARY_HINGLISH: Record<
     bestTime: 'Hamesha shaam 6 PM ke baad (suraj dhalne par) spray karein.',
   },
   'bone-meal-wood-ash': {
-    name: 'Organic Bone Meal & Lakdi Rakh Root Tonic (1 kg)',
-    shortName: 'Bone Meal & Lakdi Rakh Tonic (1 kg)',
-    secondaryName: 'जड़ व फल पोषण • Slow Phosphorus & Potash',
-    tagline: 'Nimbu, Tamatar, Mirch aur jadon ko majboot banane wala pure organic blend',
+    name: 'Mali India Organic Bone Meal (1 kg Pouch)',
+    shortName: 'Organic Bone Meal (1 kg)',
+    secondaryName: 'स्टीम्ड बोन मील • Jadon & Phal Tonic',
+    tagline: 'Gulab, Nimbu, Adenium aur sabziyon me gahri jadein aur strong flowering ke liye',
+  },
+  'neem-khali-1kg': {
+    name: 'Mali India Pure Cold-Pressed Neem Khali (1 kg Pouch)',
+    shortName: 'Pure Neem Khali (1 kg)',
+    secondaryName: 'नीम खली • Jad Ke Keede & Fungus Guard',
+    tagline: 'Asli kachchi ghani neem khali jo fungus gnats, keedon & root rot ko natural rokti hai',
+    bestTime: 'Subah ya shaam mitti me milayein; 48 ghante me natural smell shant ho jaati hai.',
+  },
+  'sarso-khali-1kg': {
+    name: 'Mali India Pure Sarso Khali — Mustard Cake (1 kg Pouch)',
+    shortName: 'Pure Sarso Khali (1 kg)',
+    secondaryName: 'शुद्ध सरसों खली • Bharpur Kaliyan & Phool',
+    tagline: 'Gulab, Gudhal, Mogra aur winter blooms me explosive phoolon ke liye pure mustard cake',
+    bestTime: '48-hr bhigokar hamesha 1:5 paani me patla karke hi dein; tezz garmi me kam dalein.',
+  },
+  'epsom-salt-1kg': {
+    name: 'Mali India Garden Epsom Salt Crystals (1 kg Pouch)',
+    shortName: 'Garden Epsom Salt (1 kg)',
+    secondaryName: 'एप्सम सॉल्ट • Peeli Patti & Repot Shock Fix',
+    tagline: 'Peeli padti pattiyon ko dubara hara-bhara karne aur repotting stress mitane ke liye',
+    bestTime: 'Shaam suraj dhalne par 1 tsp/L spray karein; khane me bilkul use na karein.',
+  },
+  'chiti-powder-1kg': {
+    name: 'Mali India Garden Chiti Powder — Ant Shield (1 kg Pouch)',
+    shortName: 'Garden Chiti Powder (1 kg)',
+    secondaryName: 'चींटी पाउडर • Pot Rim & Balcony Trail Guard',
+    tagline: 'Gamle, balcony aur terrace par laal-kaali chiti aur mealybug-farming ants se turant bachav',
+    bestTime: 'Sookhi jagah par gamla ghera banakar dalein; bachon aur pets se door rakhein.',
   },
   'coco-peat-1kg-brick': {
     name: 'Mali India Low-EC Washed Coco Peat Brick (1 kg -> ~15 L Banta Hai)',

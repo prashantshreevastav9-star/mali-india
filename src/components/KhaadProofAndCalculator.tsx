@@ -125,14 +125,14 @@ const COPY: Record<
     potSizeLabel: 'Choose Pot Size',
     potCountLabel: 'Number of Pots',
     resultHeading: 'Recommended Monthly Organic Dose',
-    monthlyDoseLabel: 'Pure Vermicompost + Neem Cake',
-    packsLabel: 'Recommended 2 kg Packs',
+    monthlyDoseLabel: 'Pure Vermicompost Feed',
+    packsLabel: 'Recommended 1 kg Packs',
     ratioLabel: 'Golden Repotting Mix Ratio',
     ratioValue: '50% Garden Soil + 30% Vermicompost + 20% Cocopeat',
-    addPackBtn: 'Add Pure Vermicompost (2 kg)',
+    addPackBtn: 'Add Pure Vermicompost (1 kg)',
     neemUpsellBtn: '+ Cold-Pressed Neem Oil',
     viewStoreBtn: 'Open Full Organic Store',
-    packsWord: 'packs (2 kg each)',
+    packsWord: 'packs (1 kg each)',
   },
   hi: {
     proofEyebrow: 'घर पर 60 सेकंड की शुद्धता जांच',
@@ -163,18 +163,18 @@ const COPY: Record<
     ],
     calcEyebrow: 'स्मार्ट गमला खाद कैलकुलेटर',
     calcTitle: 'अपने गमलों के लिए सही खाद व मिट्टी नापें',
-    calcSub: 'गमले का साइज और संख्या चुनें — तुरंत मासिक जैविक खाद व 2 किलो पैक संख्या पाएं।',
+    calcSub: 'गमले का साइज और संख्या चुनें — तुरंत मासिक जैविक खाद व 1 किलो पैक संख्या पाएं।',
     potSizeLabel: 'गमले का साइज चुनें',
     potCountLabel: 'कुल गमले',
     resultHeading: 'मासिक जैविक खुराक व पैक सुझाव',
-    monthlyDoseLabel: 'शुद्ध वर्मीकम्पोस्ट + नीम खली',
-    packsLabel: 'अनुशंसित 2 किलो पैक',
+    monthlyDoseLabel: 'शुद्ध वर्मीकम्पोस्ट खुराक',
+    packsLabel: 'अनुशंसित 1 किलो पैक',
     ratioLabel: 'रिपॉटिंग गोल्डन मिट्टी फार्मूला',
     ratioValue: '50% बगीचा मिट्टी + 30% शुद्ध वर्मीकम्पोस्ट + 20% कोकोपीट',
-    addPackBtn: 'असली वर्मीकम्पोस्ट जोड़ें (2 किलो)',
+    addPackBtn: 'शुद्ध वर्मीकम्पोस्ट जोड़ें (1 किलो)',
     neemUpsellBtn: '+ शुद्ध नीम तेल जोड़ें',
     viewStoreBtn: 'पूरा जैविक स्टोर देखें',
-    packsWord: 'पैक (प्रत्येक 2 किलो)',
+    packsWord: 'पैक (प्रत्येक 1 किलो)',
   },
   hinglish: {
     proofEyebrow: 'Ghar Par 60-Sec Asli vs Nakli Test',
@@ -205,18 +205,18 @@ const COPY: Record<
     ],
     calcEyebrow: 'Smart Gamla Dose Calculator',
     calcTitle: 'Apne Gamlon Ke Liye Exact Khaad & Mitti Naapein',
-    calcSub: 'Gamle ka size aur ginti chunein — turant sahi monthly dose aur 2 kg pack count dekhein.',
+    calcSub: 'Gamle ka size aur ginti chunein — turant sahi monthly dose aur 1 kg pack count dekhein.',
     potSizeLabel: 'Gamle Ka Size Chunein',
     potCountLabel: 'Kitne Gamle Hain?',
     resultHeading: 'Monthly Organic Khaad Requirement',
-    monthlyDoseLabel: 'Pure Vermicompost + Neem Khali',
-    packsLabel: 'Suggested 2 kg Pouches',
+    monthlyDoseLabel: 'Pure Vermicompost Dose',
+    packsLabel: 'Suggested 1 kg Pouches',
     ratioLabel: 'Golden Potting Mix Formula',
     ratioValue: '50% Garden Mitti + 30% Asli Vermicompost + 20% Cocopeat',
-    addPackBtn: 'Asli Vermicompost Bag Me Daalein (2 kg)',
+    addPackBtn: 'Pure Vermicompost Bag Me Daalein (1 kg)',
     neemUpsellBtn: '+ Cold-Pressed Neem Oil',
     viewStoreBtn: 'Pura Organic Store Dekhein',
-    packsWord: 'packs (2 kg each)',
+    packsWord: 'packs (1 kg each)',
   },
 };
 
@@ -240,7 +240,7 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
     totalGrams >= 1000
       ? `${(totalGrams / 1000).toFixed(totalGrams % 1000 === 0 ? 0 : 1)} kg`
       : `${totalGrams} g`;
-  const recommendedPacks = Math.max(1, Math.ceil(totalGrams / 2000));
+  const recommendedPacks = Math.max(1, Math.ceil(totalGrams / 1000));
 
   const vermicompostPack = PRODUCTS.find((p) => p.id === 'vermicompost-neem-blend');
   const neemOilPack = PRODUCTS.find((p) => p.id === 'cold-pressed-neem-oil');

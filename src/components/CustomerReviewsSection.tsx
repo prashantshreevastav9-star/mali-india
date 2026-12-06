@@ -169,7 +169,7 @@ const REVIEWS_COPY: Record<
       'शुद्ध वर्मीकम्पोस्ट व जैविक खाद',
       '₹99 लाइव वीडियो जांच',
       'इंदौर 15-दिवसीय होम माली सेवा',
-      'नीम तेल व गुलाब बूस्टर',
+      'नीम तेल व सरसों खली',
     ],
   },
   hinglish: {
@@ -196,7 +196,7 @@ const REVIEWS_COPY: Record<
       'Pure Vermicompost & Organic Khaad',
       '₹99 Live Video Checkup',
       'Indore 15-Day Home Mali Care',
-      'Neem Oil & Flowering Booster',
+      'Neem Oil & Sarso Khali',
     ],
   },
 };

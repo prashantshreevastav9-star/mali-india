@@ -54,7 +54,7 @@ const CHECKER_COPY: Record<
     invalidPin: 'Pincode not found in India Post — please double-check all 6 digits.',
     defaultHint: `Enter your city or pincode to see exact courier rates starting ₹39 (FREE All-India at ₹${FREE_SHIPPING_THRESHOLD}+).`,
     indoreOnlyNote:
-      'Note: Glass bowls & heavy 8" pots deliver only in Indore (452xxx). Hardy Coco-Plugs, Khaad & Seeds ship anywhere across India at this rate.',
+      'Note: Glass bowls & heavy 8" pots deliver only in Indore (452xxx). Hardy Coco-Plugs, Khaad & Coco Peat ship anywhere across India at this rate.',
     chargeLabel: 'Estimated Delivery',
     freeBadge: 'FREE All-India',
     wasWord: 'Was',
@@ -74,7 +74,7 @@ const CHECKER_COPY: Record<
     invalidPin: 'पिनकोड इंडिया पोस्ट रिकॉर्ड में नहीं मिला — कृपया सही 6 अंक जांचें।',
     defaultHint: `शहर या पिनकोड डालकर सही डिलीवरी शुल्क देखें (₹39 से शुरू • ₹${FREE_SHIPPING_THRESHOLD}+ पर मुफ़्त)।`,
     indoreOnlyNote:
-      'नोट: कांच बाउल व बड़े 8" गमले केवल इंदौर (452xxx) में जाते हैं। कोको-प्लग पौधे, खाद व बीज इस शुल्क पर पूरे भारत में डिलीवर होते हैं।',
+      'नोट: कांच बाउल व बड़े 8" गमले केवल इंदौर (452xxx) में जाते हैं। कोको-प्लग पौधे, खाद व कोकोपीट इस शुल्क पर पूरे भारत में डिलीवर होते हैं।',
     chargeLabel: 'डिलीवरी शुल्क',
     freeBadge: 'मुफ़्त (All India)',
     wasWord: 'मूल शुल्क',
@@ -94,7 +94,7 @@ const CHECKER_COPY: Record<
     invalidPin: 'Yeh 6-digit pincode India Post me nahi mila — kripya sahi pincode daalein.',
     defaultHint: `Apni City ya Pincode daalkar exact delivery charge dekhein (₹39 se start • ₹${FREE_SHIPPING_THRESHOLD}+ par All-India FREE).`,
     indoreOnlyNote:
-      'Note: Glass Bowl aur 8" bade gamle sirf Indore (452xxx) me deliver hote hain. Coco-Plug plants, Khaad & Beej pure India me is charge par jaate hain.',
+      'Note: Glass Bowl aur 8" bade gamle sirf Indore (452xxx) me deliver hote hain. Coco-Plug plants, Khaad & Coco Peat pure India me is charge par jaate hain.',
     chargeLabel: 'Delivery Charge',
     freeBadge: 'FREE All-India',
     wasWord: 'Pehle',

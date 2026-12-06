@@ -45,12 +45,12 @@ export const CARE_GUIDES: CareGuide[] = [
       {
         heading: '1. Clean Pruning Above Outward Nodes',
         detail:
-          'Before feeding, snip spent rose blooms and criss-crossing dead twigs at a clean 45-degree angle using sanitized bypass shears. This redirects sap toward healthy flowering shoots.',
+          'Before feeding, snip spent rose blooms and criss-crossing dead twigs at a clean 45-degree angle using a sanitized garden cutter. This redirects sap toward healthy flowering shoots.',
       },
       {
-        heading: '2. Light Topsoil Aeration + 15-Day Potash Cycle',
+        heading: '2. Light Topsoil Aeration + 15-Day Sarso Khali Cycle',
         detail:
-          'Loosen the top 1.5 inches of soil along the pot rim without disturbing main roots. Mix 2 tablespoons of our Organic Rose & Hibiscus Flowering Booster into moist soil every 15 days.',
+          'Loosen the top 1.5 inches of soil along the pot rim without disturbing main roots. Feed 1 tbsp powdered Pure Sarso Khali (or diluted 1:5 liquid Sarso Khali tea) into moist soil every 15 days.',
       },
       {
         heading: '3. Sunset Neem Shield Against Thrips & Mealybugs',
@@ -60,7 +60,7 @@ export const CARE_GUIDES: CareGuide[] = [
     ],
     proTip:
       'Never apply dry mustard cake directly against the woody main stem in humid weather—always sprinkle it along the outer pot perimeter and water lightly.',
-    relatedProductId: 'rose-gudhal-booster',
+    relatedProductId: 'sarso-khali-1kg',
     bookingIssue: 'Rose or Hibiscus bud drop / zero flowering',
   },
   {

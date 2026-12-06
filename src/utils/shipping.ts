@@ -68,13 +68,10 @@ const EXACT_WEIGHT_GRAMS: Record<string, number> = {
   'sarso-khali-1kg': 1100,
   'epsom-salt-1kg': 1100,
   'chiti-powder-1kg': 1100,
-  'rose-gudhal-booster': 1300,
   'coco-peat-1kg-brick': 1100,
   'bone-meal-wood-ash': 1100,
   'microgreens-starter-kit': 950,
   'cold-pressed-neem-oil': 550,
-  'stainless-pruning-shears': 350,
-  'desi-vegetable-seed-pack': 180,
   'lucky-bamboo-glass-bowl': 2200,
   'divya-kamal-trio-combo': 750,
 };

@@ -22,7 +22,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-2',
     question: 'Do you guarantee 100% chemical-free products and remedies?',
     answer:
-      'Yes. Everything we recommend and sell—from Pure Vermicompost & Neem Cake to Cold-Pressed Neem Oil and Heirloom Vegetable Seeds—is completely free of synthetic urea, DAP, NPK salts, and chemical pesticides, making them safe around children, pets, and kitchen edibles.',
+      'Yes. Everything we recommend and sell—from Pure Vermicompost & Neem Cake to Cold-Pressed Neem Oil and Washed Coco Peat—is completely free of synthetic urea, DAP, NPK salts, and chemical pesticides, making them safe around children, pets, and kitchen edibles.',
   },
   {
     id: 'faq-3',

@@ -130,7 +130,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '3. Service Availability & Pincode Rules',
         paragraphs: [
-          'Select large heavy pots, glass bowl arrangements (such as our 3-Tier Lucky Bamboo Bowl), and the 15-Day Home Gardener service are fulfilled exclusively within eligible Indore pincodes (452xxx). Hardy nursery plants in breathable Coco-Plug packs (including Holy Basil, Curry Leaf, Jasmine, Money Plant, Aloe Vera, etc.), Organic Compost, Seeds, and Tools ship across serviceable Indian pincodes.',
+          'Select large heavy pots, glass bowl arrangements (such as our 3-Tier Lucky Bamboo Bowl), and the 15-Day Home Gardener service are fulfilled exclusively within eligible Indore pincodes (452xxx). Hardy nursery plants in breathable Coco-Plug packs (including Holy Basil, Curry Leaf, Jasmine, Money Plant, Aloe Vera, etc.), Organic Compost, and Coco Peat ship across serviceable Indian pincodes.',
         ],
       },
       {
@@ -158,7 +158,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '2. Pan-India Dispatch & Delivery Timeline',
         paragraphs: [
-          'Organic Compost & Manures, Cold-Pressed Neem Oil, Microgreens Kits, Heirloom Vegetable Seeds, and Pruning Tools are packed securely in plastic-minimized kraft packaging and dispatched within 24–48 business hours. Standard Pan-India courier delivery takes 3–5 business days depending on your Indian pincode (Indore 452xxx orders arrive Same-Day / Next-Day).',
+          'Organic Compost & Manures, Cold-Pressed Neem Oil, Coco Peat, and Microgreens Kits are packed securely in plastic-minimized kraft packaging and dispatched within 24–48 business hours. Standard Pan-India courier delivery takes 3–5 business days depending on your Indian pincode (Indore 452xxx orders arrive Same-Day / Next-Day).',
           'Shipping is complimentary All-India on all store orders of ₹699 or above (with the waived city delivery charge displayed clearly in cart & checkout); orders below ₹699 carry dynamic destination-based packaging & courier charges calculated automatically from your city, state, pincode, and weight.',
         ],
       },

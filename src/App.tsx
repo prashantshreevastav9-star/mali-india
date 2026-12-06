@@ -8,6 +8,7 @@ import { BookingModal } from './components/modals/BookingModal';
 import { CartDrawer } from './components/modals/CartDrawer';
 import { CheckoutModal } from './components/modals/CheckoutModal';
 import { ProductModal } from './components/modals/ProductModal';
+import { PRODUCTS } from './data/products';
 import { localizeProduct } from './i18n/catalogHi';
 import { useLanguage } from './i18n/LanguageContext';
 import { UI_TEXT } from './i18n/ui';
@@ -98,13 +99,25 @@ function parseHashRoute(): AppRoute {
   return VALID_ROUTES.has(normalized) ? normalized : '/';
 }
 
+const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
+
 function loadSavedCart(): CartItem[] {
   if (typeof window === 'undefined') return [];
   try {
     const raw = window.localStorage.getItem(CART_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    // Reconcile persisted items against active catalog so removed SKUs drop and updated prices sync immediately.
+    return parsed.reduce<CartItem[]>((acc, entry) => {
+      const id = entry?.product?.id;
+      const qty = Number(entry?.quantity);
+      const liveProduct = typeof id === 'string' ? PRODUCT_BY_ID.get(id) : undefined;
+      if (liveProduct && Number.isFinite(qty) && qty >= 1) {
+        acc.push({ product: liveProduct, quantity: Math.floor(qty) });
+      }
+      return acc;
+    }, []);
   } catch {
     return [];
   }

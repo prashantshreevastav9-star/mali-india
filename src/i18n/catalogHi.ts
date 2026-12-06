@@ -198,26 +198,6 @@ export const APOTHECARY_HI: Record<string, ApothecaryHiEntry> = {
     ],
     bestTime: 'सुबह जल्दी या शाम को हल्की गुड़ाई के बाद डालकर पानी दें।',
   },
-  'rose-gudhal-booster': {
-    name: 'जैविक गुलाब व गुड़हल फ्लावरिंग बूस्टर किट',
-    shortName: 'गुलाब व गुड़हल फ्लावरिंग किट',
-    unit: '1.2 किग्रा ट्विन पाउच किट',
-    tagline: 'अधिक कलियों के लिए पोटाश-युक्त केला छिलका, सरसों खली व सूक्ष्म पोषक मिश्रण',
-    description:
-      'भारतीय गुलाब, मोगरा, अपराजिता और गुड़हल के लिए विशेष रूप से तैयार जो कलियां गिरने या कम फूल आने की समस्या दूर करता है। बिना रासायनिक झटके के गहरी हरी पत्तियां और लगातार फूल बढ़ाता है।',
-    ingredients: [
-      'सूखे पके केले के छिलके का पाउडर (प्राकृतिक पोटाश)',
-      'फरमेंटेड सरसों खली दाने',
-      'रॉक फॉस्फेट व सीवीड ह्यूमिक फ्लेक्स',
-      'एप्सम सॉल्ट (मैग्नीशियम) माइक्रो-सैशे',
-    ],
-    dosageGuide: [
-      { plantType: 'गुलाब व मोगरा (10–12 इंच गमला)', dosage: '2 चम्मच बूस्टर + 1 चम्मच नीम खली किनारे पर', frequency: 'हर 15 दिन में' },
-      { plantType: 'गुड़हल / हिबिस्कस पौधे', dosage: '3 चम्मच नम ऊपरी मिट्टी में हल्का मिलाएं', frequency: 'हर 15–20 दिन में' },
-      { plantType: 'तरल खाद चाय (वैकल्पिक)', dosage: '2 चम्मच 1 लीटर पानी में 24 घंटे भिगोएं, 1:3 मिलाकर दें', frequency: 'महीने में 1 बार' },
-    ],
-    bestTime: 'सुबह की धूप में हल्की गुड़ाई करने के बाद दें।',
-  },
   'microgreens-starter-kit': {
     name: 'बालकनी माइक्रोग्रीन्स स्टार्टर किट (कोकोपीट + देसी बीज + स्प्रे बोतल)',
     shortName: 'बालकनी माइक्रोग्रीन्स स्टार्टर किट',
@@ -381,46 +361,6 @@ export const APOTHECARY_HI: Record<string, ApothecaryHiEntry> = {
       { plantType: 'तेज गर्मी मल्चिंग परत', dosage: 'गमले की ऊपरी मिट्टी पर 1" गीला कोकोपीट बिछाएं ताकि जड़ें ठंडी रहें', frequency: 'अप्रैल–जून लू बचाव हेतु' },
     ],
     bestTime: 'यदि एक साथ पूरा उपयोग न करना हो तो खुरपी से आवश्यक टुकड़ा तोड़कर उतना ही हिस्सा पानी में भिगोएं।',
-  },
-  'desi-vegetable-seed-pack': {
-    name: 'देसी किचन गार्डन सब्जी बीज पैक (लौकी, भिंडी, टमाटर, मिर्च, पालक)',
-    shortName: 'देसी सब्जी बीज पैक (5 किस्में)',
-    unit: '5 शुद्ध देसी बीज पैकेट',
-    tagline: 'बालकनी ग्रो-बैग और छत बागवानी के लिए उच्च अंकुरण वाले देसी बीज',
-    description:
-      'गैर-जीएमओ, शुद्ध देसी किस्में जिनसे आप अगले सीजन के लिए खुद के बीज भी बचा सकते हैं। छत के ग्रो-बैग और धूप वाली बालकनी के लिए श्रेष्ठ।',
-    ingredients: [
-      'देसी लौकी — 15 बीज',
-      'देसी भिंडी — 35 बीज',
-      'देसी चेरी-प्लम टमाटर — 45 बीज',
-      'तेज हरी मिर्च — 45 बीज',
-      'ऑल-सीजन पालक — 120 बीज',
-    ],
-    dosageGuide: [
-      { plantType: 'बीज भिगोना (लौकी व भिंडी)', dosage: 'बुवाई से 8 घंटे पहले सादे पानी में भिगोएं', frequency: 'रोपाई पूर्व' },
-      { plantType: 'ग्रो-बैग गहराई', dosage: 'पालक: 8" | टमाटर/मिर्च/भिंडी: 12" | लौकी: 18"', frequency: 'बीज की मोटाई से 2× गहराई' },
-      { plantType: 'अंकुरण देखभाल', dosage: 'अंकुर निकलने तक ऊपरी मिट्टी हल्की नम रखें', frequency: '4–10 दिन में अंकुरण' },
-    ],
-    bestTime: 'सुबह या शाम को बुवाई करें।',
-  },
-  'stainless-pruning-shears': {
-    name: 'प्रिसिजन स्टेनलेस स्टील गार्डन प्रूनिंग कैंची',
-    shortName: 'स्टेनलेस स्टील प्रूनिंग कैंची',
-    unit: '1 एर्गोनॉमिक कटर + सेफ्टी लॉक',
-    tagline: 'बिना छाल कुचले टहनियों की साफ 45° कटिंग के लिए बाईपास ब्लेड कटर',
-    description:
-      'घरेलू कैंची से टहनी कुचलने पर फंगस लग सकता है। यह हल्का स्टेनलेस बाईपास प्रूनर गुलाब, तुलसी और कड़ी पत्ता पर साफ कट लगाता है।',
-    ingredients: [
-      'हीट-ट्रीटेड स्टेनलेस स्टील बाईपास ब्लेड',
-      'नॉन-स्लिप फॉरेस्ट-ऑलिव ग्रिप',
-      'स्प्रिंग सपोर्ट + वन-हैंड थंब सेफ्टी लॉक',
-    ],
-    dosageGuide: [
-      { plantType: 'सूखे फूल व नरम टहनी कटाई', dosage: 'बाहर की ओर बढ़ती पत्ती नोड से 1 सेमी ऊपर 45° पर काटें', frequency: 'साप्ताहिक देखभाल' },
-      { plantType: 'रोगग्रस्त टहनी हटाते समय', dosage: 'ब्लेड को दूसरे पौधे पर उपयोग से पहले साफ करें', frequency: 'हर बीमार पौधे के बाद' },
-      { plantType: 'ब्लेड रखरखाव', dosage: 'पोंछकर पिवट स्प्रिंग पर 1 बूंद तेल लगाएं', frequency: 'महीने में 1 बार' },
-    ],
-    bestTime: 'सुबह जल्दी प्रूनिंग करें जब टहनियां ताजी हों।',
   },
 };
 
@@ -619,12 +559,6 @@ const APOTHECARY_EN: Record<
     secondaryName: '100% Pure Cow-Manure Earthworm Humus',
     tagline: 'Fine-sieved, odour-free pure earthworm castings with zero black dye or city sludge',
   },
-  'rose-gudhal-booster': {
-    name: 'Organic Rose & Hibiscus Flowering Booster Kit',
-    shortName: 'Rose & Hibiscus Flowering Booster',
-    secondaryName: 'Natural Potash & Blossom Micronutrient Mix',
-    tagline: 'Potash-rich banana peel, fermented mustard cake & trace minerals for abundant buds',
-  },
   'microgreens-starter-kit': {
     name: 'Balcony Microgreens Starter Kit (Coco Peat + Heirloom Seeds)',
     shortName: 'Balcony Microgreens Starter Kit',
@@ -679,18 +613,6 @@ const APOTHECARY_EN: Record<
     secondaryName: 'Triple Salt-Washed • Expands to ~75 L Media',
     tagline: 'Soak 5 kg compressed coir block in 22–25 L water for 20–30 mins to fill ~25–30 balcony pots',
   },
-  'desi-vegetable-seed-pack': {
-    name: 'Kitchen Garden Heirloom Vegetable Seed Pack (5 Crops)',
-    shortName: 'Heirloom Vegetable Seeds (5 Packs)',
-    secondaryName: 'Open-Pollinated Non-GMO Indian Seeds',
-    tagline: 'High-germination untreated Bottle Gourd, Okra, Cherry Tomato, Chilli & Spinach seeds',
-  },
-  'stainless-pruning-shears': {
-    name: 'Precision Stainless Steel Garden Pruning Shears',
-    shortName: 'Precision Garden Pruning Shears',
-    secondaryName: 'Bypass Stainless Blades + Safety Lock',
-    tagline: 'Clean 45-degree bypass pruner engineered to prevent bark bruising and stem rot',
-  },
 };
 
 const APOTHECARY_HINGLISH: Record<
@@ -703,13 +625,6 @@ const APOTHECARY_HINGLISH: Record<
     secondaryName: 'शुद्ध वर्मीकम्पोस्ट • Zero Kachra Guarantee',
     tagline: 'Bina kachra, bina charcoal kaale rang wali 100% asli desi gobar kechua khaad',
     bestTime: 'Subah ya shaam halka gudai karke mitti me milayein aur paani dein.',
-  },
-  'rose-gudhal-booster': {
-    name: 'Organic Gulab & Gudhal Flowering Booster Kit',
-    shortName: 'Gulab & Gudhal Flowering Kit',
-    secondaryName: 'गुलाब व गुड़हल बूस्टर • Heavy Kali Formula',
-    tagline: 'Kele ke chhilke ka natural potash & Sarson Khali se bharpur kaliyan aayengi',
-    bestTime: 'Subah dhoop me halka gudai karke har 15 din me dein.',
   },
   'microgreens-starter-kit': {
     name: 'Balcony Microgreens Starter Kit (Coco Peat + Desi Beej)',
@@ -771,18 +686,6 @@ const APOTHECARY_HINGLISH: Record<
     secondaryName: 'कोकोपीट 5 किग्रा बल्क • 25–30 Gamlon Ke Liye',
     tagline: '5 kg dry block ko 22–25L paani me 20–30 min bhigone par ~70–75 litre (~25 kg) light potting mix banta hai',
     bestTime: 'Bade tub me 22–25 L paani daalkar 20–30 min bhigoyein ya zarurat jitna tukda tod kar bhigoyein.',
-  },
-  'desi-vegetable-seed-pack': {
-    name: 'Desi Kitchen Garden Sabzi Beej Pack (5 Crops)',
-    shortName: 'Desi Sabzi Beej Pack (5 Varieties)',
-    secondaryName: 'लौकी, भिंडी, टमाटर, मिर्च, पालक',
-    tagline: 'Ghar ki chhat aur balcony grow-bags ke liye high-germination pure desi beej',
-  },
-  'stainless-pruning-shears': {
-    name: 'Precision Stainless Steel Pruning Cutter (Katni)',
-    shortName: 'Stainless Pruning Cutter',
-    secondaryName: 'साफ 45° कटाई के लिए नर्सरी प्रूनर',
-    tagline: 'Gulab, Tulsi & Kadi Patta ki clean 45-degree cutting ke liye sharp nursery cutter',
   },
 };
 

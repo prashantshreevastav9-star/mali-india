@@ -6,7 +6,6 @@ export const PRODUCT_CATEGORIES: StoreCategory[] = [
   'Organic Khaad',
   'Desi Seeds & Microgreens',
   'Live Plants',
-  'Tools & Pots',
 ];
 
 export const APOTHECARY_INPUTS: Product[] = [
@@ -45,43 +44,6 @@ export const APOTHECARY_INPUTS: Product[] = [
     ],
     bestTime: 'Early morning or late afternoon; water gently after top-dressing.',
     illustration: 'vermicompost',
-  },
-  {
-    id: 'rose-gudhal-booster',
-    name: 'Organic Rose & Gudhal Flowering Booster Kit',
-    shortName: 'Rose & Gudhal Flowering Kit',
-    category: 'Organic Khaad',
-    price: 349,
-    unit: '1.2 kg Twin Pouch Kit',
-    badge: 'High Bloom Formula',
-    tagline: 'Potash-rich banana peel, mustard cake & micronutrient blend for heavy buds',
-    description:
-      'Formulated specifically for Indian Gulab, Mogra, Aparajita, and Gudhal (Hibiscus) plants that stall in bud drop or produce tiny flowers. Encourages deep green foliage, thicker stems, and sustained seasonal blooming without chemical shock.',
-    ingredients: [
-      'Dehydrated Ripened Banana Peel Powder (Natural Potassium)',
-      'Fermented Mustard Cake (Sarson Khali) Granules',
-      'Rock Phosphate & Seaweed Humic Flakes',
-      'Epsom Salt (Magnesium Sulfate) micro-sachet',
-    ],
-    dosageGuide: [
-      {
-        plantType: 'Gulab & Mogra (10–12 inch Pot)',
-        dosage: '2 tbsp Booster + 1 tsp Neem Khali along rim',
-        frequency: 'Every 15 days',
-      },
-      {
-        plantType: 'Gudhal / Hibiscus Shrubs',
-        dosage: '3 tbsp worked lightly into moist topsoil',
-        frequency: 'Every 15–20 days',
-      },
-      {
-        plantType: 'Liquid Tea Feed (Optional)',
-        dosage: 'Soak 2 tbsp in 1 L water for 24 hrs, dilute 1:3',
-        frequency: 'Monthly during peak bloom',
-      },
-    ],
-    bestTime: 'Morning sunlight hours after light soil loosening (gudai).',
-    illustration: 'rose-booster',
   },
   {
     id: 'microgreens-starter-kit',
@@ -329,7 +291,7 @@ export const APOTHECARY_INPUTS: Product[] = [
     name: 'Mali India Washed Low-EC Coco Peat Brick (1 kg — Expands to ~15 L)',
     shortName: 'Washed Coco Peat Brick (1 kg)',
     category: 'Organic Khaad',
-    price: 99,
+    price: 149,
     unit: '1 kg Brick (Expands to 12–15 L)',
     badge: 'Low-EC Washed Fiber',
     tagline:
@@ -367,7 +329,7 @@ export const APOTHECARY_INPUTS: Product[] = [
     name: 'Mali India Terrace Bulk Coco Peat Block (5 kg — Expands to ~75 L)',
     shortName: 'Terrace Coco Peat Block (5 kg)',
     category: 'Organic Khaad',
-    price: 299,
+    price: 399,
     unit: '5 kg Bulk Block (Expands to 70–75 L)',
     badge: 'Terrace Value Pack',
     tagline:
@@ -400,80 +362,6 @@ export const APOTHECARY_INPUTS: Product[] = [
       'Hydrate in a large tub or break pieces with a garden trowel first if you only need half the block at once.',
     illustration: 'vermicompost',
   },
-  {
-    id: 'desi-vegetable-seed-pack',
-    name: 'Desi Kitchen Garden Vegetable Seed Pack (Lauki, Bhindi, Tomato, Chilli, Palak)',
-    shortName: 'Desi Vegetable Seed Pack (5 Vars)',
-    category: 'Desi Seeds & Microgreens',
-    price: 199,
-    unit: '5 Heritage Seed Envelopes',
-    badge: 'Open-Pollinated Desi',
-    tagline: 'High-germination heirloom seeds bred for Indian balcony grow-bags & terraces',
-    description:
-      'Non-GMO, non-hybrid desi seeds saved from chemical-free farms around Malwa. Unlike F1 hybrids, you can save seeds from your own harvest next season. Ideal for 12–18 inch terrace grow bags and sunny balconies.',
-    ingredients: [
-      'Lauki (Bottle Gourd) — 15 seeds',
-      'Bhindi (Desi Okra) — 35 seeds',
-      'Desi Cherry-Plum Tomato — 45 seeds',
-      'Tej Hari Mirch (Green Chilli) — 45 seeds',
-      'All-Season Palak (Spinach) — 120 seeds',
-    ],
-    dosageGuide: [
-      {
-        plantType: 'Pre-Soaking (Lauki & Bhindi)',
-        dosage: 'Soak seeds in plain room-temp water for 8 hours',
-        frequency: 'Before sowing',
-      },
-      {
-        plantType: 'Grow-Bag Depth',
-        dosage: 'Palak: 8" bag | Tomato/Chilli/Bhindi: 12" | Lauki: 18"',
-        frequency: 'Sow at 2× seed thickness depth',
-      },
-      {
-        plantType: 'Germination Window',
-        dosage: 'Keep topsoil lightly damp (never soggy) until first true leaves',
-        frequency: '4–10 days depending on crop',
-      },
-    ],
-    bestTime: 'Sow in morning or late evening; Palak & Tomato thrive best in mild sun.',
-    illustration: 'desi-seeds',
-  },
-  {
-    id: 'stainless-pruning-shears',
-    name: 'Precision Stainless Steel Garden Pruning Shears',
-    shortName: 'Precision Pruning Shears',
-    category: 'Tools & Pots',
-    price: 399,
-    unit: '1 Ergonomic Shear + Safety Lock',
-    badge: 'Clean Clinic Cuts',
-    tagline: 'Bypass-blade stainless steel pruner for clean stem cuts without bark bruising',
-    description:
-      'Dull household scissors crush plant vascular tissue and invite fungal rot. These lightweight, razor-ground stainless bypass shears make crisp 45-degree cuts on Gulab, Tulsi, curry leaf stems, and micro-branches, with an effortless thumb safety lock.',
-    ingredients: [
-      'Heat-treated Japanese-grade Stainless Steel Bypass Blades',
-      'Non-slip Matte Forest-Olive Ergonomic Grip',
-      'Spring-assisted rebound + One-hand thumb lock',
-    ],
-    dosageGuide: [
-      {
-        plantType: 'Deadheading & Soft Stems',
-        dosage: 'Snip 1 cm above an outward-facing leaf node at 45°',
-        frequency: 'Weekly maintenance',
-      },
-      {
-        plantType: 'Diseased / Fungal Branch Removal',
-        dosage: 'Sanitize blades with rubbing alcohol or neem mist between plants',
-        frequency: 'Before & after every sick plant',
-      },
-      {
-        plantType: 'Blade Care',
-        dosage: 'Wipe dry and rub 1 drop of mustard/neem oil on pivot spring',
-        frequency: 'Once a month',
-      },
-    ],
-    bestTime: 'Prune early morning when stems are turgid and sap heals quickly.',
-    illustration: 'pruning-shears',
-  },
 ];
 
 const luckyBambooItem = INDIAN_PLANTS.find((p) => p.id === 'lucky-bamboo-glass-bowl');
@@ -489,5 +377,5 @@ export const FEATURED_STORE_PRODUCTS: Product[] = [
   ...(mograItem ? [mograItem] : []),
 ];
 
-// Full unified catalog (13 apothecary inputs + 176 Indian live plants = 189 items)
+// Full unified catalog (10 apothecary inputs + 176 Indian live plants = 186 items)
 export const PRODUCTS: Product[] = [...APOTHECARY_INPUTS, ...INDIAN_PLANTS];

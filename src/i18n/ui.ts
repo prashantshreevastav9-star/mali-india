@@ -469,7 +469,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     },
     shopPage: {
       badge: '100% Organic Botanical Store',
-      title: 'Pure Organic Compost, Heirloom Seeds & Care Kits',
+      title: 'Pure Organic Compost, Coco Peat & Microgreens Kits',
       subtitle:
         'Small-batch organic nutrition crafted for potted gardens and kitchen balconies. Complimentary Pan-India courier above ₹699.',
       browseAllBtn: 'Browse All 175+ Live Plants',
@@ -517,7 +517,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
         tips: [
           'Cut indoor watering by 40%—always feel top 2 inches of soil before watering',
           'Shield outdoor Holy Basil with breathable muslin cloth during chilly nights',
-          'Feed Roses, Chrysanthemums & winter annuals with organic potash booster',
+          'Feed Roses, Chrysanthemums & winter annuals with diluted Sarso Khali & vermicompost',
         ],
       },
     ],
@@ -656,7 +656,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       siteLinks: {
         '/': 'Home Courtyard',
         '/plants': '175+ Indian Plants Nursery',
-        '/shop': 'Organic Compost & Heirloom Seeds',
+        '/shop': 'Organic Compost, Khaad & Coco Peat',
         '/clinic': 'Interactive Plant Clinic',
         '/consult': 'Book ₹99 Video Checkup',
         '/indore-care': 'Indore Home Gardener Service',
@@ -680,7 +680,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       moreForFree: 'more for Free Shipping (above ₹699)',
       emptyTitle: 'Your Botanical Bag Is Empty',
       emptyDesc:
-        'Explore our 175+ Indian home plants, pure vermicompost, cold-pressed neem oil, microgreens kits, and heirloom seeds.',
+        'Explore our 175+ Indian home plants, pure vermicompost, neem & sarso khali, cold-pressed neem oil, and coco peat.',
       browseBtn: 'Browse 175+ Plants & Store',
       subtotal: 'Subtotal (GST inclusive)',
       shipping: 'Eco Packaging & Shipping',
@@ -726,7 +726,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       errPhone: 'Please enter a valid 10-digit mobile / WhatsApp number.',
       errAddr: 'Please complete your street address, city, and state.',
       errIndorePin:
-        'Your bag contains an Indore-exclusive specimen (Glass Bowl or Heavy 8" Pot), delivered within Indore (452xxx). Hardy Coco-Plug plants, Organic Compost & Seeds ship Pan-India.',
+        'Your bag contains an Indore-exclusive specimen (Glass Bowl or Heavy 8" Pot), delivered within Indore (452xxx). Hardy Coco-Plug plants, Organic Compost, Khaad & Coco Peat ship Pan-India.',
     },
     productModal: {
       guarantee: '100% Chemical-Free Guarantee',
@@ -893,7 +893,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     },
     shopPage: {
       badge: '100% जैविक औषधालय स्टोर',
-      title: 'असली जैविक खाद, देसी बीज व माइक्रोग्रीन्स किट',
+      title: 'असली जैविक खाद, कोकोपीट व माइक्रोग्रीन्स किट',
       subtitle:
         'भारतीय गमलों व किचन गार्डन के लिए छोटे बैच में तैयार शुद्ध जैविक पोषण। ₹699 से ऊपर मुफ्त पैन-इंडिया डिलीवरी।',
       browseAllBtn: 'सभी 175+ जीवित भारतीय पौधे देखें',
@@ -941,7 +941,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
         tips: [
           'इनडोर पानी 40% कम करें—ऊपरी 2 इंच मिट्टी सूखी लगने पर ही पानी दें',
           'कड़ाके की ठंड वाली रातों में बाहर की तुलसी पर हल्का सूती कपड़ा ढकें',
-          'गुलाब, गुलदाउदी व पिटुनिया को गुलाब-गुड़हल पोटाश बूस्टर दें',
+          'गुलाब, गुलदाउदी व पिटुनिया को हर 15 दिन में पतली सरसों खली व वर्मीकम्पोस्ट दें',
         ],
       },
     ],
@@ -1080,7 +1080,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       siteLinks: {
         '/': 'होम आंगन',
         '/plants': '175+ भारतीय पौधे नर्सरी',
-        '/shop': 'असली जैविक खाद व देसी बीज',
+        '/shop': 'असली जैविक खाद व कोकोपीट',
         '/clinic': 'इंटरैक्टिव प्लांट क्लिनिक',
         '/consult': '₹99 वीडियो जांच बुक करें',
         '/indore-care': 'इंदौर होम माली सेवा',
@@ -1104,7 +1104,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       moreForFree: 'और जोड़ें मुफ्त शिपिंग के लिए (₹699+ पर)',
       emptyTitle: 'आपका बैग अभी खाली है',
       emptyDesc:
-        'हमारे 175+ भारतीय घरेलू पौधे, असली वर्मीकम्पोस्ट, कोल्ड-प्रेस्ड नीम तेल, माइक्रोग्रीन्स किट व देसी बीज देखें।',
+        'हमारे 175+ भारतीय घरेलू पौधे, असली वर्मीकम्पोस्ट, सरसों-नीम खली, नीम तेल व कोकोपीट देखें।',
       browseBtn: '175+ पौधे व स्टोर देखें',
       subtotal: 'उप-योग (GST सहित)',
       shipping: 'इको पैकिंग व शिपिंग',
@@ -1150,7 +1150,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       errPhone: 'कृपया सही 10-अंकीय मोबाइल / व्हाट्सएप नंबर लिखें।',
       errAddr: 'कृपया पूरा पता, शहर और राज्य भरें।',
       errIndorePin:
-        'आपके बैग में इंदौर-विशेष आइटम (जैसे कांच बाउल या बड़ा 8" गमला) है, जो केवल इंदौर (452xxx) में जाता है। कोको-प्लग पौधे, खाद व बीज पूरे भारत में डिलीवर होते हैं।',
+        'आपके बैग में इंदौर-विशेष आइटम (जैसे कांच बाउल या बड़ा 8" गमला) है, जो केवल इंदौर (452xxx) में जाता है। कोको-प्लग पौधे, जैविक खाद व कोकोपीट पूरे भारत में डिलीवर होते हैं।',
     },
     productModal: {
       guarantee: '100% रसायन-मुक्त गारंटी',
@@ -1317,7 +1317,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     },
     shopPage: {
       badge: '100% Organic Store',
-      title: 'Asli Gobar/Neem Khaad, Desi Beej & Microgreens Kits',
+      title: 'Asli Gobar/Neem Khaad, Coco Peat & Microgreens Kits',
       subtitle:
         'Ghar ke gamlon aur kitchen balcony ke liye small-batch zero-kachra poshan. ₹699+ par Pan-India free courier.',
       browseAllBtn: 'Sabhi 175+ Live Paudhe Dekhein',
@@ -1365,7 +1365,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
         tips: [
           'Indoor paani 40% kam karein — mitti upar 2 inch sookhi ho tabhi paani dein',
           'Tez sardi ki raat me bahar ki Tulsi par patla suuti kapda dhak dein',
-          'Gulab, Guldaudi aur Petunia ko har 15 din me Rose-Gudhal Booster dein',
+          'Gulab, Guldaudi aur Petunia ko har 15 din me patli Sarso Khali & Vermicompost dein',
         ],
       },
     ],
@@ -1504,7 +1504,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       siteLinks: {
         '/': 'Home Aangan',
         '/plants': '175+ Indian Paudhe Nursery',
-        '/shop': 'Asli Organic Khaad & Desi Beej',
+        '/shop': 'Asli Organic Khaad & Coco Peat',
         '/clinic': 'Interactive Plant Clinic',
         '/consult': 'Book ₹99 Video Checkup',
         '/indore-care': 'Indore Home Mali Service',
@@ -1528,7 +1528,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       moreForFree: 'aur daalein FREE shipping ke liye (₹699+)',
       emptyTitle: 'Aapka Bag Abhi Khaali Hai',
       emptyDesc:
-        'Hamare 175+ Indian paudhe, Asli Vermicompost, Cold-Pressed Neem Oil, Microgreens Kit aur Desi Beej dekhein.',
+        'Hamare 175+ Indian paudhe, Asli Vermicompost, Sarso-Neem Khali, Cold-Pressed Neem Oil aur Coco Peat dekhein.',
       browseBtn: '175+ Paudhe & Store Dekhein',
       subtotal: 'Subtotal (GST incl.)',
       shipping: 'Eco Packing & Shipping',
@@ -1574,7 +1574,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       errPhone: 'Kripya sahi 10-digit mobile / WhatsApp number likhein.',
       errAddr: 'Kripya address, city aur state pura bharein.',
       errIndorePin:
-        'Aapke bag me Indore-exclusive item (jaise Glass Bowl ya 8" Pot) hai jo sirf Indore (452xxx) me jata hai. Coco-Plug paudhe, Asli Khaad & Beej pure India me deliver hote hain.',
+        'Aapke bag me Indore-exclusive item (jaise Glass Bowl ya 8" Pot) hai jo sirf Indore (452xxx) me jata hai. Coco-Plug paudhe, Asli Khaad & Coco Peat pure India me deliver hote hain.',
     },
     productModal: {
       guarantee: '100% Chemical-Free Guarantee',

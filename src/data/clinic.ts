@@ -21,10 +21,10 @@ export const CLINIC_DIAGNOSES: SymptomDiagnosis[] = [
     rootCause:
       'Excess shade (under 4 hours of direct sun for Rose, Hibiscus, or Tomato) or a nitrogen-heavy soil mix that keeps pushing green leaves while lacking potassium and phosphorus for bud initiation.',
     homeAction:
-      'Shift flowering containers to a spot receiving 4–6 hours of gentle morning sun, pinch back leggy blind shoots cleanly above a 5-leaf node, and feed a balanced potash-phosphorus organic booster every 15 days.',
+      'Shift flowering containers to a spot receiving 4–6 hours of gentle morning sun, pinch back leggy blind shoots cleanly above a 5-leaf node, and feed diluted Pure Sarso Khali (Mustard Cake) or Bone Meal every 15 days.',
     warningNote:
       'Avoid watering overhead onto open buds during dusk, which encourages bud-blight fungus.',
-    recommendedProductId: 'rose-gudhal-booster',
+    recommendedProductId: 'sarso-khali-1kg',
     bookingPreFill: 'No flowers or fruit formation despite healthy green foliage',
   },
   {

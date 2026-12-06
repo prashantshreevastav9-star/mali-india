@@ -32,10 +32,10 @@ export const CLINIC_DIAGNOSES_HI: SymptomDiagnosis[] = [
     rootCause:
       'कम धूप (गुलाब/गुड़हल/टमाटर के लिए 4 घंटे से कम सीधी धूप) या अधिक नाइट्रोजन वाली मिट्टी जो सिर्फ पत्तियां बढ़ाती है जबकि कलियां बनने के लिए पोटाश व फॉस्फोरस कम रहता है।',
     homeAction:
-      'फूलदार गमलों को सुबह की 4–6 घंटे की सीधी धूप में रखें, बिना फूल वाली लंबी टहनियों को 5-पत्ती गांठ के ऊपर से काटें, और हर 15 दिन में पोटाश-युक्त जैविक बूस्टर डालें।',
+      'फूलदार गमलों को सुबह की 4–6 घंटे की सीधी धूप में रखें, बिना फूल वाली लंबी टहनियों को 5-पत्ती गांठ के ऊपर से काटें, और हर 15 दिन में 1:5 पतली शुद्ध सरसों खली या बोन मील जैविक खाद डालें।',
     warningNote:
       'शाम के समय खिली कलियों पर ऊपर से पानी छिड़कने से बचें, इससे कली सड़न फंगस बढ़ता है।',
-    recommendedProductId: 'rose-gudhal-booster',
+    recommendedProductId: 'sarso-khali-1kg',
     bookingPreFill: 'स्वस्थ पत्तियों के बावजूद फूल या फल न बनना',
   },
   {
@@ -114,9 +114,9 @@ export const CARE_GUIDES_HI: CareGuide[] = [
           'खाद देने से पहले सूखे फूल और सूखी टहनियों को सैनिटाइज्ड प्रूनर से 45° कोण पर काटें ताकि पौधे की ऊर्जा नई फूल वाली टहनियों में लगे।',
       },
       {
-        heading: '2. हल्की गुड़ाई + 15-दिवसीय पोटाश चक्र',
+        heading: '2. हल्की गुड़ाई + 15-दिवसीय सरसों खली चक्र',
         detail:
-          'मुख्य जड़ को छेड़े बिना गमले के किनारे की 1.5 इंच मिट्टी ढीली करें। हर 15 दिन में 2 चम्मच गुलाब व गुड़हल फ्लावरिंग बूस्टर मिलाएं।',
+          'मुख्य जड़ को छेड़े बिना गमले के किनारे की 1.5 इंच मिट्टी ढीली करें। हर 15 दिन में 1 चम्मच शुद्ध सरसों खली (या 1:5 पतली तरल सरसों खली चाय) मिलाएं।',
       },
       {
         heading: '3. थ्रिप्स व मिलीबग से शाम का नीम बचाव',
@@ -126,7 +126,7 @@ export const CARE_GUIDES_HI: CareGuide[] = [
     ],
     proTip:
       'नमी के मौसम में सूखी सरसों खली सीधे मुख्य तने से सटाकर न डालें—हमेशा गमले के बाहरी किनारे पर डालकर हल्का पानी दें।',
-    relatedProductId: 'rose-gudhal-booster',
+    relatedProductId: 'sarso-khali-1kg',
     bookingIssue: 'गुलाब या गुड़हल में कली गिरना / फूल न आना',
   },
   {
@@ -409,10 +409,10 @@ export const CLINIC_DIAGNOSES_HINGLISH: SymptomDiagnosis[] = [
     rootCause:
       'Kam dhoop (Gulab/Gudhal/Tamatar ko 4 ghante se kam direct sun) ya aisi mitti jisme nitrogen zyada ho par kaliyan banne ke liye Potash & Phosphorus kam ho.',
     homeAction:
-      'Phool wale gamle ko subah 4–6 ghante ki dhoop me rakhein, bina phool wali lambi tahniyan 5-patti node ke upar se prune karein, aur har 15 din me Potash-rich Flowering Booster daalein.',
+      'Phool wale gamle ko subah 4–6 ghante ki dhoop me rakhein, bina phool wali lambi tahniyan 5-patti node ke upar se prune karein, aur har 15 din me 1:5 patli Pure Sarso Khali ya Bone Meal daalein.',
     warningNote:
       'Shaam ko khili kaliyon ke upar paani mat chhidkein — isse kali sadne wala fungus lagta hai.',
-    recommendedProductId: 'rose-gudhal-booster',
+    recommendedProductId: 'sarso-khali-1kg',
     bookingPreFill: 'Haryali to hai par phool ya phal nahi aa rahe',
   },
   {
@@ -491,9 +491,9 @@ export const CARE_GUIDES_HINGLISH: CareGuide[] = [
           'Khaad dene se pehle purane murjhaye phool aur dry sticks ko saaf bypass cutter se 45° angle par kaat dein taaki nayi flowering shoots niklein.',
       },
       {
-        heading: '2. Halka Gudai + Har 15 Din me Potash Booster',
+        heading: '2. Halka Gudai + Har 15 Din me Sarso Khali Tea',
         detail:
-          'Gamle ke kinare ki 1.5 inch mitti halka gudai karke 2 spoon Rose & Gudhal Flowering Booster (Banana peel potash + Sarson khali) mila dein.',
+          'Gamle ke kinare ki 1.5 inch mitti halka gudai karke 1 spoon Pure Sarso Khali (ya 1:5 dilute liquid Sarson Khali tea) mila dein.',
       },
       {
         heading: '3. Shaam Ko Neem Shield (Thrips & Mealybugs Se Bachav)',
@@ -503,7 +503,7 @@ export const CARE_GUIDES_HINGLISH: CareGuide[] = [
     ],
     proTip:
       'Baarish ya nami wale dino me sookhi Sarson Khali seedhe tana ke paas mat daalein — hamesha gamle ke outer kinare par milayein.',
-    relatedProductId: 'rose-gudhal-booster',
+    relatedProductId: 'sarso-khali-1kg',
     bookingIssue: 'Gulab ya Gudhal me kali girna ya phool kam aana',
   },
   {

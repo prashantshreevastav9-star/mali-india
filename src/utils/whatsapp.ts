@@ -274,6 +274,7 @@ export function buildOrderWhatsApp(params: {
   items: CartItem[];
   subtotal: number;
   shipping: number;
+  baseShipping?: number;
   total: number;
   lang?: Language;
 }): string {
@@ -341,6 +342,17 @@ export function buildOrderWhatsApp(params: {
 
   const trackUrl = `${getSiteOrigin()}/#/track?ref=${encodeURIComponent(params.orderId)}`;
 
+  const shippingLine =
+    params.shipping === 0
+      ? params.baseShipping && params.baseShipping > 0
+        ? lang === 'hi'
+          ? `~₹${params.baseShipping}~ → *${copy.free} (₹699+ ऑर्डर लाभ 🎉)*`
+          : lang === 'hinglish'
+            ? `~₹${params.baseShipping}~ → *${copy.free} (₹699+ Order Benefit 🎉)*`
+            : `~₹${params.baseShipping}~ → *${copy.free} (₹699+ Free Shipping 🎉)*`
+        : copy.free
+      : `₹${params.shipping}`;
+
   const text = waBlock(
     copy.header,
     [
@@ -349,7 +361,7 @@ export function buildOrderWhatsApp(params: {
       [
         copy.billHeading,
         `• *${copy.subtotal}:* ₹${params.subtotal.toLocaleString('en-IN')}`,
-        `• *${copy.shipping}:* ${params.shipping === 0 ? copy.free : `₹${params.shipping}`}`,
+        `• *${copy.shipping}:* ${shippingLine}`,
         `• *${copy.total}:* *₹${params.total.toLocaleString('en-IN')}*`,
         `• *${copy.payMode}:* ${params.paymentMethod}`,
         params.upiApp ? `• *${copy.upiApp}:* ${params.upiApp}` : '',

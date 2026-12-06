@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Minus, Plus, ShoppingBag, Sparkles, Trash2, Truck, X } from 'lucide-react';
 import { PRODUCTS } from '../../data/products';
@@ -7,17 +7,26 @@ import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';
 import type { CartItem, Product } from '../../types';
 import { formatINR } from '../../utils/format';
+import {
+  calculateShippingQuote,
+  FREE_SHIPPING_THRESHOLD,
+  formatShippingZoneSummary,
+} from '../../utils/shipping';
+import {
+  readSavedShippingLocation,
+  subscribeShippingLocation,
+} from '../../utils/shippingPrefs';
+import { DeliveryRateChecker } from '../DeliveryRateChecker';
 import { ProductPhoto } from '../ProductPhoto';
 
-export const FREE_SHIPPING_THRESHOLD = 499;
-export const STANDARD_SHIPPING_FEE = 59;
+export { FREE_SHIPPING_THRESHOLD };
 
 const UPSELL_IDS = ['rama-tulsi', 'desi-vegetable-seed-pack', 'cold-pressed-neem-oil'];
 
 const UPSELL_LABELS: Record<Language, string> = {
-  en: 'Quick Add to Unlock FREE ₹499+ Shipping',
-  hi: '₹499+ मुफ्त डिलीवरी के लिए तुरंत जोड़ें',
-  hinglish: '₹499+ Free Shipping Ke Liye Quick Add Karein',
+  en: `Quick Add to Unlock FREE ₹${FREE_SHIPPING_THRESHOLD}+ Shipping`,
+  hi: `₹${FREE_SHIPPING_THRESHOLD}+ मुफ्त डिलीवरी के लिए तुरंत जोड़ें`,
+  hinglish: `₹${FREE_SHIPPING_THRESHOLD}+ Free Shipping Ke Liye Quick Add Karein`,
 };
 
 interface CartDrawerProps {
@@ -43,6 +52,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 }) => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].cart;
+  const [shipLoc, setShipLoc] = useState(() => readSavedShippingLocation());
+
+  useEffect(() => subscribeShippingLocation(setShipLoc), []);
 
   useEffect(() => {
     if (!open) return;
@@ -64,11 +76,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     .filter((p): p is Product => Boolean(p));
 
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-  const qualifiesFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
-  const shipping = items.length === 0 || qualifiesFreeShipping ? 0 : STANDARD_SHIPPING_FEE;
+  const shipQuote = useMemo(
+    () =>
+      calculateShippingQuote({
+        items,
+        subtotal,
+        location: shipLoc,
+        lang,
+      }),
+    [items, subtotal, shipLoc, lang]
+  );
+  const qualifiesFreeShipping = shipQuote.qualifiesFree;
+  const shipping = shipQuote.finalShippingFee;
   const total = subtotal + shipping;
-  const remainingForFree = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+  const remainingForFree = shipQuote.amountForFree;
   const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+  const shippingNotice = formatShippingZoneSummary(shipQuote, lang);
 
   return (
     <AnimatePresence>
@@ -164,7 +187,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   </button>
                 </div>
               ) : (
-                <ul className="divide-y divide-[#DCD6C8]">
+                <>
+                  <ul className="divide-y divide-[#DCD6C8]">
                   {items.map(({ product, quantity }) => {
                     const view = localizeProduct(product, lang);
                     const title = view.displayName;
@@ -230,10 +254,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     );
                   })}
                 </ul>
+                  <div className="mt-4">
+                    <DeliveryRateChecker
+                      items={items}
+                      subtotal={subtotal}
+                      compact
+                      onLocationResolved={setShipLoc}
+                    />
+                  </div>
+                </>
               )}
             </div>
 
-            {/* Cart Footer Totals + Free-Shipping Smart Upsell */}
+            {/* Cart Footer Totals + Free-Shipping Upsell */}
             {items.length > 0 && (
               <div className="border-t border-[#DCD6C8] bg-[#EDEAE0]/55 px-5 py-4 space-y-3">
                 {remainingForFree > 0 && onAddProduct && upsellProducts.length > 0 && (
@@ -269,11 +302,32 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <span className="font-medium text-[#1C2621]">{formatINR(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-[#4A5951]">
-                    <span>{t.shipping}</span>
+                    <span>
+                      {t.shipping}
+                      {shipQuote.locationKnown && shipQuote.detectedPlace
+                        ? ` (${shipQuote.detectedPlace})`
+                        : ''}
+                    </span>
                     <span className="font-medium text-[#0C472D]">
-                      {shipping === 0 ? t.free : formatINR(shipping)}
+                      {shipping === 0 ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="line-through text-[#4A5951] font-normal">
+                            {formatINR(shipQuote.baseShippingFee)}
+                          </span>
+                          <span className="font-bold text-[#0C472D]">{t.free}</span>
+                        </span>
+                      ) : shipQuote.locationKnown ? (
+                        formatINR(shipping)
+                      ) : (
+                        `${formatINR(shipping)} (Est.)`
+                      )}
                     </span>
                   </div>
+                  {qualifiesFreeShipping && (
+                    <p className="rounded-xl bg-[#0C472D]/8 px-2.5 py-1.5 text-[11px] font-medium text-[#0C472D]">
+                      {shippingNotice.savingsLine}
+                    </p>
+                  )}
                   <div className="flex justify-between border-t border-[#DCD6C8] pt-2 text-sm font-semibold text-[#0C472D]">
                     <span>{t.totalPayable}</span>
                     <span className="font-serif text-xl">{formatINR(total)}</span>

@@ -1,4 +1,5 @@
 import { PRODUCTS } from '../../src/data/products';
+import { calculateShippingQuote, type ShippingCartEntry } from '../../src/utils/shipping';
 import { ensureSchema, generateServerRef } from '../db';
 import { getGmbSummary } from '../gmb';
 import { getSocialStats } from '../instagram';
@@ -21,8 +22,6 @@ import type {
   ReviewRecord,
 } from '../types';
 
-const FREE_SHIPPING_THRESHOLD = 499;
-const STANDARD_SHIPPING_FEE = 59;
 // Each 2-hour consultation window handles up to 6 x 15-min calls cleanly
 const MAX_ACTIVE_BOOKINGS_PER_SLOT = 6;
 
@@ -122,6 +121,7 @@ export async function handleCreateOrder(
   }
 
   const snapshotItems: OrderItemSnapshot[] = [];
+  const shippingItems: ShippingCartEntry[] = [];
   let subtotal = 0;
   let hasIndoreOnly = false;
 
@@ -132,6 +132,7 @@ export async function handleCreateOrder(
     }
     if (product.indoreOnly) hasIndoreOnly = true;
     subtotal += product.price * quantity;
+    shippingItems.push({ product, quantity });
     snapshotItems.push({
       productId: product.id,
       name: product.name,
@@ -149,7 +150,14 @@ export async function handleCreateOrder(
     );
   }
 
-  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
+  const shipQuote = calculateShippingQuote({
+    items: shippingItems,
+    subtotal,
+    location: { pincode, city, stateName, address },
+    lang: 'en',
+  });
+  const shipping = shipQuote.finalShippingFee;
+  const baseShipping = shipQuote.baseShippingFee;
   const total = subtotal + shipping;
   const itemsJson = JSON.stringify(snapshotItems);
   const now = new Date().toISOString();
@@ -187,6 +195,7 @@ export async function handleCreateOrder(
           items: snapshotItems,
           subtotal,
           shipping,
+          baseShipping,
           total,
           status: recentDup.status,
           createdAt: recentDup.created_at,
@@ -233,7 +242,10 @@ export async function handleCreateOrder(
             { label: 'Total Amount', value: `₹${total}`, bold: true },
             {
               label: 'Shipping',
-              value: shipping === 0 ? 'FREE' : `₹${shipping}`,
+              value:
+                shipping === 0
+                  ? `FREE (Was ₹${baseShipping} • ₹699+ Offer • ${shipQuote.zoneLabel})`
+                  : `₹${shipping} (${shipQuote.zoneLabel} • ${shipQuote.weightSlabLabel})`,
             },
             {
               label: 'Payment',
@@ -281,6 +293,7 @@ export async function handleCreateOrder(
         items: snapshotItems,
         subtotal,
         shipping,
+        baseShipping,
         total,
         status: 'pending',
         createdAt: now,

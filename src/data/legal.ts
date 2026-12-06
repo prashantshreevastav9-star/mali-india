@@ -118,7 +118,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '1. Scope of Services & Pricing in INR (₹)',
         paragraphs: [
-          'All consultancy fees (including the ₹99 Live Video Garden Checkup) and organic store product prices listed on Mali India are stated transparently in Indian Rupees (INR / ₹) inclusive of GST where applicable. Delivery charges (₹59 flat below ₹499; Free above ₹499) are displayed clearly prior to checkout.',
+          'All consultancy fees (including the ₹99 Live Video Garden Checkup) and organic store product prices listed on Mali India are stated transparently in Indian Rupees (INR / ₹) inclusive of GST where applicable. Delivery charges vary fairly by destination State/City and parcel weight starting ₹39, and become ₹0 FREE All-India on orders of ₹699 or above—displayed transparently prior to checkout.',
         ],
       },
       {
@@ -159,7 +159,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
         heading: '2. Pan-India Dispatch & Delivery Timeline',
         paragraphs: [
           'Organic Compost & Manures, Cold-Pressed Neem Oil, Microgreens Kits, Heirloom Vegetable Seeds, and Pruning Tools are packed securely in plastic-minimized kraft packaging and dispatched within 24–48 business hours. Standard Pan-India courier delivery takes 3–5 business days depending on your Indian pincode (Indore 452xxx orders arrive Same-Day / Next-Day).',
-          'Shipping is complimentary on all store orders above ₹499; orders of ₹499 or below carry a flat ₹59 packaging & courier fee.',
+          'Shipping is complimentary All-India on all store orders of ₹699 or above (with the waived city delivery charge displayed clearly in cart & checkout); orders below ₹699 carry dynamic destination-based packaging & courier charges calculated automatically from your city, state, pincode, and weight.',
         ],
       },
       {

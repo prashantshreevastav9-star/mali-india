@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Check,
@@ -7,6 +7,8 @@ import {
   MapPin,
   MessageCircle,
   ShieldCheck,
+  Sparkles,
+  Truck,
 } from 'lucide-react';
 import { PRODUCTS } from '../../data/products';
 import { localizeProduct } from '../../i18n/catalogHi';
@@ -19,9 +21,17 @@ import {
   lookupIndianPincode,
   type PincodeResult,
 } from '../../utils/pincode';
+import {
+  calculateShippingQuote,
+  formatShippingZoneSummary,
+  FREE_SHIPPING_THRESHOLD,
+} from '../../utils/shipping';
+import {
+  readSavedShippingLocation,
+  saveShippingLocation,
+} from '../../utils/shippingPrefs';
 import { buildOrderWhatsApp } from '../../utils/whatsapp';
 import { UpiPreferenceBox, type UpiAppOption } from '../UpiPreferenceBox';
-import { FREE_SHIPPING_THRESHOLD, STANDARD_SHIPPING_FEE } from './CartDrawer';
 import { ModalShell } from './ModalShell';
 
 const PIN_CHECKING_COPY: Record<Language, string> = {
@@ -57,6 +67,7 @@ interface ConfirmedOrderSnapshot {
   items: CartItem[];
   subtotal: number;
   shipping: number;
+  baseShipping?: number;
   total: number;
   serverSaved?: boolean;
 }
@@ -92,13 +103,39 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     if (open && items.length > 0) {
       setConfirmedOrder(null);
       setErrorMsg(null);
+      const saved = readSavedShippingLocation();
+      if (saved.pincode) {
+        setPincode((prev) => prev || saved.pincode || '');
+      }
+      if (saved.city) {
+        setCity((prev) => prev || saved.city || '');
+      }
+      if (saved.stateName) {
+        setStateName((prev) => prev || saved.stateName || '');
+      }
     }
   }, [open, items.length]);
 
   const subtotal = items.reduce((sum, entry) => sum + entry.product.price * entry.quantity, 0);
-  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD || items.length === 0 ? 0 : STANDARD_SHIPPING_FEE;
+  const shipQuote = useMemo(
+    () =>
+      calculateShippingQuote({
+        items,
+        subtotal,
+        location: {
+          pincode,
+          city,
+          stateName,
+          address,
+        },
+        lang,
+      }),
+    [items, subtotal, pincode, city, stateName, address, lang]
+  );
+  const shipping = shipQuote.finalShippingFee;
   const total = subtotal + shipping;
   const hasIndoreOnlyItem = items.some((entry) => entry.product.indoreOnly);
+  const shipSummary = formatShippingZoneSummary(shipQuote, lang);
 
   useEffect(() => {
     const clean = pincode.trim();
@@ -234,6 +271,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               .filter((x): x is CartItem => x !== null),
             subtotal: apiRes.data.order.subtotal,
             shipping: apiRes.data.order.shipping,
+            baseShipping: apiRes.data.order.baseShipping ?? shipQuote.baseShippingFee,
             total: apiRes.data.order.total,
             serverSaved: apiRes.data.serverSaved,
           }
@@ -249,10 +287,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             items: [...items],
             subtotal,
             shipping,
+            baseShipping: shipQuote.baseShippingFee,
             total,
             serverSaved: false,
           };
 
+    saveShippingLocation({
+      pincode: cleanPin,
+      city: resolvedCity,
+      stateName: resolvedState,
+      address: address.trim(),
+    });
     setErrorMsg(null);
     setConfirmedOrder(snapshot);
     onOrderConfirmed();
@@ -277,9 +322,39 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </span>
               <span className="font-serif text-lg">{formatINR(total)}</span>
             </div>
-            <p className="mt-1 text-[#4A5951]">
-              {t.subtotal} {formatINR(subtotal)} + {t.shippingWord}{' '}
-              {shipping === 0 ? UI_TEXT[lang].cart.free : formatINR(shipping)} {t.gstIncl}
+            <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[#4A5951]">
+              <span>
+                {t.subtotal} {formatINR(subtotal)} + {t.shippingWord}:
+              </span>
+              {shipping === 0 ? (
+                <span className="inline-flex items-center gap-1 font-semibold text-[#0C472D]">
+                  <span className="line-through font-normal text-[#4A5951]">
+                    {formatINR(shipQuote.baseShippingFee)}
+                  </span>
+                  <span>{UI_TEXT[lang].cart.free}</span>
+                </span>
+              ) : (
+                <span className="font-semibold text-[#0C472D]">
+                  {formatINR(shipping)}
+                  {!shipQuote.locationKnown ? ' (Est.)' : ''}
+                </span>
+              )}
+              <span>{t.gstIncl}</span>
+            </p>
+            <p
+              className={`mt-2 rounded-xl px-2.5 py-1.5 text-[11px] font-medium ${
+                shipQuote.qualifiesFree
+                  ? 'bg-[#0C472D]/10 text-[#0C472D]'
+                  : 'bg-[#F7F5EE] text-[#4A5951] border border-[#DCD6C8]'
+              }`}
+            >
+              {shipQuote.locationKnown
+                ? shipSummary.savingsLine
+                : lang === 'hi'
+                  ? `आपका पता, शहर या पिनकोड भरने पर सही डिलीवरी शुल्क अपने आप दिखेगा • ₹${FREE_SHIPPING_THRESHOLD}+ पर पूरे भारत में मुफ़्त।`
+                  : lang === 'hinglish'
+                    ? `Apna address, city ya pincode dalte hi exact delivery charge automatically calculate ho jayega • ₹${FREE_SHIPPING_THRESHOLD}+ par All-India FREE!`
+                    : `Delivery fee auto-calculates from your city, state & pincode below • Free All-India at ₹${FREE_SHIPPING_THRESHOLD}+.`}
             </p>
           </div>
 
@@ -411,6 +486,45 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
           )}
 
+          {/* Live Address-Aware Delivery Charge Calculation Breakdown */}
+          {shipQuote.locationKnown && (
+            <div
+              className={`rounded-2xl border px-4 py-3 text-xs ${
+                shipQuote.qualifiesFree
+                  ? 'border-[#0C472D]/30 bg-[#0C472D]/8 text-[#0C472D]'
+                  : 'border-[#DF9D26]/40 bg-[#FFFDF8] text-[#1C2621]'
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#0C472D]">
+                  <Truck className="h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.6} />
+                  {shipQuote.zoneLabel}
+                </span>
+                <span className="font-bold">
+                  {shipQuote.qualifiesFree ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="line-through text-[#4A5951] font-normal">
+                        {formatINR(shipQuote.baseShippingFee)}
+                      </span>
+                      <span className="rounded-full bg-[#0C472D] px-2 py-0.5 text-[10px] text-[#F7F5EE]">
+                        {UI_TEXT[lang].cart.free}
+                      </span>
+                    </span>
+                  ) : (
+                    <span className="text-[#0C472D]">
+                      {t.shippingWord}: {formatINR(shipQuote.finalShippingFee)}
+                    </span>
+                  )}
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] text-[#4A5951]">{shipSummary.title}</p>
+              <p className="mt-1 flex items-start gap-1.5 text-[11.5px] font-medium text-[#0C472D]">
+                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#DF9D26]" strokeWidth={1.6} />
+                <span>{shipSummary.savingsLine}</span>
+              </p>
+            </div>
+          )}
+
           {/* Payment Method Selection */}
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
@@ -525,6 +639,23 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 );
               })}
             </ul>
+            <div className="mt-2 border-t border-[#DCD6C8] pt-2 flex justify-between text-[11px]">
+              <span className="text-[#4A5951]">{t.shippingWord}</span>
+              <span className="font-semibold text-[#0C472D]">
+                {confirmedOrder.shipping === 0 ? (
+                  <span>
+                    {confirmedOrder.baseShipping && confirmedOrder.baseShipping > 0 && (
+                      <span className="mr-1.5 line-through font-normal text-[#4A5951]">
+                        {formatINR(confirmedOrder.baseShipping)}
+                      </span>
+                    )}
+                    {UI_TEXT[lang].cart.free} (₹{FREE_SHIPPING_THRESHOLD}+ Order)
+                  </span>
+                ) : (
+                  formatINR(confirmedOrder.shipping)
+                )}
+              </span>
+            </div>
           </div>
 
           <div className="mx-auto max-w-md space-y-3">

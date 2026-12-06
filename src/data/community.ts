@@ -46,6 +46,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-6',
     question: 'How does shipping & damaged plant replacement work?',
     answer:
-      'Pan-India orders above ₹499 qualify for free shipping (₹59 flat packaging & shipping below ₹499). For Indore live-plant deliveries or transit damage on kits, please share a continuous, uncut unboxing video within 24 hours of delivery so we can arrange a free replacement or 5–7 business day refund to your original payment method.',
+      'Delivery charges are calculated automatically by your City, State & parcel weight starting ₹39 (Indore) — and ALL-India orders of ₹699 or above qualify for 100% FREE shipping (showing the exact waived delivery value at checkout). For transit damage, share a continuous uncut unboxing video within 24 hours of delivery for a free replacement or 5–7 business day refund.',
   },
 ];

@@ -14,6 +14,7 @@ import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';
 import type { Product } from '../../types';
 import { formatINR } from '../../utils/format';
+import { DeliveryRateChecker } from '../DeliveryRateChecker';
 import { ProductPhoto } from '../ProductPhoto';
 import { ModalShell } from './ModalShell';
 
@@ -259,12 +260,19 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           </div>
         </div>
 
-        {/* Compact Delivery Timeline Note (Pincode verification runs at Checkout) */}
-        <div className="flex items-center gap-2.5 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] px-4 py-3 text-xs text-[#4A5951]">
-          <Truck className="h-4 w-4 shrink-0 text-[#DF9D26]" strokeWidth={1.6} />
-          <span>
-            {product.indoreOnly ? DELIVERY_HINT[lang].indoreOnly : DELIVERY_HINT[lang].panIndia}
-          </span>
+        {/* Delivery Rate Checker by City / Pincode + Indore vs Pan-India Note */}
+        <div className="space-y-3">
+          <DeliveryRateChecker
+            items={[{ product, quantity }]}
+            subtotal={product.price * quantity}
+            compact
+          />
+          <div className="flex items-center gap-2.5 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] px-4 py-3 text-xs text-[#4A5951]">
+            <Truck className="h-4 w-4 shrink-0 text-[#DF9D26]" strokeWidth={1.6} />
+            <span>
+              {product.indoreOnly ? DELIVERY_HINT[lang].indoreOnly : DELIVERY_HINT[lang].panIndia}
+            </span>
+          </div>
         </div>
       </div>
     </ModalShell>

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, Leaf, Sprout, Truck } from 'lucide-react';
 import { KhaadProofAndCalculator } from '../components/KhaadProofAndCalculator';
+import { DeliveryRateChecker } from '../components/DeliveryRateChecker';
 import { ProductCard } from '../components/ProductCard';
 import { FEATURED_STORE_PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
 import { getStoreCategoryLabel } from '../i18n/catalogHi';
@@ -100,6 +101,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               {t.liveBannerBtn}
             </button>
           )}
+        </div>
+
+        <div className="mt-4">
+          <DeliveryRateChecker items={[]} subtotal={0} />
         </div>
 
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 sm:gap-5">

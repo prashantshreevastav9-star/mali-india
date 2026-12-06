@@ -228,7 +228,7 @@ export const FAQ_ITEMS_HI: FaqItem[] = [
     id: 'faq-6',
     question: 'शिपिंग चार्ज और क्षतिग्रस्त पौधे का रिप्लेसमेंट कैसे होता है?',
     answer:
-      '₹499 से ऊपर के सभी ऑर्डर पर शिपिंग मुफ्त है (₹499 या कम पर ₹59 पैकिंग व कूरियर शुल्क)। यदि कोई पौधा या बोतल रास्ते में क्षतिग्रस्त मिले, तो डिलीवरी के 24 घंटे के भीतर बिना काटा गया (uncut) अनबॉक्सिंग वीडियो भेजें—हम फ्री रिप्लेसमेंट या 5–7 कार्यदिवस में रिफंड देते हैं।',
+      'डिलीवरी चार्ज आपके शहर, राज्य व वजन के अनुसार ₹39 (इंदौर) से शुरू होता है और ₹699 या उससे अधिक के सभी पैन-इंडिया ऑर्डर पर शिपिंग बिल्कुल मुफ़्त हो जाती है (मूल डिलीवरी शुल्क की बचत चेकआउट पर दिखती है)। यदि कोई पौधा या बोतल रास्ते में क्षतिग्रस्त मिले, तो डिलीवरी के 24 घंटे के भीतर बिना काटा गया (uncut) अनबॉक्सिंग वीडियो भेजें—हम फ्री रिप्लेसमेंट या 5–7 कार्यदिवस में रिफंड देते हैं।',
   },
 ];
 
@@ -341,7 +341,7 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '1. सेवाएं व भारतीय रुपये (₹) में मूल्य',
         paragraphs: [
-          'माली इंडिया पर सभी परामर्श शुल्क (₹99 लाइव वीडियो जांच सहित) और जैविक उत्पाद कीमतें भारतीय रुपये (₹) में टैक्स सहित स्पष्ट रूप से दिखाई गई हैं। शिपिंग शुल्क (₹499 से कम पर ₹59; ₹499 से ऊपर मुफ्त) चेकआउट से पहले दिखता है।',
+          'माली इंडिया पर सभी परामर्श शुल्क (₹99 लाइव वीडियो जांच सहित) और जैविक उत्पाद कीमतें भारतीय रुपये (₹) में टैक्स सहित स्पष्ट रूप से दिखाई गई हैं। शिपिंग शुल्क आपके शहर, राज्य व वजन के अनुसार (₹39 से शुरू) चेकआउट से पहले दिखता है और ₹699 या उससे ऊपर के सभी पैन-इंडिया ऑर्डर पर मुफ़्त हो जाता है।',
         ],
       },
       {
@@ -374,7 +374,7 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '2. पैन-इंडिया डिस्पैच व डिलीवरी समय',
         paragraphs: [
-          'जैविक खाद, नीम तेल, माइक्रोग्रीन्स किट, देसी बीज व कोको-प्लग पौधे 24–48 कार्य घंटों में इंदौर से डिस्पैच किए जाते हैं। पैन-इंडिया कूरियर में 3–5 कार्यदिवस लगते हैं (इंदौर 452xxx में सेम-डे/नेक्स्ट-डे)। ₹499 से ऊपर शिपिंग मुफ्त है।',
+          'जैविक खाद, नीम तेल, माइक्रोग्रीन्स किट, देसी बीज व कोको-प्लग पौधे 24–48 कार्य घंटों में इंदौर से डिस्पैच किए जाते हैं। पैन-इंडिया कूरियर में 3–5 कार्यदिवस लगते हैं (इंदौर 452xxx में सेम-डे/नेक्स्ट-डे)। ₹699 व उससे ऊपर के सभी पैन-इंडिया ऑर्डर पर शिपिंग मुफ़्त है (और मुफ़्त हुई डिलीवरी वैल्यू भी चेकआउट में दिखती है)।',
         ],
       },
       {
@@ -605,7 +605,7 @@ export const FAQ_ITEMS_HINGLISH: FaqItem[] = [
     id: 'faq-6',
     question: 'Shipping charge aur damaged plant replacement rule kya hai?',
     answer:
-      '₹499 se upar sabhi orders par shipping FREE hai (₹499 ya kam par ₹59 flat packing/courier fee). Agar raaste me koi plant ya bottle damage ho, to 24 ghante ke andar uncut unboxing video bhej dein — aapko free replacement ya 5–7 din me refund mil jaayega.',
+      'Delivery charge aapke City, State aur parcel weight ke hisab se automatically calculate hota hai (₹39 se start) — aur ₹699 ya usse zyada ke sabhi All-India orders par delivery bilkul FREE ho jaati hai (kitna delivery charge waive hua wo bhi checkout me dikhta hai). Agar raaste me koi plant ya bottle damage ho, to 24 ghante ke andar uncut unboxing video bhej dein — free replacement ya 5–7 din me refund mil jaayega.',
   },
 ];
 

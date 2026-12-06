@@ -331,7 +331,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
   en: {
     topStripPrefix: '100% Chemical-Free Nursery & Compost •',
     topStripHighlight: '175+ Indian Home Plants',
-    topStripSuffix: '• Free Shipping Above ₹499 • Vijay Nagar, Indore',
+    topStripSuffix: '• Free Shipping Above ₹699 • Vijay Nagar, Indore',
     nav: {
       '/': 'Home',
       '/plants': '175+ Plants',
@@ -471,7 +471,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       badge: '100% Organic Botanical Store',
       title: 'Pure Organic Compost, Heirloom Seeds & Care Kits',
       subtitle:
-        'Small-batch organic nutrition crafted for potted gardens and kitchen balconies. Complimentary Pan-India courier above ₹499.',
+        'Small-batch organic nutrition crafted for potted gardens and kitchen balconies. Complimentary Pan-India courier above ₹699.',
       browseAllBtn: 'Browse All 175+ Live Plants',
       guaranteeBar:
         '100% Pure Organic Compost (Zero Waste Fillers / Zero Synthetic Urea) • Dispatched within 24–48 hrs across India',
@@ -674,10 +674,10 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     cart: {
       title: 'Your Botanical Bag',
       itemsSuffix: 'item(s) • 100% Organic',
-      emptyFreeShip: 'Free Pan-India shipping on orders above ₹499',
+      emptyFreeShip: 'Free Pan-India shipping on orders above ₹699',
       unlockedFreeShip: 'Unlocked: Free Pan-India Shipping!',
       addWord: 'Add',
-      moreForFree: 'more for Free Shipping (above ₹499)',
+      moreForFree: 'more for Free Shipping (above ₹699)',
       emptyTitle: 'Your Botanical Bag Is Empty',
       emptyDesc:
         'Explore our 175+ Indian home plants, pure vermicompost, cold-pressed neem oil, microgreens kits, and heirloom seeds.',
@@ -755,7 +755,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
   hi: {
     topStripPrefix: '100% रसायन-मुक्त नर्सरी व खाद •',
     topStripHighlight: '175+ भारतीय पौधे',
-    topStripSuffix: '• ₹499 से ऊपर मुफ्त शिपिंग • विजय नगर, इंदौर',
+    topStripSuffix: '• ₹699 से ऊपर मुफ्त शिपिंग • विजय नगर, इंदौर',
     nav: {
       '/': 'होम',
       '/plants': '175+ पौधे',
@@ -895,10 +895,10 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       badge: '100% जैविक औषधालय स्टोर',
       title: 'असली जैविक खाद, देसी बीज व माइक्रोग्रीन्स किट',
       subtitle:
-        'भारतीय गमलों व किचन गार्डन के लिए छोटे बैच में तैयार शुद्ध जैविक पोषण। ₹499 से ऊपर मुफ्त पैन-इंडिया डिलीवरी।',
+        'भारतीय गमलों व किचन गार्डन के लिए छोटे बैच में तैयार शुद्ध जैविक पोषण। ₹699 से ऊपर मुफ्त पैन-इंडिया डिलीवरी।',
       browseAllBtn: 'सभी 175+ जीवित भारतीय पौधे देखें',
       guaranteeBar:
-        '100% असली जैविक खाद (शून्य कचरा / शून्य यूरिया मिलावट) • 24–48 घंटे में पैन-इंडिया डिस्पैच (₹499 से ऊपर शिपिंग मुफ्त)',
+        '100% असली जैविक खाद (शून्य कचरा / शून्य यूरिया मिलावट) • 24–48 घंटे में पैन-इंडिया डिस्पैच (₹699 से ऊपर शिपिंग मुफ्त)',
       liveBannerBtn: '4 प्रमुख पौधे दिख रहे हैं — सभी 175+ पौधे देखें →',
     },
     clinicPage: {
@@ -1098,10 +1098,10 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     cart: {
       title: 'आपका बैग',
       itemsSuffix: 'आइटम • 100% जैविक',
-      emptyFreeShip: '₹499 से ऊपर के ऑर्डर पर मुफ्त पैन-इंडिया शिपिंग',
+      emptyFreeShip: '₹699 से ऊपर के ऑर्डर पर मुफ्त पैन-इंडिया शिपिंग',
       unlockedFreeShip: 'अनलॉक: मुफ्त पैन-इंडिया शिपिंग!',
       addWord: 'सिर्फ',
-      moreForFree: 'और जोड़ें मुफ्त शिपिंग के लिए (₹499+ पर)',
+      moreForFree: 'और जोड़ें मुफ्त शिपिंग के लिए (₹699+ पर)',
       emptyTitle: 'आपका बैग अभी खाली है',
       emptyDesc:
         'हमारे 175+ भारतीय घरेलू पौधे, असली वर्मीकम्पोस्ट, कोल्ड-प्रेस्ड नीम तेल, माइक्रोग्रीन्स किट व देसी बीज देखें।',
@@ -1179,7 +1179,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
   hinglish: {
     topStripPrefix: '100% Organic Nursery & Asli Khaad •',
     topStripHighlight: '175+ Indian Paudhe',
-    topStripSuffix: '• ₹499+ Free Shipping • Vijay Nagar, Indore',
+    topStripSuffix: '• ₹699+ Free Shipping • Vijay Nagar, Indore',
     nav: {
       '/': 'Home',
       '/plants': '175+ Paudhe',
@@ -1319,10 +1319,10 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       badge: '100% Organic Store',
       title: 'Asli Gobar/Neem Khaad, Desi Beej & Microgreens Kits',
       subtitle:
-        'Ghar ke gamlon aur kitchen balcony ke liye small-batch zero-kachra poshan. ₹499+ par Pan-India free courier.',
+        'Ghar ke gamlon aur kitchen balcony ke liye small-batch zero-kachra poshan. ₹699+ par Pan-India free courier.',
       browseAllBtn: 'Sabhi 175+ Live Paudhe Dekhein',
       guaranteeBar:
-        '100% Asli Organic Khaad (Zero Kachra / Zero Urea) • 24–48 hrs me Pan-India dispatch (₹499+ Free shipping)',
+        '100% Asli Organic Khaad (Zero Kachra / Zero Urea) • 24–48 hrs me Pan-India dispatch (₹699+ Free shipping)',
       liveBannerBtn: '4 popular paudhe — Sabhi 175+ Live Paudhe dekhein →',
     },
     clinicPage: {
@@ -1522,10 +1522,10 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     cart: {
       title: 'Aapka Botanical Bag',
       itemsSuffix: 'item(s) • 100% Organic',
-      emptyFreeShip: '₹499+ orders par pure India me FREE shipping',
+      emptyFreeShip: '₹699+ orders par pure India me FREE shipping',
       unlockedFreeShip: 'Unlocked: Free Pan-India Shipping!',
       addWord: 'Sirf',
-      moreForFree: 'aur daalein FREE shipping ke liye (₹499+)',
+      moreForFree: 'aur daalein FREE shipping ke liye (₹699+)',
       emptyTitle: 'Aapka Bag Abhi Khaali Hai',
       emptyDesc:
         'Hamare 175+ Indian paudhe, Asli Vermicompost, Cold-Pressed Neem Oil, Microgreens Kit aur Desi Beej dekhein.',

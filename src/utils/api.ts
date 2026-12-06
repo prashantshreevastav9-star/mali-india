@@ -71,6 +71,7 @@ export interface CreateOrderResponse {
     items: ServerOrderItem[];
     subtotal: number;
     shipping: number;
+    baseShipping?: number;
     total: number;
     status: string;
     createdAt: string;
@@ -108,6 +109,7 @@ export interface TrackOrderResponse {
     items: ServerOrderItem[];
     subtotal: number;
     shipping: number;
+    baseShipping?: number;
     total: number;
     status: string;
     trackingNote: string;

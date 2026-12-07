@@ -4,7 +4,6 @@ import { INDIAN_PLANTS } from './indianPlants';
 export const PRODUCT_CATEGORIES: StoreCategory[] = [
   'All',
   'Organic Khaad',
-  'Desi Seeds & Microgreens',
   'Live Plants',
 ];
 
@@ -44,43 +43,6 @@ export const APOTHECARY_INPUTS: Product[] = [
     ],
     bestTime: 'Early morning or late afternoon; water gently after top-dressing.',
     illustration: 'vermicompost',
-  },
-  {
-    id: 'microgreens-starter-kit',
-    name: 'Balcony Microgreens Starter Kit (Coco Peat + Untreated Desi Seeds + Spray Bottle)',
-    shortName: 'Balcony Microgreens Starter Kit',
-    category: 'Desi Seeds & Microgreens',
-    price: 499,
-    unit: 'Complete 6-Harvest Box',
-    badge: 'Zero-Soil Balcony Kit',
-    tagline: 'Harvest fresh, pesticide-free Methi, Mustard, Radish & Mung greens in 7–9 days',
-    description:
-      'Designed for compact Indian apartment windowsills and balconies. Everything arrives pre-measured: low-EC washed coco peat bricks, 2 reusable breathable trays, a fine brass-nozzle misting bottle, and 4 packs of untreated open-pollinated desi seeds.',
-    ingredients: [
-      '4 Untreated Desi Seed Packs: Methi, Rai (Mustard), Mooli (Radish), Green Moong',
-      '2 Low-EC Washed Coco Peat Disks (650 g total)',
-      '2 BPA-Free Reusable Growing Trays with Drainage Mesh',
-      '1 Fine-Mist 500 ml Amber Spray Bottle + 7-Day Printed Calendar',
-    ],
-    dosageGuide: [
-      {
-        plantType: 'Day 1: Tray Prep',
-        dosage: 'Hydrate 1 coco peat block in 1.2 L water; spread 1.5 cm thick',
-        frequency: 'Per batch',
-      },
-      {
-        plantType: 'Days 1–3: Blackout Germination',
-        dosage: 'Mist twice daily until sprouts reach 2 cm height',
-        frequency: 'Morning & evening',
-      },
-      {
-        plantType: 'Days 4–8: Harvest Window',
-        dosage: 'Move to bright indirect light; snip just above root line',
-        frequency: 'Harvest at 7–9 days',
-      },
-    ],
-    bestTime: 'Sow in the evening so initial moisture holds cool overnight.',
-    illustration: 'microgreens',
   },
   {
     id: 'cold-pressed-neem-oil',
@@ -315,7 +277,7 @@ export const APOTHECARY_INPUTS: Product[] = [
         frequency: 'During potting / repotting',
       },
       {
-        plantType: 'Seed Starting & Microgreens',
+        plantType: 'Seedlings & Nursery Trays',
         dosage: '50% Fluffed Coco Peat + 50% Sieved Vermicompost (squeeze excess water)',
         frequency: 'Per sowing tray',
       },
@@ -377,5 +339,5 @@ export const FEATURED_STORE_PRODUCTS: Product[] = [
   ...(mograItem ? [mograItem] : []),
 ];
 
-// Full unified catalog (10 apothecary inputs + 176 Indian live plants = 186 items)
+// Full unified catalog (9 apothecary inputs + 176 Indian live plants = 185 items)
 export const PRODUCTS: Product[] = [...APOTHECARY_INPUTS, ...INDIAN_PLANTS];

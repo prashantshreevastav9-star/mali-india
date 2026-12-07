@@ -95,34 +95,34 @@ export const CARE_GUIDES: CareGuide[] = [
     bookingIssue: 'Holy Basil drying out or Curry Leaf plant yellowing',
   },
   {
-    id: 'balcony-microgreens-7-days',
-    title: 'Balcony Microgreens in 7 Days',
-    categoryLabel: 'Edible Windowsill',
+    id: 'coco-peat-potting-mix',
+    title: 'Washed Coco Peat: Soaking & 50:30:20 Soil Mix Guide',
+    categoryLabel: 'Soil & Potting Formula',
     readTime: '3 min read',
-    seasonTag: 'Beginner Friendly',
+    seasonTag: 'Repotting Essential',
     summary:
-      'Grow crisp, nutrient-dense Fenugreek, Mustard, Radish, and Mung shoots right on your kitchen sill in under a week using washed coco peat and zero chemical sprays.',
-    illustration: 'microgreens',
+      'Learn how to hydrate a 1 kg or 5 kg Mali India low-EC Coco Peat block to yield 15 L–75 L of airy, root-friendly potting mix that prevents hard soil cracking and terrace heat stress.',
+    illustration: 'vermicompost',
     steps: [
       {
-        heading: '1. Hydrate Low-EC Coco Peat Smoothly',
+        heading: '1. Soak Dry Brick in Clean Water (15–20 Mins)',
         detail:
-          'Soak your coco peat disk in plain water until fluffy and level a 1.5 cm bed inside the tray. Press down lightly with your palm so seeds sit on an even, moisture-retentive surface.',
+          'Place a 1 kg Coco Peat Brick in a large tub and pour 4.5–5 litres of plain water evenly (use 22–25 L for a 5 kg Terrace Block). Wait 15–20 minutes until the compressed husk expands over 5x into fluffy fiber.',
       },
       {
-        heading: '2. Dense Even Sowing + 72-Hour Blackout',
+        heading: '2. Fluff & Squeeze Excess Dripping Water',
         detail:
-          'Scatter untreated heirloom seeds evenly without piling them on top of each other, mist gently, and cover with the second tray weighted lightly for 2–3 days. This triggers strong downward root anchoring.',
+          'Break up the swollen coco peat evenly with your hands so zero hard dry lumps remain, then gently squeeze out excess water before mixing with garden soil.',
       },
       {
-        heading: '3. Indirect Daylight & Snip Harvest',
+        heading: '3. Blend the Golden 50:30:20 Container Ratio',
         detail:
-          'Once yellow shoots lift the cover (~2 cm), uncover and place on a bright indirect-light sill. Within 48 hours leaves turn deep emerald—snip cleanly just above the coco peat with sanitized kitchen shears on Day 7–9.',
+          'Mix 50% normal garden soil + 30% Pure Vermicompost & Neem Khali + 20% fluffed Coco Peat. This stays breathable in monsoon rains and moist in peak Indian summer heat.',
       },
     ],
     proTip:
-      'Water gently from the tray edges or mist only the base once stems stand tall; keeping foliage dry before harvest keeps microgreens crisp in the fridge for 4–5 days.',
-    relatedProductId: 'microgreens-starter-kit',
-    bookingIssue: 'Microgreens mold vs root hairs or sowing guidance',
+      'In April–June heatwaves, spread a 1-inch damp coco peat mulch layer over pot rims to keep shallow feeder roots cool and reduce afternoon wilting.',
+    relatedProductId: 'coco-peat-1kg-brick',
+    bookingIssue: 'Potting mix tightening, hard soil, or coco peat hydration ratio',
   },
 ];

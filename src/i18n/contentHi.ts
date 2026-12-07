@@ -161,35 +161,35 @@ export const CARE_GUIDES_HI: CareGuide[] = [
     bookingIssue: 'तुलसी सूखना या कड़ी पत्ता (मीठी नीम) पीला पड़ना',
   },
   {
-    id: 'balcony-microgreens-7-days',
-    title: '7 दिनों में बालकनी माइक्रोग्रीन्स',
-    categoryLabel: 'रसोई विंडोसिल',
+    id: 'coco-peat-potting-mix',
+    title: 'धुला कोकोपीट फुलाने व 50:30:20 मिट्टी बनाने की विधि',
+    categoryLabel: 'मिट्टी व पॉटिंग मिक्स',
     readTime: '3 मिनट पढ़ें',
-    seasonTag: 'शुरुआती गाइड',
+    seasonTag: 'रिपॉटिंग गाइड',
     summary:
-      'धुले कोकोपीट और बिना रसायन वाले देसी बीजों से 7 दिन में मेथी, राई, मूली व मूंग के ताजे माइक्रोग्रीन्स उगाएं।',
-    illustration: 'microgreens',
+      'जानें कैसे माली इंडिया का 1 किग्रा या 5 किग्रा लो-ईसी कोकोपीट ब्रिक पानी में 5 गुना फूलकर ~15 से 75 लीटर हल्की, भुरभुरी मिट्टी तैयार करता है।',
+    illustration: 'vermicompost',
     steps: [
       {
-        heading: '1. लो-ईसी कोकोपीट बराबर बिछाएं',
+        heading: '1. साफ पानी में 15–20 मिनट भिगोएं',
         detail:
-          'कोकोपीट ब्लॉक को सादे पानी में फुलाकर ट्रे में 1.5 सेमी मोटी समतल परत बिछाएं और हथेली से हल्का दबाएं।',
+          'टब या बड़ी बाल्टी में 1 किग्रा कोकोपीट ब्रिक रखकर 4.5–5 लीटर पानी डालें (5 किग्रा ब्लॉक हेतु 22–25 लीटर पानी)। 15–20 मिनट में यह फूलकर मुलायम फाइबर बन जाता है।',
       },
       {
-        heading: '2. घनी बुवाई + 72-घंटे ब्लैकआउट',
+        heading: '2. हाथ से मसलें व फालतू पानी निचोड़ें',
         detail:
-          'देसी बीजों को बराबर फैलाएं, हल्का स्प्रे करें और 2–3 दिन दूसरी ट्रे से ढककर हल्का वजन रखें ताकि जड़ें मजबूत पकड़ बना लें।',
+          'फूले कोकोपीट को हाथों से अच्छी तरह भुरभुरा कर लें ताकि कोई सूखी गांठ न बचे, फिर हल्का पानी निचोड़कर मिट्टी में मिलाएं।',
       },
       {
-        heading: '3. छनी रोशनी व 7वें दिन कटाई',
+        heading: '3. सुनहरा 50:30:20 गमला फॉर्मूला मिलाएं',
         detail:
-          'अंकुर ~2 सेमी उठने पर ढक्कन हटाकर उजली छनी रोशनी में रखें। 48 घंटे में पत्तियां गहरी हरी हो जाएंगी—7 से 9 दिन में जड़ के ऊपर से काट लें।',
+          '50% बगीचे की मिट्टी + 30% शुद्ध वर्मीकम्पोस्ट व नीम खली + 20% धुला कोकोपीट मिलाएं—इससे मानसून में पानी नहीं जमता और गर्मी में जड़ें ठंडी रहती हैं।',
       },
     ],
     proTip:
-      'अंकुर बड़े होने के बाद पत्तियों पर ऊपर से पानी न डालें—ट्रे के किनारे से हल्की सिंचाई करें ताकि फंगस न लगे।',
-    relatedProductId: 'microgreens-starter-kit',
-    bookingIssue: 'माइक्रोग्रीन्स में फंगस बनाम रूट हेयर या बुवाई मदद',
+      'अप्रैल–जून की लू में गमलों की ऊपरी सतह पर 1 इंच गीला कोकोपीट बिछाने से जड़ें झुलसती नहीं हैं।',
+    relatedProductId: 'coco-peat-1kg-brick',
+    bookingIssue: 'गमले की सख्त मिट्टी या कोकोपीट मिलाने की मात्रा',
   },
 ];
 
@@ -265,7 +265,7 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
         ],
         bullets: [
           'पैन-इंडिया ₹99 लाइव वीडियो जांच: 15 मिनट की 1-ऑन-1 कॉल में क्या करें, क्या न करें, क्यों और कैसे का पूरा समाधान।',
-          '100% असली जैविक खाद व 175+ पौधे: बिना म्युनिसिपल कचरा व बिना यूरिया मिलावट वाली शुद्ध खाद, देसी बीज और कोको-प्लग पौधे।',
+          '100% असली जैविक खाद व 175+ पौधे: बिना म्युनिसिपल कचरा व बिना यूरिया मिलावट वाली शुद्ध खाद, धुला कोकोपीट और कोको-प्लग पौधे।',
           'इंदौर 15-दिवसीय होम माली सेवा: महीने में दो बार प्रशिक्षित माली द्वारा छंटाई, गुड़ाई व जैविक पोषण।',
         ],
       },
@@ -353,7 +353,7 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '3. डिलीवरी क्षेत्र व न्यायिक क्षेत्र',
         paragraphs: [
-          'बड़े गमले, कांच बाउल (लकी बैंबू बाउल) व 15-दिवसीय होम माली सेवा केवल इंदौर (452xxx) में उपलब्ध है। कोको-प्लग पौधे, असली जैविक खाद, देसी बीज व औज़ार पूरे भारत में भेजे जाते हैं। सभी विवाद इंदौर, मध्य प्रदेश न्यायालय के अधीन होंगे।',
+          'बड़े गमले, कांच बाउल (लकी बैंबू बाउल) व 15-दिवसीय होम माली सेवा केवल इंदौर (452xxx) में उपलब्ध है। कोको-प्लग पौधे, असली जैविक खाद व धुला कोकोपीट पूरे भारत में भेजे जाते हैं। सभी विवाद इंदौर, मध्य प्रदेश न्यायालय के अधीन होंगे।',
         ],
       },
     ],
@@ -374,7 +374,7 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '2. पैन-इंडिया डिस्पैच व डिलीवरी समय',
         paragraphs: [
-          'जैविक खाद, नीम तेल, माइक्रोग्रीन्स किट, देसी बीज व कोको-प्लग पौधे 24–48 कार्य घंटों में इंदौर से डिस्पैच किए जाते हैं। पैन-इंडिया कूरियर में 3–5 कार्यदिवस लगते हैं (इंदौर 452xxx में सेम-डे/नेक्स्ट-डे)। ₹699 व उससे ऊपर के सभी पैन-इंडिया ऑर्डर पर शिपिंग मुफ़्त है (और मुफ़्त हुई डिलीवरी वैल्यू भी चेकआउट में दिखती है)।',
+          'जैविक खाद, नीम तेल, धुला कोकोपीट व कोको-प्लग पौधे 24–48 कार्य घंटों में इंदौर से डिस्पैच किए जाते हैं। पैन-इंडिया कूरियर में 3–5 कार्यदिवस लगते हैं (इंदौर 452xxx में सेम-डे/नेक्स्ट-डे)। ₹699 व उससे ऊपर के सभी पैन-इंडिया ऑर्डर पर शिपिंग मुफ़्त है (और मुफ़्त हुई डिलीवरी वैल्यू भी चेकआउट में दिखती है)।',
         ],
       },
       {
@@ -538,35 +538,35 @@ export const CARE_GUIDES_HINGLISH: CareGuide[] = [
     bookingIssue: 'Tulsi sookh rahi hai ya Meethi Neem grow nahi ho raha',
   },
   {
-    id: 'balcony-microgreens-7-days',
-    title: '7 Din me Rasoi Balcony Microgreens Kaise Ugayein',
-    categoryLabel: 'Edible Windowsill',
+    id: 'coco-peat-potting-mix',
+    title: 'Washed Coco Peat Bhigone & 50:30:20 Mitti Formula',
+    categoryLabel: 'Mitti & Potting Mix',
     readTime: '3 min read',
-    seasonTag: 'Beginner Friendly',
+    seasonTag: 'Repotting Essential',
     summary:
-      'Bina mitti aur bina chemical ke sirf coco peat aur untreated desi beej se 7 din me Methi, Rai, Mooli aur Moong ugaayein.',
-    illustration: 'microgreens',
+      'Jaanein kaise 1 kg ya 5 kg Mali India low-EC Coco Peat block paani me 5x phoolkar ~15 se 75 litre halki, hawaadar mitti banta hai.',
+    illustration: 'vermicompost',
     steps: [
       {
-        heading: '1. Washed Coco Peat Smoothly Spread Karein',
+        heading: '1. Saaf Paani Me 15–20 Min Bhigoyein',
         detail:
-          'Coco peat block ko plain water me bhigokar tray me 1.5 cm ki barabar layer bicha dein aur haath se halka press karein.',
+          'Tub ya badi baalti me 1 kg Coco Peat brick rakh kar 4.5–5 L paani daalein (5 kg block ke liye 22–25 L paani). 15–20 min me yeh phoolkar mulayam coir fiber ban jaata hai.',
       },
       {
-        heading: '2. Barabar Beej Failayein + 3 Din Blackout Cover',
+        heading: '2. Haath Se Bhurbhura Karein & Extra Paani Nichodein',
         detail:
-          'Methi ya Rai beej ek upar ek pile kiye bina evenly chhidkein, spray karein aur 2–3 din dusre tray se dhak dein taaki jadein neeche pakad banayein.',
+          'Phoolne ke baad haath se ache se masal lein taaki koi dry guthli na rahe, phir tapakta extra paani nichod kar mitti me milayein.',
       },
       {
-        heading: '3. Indirect Dhoop & Day 7–9 Harvest',
+        heading: '3. Golden 50:30:20 Gamla Ratio Mix Banayein',
         detail:
-          'Sprouts ~2 cm uthne par cover hata kar khidki ki bright roshni me rakhein — 2 din me pattiyan hari ho jayengi, phir Day 7–9 par kainchi se kaat lein.',
+          '50% garden mitti + 30% Pure Vermicompost & Neem Khali + 20% washed Coco Peat milayein — isse baarish me paani nahi rukta aur garmi me jadein thandi rehti hain.',
       },
     ],
     proTip:
-      'Bade sprouts ke upar seedhe paani na daalein — hamesha tray ke kinare se halke haath se paani dein taaki white fungal mold na lage.',
-    relatedProductId: 'microgreens-starter-kit',
-    bookingIssue: 'Microgreens me safed root-hair vs fungus confusion',
+      'Tezz April–June ki loo me gamle ki upari mitti par 1 inch geela coco peat bichaane se jadein garmi se bachti hain.',
+    relatedProductId: 'coco-peat-1kg-brick',
+    bookingIssue: 'Gamle ki sakht mitti ya coco peat ratio guidance',
   },
 ];
 
@@ -643,7 +643,7 @@ export const LEGAL_DOCUMENTS_HINGLISH: Record<LegalDocKey, LegalDocument> = {
         ],
         bullets: [
           'Pan-India ₹99 Live Video Checkup: 15-min live video par Kya Karein, Kya Na Karein, Kyu & Kaise — pura samadhan WhatsApp chart ke saath.',
-          '100% Asli Zero-Kachra Khaad & 175+ Paudhe: Pure gobar vermicompost, cold-pressed neem oil, desi beej & breathable coco-plug plants.',
+          '100% Asli Zero-Kachra Khaad & 175+ Paudhe: Pure gobar vermicompost, cold-pressed neem oil, washed coco peat & breathable coco-plug plants.',
           'Indore 15-Day Home Mali Visits: Har 15 din me trained gardener dwara pruning, gudai aur organic poshan.',
         ],
       },

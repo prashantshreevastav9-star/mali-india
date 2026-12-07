@@ -70,7 +70,6 @@ const EXACT_WEIGHT_GRAMS: Record<string, number> = {
   'chiti-powder-1kg': 1100,
   'coco-peat-1kg-brick': 1100,
   'bone-meal-wood-ash': 1100,
-  'microgreens-starter-kit': 950,
   'cold-pressed-neem-oil': 550,
   'lucky-bamboo-glass-bowl': 2200,
   'divya-kamal-trio-combo': 750,

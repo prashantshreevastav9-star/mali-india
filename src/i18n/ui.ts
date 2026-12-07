@@ -419,7 +419,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       hubGuidesBadge: 'Care Journal & Guides',
       hubGuidesTitle: 'Seasonal Botanical Protocols',
       hubGuidesDesc:
-        'Step-by-step organic formulas for Lucky Bamboo, Heritage Roses, Holy Basil, Curry Leaf, and 7-day balcony microgreens.',
+        'Step-by-step organic formulas for Lucky Bamboo, Heritage Roses, Holy Basil, Curry Leaf, and Washed Coco Peat potting mix.',
       hubGuidesBtn: 'Read Care Guides',
       testimonialsTitle: 'Trusted by Indian Plant Parents',
       ourStoryLink: 'Our Indore Story →',
@@ -469,7 +469,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     },
     shopPage: {
       badge: '100% Organic Botanical Store',
-      title: 'Pure Organic Compost, Coco Peat & Microgreens Kits',
+      title: 'Pure Organic Compost, Neem Oil & Coco Peat Store',
       subtitle:
         'Small-batch organic nutrition crafted for potted gardens and kitchen balconies. Complimentary Pan-India courier above ₹699.',
       browseAllBtn: 'Browse All 175+ Live Plants',
@@ -537,13 +537,13 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       step1: '1. Select Plant Categories',
       step2: '2. Select Date',
       step3: '3. Time Slot (IST)',
-      categories: ['Indoor', 'Flowering', 'Fruit Trees', 'Vegetables', 'Microgreens'],
+      categories: ['Indoor', 'Flowering', 'Fruit Trees', 'Vegetables', 'Sacred / Vastu'],
       categoryLabels: {
         Indoor: 'Indoor Plants',
         Flowering: 'Flowering Plants',
         'Fruit Trees': 'Fruit Plants',
         Vegetables: 'Kitchen Vegetables',
-        Microgreens: 'Microgreens',
+        'Sacred / Vastu': 'Tulsi & Vastu Plants',
       },
       timeSlots: {
         'Morning 9–11 AM': 'Morning 9–11 AM',
@@ -843,7 +843,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       hubGuidesBadge: 'देखभाल जर्नल व गाइड',
       hubGuidesTitle: 'मौसमी भारतीय देखभाल नियम',
       hubGuidesDesc:
-        'लकी बैंबू, देसी गुलाब, तुलसी, कड़ी पत्ता और 7-दिन बालकनी माइक्रोग्रीन्स के आसान जैविक तरीके।',
+        'लकी बैंबू, देसी गुलाब, तुलसी, कड़ी पत्ता और धुले कोकोपीट से मिट्टी बनाने के आसान जैविक तरीके।',
       hubGuidesBtn: 'देखभाल गाइड पढ़ें',
       testimonialsTitle: 'भारतीय पौधा-प्रेमियों का भरोसा',
       ourStoryLink: 'हमारी इंदौर कहानी →',
@@ -893,7 +893,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     },
     shopPage: {
       badge: '100% जैविक औषधालय स्टोर',
-      title: 'असली जैविक खाद, कोकोपीट व माइक्रोग्रीन्स किट',
+      title: 'असली जैविक खाद, नीम तेल व कोकोपीट स्टोर',
       subtitle:
         'भारतीय गमलों व किचन गार्डन के लिए छोटे बैच में तैयार शुद्ध जैविक पोषण। ₹699 से ऊपर मुफ्त पैन-इंडिया डिलीवरी।',
       browseAllBtn: 'सभी 175+ जीवित भारतीय पौधे देखें',
@@ -961,13 +961,13 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       step1: '1. पौधों की श्रेणी चुनें',
       step2: '2. तारीख चुनें',
       step3: '3. समय स्लॉट (IST)',
-      categories: ['Indoor', 'Flowering', 'Fruit Trees', 'Vegetables', 'Microgreens'],
+      categories: ['Indoor', 'Flowering', 'Fruit Trees', 'Vegetables', 'Sacred / Vastu'],
       categoryLabels: {
         Indoor: 'इनडोर पौधे',
         Flowering: 'फूल वाले पौधे',
         'Fruit Trees': 'फलों के पौधे',
         Vegetables: 'सब्जियां',
-        Microgreens: 'माइक्रोग्रीन्स',
+        'Sacred / Vastu': 'तुलसी व वास्तु पौधे',
       },
       timeSlots: {
         'Morning 9–11 AM': 'सुबह 9–11 बजे',
@@ -1267,7 +1267,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       hubGuidesBadge: 'Care Journal & Nuskhe',
       hubGuidesTitle: 'Mausami Indian Care Guides',
       hubGuidesDesc:
-        'Lucky Bamboo, Desi Gulab, Tulsi Ji, Meethi Neem aur 7-din Microgreens ugaane ke pakke organic nuskhe.',
+        'Lucky Bamboo, Desi Gulab, Tulsi Ji, Meethi Neem aur Washed Coco Peat 50:30:20 mitti ke pakke organic nuskhe.',
       hubGuidesBtn: 'Care Guides Padhein',
       testimonialsTitle: 'Indians Ka Bharosa • Real Reviews',
       ourStoryLink: 'Hamari Indore Kahani →',
@@ -1317,7 +1317,7 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
     },
     shopPage: {
       badge: '100% Organic Store',
-      title: 'Asli Gobar/Neem Khaad, Coco Peat & Microgreens Kits',
+      title: 'Asli Gobar/Neem Khaad, Neem Oil & Coco Peat Store',
       subtitle:
         'Ghar ke gamlon aur kitchen balcony ke liye small-batch zero-kachra poshan. ₹699+ par Pan-India free courier.',
       browseAllBtn: 'Sabhi 175+ Live Paudhe Dekhein',
@@ -1385,13 +1385,13 @@ export const UI_TEXT: Record<Language, UiDictionary> = {
       step1: '1. Paudhon Ki Category Chunein',
       step2: '2. Date Chunein',
       step3: '3. Time Slot (IST)',
-      categories: ['Indoor', 'Flowering', 'Fruit Trees', 'Vegetables', 'Microgreens'],
+      categories: ['Indoor', 'Flowering', 'Fruit Trees', 'Vegetables', 'Sacred / Vastu'],
       categoryLabels: {
         Indoor: 'Indoor Paudhe',
         Flowering: 'Phool Wale Paudhe',
         'Fruit Trees': 'Phal Wale Paudhe',
         Vegetables: 'Ghar Ki Sabzi',
-        Microgreens: 'Microgreens',
+        'Sacred / Vastu': 'Tulsi & Vastu Plants',
       },
       timeSlots: {
         'Morning 9–11 AM': 'Subah 9–11 AM',

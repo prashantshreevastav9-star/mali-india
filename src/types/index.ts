@@ -27,9 +27,7 @@ export type PlantCategory =
 export type StoreCategory =
   | 'All'
   | 'Organic Khaad'
-  | 'Desi Seeds & Microgreens'
-  | 'Live Plants'
-  | 'Tools & Pots';
+  | 'Live Plants';
 
 export type SunlightLevel = 'Full Sun' | 'Morning Sun' | 'Bright Indirect' | 'Low Light';
 export type WaterNeed = 'Daily Light' | 'Every 2-3 Days' | 'Weekly';

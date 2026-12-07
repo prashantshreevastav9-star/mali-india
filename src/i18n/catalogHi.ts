@@ -34,25 +34,19 @@ export const PLANT_CATEGORY_HINGLISH: Record<PlantCategory, string> = {
 export const STORE_CATEGORY_EN: Record<StoreCategory, string> = {
   All: 'All Items',
   'Organic Khaad': 'Organic Compost & Manures',
-  'Desi Seeds & Microgreens': 'Heirloom Seeds & Microgreens',
   'Live Plants': 'Live Indian Plants',
-  'Tools & Pots': 'Garden Tools & Pots',
 };
 
 export const STORE_CATEGORY_HI: Record<StoreCategory, string> = {
   All: 'सभी उत्पाद',
   'Organic Khaad': 'जैविक खाद',
-  'Desi Seeds & Microgreens': 'देसी बीज व माइक्रोग्रीन्स',
   'Live Plants': 'जीवित पौधे',
-  'Tools & Pots': 'औज़ार व गमले',
 };
 
 export const STORE_CATEGORY_HINGLISH: Record<StoreCategory, string> = {
   All: 'Sabhi Products',
   'Organic Khaad': 'Asli Organic Khaad',
-  'Desi Seeds & Microgreens': 'Desi Beej & Microgreens',
   'Live Plants': 'Live Paudhe',
-  'Tools & Pots': 'Garden Tools & Gamle',
 };
 
 export const SUNLIGHT_HI: Record<SunlightLevel, string> = {
@@ -198,26 +192,6 @@ export const APOTHECARY_HI: Record<string, ApothecaryHiEntry> = {
     ],
     bestTime: 'सुबह जल्दी या शाम को हल्की गुड़ाई के बाद डालकर पानी दें।',
   },
-  'microgreens-starter-kit': {
-    name: 'बालकनी माइक्रोग्रीन्स स्टार्टर किट (कोकोपीट + देसी बीज + स्प्रे बोतल)',
-    shortName: 'बालकनी माइक्रोग्रीन्स स्टार्टर किट',
-    unit: '6-फसल कम्प्लीट बॉक्स',
-    tagline: 'मेथी, राई, मूली व मूंग के ताजे बिना-कीटनाशक माइक्रोग्रीन्स 7–9 दिनों में उगाएं',
-    description:
-      'भारतीय अपार्टमेंट की खिड़की और बालकनी के लिए तैयार। इसमें धुला हुआ लो-ईसी कोकोपीट, 2 रि-यूजेबल ट्रे, फाइन मिस्ट स्प्रे बोतल और 4 देसी अनट्रीटेड बीज पैक शामिल हैं।',
-    ingredients: [
-      '4 शुद्ध देसी बीज पैक: मेथी, राई, मूली, हरी मूंग',
-      '2 लो-ईसी धुले कोकोपीट ब्लॉक (कुल 650 ग्राम)',
-      '2 रि-यूजेबल ड्रेनेज ग्रोइंग ट्रे',
-      '1 फाइन-मिस्ट 500 मिली स्प्रे बोतल + 7-दिन गाइड कार्ड',
-    ],
-    dosageGuide: [
-      { plantType: 'दिन 1: ट्रे तैयारी', dosage: '1 कोकोपीट ब्लॉक 1.2 लीटर पानी में फुलाकर 1.5 सेमी फैलाएं', frequency: 'प्रति बैच' },
-      { plantType: 'दिन 1–3: ब्लैकआउट अंकुरण', dosage: 'अंकुर 2 सेमी होने तक सुबह-शाम हल्का स्प्रे करें', frequency: 'दिन में 2 बार' },
-      { plantType: 'दिन 4–8: कटाई समय', dosage: 'छनी धूप में रखें और जड़ के ऊपर से काटें', frequency: '7–9 दिन में कटाई' },
-    ],
-    bestTime: 'शाम के समय बुवाई करें ताकि रात भर नमी बनी रहे।',
-  },
   'cold-pressed-neem-oil': {
     name: 'कोल्ड-प्रेस्ड शुद्ध नीम तेल कॉन्सन्ट्रेट (250 मिली)',
     shortName: 'कोल्ड-प्रेस्ड नीम तेल (250 मिली)',
@@ -339,7 +313,7 @@ export const APOTHECARY_HI: Record<string, ApothecaryHiEntry> = {
     dosageGuide: [
       { plantType: 'चरण 1: पानी में फुलाना', dosage: '1 किग्रा ब्रिक को 20 लीटर बाल्टी में रखकर 4.5–5 लीटर पानी डालें', frequency: '15–20 मिनट भिगोएं व हाथ से भुरभुरा करें' },
       { plantType: 'बालकनी पॉटिंग मिक्स', dosage: '30% फूला कोकोपीट + 40% बगीचे की मिट्टी + 30% वर्मीकम्पोस्ट', frequency: 'नए गमले / रिपॉटिंग समय' },
-      { plantType: 'बीज अंकुरण व माइक्रोग्रीन्स', dosage: '50% कोकोपीट + 50% छना वर्मीकम्पोस्ट (फालतू पानी निचोड़कर)', frequency: 'प्रति बुवाई ट्रे' },
+      { plantType: 'बीज अंकुरण व नर्सरी ट्रे', dosage: '50% कोकोपीट + 50% छना वर्मीकम्पोस्ट (फालतू पानी निचोड़कर)', frequency: 'प्रति बुवाई ट्रे' },
     ],
     bestTime: 'हमेशा उपयोग से पहले पानी में फुलाकर अतिरिक्त टपकता पानी निचोड़ें और फिर मिट्टी-खाद में मिलाएं।',
   },
@@ -559,12 +533,6 @@ const APOTHECARY_EN: Record<
     secondaryName: '100% Pure Cow-Manure Earthworm Humus',
     tagline: 'Fine-sieved, odour-free pure earthworm castings with zero black dye or city sludge',
   },
-  'microgreens-starter-kit': {
-    name: 'Balcony Microgreens Starter Kit (Coco Peat + Heirloom Seeds)',
-    shortName: 'Balcony Microgreens Starter Kit',
-    secondaryName: '6-Harvest Zero-Soil Windowsill Box',
-    tagline: 'Harvest fresh, pesticide-free fenugreek, mustard, radish & mung shoots in 7–9 days',
-  },
   'cold-pressed-neem-oil': {
     name: 'Cold-Pressed Pure Neem Oil Concentrate (250 ml)',
     shortName: 'Cold-Pressed Neem Oil (250 ml)',
@@ -625,12 +593,6 @@ const APOTHECARY_HINGLISH: Record<
     secondaryName: 'शुद्ध वर्मीकम्पोस्ट • Zero Kachra Guarantee',
     tagline: 'Bina kachra, bina charcoal kaale rang wali 100% asli desi gobar kechua khaad',
     bestTime: 'Subah ya shaam halka gudai karke mitti me milayein aur paani dein.',
-  },
-  'microgreens-starter-kit': {
-    name: 'Balcony Microgreens Starter Kit (Coco Peat + Desi Beej)',
-    shortName: 'Balcony Microgreens Starter Kit',
-    secondaryName: '7-Din Taaza Rasoi Greens Kit',
-    tagline: 'Methi, Rai, Mooli & Moong ke fresh chemical-free microgreens sirf 7–9 din me',
   },
   'cold-pressed-neem-oil': {
     name: 'Cold-Pressed Pure Neem Oil (250 ml + Reetha Liquid)',

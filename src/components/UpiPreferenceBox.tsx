@@ -1,8 +1,14 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Check, Copy, Download, ExternalLink, QrCode, Smartphone } from 'lucide-react';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { DEFAULT_PAYMENT_CONFIG, type PaymentConfig } from '../utils/api';
 import { formatINR } from '../utils/format';
+import {
+  buildQrSvgPath,
+  buildUpiPayUri,
+  downloadUpiQrPng,
+  generateQrMatrix,
+} from '../utils/qrCode';
 
 export type UpiAppOption = 'PhonePe' | 'GPay' | 'Paytm' | 'Any UPI';
 
@@ -30,9 +36,17 @@ const COPY: Record<
     nameLabel: string;
     copyBtn: string;
     copiedBtn: string;
+    copyAmtPrefix: string;
+    copiedAmtBtn: string;
     openAppBtn: string;
-    openAppNote: string;
+    tipUnder2k: string;
+    tipOver2k: string;
     payAmount: string;
+    autoFilledBadge: string;
+    saveDynamicQr: string;
+    qrSavedFlash: string;
+    useStaticQr: string;
+    useDynamicQr: string;
     appLabel: string;
     utrLabel: string;
     utrPh: string;
@@ -44,58 +58,88 @@ const COPY: Record<
 > = {
   en: {
     title: 'Direct UPI Payment (0% Extra Fee)',
-    sub: 'Pay directly in 1 tap via PhonePe / GPay / Paytm, scan QR, or copy UPI ID, then share screenshot on WhatsApp.',
+    sub: 'Scan Auto-Amount QR, Save Bill QR for PhonePe/GPay gallery, or Copy UPI ID + Amount — then share screenshot on WhatsApp.',
     upiLabel: 'UPI ID',
     nameLabel: 'Account Name',
     copyBtn: 'Copy UPI ID',
     copiedBtn: 'Copied!',
-    openAppBtn: 'Pay via UPI App',
-    openAppNote: 'If direct app link fails on mobile, save QR or copy UPI ID to pay.',
+    copyAmtPrefix: 'Copy',
+    copiedAmtBtn: 'Amount Copied!',
+    openAppBtn: 'Open UPI App',
+    tipUnder2k:
+      'Scan Bill QR or Save Bill QR → PhonePe/GPay Gallery Scan to auto-fill exact bill amount. If your UPI app blocks the web button, QR & Copy work 100%.',
+    tipOver2k:
+      'Orders above ₹2,000: UPI apps cap gallery QR scans at ₹2,000. Use Copy UPI ID + Copy Amount to pay in 10 seconds, or scan QR from another screen.',
     payAmount: 'Amount to Pay',
+    autoFilledBadge: 'Amount Auto-Filled in QR',
+    saveDynamicQr: 'Save Bill QR (PNG)',
+    qrSavedFlash: 'Bill QR Saved!',
+    useStaticQr: 'View PhonePe Original QR',
+    useDynamicQr: 'Back to Auto-Amount QR',
     appLabel: 'Paying via',
     utrLabel: 'UPI UTR / Transaction Ref (Optional)',
     utrPh: 'e.g. 432198765432 (if already paid)',
     saveQr: 'Save / View QR',
-    showQr: 'Show QR Code',
-    hideQr: 'Hide QR Code',
+    showQr: 'Show Bill QR',
+    hideQr: 'Hide Bill QR',
     screenshotNote:
       'Already paid? Paste your 12-digit UTR above or share screenshot on WhatsApp in the next step!',
   },
   hi: {
     title: 'सीधा UPI भुगतान (0% अतिरिक्त शुल्क)',
-    sub: '1-टैप में PhonePe / GPay / Paytm खोलें, QR स्कैन करें या UPI ID कॉपी करके पे करें, फिर WhatsApp पर स्क्रीनशॉट भेजें।',
+    sub: 'Auto-Amount QR स्कैन करें, गैलरी से पे करने के लिए Save Bill QR दबाएं, या UPI ID + राशि कॉपी करें और WhatsApp पर स्क्रीनशॉट भेजें।',
     upiLabel: 'UPI ID',
     nameLabel: 'खाता नाम',
     copyBtn: 'UPI कॉपी करें',
     copiedBtn: 'कॉपी हो गया!',
-    openAppBtn: 'UPI ऐप से पे करें',
-    openAppNote: 'यदि फोन पर सीधा ऐप न खुले तो QR सेव करें या UPI ID कॉपी करके पे करें।',
+    copyAmtPrefix: 'कॉपी',
+    copiedAmtBtn: 'राशि कॉपी हुई!',
+    openAppBtn: 'UPI ऐप खोलें',
+    tipUnder2k:
+      'Bill QR स्कैन करें (या Save Bill QR → PhonePe/GPay गैलरी से स्कैन करें) तो पूरी राशि अपने-आप भर जाएगी। सीधा ऐप बटन ब्लॉक हो तो QR/कॉपी 100% काम करता है।',
+    tipOver2k:
+      '₹2,000 से बड़ा ऑर्डर: फोन गैलरी QR की सीमा ₹2,000 है। Copy UPI ID + Copy राशि दबाकर पे करें या दूसरे फोन/लैपटॉप से QR स्कैन करें।',
     payAmount: 'कुल राशि',
+    autoFilledBadge: 'QR में राशि पहले से भरी है',
+    saveDynamicQr: 'Bill QR सेव करें (PNG)',
+    qrSavedFlash: 'QR सेव हो गया!',
+    useStaticQr: 'PhonePe का मूल QR देखें',
+    useDynamicQr: 'Auto-Amount QR पर जाएं',
     appLabel: 'किस ऐप से पे करेंगे',
     utrLabel: 'UPI UTR / ट्रांज़ैक्शन नंबर (वैकल्पिक)',
     utrPh: 'जैसे 432198765432 (यदि पेमेंट हो चुका हो)',
     saveQr: 'QR डाउनलोड / देखें',
-    showQr: 'QR कोड देखें',
-    hideQr: 'QR छिपाएं',
+    showQr: 'Bill QR देखें',
+    hideQr: 'Bill QR छिपाएं',
     screenshotNote:
       'पेमेंट कर दिया हो तो ऊपर UTR डालें या अगले चरण में WhatsApp पर स्क्रीनशॉट भेज दें!',
   },
   hinglish: {
     title: 'Direct UPI Payment (0% Extra Charge)',
-    sub: '1-Tap me PhonePe / GPay / Paytm kholein, QR scan karein ya UPI ID copy karke pay karein, fir WhatsApp par screenshot bhej dein.',
+    sub: 'Auto-Amount QR scan karein, Save Bill QR se gallery me pay karein, ya UPI ID + Amount copy karke payment screenshot WhatsApp par bhejein.',
     upiLabel: 'UPI ID',
     nameLabel: 'Bank Name',
     copyBtn: 'Copy UPI ID',
     copiedBtn: 'Copied!',
-    openAppBtn: 'UPI App Se Pay Karein',
-    openAppNote: 'Agar direct app na khule to QR save karke ya UPI ID copy karke pay karein.',
+    copyAmtPrefix: 'Copy',
+    copiedAmtBtn: 'Amount Copied!',
+    openAppBtn: 'UPI App Kholein',
+    tipUnder2k:
+      'Bill QR scan karein ya Save Bill QR → PhonePe/GPay Gallery se scan karein — exact bill amount auto-fill hoga! Agar app web button block kare to QR aur Copy 100% chalta hai.',
+    tipOver2k:
+      '₹2,000+ Order: Phone gallery QR upload par ₹2,000 ki limit hoti hai. Copy UPI ID + Copy Amount se turant pay karein ya dusre phone/laptop se scan karein.',
     payAmount: 'Payable Amount',
+    autoFilledBadge: 'QR Me Exact Amount Auto-Filled Hai',
+    saveDynamicQr: 'Save Bill QR (PNG)',
+    qrSavedFlash: 'QR Saved!',
+    useStaticQr: 'Original PhonePe QR Dekhein',
+    useDynamicQr: 'Auto-Amount QR Par Jayein',
     appLabel: 'Kis App Se Pay Karenge',
     utrLabel: 'UPI UTR / Transaction Ref (Optional)',
     utrPh: 'jaise 432198765432 (agar abhi pay kar diya ho)',
     saveQr: 'QR Save / Dekhein',
-    showQr: 'QR Code Dekhein',
-    hideQr: 'QR Band Karein',
+    showQr: 'Bill QR Dekhein',
+    hideQr: 'Bill QR Band Karein',
     screenshotNote:
       'Payment kar diya ho to upar optional UTR daalein ya agle step me WhatsApp par screenshot bhej dein!',
   },
@@ -124,34 +168,84 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
 }) => {
   const { lang } = useLanguage();
   const c = COPY[lang];
-  const [copied, setCopied] = useState(false);
-  const [compactQrOpen, setCompactQrOpen] = useState(false);
+  const [copiedUpi, setCopiedUpi] = useState(false);
+  const [copiedAmt, setCopiedAmt] = useState(false);
+  const [qrSavedFlash, setQrSavedFlash] = useState(false);
+  const [useStaticQr, setUseStaticQr] = useState(false);
+  const [compactQrOpen, setCompactQrOpen] = useState(() =>
+    typeof amountInr === 'number' && amountInr > 0
+  );
 
   const upiId = paymentConfig.upiId?.trim() || DEFAULT_PAYMENT_CONFIG.upiId;
   const payeeName = paymentConfig.payeeName?.trim() || DEFAULT_PAYMENT_CONFIG.payeeName;
-  const qrUrl = paymentConfig.showQr ? sanitizeSafeQrUrl(paymentConfig.qrImageUrl) : '';
-  const showQrCard = Boolean(qrUrl) && (!compact || compactQrOpen);
+  const staticQrUrl = sanitizeSafeQrUrl(paymentConfig.qrImageUrl);
+  const hasAmount = typeof amountInr === 'number' && amountInr > 0;
 
-  const upiParams = new URLSearchParams({
-    pa: upiId,
-    pn: payeeName,
-    cu: 'INR',
-  });
-  if (typeof amountInr === 'number' && amountInr > 0) {
-    upiParams.set('am', amountInr.toFixed(2).replace(/\.00$/, ''));
-  }
-  if (transactionNote?.trim()) {
-    upiParams.set('tn', transactionNote.trim().slice(0, 50));
-  }
-  const upiDeepLink = `upi://pay?${upiParams.toString()}`;
+  const upiDeepLink = useMemo(
+    () =>
+      buildUpiPayUri({
+        upiId,
+        payeeName,
+        amountInr,
+        transactionNote,
+      }),
+    [upiId, payeeName, amountInr, transactionNote]
+  );
+
+  const dynamicQr = useMemo(() => {
+    if (!hasAmount || !paymentConfig.showQr) return null;
+    const matrix = generateQrMatrix(upiDeepLink);
+    return {
+      size: matrix.size,
+      path: buildQrSvgPath(matrix),
+    };
+  }, [hasAmount, paymentConfig.showQr, upiDeepLink]);
+
+  const canShowDynamicQr = Boolean(dynamicQr) && !useStaticQr;
+  const canShowStaticQr = Boolean(staticQrUrl) && (!dynamicQr || useStaticQr);
+  const showQrCard =
+    paymentConfig.showQr &&
+    (canShowDynamicQr || canShowStaticQr) &&
+    (!compact || compactQrOpen);
+
+  const copyToClipboard = (text: string, onDone: () => void) => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(text).catch(() => {});
+    }
+    onDone();
+  };
 
   const handleCopyUpi = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      void navigator.clipboard.writeText(upiId).catch(() => {});
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2200);
+    copyToClipboard(upiId, () => {
+      setCopiedUpi(true);
+      window.setTimeout(() => setCopiedUpi(false), 2200);
+    });
   };
+
+  const handleCopyAmount = () => {
+    if (!hasAmount || amountInr === undefined) return;
+    const cleanAmt = amountInr.toFixed(2).replace(/\.00$/, '');
+    copyToClipboard(cleanAmt, () => {
+      setCopiedAmt(true);
+      window.setTimeout(() => setCopiedAmt(false), 2200);
+    });
+  };
+
+  const handleDownloadBillQr = () => {
+    const ok = downloadUpiQrPng({
+      upiUri: upiDeepLink,
+      upiId,
+      payeeName,
+      amountInr,
+      transactionNote,
+    });
+    if (ok) {
+      setQrSavedFlash(true);
+      window.setTimeout(() => setQrSavedFlash(false), 2400);
+    }
+  };
+
+  const isOverGalleryLimit = hasAmount && (amountInr ?? 0) > 2000;
 
   return (
     <div className="rounded-2xl border border-[#DF9D26]/55 bg-[#FFFDF8] p-3.5 sm:p-4 text-xs text-left">
@@ -161,7 +255,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
           <QrCode className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.8} />
           <span>{c.title}</span>
         </div>
-        {typeof amountInr === 'number' && amountInr > 0 && (
+        {hasAmount && amountInr !== undefined && (
           <span className="rounded-full bg-[#0C472D] px-3 py-0.5 font-serif text-sm font-semibold text-[#DF9D26]">
             {c.payAmount}: {formatINR(amountInr)}
           </span>
@@ -170,7 +264,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
 
       {!compact && <p className="mt-1.5 text-[11px] leading-relaxed text-[#4A5951]">{c.sub}</p>}
 
-      {/* Scannable PhonePe / UPI ID, 1-Tap Pay & Copy Box */}
+      {/* Scannable Live Auto-Amount QR, Copy ID & Amount, + Open UPI App Box */}
       <div className="mt-3 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
@@ -182,30 +276,47 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
-            {typeof amountInr === 'number' && amountInr > 0 && (
-              <a
-                href={upiDeepLink}
-                className="inline-flex items-center gap-1 rounded-full bg-[#0C472D] px-3 py-1.5 text-[11px] font-semibold text-[#DF9D26] hover:bg-[#083521] transition-colors"
-              >
-                <ExternalLink className="h-3 w-3" />
-                <span>{c.openAppBtn}</span>
-              </a>
-            )}
-
             <button
               type="button"
               onClick={handleCopyUpi}
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${
-                copied
+                copiedUpi
                   ? 'bg-[#0C472D] text-[#DF9D26]'
-                  : 'border border-[#0C472D] bg-[#FFFDF8] text-[#0C472D] hover:bg-[#EDEAE0]'
+                  : 'bg-[#0C472D] text-[#F7F5EE] hover:bg-[#083521]'
               }`}
             >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              <span>{copied ? c.copiedBtn : c.copyBtn}</span>
+              {copiedUpi ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              <span>{copiedUpi ? c.copiedBtn : c.copyBtn}</span>
             </button>
 
-            {compact && qrUrl && (
+            {hasAmount && amountInr !== undefined && (
+              <button
+                type="button"
+                onClick={handleCopyAmount}
+                className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                  copiedAmt
+                    ? 'border-[#0C472D] bg-[#0C472D] text-[#DF9D26]'
+                    : 'border-[#0C472D] bg-[#FFFDF8] text-[#0C472D] hover:bg-[#EDEAE0]'
+                }`}
+              >
+                {copiedAmt ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                <span>
+                  {copiedAmt ? c.copiedAmtBtn : `${c.copyAmtPrefix} ${formatINR(amountInr)}`}
+                </span>
+              </button>
+            )}
+
+            {hasAmount && (
+              <a
+                href={upiDeepLink}
+                className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-1.5 text-[11px] font-semibold text-[#0C472D] hover:border-[#0C472D] transition-colors"
+              >
+                <ExternalLink className="h-3 w-3 text-[#DF9D26]" />
+                <span>{c.openAppBtn}</span>
+              </a>
+            )}
+
+            {compact && paymentConfig.showQr && (dynamicQr || staticQrUrl) && (
               <button
                 type="button"
                 onClick={() => setCompactQrOpen((v) => !v)}
@@ -218,30 +329,106 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
           </div>
         </div>
 
-        <p className="text-[10.5px] text-[#4A5951]">{c.openAppNote}</p>
+        {hasAmount && (
+          <p
+            className={`rounded-lg px-2.5 py-1.5 text-[10.5px] leading-snug ${
+              isOverGalleryLimit
+                ? 'border border-[#DF9D26]/50 bg-[#DF9D26]/12 font-medium text-[#1C2621]'
+                : 'text-[#4A5951]'
+            }`}
+          >
+            {isOverGalleryLimit ? c.tipOver2k : c.tipUnder2k}
+          </p>
+        )}
 
-        {/* Official PhonePe QR Image Frame */}
+        {/* Live Auto-Filled Amount Dynamic QR OR Original PhonePe QR */}
         {showQrCard && (
           <div className="mt-2 flex flex-col items-center rounded-xl border border-[#DCD6C8] bg-[#1C2621] p-3 text-center">
-            <img
-              src={qrUrl}
-              alt={`Mali India UPI QR - ${payeeName}`}
-              loading="lazy"
-              className="w-44 sm:w-48 rounded-lg object-contain shadow-md"
-            />
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[11px]">
-              <span className="font-semibold text-[#F7F5EE]">{payeeName}</span>
-              <a
-                href={qrUrl}
-                download="Mali-India-UPI-QR.jpg"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#DF9D26] hover:underline"
-              >
-                <Download className="h-3 w-3" />
-                <span>{c.saveQr}</span>
-              </a>
-            </div>
+            {canShowDynamicQr && dynamicQr && (
+              <>
+                <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-[#DF9D26]/20 px-2.5 py-0.5 text-[10px] font-semibold text-[#DF9D26]">
+                  <Check className="h-3 w-3" />
+                  <span>
+                    {c.autoFilledBadge}
+                    {amountInr !== undefined ? ` • ${formatINR(amountInr)}` : ''}
+                  </span>
+                </span>
+                <div className="rounded-xl bg-white p-2.5 shadow-md">
+                  <svg
+                    role="img"
+                    aria-label={`UPI Payment QR for ${formatINR(amountInr ?? 0)}`}
+                    viewBox={`-4 -4 ${dynamicQr.size + 8} ${dynamicQr.size + 8}`}
+                    className={compact ? 'h-36 w-36' : 'h-44 w-44 sm:h-48 sm:w-48'}
+                    shapeRendering="crispEdges"
+                  >
+                    <rect
+                      x={-4}
+                      y={-4}
+                      width={dynamicQr.size + 8}
+                      height={dynamicQr.size + 8}
+                      fill="#FFFFFF"
+                    />
+                    <path d={dynamicQr.path} fill="#000000" />
+                  </svg>
+                </div>
+                <div className="mt-2.5 flex flex-wrap items-center justify-center gap-3 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={handleDownloadBillQr}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#DF9D26] px-3 py-1 font-semibold text-[#1C2621] hover:bg-[#c88a1e]"
+                  >
+                    {qrSavedFlash ? (
+                      <Check className="h-3 w-3" />
+                    ) : (
+                      <Download className="h-3 w-3" />
+                    )}
+                    <span>{qrSavedFlash ? c.qrSavedFlash : c.saveDynamicQr}</span>
+                  </button>
+                  {staticQrUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setUseStaticQr(true)}
+                      className="text-[10.5px] font-medium text-[#EDEAE0]/80 underline hover:text-[#DF9D26]"
+                    >
+                      {c.useStaticQr}
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+
+            {canShowStaticQr && staticQrUrl && (
+              <>
+                <img
+                  src={staticQrUrl}
+                  alt={`Mali India UPI QR - ${payeeName}`}
+                  loading="lazy"
+                  className="w-44 sm:w-48 rounded-lg object-contain shadow-md"
+                />
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[11px]">
+                  <span className="font-semibold text-[#F7F5EE]">{payeeName}</span>
+                  <a
+                    href={staticQrUrl}
+                    download="Mali-India-UPI-QR.jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#DF9D26] hover:underline"
+                  >
+                    <Download className="h-3 w-3" />
+                    <span>{c.saveQr}</span>
+                  </a>
+                  {dynamicQr && (
+                    <button
+                      type="button"
+                      onClick={() => setUseStaticQr(false)}
+                      className="text-[10.5px] font-medium text-[#EDEAE0]/80 underline hover:text-[#DF9D26]"
+                    >
+                      {c.useDynamicQr}
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
           </div>
         )}
       </div>

@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DCD6C8] bg-[#F7F5EE]/94 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#DCD6C8] bg-[#F7F5EE]/94 backdrop-blur-md print:hidden">
       {/* Subtle Top Indore & Pan-India Courtyard Strip (Desktop & Tablet) */}
       <div className="hidden sm:block border-b border-[#DCD6C8]/70 bg-[#0C472D] px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-[#EDEAE0]">
         <span>

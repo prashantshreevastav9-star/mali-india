@@ -22,7 +22,7 @@ export const Toast: React.FC<ToastProps> = ({
 
   return (
     <div
-      className="pointer-events-none fixed right-4 bottom-20 z-50 md:bottom-6"
+      className="pointer-events-none fixed right-4 bottom-20 z-50 md:bottom-6 print:hidden"
       aria-live="polite"
     >
       <AnimatePresence>

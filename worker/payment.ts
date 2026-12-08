@@ -48,6 +48,30 @@ async function ensurePaymentRow(db: D1Database): Promise<PaymentRow> {
   );
 }
 
+export function sanitizeQrImageUrl(raw: string, strict = true): string {
+  const val = raw.trim();
+  if (!val) return '';
+  if (val.startsWith('//')) {
+    if (strict) throw new Error('QR Image URL cannot start with //.');
+    return '';
+  }
+  if (val.startsWith('./') || val.startsWith('/')) {
+    return val;
+  }
+  try {
+    const parsed = new URL(val);
+    if (parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+  } catch {
+    // invalid URL
+  }
+  if (strict) {
+    throw new Error('QR Image URL must be a relative path (./images/...) or https:// URL.');
+  }
+  return '';
+}
+
 export async function getPaymentConfig(env: Env): Promise<PaymentConfig> {
   if (!env.DB) return { ...DEFAULT_PAYMENT_CONFIG };
   try {
@@ -55,7 +79,7 @@ export async function getPaymentConfig(env: Env): Promise<PaymentConfig> {
     return {
       upiId: row.upi_id?.trim() || DEFAULT_PAYMENT_CONFIG.upiId,
       payeeName: row.payee_name?.trim() || DEFAULT_PAYMENT_CONFIG.payeeName,
-      qrImageUrl: row.qr_image_url?.trim() ?? '',
+      qrImageUrl: sanitizeQrImageUrl(row.qr_image_url ?? '', false),
       showQr: Number(row.show_qr) !== 0,
       updatedAt: row.updated_at,
     };
@@ -91,7 +115,9 @@ export async function updatePaymentConfig(
 
   // Prevent showing a stale mismatched QR when UPI ID is changed without providing a new QR URL
   let nextQrUrl =
-    input.qrImageUrl !== undefined ? input.qrImageUrl.trim() : current.qr_image_url;
+    input.qrImageUrl !== undefined
+      ? sanitizeQrImageUrl(input.qrImageUrl, true)
+      : sanitizeQrImageUrl(current.qr_image_url ?? '', false);
   if (
     nextUpiId !== current.upi_id &&
     input.qrImageUrl === undefined &&

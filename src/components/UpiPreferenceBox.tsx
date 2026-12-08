@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, Download, QrCode, Smartphone } from 'lucide-react';
+import { Check, Copy, Download, ExternalLink, QrCode, Smartphone } from 'lucide-react';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { DEFAULT_PAYMENT_CONFIG, type PaymentConfig } from '../utils/api';
 import { formatINR } from '../utils/format';
@@ -7,6 +7,19 @@ import { formatINR } from '../utils/format';
 export type UpiAppOption = 'PhonePe' | 'GPay' | 'Paytm' | 'Any UPI';
 
 const UPI_APPS: UpiAppOption[] = ['PhonePe', 'GPay', 'Paytm', 'Any UPI'];
+
+function sanitizeSafeQrUrl(raw?: string): string {
+  const val = raw?.trim() ?? '';
+  if (!val || val.startsWith('//')) return '';
+  if (val.startsWith('./') || val.startsWith('/')) return val;
+  try {
+    const parsed = new URL(val);
+    if (parsed.protocol === 'https:') return parsed.toString();
+  } catch {
+    // reject unsafe schemes
+  }
+  return '';
+}
 
 const COPY: Record<
   Language,
@@ -17,8 +30,12 @@ const COPY: Record<
     nameLabel: string;
     copyBtn: string;
     copiedBtn: string;
+    openAppBtn: string;
+    openAppNote: string;
     payAmount: string;
     appLabel: string;
+    utrLabel: string;
+    utrPh: string;
     saveQr: string;
     showQr: string;
     hideQr: string;
@@ -27,48 +44,60 @@ const COPY: Record<
 > = {
   en: {
     title: 'Direct UPI Payment (0% Extra Fee)',
-    sub: 'Scan QR or copy our UPI ID to pay via PhonePe / GPay / Paytm, then share payment screenshot on WhatsApp.',
+    sub: 'Pay directly in 1 tap via PhonePe / GPay / Paytm, scan QR, or copy UPI ID, then share screenshot on WhatsApp.',
     upiLabel: 'UPI ID',
     nameLabel: 'Account Name',
     copyBtn: 'Copy UPI ID',
     copiedBtn: 'Copied!',
+    openAppBtn: 'Pay via UPI App',
+    openAppNote: 'If direct app link fails on mobile, save QR or copy UPI ID to pay.',
     payAmount: 'Amount to Pay',
     appLabel: 'Paying via',
+    utrLabel: 'UPI UTR / Transaction Ref (Optional)',
+    utrPh: 'e.g. 432198765432 (if already paid)',
     saveQr: 'Save / View QR',
     showQr: 'Show QR Code',
     hideQr: 'Hide QR Code',
     screenshotNote:
-      'No UTR number needed — just share your payment screenshot on WhatsApp in the next step!',
+      'Already paid? Paste your 12-digit UTR above or share screenshot on WhatsApp in the next step!',
   },
   hi: {
     title: 'सीधा UPI भुगतान (0% अतिरिक्त शुल्क)',
-    sub: 'QR कोड स्कैन करें या UPI ID कॉपी करके PhonePe / GPay / Paytm से पे करें, फिर WhatsApp पर स्क्रीनशॉट भेजें।',
+    sub: '1-टैप में PhonePe / GPay / Paytm खोलें, QR स्कैन करें या UPI ID कॉपी करके पे करें, फिर WhatsApp पर स्क्रीनशॉट भेजें।',
     upiLabel: 'UPI ID',
     nameLabel: 'खाता नाम',
     copyBtn: 'UPI कॉपी करें',
     copiedBtn: 'कॉपी हो गया!',
+    openAppBtn: 'UPI ऐप से पे करें',
+    openAppNote: 'यदि फोन पर सीधा ऐप न खुले तो QR सेव करें या UPI ID कॉपी करके पे करें।',
     payAmount: 'कुल राशि',
     appLabel: 'किस ऐप से पे करेंगे',
+    utrLabel: 'UPI UTR / ट्रांज़ैक्शन नंबर (वैकल्पिक)',
+    utrPh: 'जैसे 432198765432 (यदि पेमेंट हो चुका हो)',
     saveQr: 'QR डाउनलोड / देखें',
     showQr: 'QR कोड देखें',
     hideQr: 'QR छिपाएं',
     screenshotNote:
-      'UTR नंबर की जरूरत नहीं — अगले चरण में WhatsApp पर बस पेमेंट स्क्रीनशॉट भेज दें!',
+      'पेमेंट कर दिया हो तो ऊपर UTR डालें या अगले चरण में WhatsApp पर स्क्रीनशॉट भेज दें!',
   },
   hinglish: {
     title: 'Direct UPI Payment (0% Extra Charge)',
-    sub: 'QR code scan karein ya UPI ID copy karke PhonePe / GPay / Paytm se pay karein, fir WhatsApp par screenshot bhej dein.',
+    sub: '1-Tap me PhonePe / GPay / Paytm kholein, QR scan karein ya UPI ID copy karke pay karein, fir WhatsApp par screenshot bhej dein.',
     upiLabel: 'UPI ID',
     nameLabel: 'Bank Name',
     copyBtn: 'Copy UPI ID',
     copiedBtn: 'Copied!',
+    openAppBtn: 'UPI App Se Pay Karein',
+    openAppNote: 'Agar direct app na khule to QR save karke ya UPI ID copy karke pay karein.',
     payAmount: 'Payable Amount',
     appLabel: 'Kis App Se Pay Karenge',
+    utrLabel: 'UPI UTR / Transaction Ref (Optional)',
+    utrPh: 'jaise 432198765432 (agar abhi pay kar diya ho)',
     saveQr: 'QR Save / Dekhein',
     showQr: 'QR Code Dekhein',
     hideQr: 'QR Band Karein',
     screenshotNote:
-      'UTR number ki zarurat nahi — agle step me WhatsApp par seedha payment screenshot share karein!',
+      'Payment kar diya ho to upar optional UTR daalein ya agle step me WhatsApp par screenshot bhej dein!',
   },
 };
 
@@ -76,6 +105,9 @@ interface UpiPreferenceBoxProps {
   selectedApp?: UpiAppOption;
   onSelectApp?: (app: UpiAppOption) => void;
   amountInr?: number;
+  transactionNote?: string;
+  utrValue?: string;
+  onUtrChange?: (val: string) => void;
   paymentConfig?: PaymentConfig;
   compact?: boolean;
 }
@@ -84,6 +116,9 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
   selectedApp = 'PhonePe',
   onSelectApp,
   amountInr,
+  transactionNote,
+  utrValue,
+  onUtrChange,
   paymentConfig = DEFAULT_PAYMENT_CONFIG,
   compact = false,
 }) => {
@@ -94,8 +129,21 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
 
   const upiId = paymentConfig.upiId?.trim() || DEFAULT_PAYMENT_CONFIG.upiId;
   const payeeName = paymentConfig.payeeName?.trim() || DEFAULT_PAYMENT_CONFIG.payeeName;
-  const qrUrl = paymentConfig.showQr ? paymentConfig.qrImageUrl?.trim() : '';
+  const qrUrl = paymentConfig.showQr ? sanitizeSafeQrUrl(paymentConfig.qrImageUrl) : '';
   const showQrCard = Boolean(qrUrl) && (!compact || compactQrOpen);
+
+  const upiParams = new URLSearchParams({
+    pa: upiId,
+    pn: payeeName,
+    cu: 'INR',
+  });
+  if (typeof amountInr === 'number' && amountInr > 0) {
+    upiParams.set('am', amountInr.toFixed(2).replace(/\.00$/, ''));
+  }
+  if (transactionNote?.trim()) {
+    upiParams.set('tn', transactionNote.trim().slice(0, 50));
+  }
+  const upiDeepLink = `upi://pay?${upiParams.toString()}`;
 
   const handleCopyUpi = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
@@ -122,8 +170,8 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
 
       {!compact && <p className="mt-1.5 text-[11px] leading-relaxed text-[#4A5951]">{c.sub}</p>}
 
-      {/* Scannable PhonePe / UPI ID & Copy Box */}
-      <div className="mt-3 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3 space-y-2">
+      {/* Scannable PhonePe / UPI ID, 1-Tap Pay & Copy Box */}
+      <div className="mt-3 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-[#4A5951]">
@@ -133,7 +181,17 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
               {upiId}
             </p>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {typeof amountInr === 'number' && amountInr > 0 && (
+              <a
+                href={upiDeepLink}
+                className="inline-flex items-center gap-1 rounded-full bg-[#0C472D] px-3 py-1.5 text-[11px] font-semibold text-[#DF9D26] hover:bg-[#083521] transition-colors"
+              >
+                <ExternalLink className="h-3 w-3" />
+                <span>{c.openAppBtn}</span>
+              </a>
+            )}
+
             <button
               type="button"
               onClick={handleCopyUpi}
@@ -159,6 +217,8 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
             )}
           </div>
         </div>
+
+        <p className="text-[10.5px] text-[#4A5951]">{c.openAppNote}</p>
 
         {/* Official PhonePe QR Image Frame */}
         {showQrCard && (
@@ -212,6 +272,23 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
               );
             })}
           </div>
+        </div>
+      )}
+
+      {/* Optional UTR Ref Field */}
+      {!compact && onUtrChange && (
+        <div className="mt-3">
+          <label className="block text-[11px] font-semibold text-[#0C472D] mb-1">
+            {c.utrLabel}
+          </label>
+          <input
+            type="text"
+            maxLength={32}
+            value={utrValue ?? ''}
+            onChange={(e) => onUtrChange(e.target.value.replace(/[^a-zA-Z0-9-]/g, ''))}
+            placeholder={c.utrPh}
+            className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-mono text-[#1C2621] focus:border-[#0C472D] focus:outline-none"
+          />
         </div>
       )}
 

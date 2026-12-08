@@ -16,7 +16,7 @@ import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';
 import type { CartItem } from '../../types';
 import { createOrderApi, DEFAULT_PAYMENT_CONFIG, type PaymentConfig } from '../../utils/api';
-import { formatINR, generateReferenceId } from '../../utils/format';
+import { formatINR, isValidIndianMobile } from '../../utils/format';
 import {
   lookupIndianPincode,
   type PincodeResult,
@@ -90,7 +90,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [pincode, setPincode] = useState('');
   const [paymentModeIndex, setPaymentModeIndex] = useState<0 | 1>(0);
   const [upiApp, setUpiApp] = useState<UpiAppOption>('PhonePe');
+  const [upiUtr, setUpiUtr] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [networkFallbackUrl, setNetworkFallbackUrl] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
   const [pinLookup, setPinLookup] = useState<{ code: string; result: PincodeResult } | null>(null);
   const [pinLoading, setPinLoading] = useState(false);
@@ -103,15 +105,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     if (open && items.length > 0) {
       setConfirmedOrder(null);
       setErrorMsg(null);
+      setNetworkFallbackUrl(null);
+      setUpiUtr('');
       const saved = readSavedShippingLocation();
       if (saved.pincode) {
         setPincode((prev) => prev || saved.pincode || '');
       }
       if (saved.city) {
         setCity((prev) => prev || saved.city || '');
+        if (!lastAutoCityRef.current) lastAutoCityRef.current = saved.city;
       }
       if (saved.stateName) {
         setStateName((prev) => prev || saved.stateName || '');
+        if (!lastAutoStateRef.current) lastAutoStateRef.current = saved.stateName;
       }
     }
   }, [open, items.length]);
@@ -154,22 +160,24 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         setPinLookup({ code: clean, result });
         setPinLoading(false);
 
-        const prevAutoCity = lastAutoCityRef.current;
-        const prevAutoState = lastAutoStateRef.current;
+        const prevAutoCity = lastAutoCityRef.current.trim().toLowerCase();
+        const prevAutoState = lastAutoStateRef.current.trim().toLowerCase();
         if (result.valid) {
           if (result.city) {
-            setCity((prev) => (!prev.trim() || prev === prevAutoCity ? result.city! : prev));
+            setCity((prev) =>
+              !prev.trim() || prev.trim().toLowerCase() === prevAutoCity ? result.city! : prev
+            );
             lastAutoCityRef.current = result.city;
           }
           if (result.state) {
             setStateName((prev) =>
-              !prev.trim() || prev === prevAutoState ? result.state! : prev
+              !prev.trim() || prev.trim().toLowerCase() === prevAutoState ? result.state! : prev
             );
             lastAutoStateRef.current = result.state;
           }
         } else {
-          setCity((prev) => (prev === prevAutoCity ? '' : prev));
-          setStateName((prev) => (prev === prevAutoState ? '' : prev));
+          setCity((prev) => (prev.trim().toLowerCase() === prevAutoCity ? '' : prev));
+          setStateName((prev) => (prev.trim().toLowerCase() === prevAutoState ? '' : prev));
           lastAutoCityRef.current = '';
           lastAutoStateRef.current = '';
         }
@@ -193,7 +201,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       setErrorMsg(t.errName);
       return;
     }
-    if (phone.replace(/\D/g, '').length < 10) {
+    if (!isValidIndianMobile(phone)) {
       setErrorMsg(t.errPhone);
       return;
     }
@@ -227,7 +235,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
     const paymentMethod = t.payModes[paymentModeIndex];
     const cleanUpiApp = paymentModeIndex === 0 ? upiApp : undefined;
+    const cleanUpiUtr = paymentModeIndex === 0 && upiUtr.trim() ? upiUtr.trim() : undefined;
 
+    setNetworkFallbackUrl(null);
     setSubmitting(true);
     const apiRes = await createOrderApi({
       customerName: customerName.trim(),
@@ -238,6 +248,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       pincode: cleanPin,
       paymentMode: paymentMethod,
       upiApp: cleanUpiApp,
+      upiUtr: cleanUpiUtr,
       items: items.map((entry) => ({
         productId: entry.product.id,
         quantity: entry.quantity,
@@ -245,38 +256,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     });
     setSubmitting(false);
 
-    if (!apiRes.ok && !apiRes.unavailable) {
-      setErrorMsg(apiRes.error || 'Could not log your order. Please verify details.');
-      return;
-    }
-
-    const productMap = new Map(PRODUCTS.map((p) => [p.id, p]));
-    const snapshot: ConfirmedOrderSnapshot =
-      apiRes.ok && apiRes.data
-        ? {
-            orderId: apiRes.data.order.orderId,
-            customerName: apiRes.data.order.customerName,
-            phone: apiRes.data.order.phone,
-            address: apiRes.data.order.address,
-            city: apiRes.data.order.city,
-            pincode: apiRes.data.order.pincode,
-            paymentMethod: apiRes.data.order.paymentMethod,
-            upiApp: apiRes.data.order.upiApp,
-            upiUtr: apiRes.data.order.upiUtr,
-            items: apiRes.data.order.items
-              .map((srv) => {
-                const prod = productMap.get(srv.productId);
-                return prod ? { product: prod, quantity: srv.quantity } : null;
-              })
-              .filter((x): x is CartItem => x !== null),
-            subtotal: apiRes.data.order.subtotal,
-            shipping: apiRes.data.order.shipping,
-            baseShipping: apiRes.data.order.baseShipping ?? shipQuote.baseShippingFee,
-            total: apiRes.data.order.total,
-            serverSaved: apiRes.data.serverSaved,
-          }
-        : {
-            orderId: generateReferenceId('MI-ORD'),
+    if (!apiRes.ok || !apiRes.data) {
+      if (apiRes.unavailable) {
+        setNetworkFallbackUrl(
+          buildOrderWhatsApp({
+            orderId: 'WA-DIRECT',
             customerName: customerName.trim(),
             phone: phone.trim(),
             address: address.trim(),
@@ -284,13 +268,51 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             pincode: cleanPin,
             paymentMethod,
             upiApp: cleanUpiApp,
+            upiUtr: cleanUpiUtr,
             items: [...items],
             subtotal,
             shipping,
             baseShipping: shipQuote.baseShippingFee,
             total,
-            serverSaved: false,
-          };
+            lang,
+          })
+        );
+        setErrorMsg(
+          lang === 'hi'
+            ? 'नेटवर्क समस्या के कारण ऑर्डर सर्वर तक नहीं पहुंच सका — आपका बैग सुरक्षित है। कृपया पुनः प्रयास करें या सीधे WhatsApp पर ऑर्डर भेजें।'
+            : lang === 'hinglish'
+              ? 'Network issue ke karan order server par save nahi ho paya — aapka cart abhi safe hai. Kripya retry karein ya neeche direct WhatsApp par order bhejein.'
+              : 'Network issue prevented saving your order to the server (your bag is safe). Please retry or send your order directly on WhatsApp.'
+        );
+        return;
+      }
+      setErrorMsg(apiRes.error || 'Could not log your order. Please verify details.');
+      return;
+    }
+
+    const productMap = new Map(PRODUCTS.map((p) => [p.id, p]));
+    const snapshot: ConfirmedOrderSnapshot = {
+      orderId: apiRes.data.order.orderId,
+      customerName: apiRes.data.order.customerName,
+      phone: apiRes.data.order.phone,
+      address: apiRes.data.order.address,
+      city: apiRes.data.order.city,
+      pincode: apiRes.data.order.pincode,
+      paymentMethod: apiRes.data.order.paymentMethod,
+      upiApp: apiRes.data.order.upiApp,
+      upiUtr: apiRes.data.order.upiUtr,
+      items: apiRes.data.order.items
+        .map((srv) => {
+          const prod = productMap.get(srv.productId);
+          return prod ? { product: prod, quantity: srv.quantity } : null;
+        })
+        .filter((x): x is CartItem => x !== null),
+      subtotal: apiRes.data.order.subtotal,
+      shipping: apiRes.data.order.shipping,
+      baseShipping: apiRes.data.order.baseShipping ?? shipQuote.baseShippingFee,
+      total: apiRes.data.order.total,
+      serverSaved: apiRes.data.serverSaved,
+    };
 
     saveShippingLocation({
       pincode: cleanPin,
@@ -299,6 +321,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       address: address.trim(),
     });
     setErrorMsg(null);
+    setNetworkFallbackUrl(null);
     setConfirmedOrder(snapshot);
     onOrderConfirmed();
   };
@@ -567,6 +590,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   selectedApp={upiApp}
                   onSelectApp={setUpiApp}
                   amountInr={total}
+                  transactionNote="Mali India Order"
+                  utrValue={upiUtr}
+                  onUtrChange={setUpiUtr}
                   paymentConfig={paymentConfig}
                 />
               </div>
@@ -574,9 +600,22 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
 
           {errorMsg && (
-            <div className="flex items-start gap-2 rounded-xl border border-[#8E1B24]/30 bg-[#8E1B24]/10 px-3.5 py-2.5 text-xs font-medium text-[#8E1B24]">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
-              <span>{errorMsg}</span>
+            <div className="space-y-2 rounded-xl border border-[#8E1B24]/30 bg-[#8E1B24]/10 px-3.5 py-3 text-xs font-medium text-[#8E1B24]">
+              <div className="flex items-start gap-2">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.5} />
+                <span>{errorMsg}</span>
+              </div>
+              {networkFallbackUrl && (
+                <a
+                  href={networkFallbackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-[11px] font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#DF9D26]" />
+                  <span>{t.sendWaPay}</span>
+                </a>
+              )}
             </div>
           )}
 
@@ -662,6 +701,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <UpiPreferenceBox
               compact
               amountInr={confirmedOrder.total}
+              transactionNote={confirmedOrder.orderId}
               paymentConfig={paymentConfig}
             />
           </div>
@@ -678,7 +718,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </a>
 
             <a
-              href={`#/track?ref=${encodeURIComponent(confirmedOrder.orderId)}`}
+              href={`#/track?ref=${encodeURIComponent(confirmedOrder.orderId)}&phone=${encodeURIComponent(confirmedOrder.phone)}`}
               onClick={onClose}
               className="inline-flex items-center justify-center rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-3 text-xs font-medium text-[#0C472D] hover:bg-[#EDEAE0]"
             >

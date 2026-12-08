@@ -35,7 +35,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
         bullets: [
           'Pan-India ₹99 Live Video Checkups: 15-minute 1-on-1 visual diagnosis of soil, drainage, pests, and light with actionable home remedies.',
           'Indore Recurring 15-Day Home Gardener Care: Trained specialists visiting your home twice a month for pruning, organic feeding, and seasonal garden setup.',
-          '100% Chemical-Free Inputs: Sieved vermicompost, cold-pressed neem oil, wood ash, steamed bone meal, and untreated open-pollinated heirloom seeds.',
+          '100% Chemical-Free Inputs: Sieved vermicompost, cold-pressed neem khali & neem oil, sarso khali, steamed bone meal, natural epsom salt, washed coco peat, and garden care essentials.',
         ],
       },
       {
@@ -91,7 +91,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '2. Payment Gateway & UPI Security',
         paragraphs: [
-          'Online payments via UPI, debit/credit cards, or net banking are processed exclusively through PCI-DSS compliant Indian payment gateway partners (such as Razorpay / Cashfree). Mali India never stores your card numbers, CVV, bank login credentials, or UPI PINs on our servers.',
+          'Payments on Mali India are completed directly via verified Indian UPI / QR apps (PhonePe, GPay, Paytm, or BHIM UPI) or authorized payment gateway partners when enabled. Mali India never collects or stores your UPI PIN, bank login credentials, card numbers, or CVV on our servers.',
         ],
       },
       {

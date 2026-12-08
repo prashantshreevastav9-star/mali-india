@@ -18,8 +18,8 @@ import {
   fetchBookedSlotsApi,
   type PaymentConfig,
 } from '../utils/api';
-import { getNextSevenDays, TIME_SLOTS } from '../utils/dates';
-import { generateReferenceId } from '../utils/format';
+import { getNextSevenDays, isSlotPassedForDate, TIME_SLOTS } from '../utils/dates';
+import { isValidIndianMobile } from '../utils/format';
 import { buildConsultationWhatsApp } from '../utils/whatsapp';
 import { UpiPreferenceBox, type UpiAppOption } from './UpiPreferenceBox';
 
@@ -69,30 +69,38 @@ const SLOT_STATUS_COPY: Record<
   Language,
   {
     booked: string;
+    passed: string;
     allBooked: string;
     savedCloud: string;
+    whatsappPending: string;
     alreadyBooked: string;
     bookAnother: string;
   }
 > = {
   en: {
     booked: 'Slot Full',
-    allBooked: 'All slots on this date are full. Please pick another date.',
+    passed: 'Time Passed',
+    allBooked: 'No upcoming slots left on this date. Please pick Tomorrow or another date.',
     savedCloud: 'Slot confirmed in Mali India booking register',
+    whatsappPending: 'WhatsApp message opened — please complete slot booking on WhatsApp if network dropped.',
     alreadyBooked: 'Your existing confirmed booking for this slot was found and restored.',
     bookAnother: 'Book Another Consultation',
   },
   hi: {
     booked: 'स्लॉट भरा',
-    allBooked: 'इस तारीख के सभी स्लॉट भर चुके हैं। कृपया दूसरी तारीख चुनें।',
+    passed: 'समय समाप्त',
+    allBooked: 'इस तारीख के सभी स्लॉट समाप्त हो चुके हैं। कृपया कल या दूसरी तारीख चुनें।',
     savedCloud: 'माली इंडिया बुकिंग सिस्टम में स्लॉट सुरक्षित हो गया है',
+    whatsappPending: 'WhatsApp चैट खुल गई है — नेटवर्क समस्या हो तो WhatsApp पर ही स्लॉट कन्फर्म करें।',
     alreadyBooked: 'इस स्लॉट के लिए आपकी बुकिंग पहले से दर्ज है।',
     bookAnother: 'एक और कॉल बुक करें',
   },
   hinglish: {
     booked: 'Slot Full',
-    allBooked: 'Is date ke saare slots bhar chuke hain. Kripya dusri date chunein.',
+    passed: 'Time Passed',
+    allBooked: 'Is date par aage ke slots full ya over ho chuke hain. Kripya Kal ya dusri date chunein.',
     savedCloud: 'Mali India booking system me slot save ho gaya hai',
+    whatsappPending: 'WhatsApp open ho gaya hai — network slow ho to WhatsApp par hi slot confirm kar lein.',
     alreadyBooked: 'Is slot ke liye aapki booking pehle se confirm hai.',
     bookAnother: 'Ek Aur Consultation Book Karein',
   },
@@ -125,9 +133,19 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     return loadSavedBookingReceipt();
   }, [initialIssue]);
 
+  const initialDayObj = useMemo(
+    () =>
+      days.find((d) => TIME_SLOTS.some((slot) => !isSlotPassedForDate(d.iso, slot))) ??
+      days[0],
+    [days]
+  );
+
   const [selectedCategories, setSelectedCategories] = useState<string[]>(['Indoor']);
-  const [selectedDayIso, setSelectedDayIso] = useState<string>(days[0]?.iso ?? '');
-  const [selectedSlot, setSelectedSlot] = useState<string>(TIME_SLOTS[0]);
+  const [selectedDayIso, setSelectedDayIso] = useState<string>(initialDayObj?.iso ?? '');
+  const [selectedSlot, setSelectedSlot] = useState<string>(() => {
+    const dayIso = initialDayObj?.iso ?? '';
+    return TIME_SLOTS.find((slot) => !isSlotPassedForDate(dayIso, slot)) ?? TIME_SLOTS[0];
+  });
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
 
@@ -136,6 +154,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const [phone, setPhone] = useState('');
   const [issueNotes, setIssueNotes] = useState(initialIssue);
   const [upiApp, setUpiApp] = useState<UpiAppOption>('PhonePe');
+  const [upiUtr, setUpiUtr] = useState('');
   const [step, setStep] = useState<'form' | 'summary' | 'confirmed'>(
     initialReceipt ? 'confirmed' : 'form'
   );
@@ -180,8 +199,12 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
         const taken = res.ok && res.data ? res.data.bookedSlots : [];
         setBookedSlots(taken);
         setSelectedSlot((prev) => {
-          if (!taken.includes(prev)) return prev;
-          const free = TIME_SLOTS.find((s) => !taken.includes(s));
+          const prevBlocked =
+            taken.includes(prev) || isSlotPassedForDate(selectedDayIso, prev);
+          if (!prevBlocked) return prev;
+          const free = TIME_SLOTS.find(
+            (s) => !taken.includes(s) && !isSlotPassedForDate(selectedDayIso, s)
+          );
           return free ?? prev;
         });
       })
@@ -201,7 +224,9 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   };
 
   const selectedDayObj = days.find((d) => d.iso === selectedDayIso) ?? days[0];
-  const allDayBooked = TIME_SLOTS.every((s) => bookedSlots.includes(s));
+  const allDayBooked = TIME_SLOTS.every(
+    (s) => bookedSlots.includes(s) || isSlotPassedForDate(selectedDayIso, s)
+  );
 
   const makeWhatsappUrl = (bookingId?: string) =>
     buildConsultationWhatsApp({
@@ -225,7 +250,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
       setErrorMsg(t.errCategory);
       return;
     }
-    if (allDayBooked || bookedSlots.includes(selectedSlot)) {
+    if (allDayBooked || bookedSlots.includes(selectedSlot) || isSlotPassedForDate(selectedDayIso, selectedSlot)) {
       setErrorMsg(copy.allBooked);
       return;
     }
@@ -233,7 +258,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
       setErrorMsg(t.errNameCity);
       return;
     }
-    if (phone.replace(/\D/g, '').length < 10) {
+    if (!isValidIndianMobile(phone)) {
       setErrorMsg(t.errPhone);
       return;
     }
@@ -252,6 +277,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     timeSlot: selectedSlot,
     issueNotes: issueNotes.trim(),
     upiApp,
+    upiUtr: upiUtr.trim() || undefined,
   });
 
   const finalizeReceipt = (
@@ -263,12 +289,14 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
       bookingId,
       dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
       timeSlot: t.timeSlots[selectedSlot] ?? selectedSlot,
-      whatsappUrl: makeWhatsappUrl(bookingId),
+      whatsappUrl: makeWhatsappUrl(serverSaved ? bookingId : undefined),
       serverSaved,
       alreadyBooked,
       savedAt: Date.now(),
     };
-    persistBookingReceipt(receipt);
+    if (serverSaved) {
+      persistBookingReceipt(receipt);
+    }
     setConfirmedReceipt(receipt);
     setStep('confirmed');
   };
@@ -292,8 +320,13 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     }
 
     if (res.unavailable) {
-      submittedOnceRef.current = true;
-      finalizeReceipt(generateReferenceId('MI-CALL'), false);
+      setErrorMsg(
+        lang === 'hi'
+          ? 'नेटवर्क समस्या के कारण स्लॉट सर्वर पर सेव नहीं हुआ। कृपया पुनः प्रयास करें या बगल के WhatsApp बटन से सीधे बुक करें।'
+          : lang === 'hinglish'
+            ? 'Network issue ke karan booking server par save nahi hui. Dubara try karein ya seedha WhatsApp button se slot book karein.'
+            : 'Network issue prevented saving your booking to our register. Please retry or use the WhatsApp button next to it.'
+      );
       return;
     }
 
@@ -311,8 +344,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     if (submittedOnceRef.current) return;
     submittedOnceRef.current = true;
 
-    const fallbackId = generateReferenceId('MI-CALL');
-    finalizeReceipt(fallbackId, false);
+    finalizeReceipt('WHATSAPP-SENT', false);
 
     void createBookingApi(buildPayload(), true).then((res) => {
       if (res.ok && res.data) {
@@ -326,6 +358,8 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
         setConfirmedReceipt(null);
         setErrorMsg(res.error || copy.allBooked);
         setStep('form');
+      } else if (!res.ok) {
+        submittedOnceRef.current = false;
       }
     });
   };
@@ -338,6 +372,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     setCity('');
     setPhone('');
     setIssueNotes('');
+    setUpiUtr('');
     setErrorMsg(null);
     setStep('form');
   };
@@ -420,15 +455,17 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
             <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
               {TIME_SLOTS.map((slot) => {
                 const isTaken = bookedSlots.includes(slot);
-                const active = selectedSlot === slot && !isTaken;
+                const isPassed = !isTaken && isSlotPassedForDate(selectedDayIso, slot);
+                const isUnavailable = isTaken || isPassed;
+                const active = selectedSlot === slot && !isUnavailable;
                 return (
                   <button
                     key={slot}
                     type="button"
-                    disabled={isTaken}
+                    disabled={isUnavailable}
                     onClick={() => setSelectedSlot(slot)}
                     className={`rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors ${
-                      isTaken
+                      isUnavailable
                         ? 'cursor-not-allowed border-[#DCD6C8] bg-[#EDEAE0]/40 text-[#4A5951]/55 line-through'
                         : active
                           ? 'border-[#0C472D] bg-[#EDEAE0] text-[#0C472D] ring-1 ring-[#0C472D]'
@@ -439,6 +476,11 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                     {isTaken && (
                       <span className="ml-1.5 inline-block rounded-full bg-[#8E1B24]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#8E1B24] no-underline">
                         {copy.booked}
+                      </span>
+                    )}
+                    {isPassed && (
+                      <span className="ml-1.5 inline-block rounded-full bg-[#4A5951]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#4A5951] no-underline">
+                        {copy.passed}
                       </span>
                     )}
                   </button>
@@ -589,6 +631,9 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
             selectedApp={upiApp}
             onSelectApp={setUpiApp}
             amountInr={99}
+            transactionNote="Mali India Video Checkup"
+            utrValue={upiUtr}
+            onUtrChange={setUpiUtr}
             paymentConfig={paymentConfig}
           />
 
@@ -649,12 +694,18 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
             <h3 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
               {t.reservedTitle}
             </h3>
-            <p className="mt-1.5 text-sm text-[#4A5951]">
-              {t.refLabel} <strong className="text-[#1C2621]">{confirmedReceipt.bookingId}</strong>
-            </p>
-            {confirmedReceipt.serverSaved && (
-              <p className="mt-1 text-[11px] font-medium text-[#0C472D]">
-                ✓ {confirmedReceipt.alreadyBooked ? copy.alreadyBooked : copy.savedCloud}
+            {confirmedReceipt.serverSaved ? (
+              <>
+                <p className="mt-1.5 text-sm text-[#4A5951]">
+                  {t.refLabel} <strong className="text-[#1C2621]">{confirmedReceipt.bookingId}</strong>
+                </p>
+                <p className="mt-1 text-[11px] font-medium text-[#0C472D]">
+                  ✓ {confirmedReceipt.alreadyBooked ? copy.alreadyBooked : copy.savedCloud}
+                </p>
+              </>
+            ) : (
+              <p className="mt-1.5 text-[11px] font-medium text-[#A84A2D]">
+                {copy.whatsappPending}
               </p>
             )}
           </div>
@@ -670,7 +721,16 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
           </div>
 
           <div className="mx-auto max-w-md space-y-3">
-            <UpiPreferenceBox compact amountInr={99} paymentConfig={paymentConfig} />
+            <UpiPreferenceBox
+              compact
+              amountInr={99}
+              transactionNote={
+                confirmedReceipt.serverSaved
+                  ? confirmedReceipt.bookingId
+                  : 'Mali India Video Checkup'
+              }
+              paymentConfig={paymentConfig}
+            />
           </div>
 
           <div className="flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap">

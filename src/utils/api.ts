@@ -395,11 +395,15 @@ export interface AdminOverviewResponse {
   stats: {
     totalOrders: number;
     pendingOrders: number;
+    confirmedOrdersCount?: number;
+    confirmedRevenueInr?: number;
+    pendingValueInr?: number;
     totalRevenueInr: number;
     totalBookings: number;
     pendingBookings: number;
     totalEnquiries: number;
     pendingReviews: number;
+    loadedLimit?: number;
   };
   orders: AdminOrderRow[];
   bookings: AdminBookingRow[];
@@ -417,8 +421,12 @@ export function adminLoginApi(
   });
 }
 
-export function fetchAdminOverviewApi(token: string): Promise<ApiResult<AdminOverviewResponse>> {
-  return requestApi('/api/admin/overview', {
+export function fetchAdminOverviewApi(
+  token: string,
+  limit?: number | 'all'
+): Promise<ApiResult<AdminOverviewResponse>> {
+  const qs = limit !== undefined ? `?limit=${encodeURIComponent(String(limit))}` : '';
+  return requestApi(`/api/admin/overview${qs}`, {
     headers: { authorization: `Bearer ${token}` },
   });
 }

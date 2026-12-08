@@ -20,6 +20,7 @@ import {
   submitReviewApi,
   type PublicReview,
 } from '../utils/api';
+import { isValidIndianMobile } from '../utils/format';
 
 interface CustomerReviewsSectionProps {
   onNavigate: (route: AppRoute) => void;
@@ -116,6 +117,7 @@ const REVIEWS_COPY: Record<
     quotePh: string;
     submitBtn: string;
     errBasic: string;
+    errPhone: string;
     serviceOptions: string[];
   }
 > = {
@@ -138,6 +140,7 @@ const REVIEWS_COPY: Record<
     quotePh: 'Share how your plants, compost, or ₹99 consultation helped *',
     submitBtn: 'Submit Review for Verification',
     errBasic: 'Please enter your name, city, and at least 10 characters of feedback.',
+    errPhone: 'Please enter a valid 10-digit Indian mobile number or leave mobile blank.',
     serviceOptions: [
       'Pan-India Plant Order',
       'Pure Vermicompost & Organic Khaad',
@@ -164,6 +167,7 @@ const REVIEWS_COPY: Record<
     quotePh: 'पौधों, जैविक खाद या ₹99 सलाह से आपको कैसा अनुभव मिला *',
     submitBtn: 'सत्यापन हेतु रिव्यू भेजें',
     errBasic: 'कृपया अपना नाम, शहर और कम से कम 10 अक्षरों का अनुभव लिखें।',
+    errPhone: 'कृपया सही 10-अंकीय भारतीय मोबाइल नंबर डालें या नंबर खाली छोड़ दें।',
     serviceOptions: [
       'पौधा ऑर्डर (Pan-India)',
       'शुद्ध वर्मीकम्पोस्ट व जैविक खाद',
@@ -191,6 +195,7 @@ const REVIEWS_COPY: Record<
     quotePh: 'Paudhe, asli khaad ya ₹99 checkup ka experience kaisa raha *',
     submitBtn: 'Review Submit Karein',
     errBasic: 'Kripya apna naam, city aur kam se kam 10 akshar ka honest review likhein.',
+    errPhone: 'Kripya sahi 10-digit Indian mobile number daalein ya phone blank chhod dein.',
     serviceOptions: [
       'Live Plant Order',
       'Pure Vermicompost & Organic Khaad',
@@ -446,6 +451,10 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
     if (submitting) return;
     if (!authorName.trim() || !city.trim() || quote.trim().length < 10) {
       setSubmitErr(copy.errBasic);
+      return;
+    }
+    if (phone.trim() && !isValidIndianMobile(phone.trim())) {
+      setSubmitErr(copy.errPhone);
       return;
     }
 

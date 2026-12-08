@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -103,51 +103,73 @@ const COPY: Record<
   },
 };
 
-function readInitialRefFromHash(): string {
-  if (typeof window === 'undefined') return '';
+function readInitialParamsFromHash(): { ref: string; phone: string } {
+  if (typeof window === 'undefined') return { ref: '', phone: '' };
   const hash = window.location.hash;
   const qIndex = hash.indexOf('?');
-  if (qIndex === -1) return '';
+  if (qIndex === -1) return { ref: '', phone: '' };
   const params = new URLSearchParams(hash.slice(qIndex + 1));
-  return params.get('ref')?.trim() || '';
+  return {
+    ref: params.get('ref')?.trim().toUpperCase() || '',
+    phone: params.get('phone')?.replace(/\D/g, '').slice(-10) || '',
+  };
 }
 
 export const TrackOrderPage: React.FC = () => {
   const { lang } = useLanguage();
   const c = COPY[lang];
 
-  const [refId, setRefId] = useState(readInitialRefFromHash);
-  const [phone, setPhone] = useState('');
+  const [refId, setRefId] = useState(() => readInitialParamsFromHash().ref);
+  const [phone, setPhone] = useState(() => readInitialParamsFromHash().phone);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [order, setOrder] = useState<TrackOrderResponse['order'] | null>(null);
 
+  const performTrackLookup = useCallback(
+    async (refVal: string, phoneVal: string) => {
+      const cleanRef = refVal.trim().toUpperCase();
+      const cleanPhone = phoneVal.replace(/\D/g, '');
+      if (!cleanRef || cleanPhone.length < 10) {
+        setErrorMsg(c.errEmpty);
+        return;
+      }
+
+      setLoading(true);
+      setErrorMsg(null);
+      setOrder(null);
+
+      const res = await trackOrderApi(cleanRef, cleanPhone.slice(-10));
+      setLoading(false);
+
+      if (res.ok && res.data) {
+        setOrder(res.data.order);
+        return;
+      }
+
+      setErrorMsg(res.error || 'Unable to locate order right now.');
+    },
+    [c.errEmpty]
+  );
+
   useEffect(() => {
-    const hashRef = readInitialRefFromHash();
-    if (hashRef) setRefId(hashRef);
-  }, []);
+    const syncFromHash = () => {
+      const next = readInitialParamsFromHash();
+      if (next.ref) setRefId(next.ref);
+      if (next.phone) setPhone(next.phone);
+      if (next.ref && next.phone.length === 10) {
+        void performTrackLookup(next.ref, next.phone);
+      }
+    };
+
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, [performTrackLookup]);
 
   const handleTrack = async (e: React.FormEvent) => {
     e.preventDefault();
     if (loading) return;
-    if (!refId.trim() || phone.replace(/\D/g, '').length < 10) {
-      setErrorMsg(c.errEmpty);
-      return;
-    }
-
-    setLoading(true);
-    setErrorMsg(null);
-    setOrder(null);
-
-    const res = await trackOrderApi(refId.trim(), phone.trim());
-    setLoading(false);
-
-    if (res.ok && res.data) {
-      setOrder(res.data.order);
-      return;
-    }
-
-    setErrorMsg(res.error || 'Unable to locate order right now.');
+    await performTrackLookup(refId, phone);
   };
 
   const currentStepIndex = order

@@ -109,6 +109,11 @@ const SCHEMA_STATEMENTS = [
     last_error TEXT NOT NULL DEFAULT '',
     fetched_at TEXT
   )`,
+  `CREATE TABLE IF NOT EXISTS rate_limits (
+    key TEXT PRIMARY KEY,
+    count INTEGER NOT NULL DEFAULT 1,
+    window_start INTEGER NOT NULL
+  )`,
 ];
 
 let schemaPromise: Promise<void> | null = null;
@@ -139,4 +144,78 @@ export function generateServerRef(prefix: string): string {
     suffix += alphabet[bytes[i] % alphabet.length];
   }
   return `${prefix}-${suffix}`;
+}
+
+function getClientIp(request: Request): string {
+  const raw =
+    request.headers.get('cf-connecting-ip') ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'unknown';
+  return raw.slice(0, 64);
+}
+
+/**
+ * Lightweight D1-backed sliding/fixed window rate limiter.
+ * Fails open on transient DB errors so real customers are never blocked.
+ */
+export async function checkRateLimit(
+  db: D1Database | undefined,
+  bucket: string,
+  request: Request,
+  limit: number,
+  windowMs: number
+): Promise<{ allowed: boolean; retryAfterSec: number }> {
+  if (!db) return { allowed: true, retryAfterSec: 0 };
+  try {
+    await ensureSchema(db);
+    const key = `${bucket}:${getClientIp(request)}`;
+    const now = Date.now();
+
+    const row = await db
+      .prepare(
+        `INSERT INTO rate_limits (key, count, window_start)
+         VALUES (?, 1, ?)
+         ON CONFLICT(key) DO UPDATE SET
+           count = CASE WHEN (? - window_start) >= ? THEN 1 ELSE count + 1 END,
+           window_start = CASE WHEN (? - window_start) >= ? THEN ? ELSE window_start END
+         RETURNING count, window_start`
+      )
+      .bind(key, now, now, windowMs, now, windowMs, now)
+      .first<{ count: number; window_start: number }>();
+
+    if (Math.random() < 0.05) {
+      const pruneBefore = now - 24 * 60 * 60 * 1000;
+      await db
+        .prepare(`DELETE FROM rate_limits WHERE window_start < ?`)
+        .bind(pruneBefore)
+        .run()
+        .catch(() => {});
+    }
+
+    if (!row) return { allowed: true, retryAfterSec: 0 };
+    if (Number(row.count) > limit) {
+      const elapsed = Math.max(0, now - Number(row.window_start));
+      const retryAfterSec = Math.max(1, Math.ceil((windowMs - elapsed) / 1000));
+      return { allowed: false, retryAfterSec };
+    }
+    return { allowed: true, retryAfterSec: 0 };
+  } catch {
+    return { allowed: true, retryAfterSec: 0 };
+  }
+}
+
+export async function clearRateLimit(
+  db: D1Database | undefined,
+  bucket: string,
+  request: Request
+): Promise<void> {
+  if (!db) return;
+  try {
+    await db
+      .prepare(`DELETE FROM rate_limits WHERE key = ?`)
+      .bind(`${bucket}:${getClientIp(request)}`)
+      .run();
+  } catch {
+    // ignore cleanup failures
+  }
 }

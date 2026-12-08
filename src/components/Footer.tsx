@@ -39,7 +39,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const quickChatLink = buildQuickChatWhatsApp(lang);
 
   return (
-    <footer className="bg-[#0C472D] text-[#F7F5EE] pt-14 pb-24 md:pb-12">
+    <footer className="bg-[#0C472D] text-[#F7F5EE] pt-14 pb-24 md:pb-12 print:hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-[#F7F5EE]/15 pb-12 lg:grid-cols-12">
           {/* Brand Column with Inverted Logo */}

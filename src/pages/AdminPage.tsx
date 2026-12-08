@@ -3,18 +3,22 @@ import {
   AlertCircle,
   Check,
   Database,
+  Download,
   ExternalLink,
   Lock,
   LogOut,
   MessageCircle,
   Phone,
+  Printer,
   RefreshCw,
   Search,
   ShieldCheck,
   Sparkles,
   Star,
   Trash2,
+  X,
 } from 'lucide-react';
+import { getIstDateIso } from '../utils/dates';
 import { formatCompactCount, formatINR } from '../utils/format';
 import {
   adminLoginApi,
@@ -67,6 +71,73 @@ function statusPillClasses(status: string): string {
     default:
       return 'bg-[#EDEAE0] text-[#A84A2D] border-[#A84A2D]/35';
   }
+}
+
+function sanitizeCsvCell(raw: unknown): string {
+  const str = String(raw ?? '').replace(/\r?\n/g, ' ');
+  const safe = /^[=+\-@\t]/.test(str) ? `'${str}` : str;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+function downloadOrdersCsv(orders: AdminOrderRow[]): void {
+  const headers = [
+    'Order ID',
+    'Created At (IST)',
+    'Status',
+    'Customer Name',
+    'Phone',
+    'Address',
+    'City',
+    'State',
+    'Pincode',
+    'Items',
+    'Subtotal (INR)',
+    'Shipping (INR)',
+    'Total (INR)',
+    'Payment Mode',
+    'UPI App',
+    'UPI UTR',
+    'Admin Notes',
+  ];
+
+  const rows = orders.map((o) => {
+    const itemsText = o.items.map((it) => `${it.shortName} x${it.quantity}`).join(' | ');
+    const istTime = new Date(o.created_at).toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+    });
+    return [
+      o.id,
+      istTime,
+      o.status.toUpperCase(),
+      o.customer_name,
+      o.phone,
+      o.address,
+      o.city,
+      o.state_name,
+      o.pincode,
+      itemsText,
+      o.subtotal,
+      o.shipping,
+      o.total,
+      o.payment_mode,
+      o.upi_app ?? '',
+      o.upi_utr ?? '',
+      o.admin_notes ?? '',
+    ]
+      .map(sanitizeCsvCell)
+      .join(',');
+  });
+
+  const csvContent = '\uFEFF' + [headers.map(sanitizeCsvCell).join(','), ...rows].join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `mali-india-orders-${getIstDateIso(0)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 }
 
 interface RecordControlsProps {
@@ -162,6 +233,9 @@ export const AdminPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<AdminTab>('orders');
   const [searchQuery, setSearchQuery] = useState('');
   const [onlyPending, setOnlyPending] = useState(false);
+  const [orderStatusFilter, setOrderStatusFilter] = useState<string>('all');
+  const [loadedLimit, setLoadedLimit] = useState<number | 'all'>(250);
+  const [slipOrders, setSlipOrders] = useState<AdminOrderRow[] | null>(null);
 
   const [savingId, setSavingId] = useState<string | null>(null);
   const [savedFlashId, setSavedFlashId] = useState<string | null>(null);
@@ -219,11 +293,12 @@ export const AdminPage: React.FC = () => {
   }, []);
 
   const loadOverview = useCallback(
-    async (authToken: string) => {
+    async (authToken: string, limitOverride?: number | 'all') => {
       if (!authToken) return;
+      const effectiveLimit = limitOverride ?? loadedLimit;
       setLoadingData(true);
       setDataError(null);
-      const res = await fetchAdminOverviewApi(authToken);
+      const res = await fetchAdminOverviewApi(authToken, effectiveLimit);
       setLoadingData(false);
 
       if (res.ok && res.data) {
@@ -276,7 +351,7 @@ export const AdminPage: React.FC = () => {
 
       setDataError(res.error || 'Could not load admin dashboard.');
     },
-    [handleLogout]
+    [handleLogout, loadedLimit]
   );
 
   useEffect(() => {
@@ -392,12 +467,13 @@ export const AdminPage: React.FC = () => {
     if (!data) return [];
     return data.orders.filter((o) => {
       if (onlyPending && o.status !== 'pending') return false;
+      if (orderStatusFilter !== 'all' && o.status !== orderStatusFilter) return false;
       if (!q) return true;
       return `${o.id} ${o.customer_name} ${o.phone} ${o.city} ${o.pincode}`
         .toLowerCase()
         .includes(q);
     });
-  }, [data, q, onlyPending]);
+  }, [data, q, onlyPending, orderStatusFilter]);
 
   const filteredBookings = useMemo(() => {
     if (!data) return [];
@@ -486,18 +562,22 @@ export const AdminPage: React.FC = () => {
   }
 
   return (
-    <div className="py-6 sm:py-10">
+    <div className={`py-6 sm:py-10 ${slipOrders ? 'print:py-0' : ''}`}>
       {/* Floating Always-Visible Toast (works at any mobile scroll position) */}
       {toast && (
         <div
           role="status"
-          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#DF9D26]/60 bg-[#0C472D] px-5 py-2.5 text-xs font-semibold text-[#F7F5EE] shadow-lg whitespace-nowrap"
+          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#DF9D26]/60 bg-[#0C472D] px-5 py-2.5 text-xs font-semibold text-[#F7F5EE] shadow-lg whitespace-nowrap print:hidden"
         >
           ✓ {toast}
         </div>
       )}
 
-      <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 space-y-5">
+      <div
+        className={`mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8 space-y-5 ${
+          slipOrders ? 'print:hidden' : ''
+        }`}
+      >
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -605,10 +685,17 @@ export const AdminPage: React.FC = () => {
                 </p>
               </div>
               <div className="courtyard-card rounded-2xl p-4">
-                <p className="text-[11px] uppercase tracking-wider text-[#4A5951]">Order Value</p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
-                  {formatINR(data.stats.totalRevenueInr)}
+                <p className="text-[11px] uppercase tracking-wider text-[#4A5951]">
+                  Confirmed Revenue
                 </p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
+                  {formatINR(data.stats.confirmedRevenueInr ?? data.stats.totalRevenueInr)}
+                </p>
+                {(data.stats.pendingValueInr ?? 0) > 0 && (
+                  <p className="mt-0.5 text-[11px] text-[#A84A2D]">
+                    +{formatINR(data.stats.pendingValueInr ?? 0)} pending verification
+                  </p>
+                )}
               </div>
               <div className="courtyard-card rounded-2xl p-4">
                 <p className="text-[11px] uppercase tracking-wider text-[#4A5951]">₹99 Consults</p>
@@ -681,9 +768,79 @@ export const AdminPage: React.FC = () => {
               </div>
             </div>
 
+            {/* Cap Warning / Load All Records Banner across Orders, Consults & Leads */}
+            {(data.stats.totalOrders > data.orders.length ||
+              data.stats.totalBookings > data.bookings.length ||
+              data.stats.totalEnquiries > data.enquiries.length) && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DF9D26]/50 bg-[#FFFDF8] px-4 py-2.5 text-xs">
+                <span className="text-[#4A5951]">
+                  Showing latest <strong>{data.stats.loadedLimit ?? 250}</strong> records per section
+                  {' ('}
+                  {data.orders.length}/{data.stats.totalOrders} orders •{' '}
+                  {data.bookings.length}/{data.stats.totalBookings} consults •{' '}
+                  {data.enquiries.length}/{data.stats.totalEnquiries} leads{')'}
+                </span>
+                <button
+                  type="button"
+                  disabled={loadingData}
+                  onClick={() => {
+                    setLoadedLimit('all');
+                    void loadOverview(token, 'all');
+                  }}
+                  className="rounded-full bg-[#0C472D] px-3.5 py-1 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
+                >
+                  Load Full History (Up to 2,000)
+                </button>
+              </div>
+            )}
+
             {/* Tab Panels */}
             {activeTab === 'orders' && (
               <div className="space-y-4">
+                {/* Order Dispatch Toolbar: Status Filter + CSV Export + Bulk Packing Slips */}
+                <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-3 text-xs">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(['all', ...ORDER_STATUSES] as const).map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        onClick={() => setOrderStatusFilter(st)}
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold capitalize transition-colors ${
+                          orderStatusFilter === st
+                            ? 'bg-[#0C472D] text-[#F7F5EE]'
+                            : 'border border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
+                        }`}
+                      >
+                        {st === 'all' ? 'All Statuses' : st}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={filteredOrders.length === 0}
+                      onClick={() => {
+                        downloadOrdersCsv(filteredOrders);
+                        showNotice(`Exported ${filteredOrders.length} orders CSV`);
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D] bg-[#F7F5EE] px-3.5 py-1.5 font-semibold text-[#0C472D] hover:bg-[#EDEAE0] disabled:opacity-50"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>CSV ({filteredOrders.length})</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={filteredOrders.length === 0}
+                      onClick={() => setSlipOrders(filteredOrders)}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-3.5 py-1.5 font-semibold text-[#DF9D26] hover:bg-[#083521] disabled:opacity-50"
+                    >
+                      <Printer className="h-3.5 w-3.5" />
+                      <span>Print Slips ({filteredOrders.length})</span>
+                    </button>
+                  </div>
+                </div>
+
                 {filteredOrders.length === 0 ? (
                   <p className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-6 text-center text-xs text-[#4A5951]">
                     No matching orders found.
@@ -730,7 +887,7 @@ export const AdminPage: React.FC = () => {
                                     `• *Total:* ₹${Number(order.total || 0).toLocaleString('en-IN')}`,
                                     order.admin_notes ? `• *Note / Tracking:* ${order.admin_notes}` : '',
                                     '',
-                                    `🔗 Track live: ${window.location.origin}/#/track?ref=${encodeURIComponent(order.id)}`,
+                                    `🔗 Track live: ${window.location.origin}/#/track?ref=${encodeURIComponent(order.id)}&phone=${encodeURIComponent(order.phone)}`,
                                   ]
                                     .filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''))
                                     .join('\n')
@@ -740,7 +897,15 @@ export const AdminPage: React.FC = () => {
                                 className="inline-flex items-center gap-1 font-semibold text-[#0C472D] underline"
                               >
                                 <MessageCircle className="h-3 w-3" /> WhatsApp
-                              </a>
+                              </a>{' '}
+                              •{' '}
+                              <button
+                                type="button"
+                                onClick={() => setSlipOrders([order])}
+                                className="inline-flex items-center gap-1 font-semibold text-[#0C472D] underline"
+                              >
+                                <Printer className="h-3 w-3" /> Slip
+                              </button>
                             </p>
                             <p className="mt-1 text-[#1C2621]">
                               {order.address}, {order.city}, {order.state_name} — {order.pincode}
@@ -1573,6 +1738,119 @@ export const AdminPage: React.FC = () => {
           </>
         )}
       </div>
+
+      {/* Printable Packing & Shipping Slips Modal */}
+      {slipOrders && slipOrders.length > 0 && (
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 p-4 print:static print:bg-white print:p-0">
+          <div className="mx-auto max-w-2xl rounded-2xl bg-white p-5 shadow-2xl print:max-w-none print:rounded-none print:p-0 print:shadow-none">
+            <div className="mb-4 flex items-center justify-between border-b border-[#DCD6C8] pb-3 print:hidden">
+              <div>
+                <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
+                  Mali India Packing Slips ({slipOrders.length})
+                </h2>
+                <p className="text-xs text-[#4A5951]">
+                  Use browser Print / Save PDF to print labels & packing checklists
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-xs font-semibold text-[#DF9D26]"
+                >
+                  <Printer className="h-3.5 w-3.5" />
+                  <span>Print / Save PDF</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSlipOrders(null)}
+                  aria-label="Close packing slips"
+                  className="rounded-full border border-[#DCD6C8] p-2 text-[#4A5951] hover:text-[#1C2621]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-6">
+              {slipOrders.map((ord) => (
+                <div
+                  key={ord.id}
+                  className="break-inside-avoid rounded-xl border-2 border-[#1C2621] p-4 text-xs text-[#1C2621]"
+                >
+                  <div className="flex items-start justify-between border-b border-[#1C2621] pb-2">
+                    <div>
+                      <p className="font-serif text-lg font-bold text-[#0C472D]">MALI INDIA</p>
+                      <p className="text-[11px]">
+                        Vijay Nagar, Indore, MP 452010 • WhatsApp: +91 7610232411
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-mono text-sm font-bold">{ord.id}</p>
+                      <p className="text-[11px] font-semibold uppercase">
+                        {ord.payment_mode}
+                        {ord.upi_app ? ` (${ord.upi_app})` : ''} • {ord.status}
+                      </p>
+                      {ord.upi_utr && (
+                        <p className="font-mono text-[10.5px] font-semibold">
+                          UTR: {ord.upi_utr}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="rounded-lg border border-[#DCD6C8] p-2.5">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#4A5951]">
+                        Deliver To:
+                      </p>
+                      <p className="mt-1 text-sm font-bold">{ord.customer_name}</p>
+                      <p className="font-semibold">Mob: +91 {ord.phone}</p>
+                      <p className="mt-1 leading-snug">
+                        {ord.address}, {ord.city}, {ord.state_name}
+                      </p>
+                      <p className="mt-1 font-mono text-sm font-bold">PIN: {ord.pincode}</p>
+                    </div>
+
+                    <div className="rounded-lg border border-[#DCD6C8] p-2.5">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#4A5951]">
+                        Packing Checklist:
+                      </p>
+                      <ul className="mt-1 space-y-1">
+                        {ord.items.map((it) => (
+                          <li key={it.productId} className="flex justify-between">
+                            <span>
+                              [ ] {it.shortName} × {it.quantity}
+                            </span>
+                            <span className="font-semibold">{formatINR(it.price * it.quantity)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-2 flex justify-between border-t border-[#DCD6C8] pt-1 text-[11px] text-[#4A5951]">
+                        <span>Shipping</span>
+                        <span>{ord.shipping === 0 ? 'FREE' : formatINR(ord.shipping)}</span>
+                      </div>
+                      <div className="mt-1 flex justify-between font-bold">
+                        <span>Total Value (GST Incl.)</span>
+                        <span>{formatINR(ord.total)}</span>
+                      </div>
+                      {ord.admin_notes && (
+                        <p className="mt-1.5 border-t border-dashed border-[#DCD6C8] pt-1 text-[10.5px]">
+                          <strong>Dispatch Note:</strong> {ord.admin_notes}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-[#4A5951]">
+                    Organic Garden Care / Live Plant Parcel • Handle Upright • Keep Away From Direct Sun
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

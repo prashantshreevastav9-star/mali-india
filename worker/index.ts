@@ -51,7 +51,7 @@ async function routeApiRequest(
     return handleCreateOrder(request, env, ctx);
   }
   if (pathname === '/api/orders/track' && method === 'GET') {
-    return handleTrackOrder(url, env);
+    return handleTrackOrder(request, url, env);
   }
   if (pathname === '/api/bookings/slots' && method === 'GET') {
     return handleBookedSlots(url, env);

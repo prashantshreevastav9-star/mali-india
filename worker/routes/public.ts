@@ -1,6 +1,7 @@
 import { PRODUCTS } from '../../src/data/products';
+import { getIstDateIso, isSlotPassedForDate, TIME_SLOTS } from '../../src/utils/dates';
 import { calculateShippingQuote, type ShippingCartEntry } from '../../src/utils/shipping';
-import { ensureSchema, generateServerRef } from '../db';
+import { checkRateLimit, ensureSchema, generateServerRef } from '../db';
 import { getGmbSummary } from '../gmb';
 import { getSocialStats } from '../instagram';
 import {
@@ -83,11 +84,19 @@ export async function handleCreateOrder(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
+  const rl = await checkRateLimit(env.DB, 'order', request, 12, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return errorResponse(
+      `Too many order attempts from this network. Please retry in ${rl.retryAfterSec}s.`,
+      429
+    );
+  }
+
   const body = await parseJsonBody<CreateOrderInput>(request);
   if (!body) return errorResponse('Invalid JSON payload.');
 
   const customerName = cleanText(body.customerName, 100);
-  const phone = normalizePhoneLast10(body.phone);
+  const phone = normalizePhoneLast10(body.phone, true);
   const address = cleanText(body.address, 240);
   const city = cleanText(body.city, 80);
   const stateName = cleanText(body.stateName, 80);
@@ -303,7 +312,15 @@ export async function handleCreateOrder(
   );
 }
 
-export async function handleTrackOrder(url: URL, env: Env): Promise<Response> {
+export async function handleTrackOrder(request: Request, url: URL, env: Env): Promise<Response> {
+  const rl = await checkRateLimit(env.DB, 'track', request, 30, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return errorResponse(
+      `Too many tracking lookups. Please wait ${rl.retryAfterSec}s and try again.`,
+      429
+    );
+  }
+
   const ref = cleanText(url.searchParams.get('ref'), 32).toUpperCase();
   const phone = normalizePhoneLast10(url.searchParams.get('phone'));
 
@@ -402,12 +419,20 @@ export async function handleCreateBooking(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
+  const rl = await checkRateLimit(env.DB, 'booking', request, 12, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return errorResponse(
+      `Too many booking attempts from this network. Please retry in ${rl.retryAfterSec}s.`,
+      429
+    );
+  }
+
   const body = await parseJsonBody<CreateBookingInput>(request);
   if (!body) return errorResponse('Invalid JSON payload.');
 
   const name = cleanText(body.name, 100);
   const city = cleanText(body.city, 80);
-  const phone = normalizePhoneLast10(body.phone);
+  const phone = normalizePhoneLast10(body.phone, true);
   const bookingDate = cleanText(body.bookingDate, 20);
   const dateLabel = cleanText(body.dateLabel, 60) || bookingDate;
   const timeSlot = cleanText(body.timeSlot, 60);
@@ -422,9 +447,24 @@ export async function handleCreateBooking(
     : [];
 
   if (!name || !city) return errorResponse('Name and city are required.');
-  if (!phone) return errorResponse('Valid 10-digit WhatsApp number is required.');
+  if (!phone) return errorResponse('Valid 10-digit Indian WhatsApp number is required.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(bookingDate) || !timeSlot) {
     return errorResponse('Preferred consultation date and time slot are required.');
+  }
+  const todayIst = getIstDateIso(0);
+  const maxBookableIst = getIstDateIso(14);
+  if (bookingDate < todayIst || bookingDate > maxBookableIst) {
+    return errorResponse('Please select a valid upcoming date within the next 14 days.');
+  }
+  if (!(TIME_SLOTS as readonly string[]).includes(timeSlot)) {
+    return errorResponse('Please select one of the available consultation time slots.');
+  }
+  if (isSlotPassedForDate(bookingDate, timeSlot)) {
+    return errorResponse(
+      'This time window for today has already passed. Please choose an upcoming slot or date.',
+      409,
+      { code: 'SLOT_TAKEN' }
+    );
   }
   if (categories.length === 0) {
     return errorResponse('Please select at least one plant category.');
@@ -464,27 +504,18 @@ export async function handleCreateBooking(
       });
     }
 
-    const existing = await env.DB.prepare(
-      `SELECT COUNT(*) as cnt FROM bookings
-       WHERE booking_date = ? AND time_slot = ? AND status IN ('pending', 'confirmed')`
-    )
-      .bind(bookingDate, timeSlot)
-      .first<{ cnt: number }>();
-
-    if (existing && Number(existing.cnt) >= MAX_ACTIVE_BOOKINGS_PER_SLOT) {
-      return errorResponse(
-        'This time slot is full for this window. Please select another time slot or date.',
-        409,
-        { code: 'SLOT_TAKEN' }
-      );
-    }
-
-    await env.DB.prepare(
+    // Atomic conditional insert guarantees MAX_ACTIVE_BOOKINGS_PER_SLOT is never exceeded
+    const insertRes = await env.DB.prepare(
       `INSERT INTO bookings (
         id, name, city, phone, categories_json, booking_date, date_label,
         time_slot, issue_notes, upi_app, upi_utr, fee_inr, status, admin_notes,
         created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 99, 'pending', '', ?, ?)`
+      )
+      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 99, 'pending', '', ?, ?
+      WHERE (
+        SELECT COUNT(*) FROM bookings
+        WHERE booking_date = ? AND time_slot = ? AND status IN ('pending', 'confirmed')
+      ) < ?`
     )
       .bind(
         bookingId,
@@ -499,9 +530,20 @@ export async function handleCreateBooking(
         upiApp,
         upiUtr,
         now,
-        now
+        now,
+        bookingDate,
+        timeSlot,
+        MAX_ACTIVE_BOOKINGS_PER_SLOT
       )
       .run();
+
+    if (!insertRes.meta.changes) {
+      return errorResponse(
+        'This time slot is full for this window. Please select another time slot or date.',
+        409,
+        { code: 'SLOT_TAKEN' }
+      );
+    }
     serverSaved = true;
   }
 
@@ -576,11 +618,19 @@ export async function handleCreateIndoreEnquiry(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
+  const rl = await checkRateLimit(env.DB, 'enquiry', request, 10, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return errorResponse(
+      `Too many enquiries submitted. Please retry in ${rl.retryAfterSec}s.`,
+      429
+    );
+  }
+
   const body = await parseJsonBody<CreateIndoreEnquiryInput>(request);
   if (!body) return errorResponse('Invalid JSON payload.');
 
   const name = cleanText(body.name, 100);
-  const phone = normalizePhoneLast10(body.phone);
+  const phone = normalizePhoneLast10(body.phone, true);
   const area = cleanText(body.area, 120);
   const gardenSize = cleanText(body.gardenSize, 40);
   const notes = cleanMultiline(body.notes, 600);
@@ -716,6 +766,14 @@ export async function handleCreateReview(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
+  const rl = await checkRateLimit(env.DB, 'review', request, 6, 30 * 60 * 1000);
+  if (!rl.allowed) {
+    return errorResponse(
+      `Too many review submissions. Please wait ${rl.retryAfterSec}s and try again.`,
+      429
+    );
+  }
+
   const body = await parseJsonBody<CreateReviewInput>(request);
   if (!body) return errorResponse('Invalid JSON payload.');
 
@@ -723,11 +781,15 @@ export async function handleCreateReview(
   const city = cleanText(body.city, 80);
   const serviceUsed = cleanText(body.serviceUsed, 80) || 'Mali India Plant Care';
   const quote = cleanMultiline(body.quote, 500);
-  const phone = normalizePhoneLast10(body.phone);
+  const rawPhone = cleanText(body.phone, 20);
+  const phone = rawPhone ? normalizePhoneLast10(rawPhone, true) : '';
   const ref = cleanText(body.orderOrBookingRef, 32).toUpperCase();
   const rating = Math.round(Number(body.rating));
 
   if (!authorName || !city) return errorResponse('Please enter your name and city.');
+  if (rawPhone && !phone) {
+    return errorResponse('Please enter a valid 10-digit Indian mobile number or leave it blank.');
+  }
   if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
     return errorResponse('Rating must be between 1 and 5 stars.');
   }

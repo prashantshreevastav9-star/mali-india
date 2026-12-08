@@ -29,7 +29,7 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DCD6C8] bg-[#F7F5EE]/96 px-2 pt-1.5 pb-[calc(0.45rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DCD6C8] bg-[#F7F5EE]/96 px-2 pt-1.5 pb-[calc(0.45rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden print:hidden"
       aria-label="Mobile page switcher"
     >
       <div className="mx-auto grid max-w-md grid-cols-5 gap-1">

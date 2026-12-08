@@ -340,7 +340,13 @@ export function buildOrderWhatsApp(params: {
     return `${idx + 1}. *${label}* × ${entry.quantity} = ₹${lineTotal}`;
   });
 
-  const trackUrl = `${getSiteOrigin()}/#/track?ref=${encodeURIComponent(params.orderId)}`;
+  const cleanPhone = params.phone.replace(/\D/g, '').slice(-10);
+  const trackUrl =
+    params.orderId && params.orderId !== 'WA-DIRECT'
+      ? `${getSiteOrigin()}/#/track?ref=${encodeURIComponent(params.orderId)}${
+          cleanPhone.length === 10 ? `&phone=${encodeURIComponent(cleanPhone)}` : ''
+        }`
+      : '';
 
   const shippingLine =
     params.shipping === 0
@@ -372,7 +378,7 @@ export function buildOrderWhatsApp(params: {
         `• *${params.customerName}* (${params.phone})`,
         `• ${params.address}, ${params.city} - ${params.pincode}`,
       ],
-      [copy.trackHeading, trackUrl],
+      trackUrl ? [copy.trackHeading, trackUrl] : [],
     ],
     copy.screenshotNote
   );

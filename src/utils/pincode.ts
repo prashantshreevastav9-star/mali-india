@@ -200,7 +200,7 @@ export function checkIndianPincode(
         ? 'कांच बाउल व बड़े 8" गमले केवल इंदौर (452xxx) में डिलीवर होते हैं'
         : `पैन-इंडिया डिलीवरी: ${etaLabel}`,
       detail: indoreOnlyProduct
-        ? 'यह नाजुक कांच बाउल या भारी 8" गमला केवल इंदौर (452xxx) के लिए है। मजबूत कोको-प्लग पौधे, असली खाद व देसी बीज आपके पिनकोड पर आराम से डिलीवर होते हैं!'
+        ? 'यह नाजुक कांच बाउल या भारी 8" गमला केवल इंदौर (452xxx) के लिए है। मजबूत कोको-प्लग पौधे, शुद्ध जैविक खाद व गार्डन केयर उत्पाद आपके पिनकोड पर आराम से डिलीवर होते हैं!'
         : 'इंदौर से हवादार कोको-प्लग स्लीव और नमी-सील्ड क्राफ्ट पैकिंग में सुरक्षित भेजा जाता है।',
     };
   }
@@ -215,7 +215,7 @@ export function checkIndianPincode(
         ? 'Glass Bowl aur Bade 8" Gamle sirf Indore (452xxx) me deliver hote hain'
         : `Pan-India Delivery: ${etaLabel}`,
       detail: indoreOnlyProduct
-        ? 'Ye delicate glass bowl ya bhari 8" gamla sirf Indore (452xxx) ke liye hai. Hardy Coco-Plug plants, Asli Organic Khaad & Desi Beej aapke pincode par aaram se deliver hote hain!'
+        ? 'Ye delicate glass bowl ya bhari 8" gamla sirf Indore (452xxx) ke liye hai. Hardy Coco-Plug plants, Asli Organic Khaad aur Garden Care Products aapke pincode par aaram se deliver hote hain!'
         : 'Indore se ventilated coco-plug sleeves aur moisture-sealed kraft pouches me safe dispatch hota hai.',
     };
   }
@@ -229,7 +229,7 @@ export function checkIndianPincode(
       ? 'Glass Bowls & Heavy 8" Pots Deliver Exclusively in Indore (452xxx)'
       : `Pan-India Delivery: ${etaLabel}`,
     detail: indoreOnlyProduct
-      ? 'This fragile glass arrangement or heavy 8" pot is restricted to Indore local dispatch (452xxx). Hardy Coco-Plug plants, pure organic compost & heirloom seeds deliver across India!'
+      ? 'This fragile glass arrangement or heavy 8" pot is restricted to Indore local dispatch (452xxx). Hardy Coco-Plug plants, pure organic compost & plant care essentials deliver across India!'
       : 'Dispatched safely from Indore in breathable moisture-balanced coco-plug sleeves and kraft pouches.',
   };
 }

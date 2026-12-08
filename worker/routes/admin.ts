@@ -3,7 +3,7 @@ import {
   createAdminToken,
   verifyAdminRequest,
 } from '../auth';
-import { ensureSchema } from '../db';
+import { checkRateLimit, clearRateLimit, ensureSchema } from '../db';
 import { getGmbDetails, updateGmbConfig } from '../gmb';
 import { getSocialStats, updateSocialConfig } from '../instagram';
 import { getPaymentConfig, updatePaymentConfig } from '../payment';
@@ -34,12 +34,21 @@ export async function handleAdminLogin(request: Request, env: Env): Promise<Resp
     );
   }
 
+  const rl = await checkRateLimit(env.DB, 'admin-login', request, 10, 15 * 60 * 1000);
+  if (!rl.allowed) {
+    return errorResponse(
+      `Too many login attempts. Please wait ${rl.retryAfterSec} seconds before trying again.`,
+      429
+    );
+  }
+
   const body = await parseJsonBody<{ password?: unknown }>(request);
   const password = typeof body?.password === 'string' ? body.password.trim() : '';
   if (!password || !constantTimeEqual(password, secret)) {
     return errorResponse('Incorrect admin password.', 401);
   }
 
+  await clearRateLimit(env.DB, 'admin-login', request);
   const session = await createAdminToken(secret);
   return jsonResponse({ ok: true, ...session });
 }
@@ -74,11 +83,15 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
       stats: {
         totalOrders: 0,
         pendingOrders: 0,
+        confirmedOrdersCount: 0,
+        confirmedRevenueInr: 0,
+        pendingValueInr: 0,
         totalRevenueInr: 0,
         totalBookings: 0,
         pendingBookings: 0,
         totalEnquiries: 0,
         pendingReviews: 0,
+        loadedLimit: 250,
       },
       orders: [],
       bookings: [],
@@ -90,13 +103,62 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
   await ensureSchema(env.DB);
   integrations.databaseConnected = true;
 
-  const [ordersRes, bookingsRes, enquiriesRes, reviewsRes] = await Promise.all([
-    env.DB.prepare(`SELECT * FROM orders ORDER BY created_at DESC LIMIT 100`).all<OrderRecord>(),
-    env.DB.prepare(`SELECT * FROM bookings ORDER BY created_at DESC LIMIT 100`).all<BookingRecord>(),
+  const url = new URL(request.url);
+  const limitParam = url.searchParams.get('limit')?.trim().toLowerCase();
+  const rowLimit =
+    limitParam === 'all'
+      ? 2000
+      : Math.min(2000, Math.max(50, Number.parseInt(limitParam ?? '250', 10) || 250));
+
+  const [
+    orderAgg,
+    bookingAgg,
+    enquiryAgg,
+    reviewAgg,
+    ordersRes,
+    bookingsRes,
+    enquiriesRes,
+    reviewsRes,
+  ] = await Promise.all([
     env.DB.prepare(
-      `SELECT * FROM indore_enquiries ORDER BY created_at DESC LIMIT 100`
-    ).all<IndoreEnquiryRecord>(),
-    env.DB.prepare(`SELECT * FROM reviews ORDER BY created_at DESC LIMIT 100`).all<ReviewRecord>(),
+      `SELECT
+         COUNT(*) as totalOrders,
+         COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0) as pendingOrders,
+         COALESCE(SUM(CASE WHEN status IN ('confirmed', 'packed', 'dispatched', 'delivered') THEN 1 ELSE 0 END), 0) as confirmedOrdersCount,
+         COALESCE(SUM(CASE WHEN status IN ('confirmed', 'packed', 'dispatched', 'delivered') THEN total ELSE 0 END), 0) as confirmedRevenueInr,
+         COALESCE(SUM(CASE WHEN status = 'pending' THEN total ELSE 0 END), 0) as pendingValueInr
+       FROM orders`
+    ).first<{
+      totalOrders: number;
+      pendingOrders: number;
+      confirmedOrdersCount: number;
+      confirmedRevenueInr: number;
+      pendingValueInr: number;
+    }>(),
+    env.DB.prepare(
+      `SELECT
+         COUNT(*) as totalBookings,
+         COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0) as pendingBookings
+       FROM bookings`
+    ).first<{ totalBookings: number; pendingBookings: number }>(),
+    env.DB.prepare(`SELECT COUNT(*) as totalEnquiries FROM indore_enquiries`).first<{
+      totalEnquiries: number;
+    }>(),
+    env.DB.prepare(
+      `SELECT COALESCE(SUM(CASE WHEN approved = 0 THEN 1 ELSE 0 END), 0) as pendingReviews FROM reviews`
+    ).first<{ pendingReviews: number }>(),
+    env.DB.prepare(`SELECT * FROM orders ORDER BY created_at DESC LIMIT ?`)
+      .bind(rowLimit)
+      .all<OrderRecord>(),
+    env.DB.prepare(`SELECT * FROM bookings ORDER BY created_at DESC LIMIT ?`)
+      .bind(rowLimit)
+      .all<BookingRecord>(),
+    env.DB.prepare(`SELECT * FROM indore_enquiries ORDER BY created_at DESC LIMIT ?`)
+      .bind(rowLimit)
+      .all<IndoreEnquiryRecord>(),
+    env.DB.prepare(`SELECT * FROM reviews ORDER BY created_at DESC LIMIT ?`)
+      .bind(rowLimit)
+      .all<ReviewRecord>(),
   ]);
 
   const orders = (ordersRes.results ?? []).map((row) => ({
@@ -124,16 +186,19 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
   const enquiries = enquiriesRes.results ?? [];
   const reviews = reviewsRes.results ?? [];
 
+  const confirmedRevenueInr = Number(orderAgg?.confirmedRevenueInr ?? 0);
   const stats = {
-    totalOrders: orders.length,
-    pendingOrders: orders.filter((o) => o.status === 'pending').length,
-    totalRevenueInr: orders
-      .filter((o) => o.status !== 'cancelled')
-      .reduce((sum, o) => sum + Number(o.total || 0), 0),
-    totalBookings: bookings.length,
-    pendingBookings: bookings.filter((b) => b.status === 'pending').length,
-    totalEnquiries: enquiries.length,
-    pendingReviews: reviews.filter((r) => Number(r.approved) === 0).length,
+    totalOrders: Number(orderAgg?.totalOrders ?? orders.length),
+    pendingOrders: Number(orderAgg?.pendingOrders ?? 0),
+    confirmedOrdersCount: Number(orderAgg?.confirmedOrdersCount ?? 0),
+    confirmedRevenueInr,
+    pendingValueInr: Number(orderAgg?.pendingValueInr ?? 0),
+    totalRevenueInr: confirmedRevenueInr,
+    totalBookings: Number(bookingAgg?.totalBookings ?? bookings.length),
+    pendingBookings: Number(bookingAgg?.pendingBookings ?? 0),
+    totalEnquiries: Number(enquiryAgg?.totalEnquiries ?? enquiries.length),
+    pendingReviews: Number(reviewAgg?.pendingReviews ?? 0),
+    loadedLimit: rowLimit,
   };
 
   return jsonResponse({

@@ -67,9 +67,16 @@ export function cleanMultiline(value: unknown, maxLen: number): string {
   return value.trim().slice(0, maxLen);
 }
 
-export function normalizePhoneLast10(phone: unknown): string {
+export function normalizePhoneLast10(
+  phone: unknown,
+  requireIndianMobile = false
+): string {
   if (typeof phone !== 'string') return '';
   const digits = phone.replace(/\D/g, '');
   if (digits.length < 10) return '';
-  return digits.slice(-10);
+  const last10 = digits.slice(-10);
+  if (requireIndianMobile && !/^[6-9]\d{9}$/.test(last10)) {
+    return '';
+  }
+  return last10;
 }

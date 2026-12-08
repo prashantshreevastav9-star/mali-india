@@ -4,7 +4,7 @@ import { getIndoreServiceAreas } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import { createIndoreEnquiryApi } from '../utils/api';
-import { generateReferenceId } from '../utils/format';
+import { isValidIndianMobile } from '../utils/format';
 import { buildIndoreVisitWhatsApp } from '../utils/whatsapp';
 
 const GARDEN_SIZES = ['Balcony', 'Terrace', 'Lawn'] as const;
@@ -23,19 +23,21 @@ export const IndoreCarePage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [serverSaved, setServerSaved] = useState(false);
+  const [networkFallbackWa, setNetworkFallbackWa] = useState<string | null>(null);
 
   const selectedArea = areas[areaIndex] ?? areas[0];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
-    if (!name.trim() || phone.replace(/\D/g, '').length < 10) {
+    if (!name.trim() || !isValidIndianMobile(phone)) {
       setErrorMsg(t.errMsg);
       return;
     }
 
     setSubmitting(true);
     setErrorMsg(null);
+    setNetworkFallbackWa(null);
     const res = await createIndoreEnquiryApi({
       name: name.trim(),
       phone: phone.trim(),
@@ -52,8 +54,24 @@ export const IndoreCarePage: React.FC = () => {
     }
 
     if (res.unavailable) {
-      setSubmittedRef(generateReferenceId('IND-MALI'));
-      setServerSaved(false);
+      setNetworkFallbackWa(
+        buildIndoreVisitWhatsApp({
+          enquiryId: 'WA-INDORE',
+          name: name.trim(),
+          phone: phone.trim(),
+          area: selectedArea,
+          gardenSize: t.spaces[gardenSize] ?? gardenSize,
+          notes: notes.trim(),
+          lang,
+        })
+      );
+      setErrorMsg(
+        lang === 'hi'
+          ? 'नेटवर्क समस्या के कारण अनुरोध सेव नहीं हुआ। कृपया पुनः प्रयास करें या सीधे WhatsApp पर भेजें।'
+          : lang === 'hinglish'
+            ? 'Network issue ke karan enquiry save nahi ho payi. Retry karein ya direct WhatsApp par bhejein.'
+            : 'Network issue prevented saving your request. Please retry or send it directly on WhatsApp.'
+      );
       return;
     }
 
@@ -228,9 +246,20 @@ export const IndoreCarePage: React.FC = () => {
                   </div>
 
                   {errorMsg && (
-                    <p className="rounded-xl border border-[#8E1B24]/30 bg-[#8E1B24]/10 px-3.5 py-2 text-xs font-medium text-[#8E1B24]">
-                      {errorMsg}
-                    </p>
+                    <div className="space-y-2 rounded-xl border border-[#8E1B24]/30 bg-[#8E1B24]/10 px-3.5 py-2.5 text-xs font-medium text-[#8E1B24]">
+                      <p>{errorMsg}</p>
+                      {networkFallbackWa && (
+                        <a
+                          href={networkFallbackWa}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-[11px] font-semibold text-[#F7F5EE]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
+                          <span>{t.confirmWaBtn}</span>
+                        </a>
+                      )}
+                    </div>
                   )}
 
                   <button

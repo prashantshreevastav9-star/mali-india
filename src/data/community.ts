@@ -40,7 +40,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-5',
     question: 'What if I need to reschedule my ₹99 consultation slot?',
     answer:
-      'You can reschedule your ₹99 Live Video Checkup once completely free of charge up to 4 hours before your scheduled time slot simply by messaging our team on WhatsApp (+91 7610232411) or emailing contact@maliindia.in.',
+      'You can reschedule your ₹99 Live Video Checkup once completely free of charge up to 4 hours before your scheduled time slot simply by messaging our team on WhatsApp (+91 7610232411) or emailing contact@maliindia.com.',
   },
   {
     id: 'faq-6',

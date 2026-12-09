@@ -4,7 +4,7 @@ export const BUSINESS_INFO = {
   brandName: 'Mali India',
   tagline: 'Plant Care & Gardening Consultancy',
   address: 'Vijay Nagar, Indore, Madhya Pradesh 452010, India',
-  email: 'contact@maliindia.in',
+  email: 'contact@maliindia.com',
   phoneDisplay: '+91 7610232411',
   whatsappDigits: '917610232411',
   instagramHandle: '@mali_india777',
@@ -151,7 +151,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '1. ₹99 Live Video Consultation — Rescheduling & Cancellation',
         paragraphs: [
-          'Life gets busy—you may reschedule your ₹99 Live Video Garden Checkup completely free of charge up to 4 hours prior to your confirmed appointment slot by contacting us on WhatsApp (+91 7610232411) or email (contact@maliindia.in).',
+          'Life gets busy—you may reschedule your ₹99 Live Video Garden Checkup completely free of charge up to 4 hours prior to your confirmed appointment slot by contacting us on WhatsApp (+91 7610232411) or email (contact@maliindia.com).',
           'Cancellations requested at least 4 hours before the scheduled slot qualify for a full ₹99 refund. Missed calls without prior notice (no-show) may be rescheduled once at our discretion within 48 hours.',
         ],
       },
@@ -171,7 +171,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '4. Live Plant & Transit Damage Replacement Policy',
         paragraphs: [
-          'To keep replacement verification fair and transparent, requests for damaged live plants, broken glass bowls, or leaked bottles must be raised within 24 hours of delivery strictly upon sharing a continuous, uncut unboxing video showing the sealed shipping label and the damaged item on WhatsApp (+91 7610232411) or email (contact@maliindia.in). Verified claims receive a free replacement dispatch or full refund.',
+          'To keep replacement verification fair and transparent, requests for damaged live plants, broken glass bowls, or leaked bottles must be raised within 24 hours of delivery strictly upon sharing a continuous, uncut unboxing video showing the sealed shipping label and the damaged item on WhatsApp (+91 7610232411) or email (contact@maliindia.com). Verified claims receive a free replacement dispatch or full refund.',
         ],
       },
     ],

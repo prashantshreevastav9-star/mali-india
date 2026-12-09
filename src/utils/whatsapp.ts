@@ -3,7 +3,7 @@ import { localizeProduct } from '../i18n/catalogHi';
 import type { Language } from '../i18n/LanguageContext';
 import type { CartItem } from '../types';
 
-const DEFAULT_PUBLIC_ORIGIN = 'https://mali-india.prashantshreevastav9.workers.dev';
+const DEFAULT_PUBLIC_ORIGIN = 'https://maliindia.com';
 
 function getSiteOrigin(): string {
   if (typeof window !== 'undefined' && window.location?.origin) {

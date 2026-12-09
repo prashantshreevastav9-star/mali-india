@@ -66,7 +66,7 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label="Mali India — Home"
           className="shrink-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0C472D] rounded-lg"
         >
-          <MaliIndiaLogo variant="default" layout="horizontal" showTagline />
+          <MaliIndiaLogo variant="default" layout="horizontal" showTagline hideTaglineOnXs />
         </button>
 
         {/* Desktop Multi-Page Navigation */}
@@ -78,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({
                 key={route}
                 type="button"
                 onClick={() => handleLinkClick(route)}
-                className={`relative rounded-full px-2.5 py-2 text-[12px] font-medium tracking-wide transition-colors whitespace-nowrap ${
+                className={`relative rounded-full px-2 py-2 text-[11.5px] 2xl:px-2.5 2xl:text-[12px] font-medium tracking-wide transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-[#EDEAE0] text-[#0C472D] font-semibold'
                     : 'text-[#4A5951] hover:bg-[#EDEAE0]/60 hover:text-[#0C472D]'
@@ -118,8 +118,8 @@ export const Header: React.FC<HeaderProps> = ({
                       : 'text-[#4A5951] hover:text-[#0C472D]'
                   }`}
                 >
-                  <span className="sm:hidden">{opt.short}</span>
-                  <span className="hidden sm:inline">{opt.label}</span>
+                  <span className="2xl:hidden">{opt.short}</span>
+                  <span className="hidden 2xl:inline">{opt.label}</span>
                 </button>
               );
             })}
@@ -151,7 +151,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => handleLinkClick('/consult')}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-xs font-medium tracking-wide text-[#F7F5EE] transition-colors hover:bg-[#083521]"
+            className="hidden sm:inline-flex xl:hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-3 py-2 text-[11.5px] 2xl:px-4 2xl:text-xs font-medium tracking-wide text-[#F7F5EE] transition-colors hover:bg-[#083521] whitespace-nowrap"
           >
             <Stethoscope className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
             <span>{t.bookCheckupCta}</span>

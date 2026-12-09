@@ -21,7 +21,7 @@ import { ProductPhoto } from '../ProductPhoto';
 
 export { FREE_SHIPPING_THRESHOLD };
 
-const UPSELL_IDS = ['rama-tulsi', 'vermicompost-neem-blend', 'cold-pressed-neem-oil'];
+const UPSELL_IDS = ['combo-pest-ant-shield', 'vermicompost-neem-blend', 'cold-pressed-neem-oil'];
 
 const UPSELL_LABELS: Record<Language, string> = {
   en: `Quick Add to Unlock FREE ₹${FREE_SHIPPING_THRESHOLD}+ Shipping`,

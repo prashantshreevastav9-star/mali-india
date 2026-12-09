@@ -26,6 +26,7 @@ export type PlantCategory =
 
 export type StoreCategory =
   | 'All'
+  | 'Combo Packs'
   | 'Organic Khaad'
   | 'Live Plants';
 

@@ -33,18 +33,21 @@ export const PLANT_CATEGORY_HINGLISH: Record<PlantCategory, string> = {
 
 export const STORE_CATEGORY_EN: Record<StoreCategory, string> = {
   All: 'All Items',
+  'Combo Packs': 'Value Combo Kits',
   'Organic Khaad': 'Organic Compost & Manures',
   'Live Plants': 'Live Indian Plants',
 };
 
 export const STORE_CATEGORY_HI: Record<StoreCategory, string> = {
   All: 'सभी उत्पाद',
+  'Combo Packs': 'कॉम्बो पैक (बचत किट)',
   'Organic Khaad': 'जैविक खाद',
   'Live Plants': 'जीवित पौधे',
 };
 
 export const STORE_CATEGORY_HINGLISH: Record<StoreCategory, string> = {
   All: 'Sabhi Products',
+  'Combo Packs': 'Value Combo Packs',
   'Organic Khaad': 'Asli Organic Khaad',
   'Live Plants': 'Live Paudhe',
 };
@@ -98,10 +101,18 @@ export const TAG_HINGLISH: Record<PlantTag, string> = {
 };
 
 export const BADGE_EN: Record<string, string> = {
+  'Save ₹47 • Free Ship': 'Save ₹47 • Free Ship',
+  'Save ₹97 • Free Ship': 'Save ₹97 • Free Ship',
+  'Save ₹48 • Kit': 'Save ₹48 • Kit',
+  'Save ₹97 • 8 kg': 'Save ₹97 • 8 kg',
   'Open-Pollinated Desi': 'Open-Pollinated Heirloom',
 };
 
 export const BADGE_HI: Record<string, string> = {
+  'Save ₹47 • Free Ship': '₹47 बचत • फ्री शिप',
+  'Save ₹97 • Free Ship': '₹97 बचत • फ्री शिप',
+  'Save ₹48 • Kit': '₹48 बचत • किट',
+  'Save ₹97 • 8 kg': '₹97 बचत • 8 किग्रा',
   'Pan-India Coco-Plug': 'पैन-इंडिया कोको-प्लग',
   'Indore Same-Day': 'इंदौर सेम-डे',
   'Clinic Bestseller': 'क्लिनिक बेस्टसेलर',
@@ -120,6 +131,10 @@ export const BADGE_HI: Record<string, string> = {
 };
 
 export const BADGE_HINGLISH: Record<string, string> = {
+  'Save ₹47 • Free Ship': '₹47 Bachat • Free Ship',
+  'Save ₹97 • Free Ship': '₹97 Bachat • Free Ship',
+  'Save ₹48 • Kit': '₹48 Bachat • Kit',
+  'Save ₹97 • 8 kg': '₹97 Bachat • 8 kg',
   'Pan-India Coco-Plug': 'Pan-India Coco-Plug',
   'Indore Same-Day': 'Indore Same-Day',
   'Clinic Bestseller': 'Clinic Bestseller',
@@ -335,6 +350,85 @@ export const APOTHECARY_HI: Record<string, ApothecaryHiEntry> = {
       { plantType: 'तेज गर्मी मल्चिंग परत', dosage: 'गमले की ऊपरी मिट्टी पर 1" गीला कोकोपीट बिछाएं ताकि जड़ें ठंडी रहें', frequency: 'अप्रैल–जून लू बचाव हेतु' },
     ],
     bestTime: 'यदि एक साथ पूरा उपयोग न करना हो तो खुरपी से आवश्यक टुकड़ा तोड़कर उतना ही हिस्सा पानी में भिगोएं।',
+  },
+  'combo-money-plant-indoor': {
+    name: 'मनी प्लांट व इनडोर पौधे बचाव कॉम्बो (4-इन-1 किट)',
+    shortName: 'इनडोर व मनी प्लांट किट (4 पैक)',
+    unit: '4 पैक (~3.9 किग्रा)',
+    tagline: 'पीली पत्ती, मिलीबग व फंगस के लिए 4-स्टेप किट: नीम ऑयल + वर्मीकम्पोस्ट + नीम खली + एप्सम सॉल्ट (₹746 → ₹699 + फ्री डिलीवरी)',
+    description: 'मनी प्लांट, तुलसी, जेड, स्पाइडर प्लांट और इनडोर पौधों के लिए संपूर्ण जैविक पैक। इसमें हमारे 4 असली उत्पाद ₹47 की सीधी छूट के साथ आते हैं और ऑर्डर करते ही ₹699+ पर पूरे भारत में मुफ़्त डिलीवरी अनलॉक होती है।',
+    ingredients: [
+      'कोल्ड-प्रेस्ड शुद्ध नीम ऑयल 250 मि.ली. + रीठा (₹249 मूल्य) — मिलीबग व कीड़ों से तुरंत बचाव',
+      'शुद्ध देसी वर्मीकम्पोस्ट 1 किग्रा (₹149 मूल्य) — गंधहीन, बिना शहर कचरा वाली केचुआ खाद',
+      'कोल्ड-प्रेस्ड शुद्ध नीम खली 1 किग्रा (₹149 मूल्य) — गमले की जड़ व फंगस मक्खी से रक्षा',
+      'गार्डन एप्सम सॉल्ट 1 किग्रा (₹199 मूल्य) — पीली पड़ती पत्तियों को तुरंत गहरा हरा करे',
+      'अलग-अलग कुल मूल्य: ₹746 → कॉम्बो कीमत: ₹699 (₹47 बचत + ऑल-इंडिया मुफ़्त डिलीवरी!)',
+    ],
+    dosageGuide: [
+      { plantType: 'चरण 1: मासिक पोषण', dosage: 'गमले की ऊपरी 2" मिट्टी में 100 ग्राम वर्मीकम्पोस्ट + 2 चम्मच नीम खली मिलाएं', frequency: 'हर 20 दिन में' },
+      { plantType: 'चरण 2: हरी चमकदार पत्तियां', dosage: '1 लीटर पानी में 1 छोटा चम्मच एप्सम सॉल्ट घोलकर मिट्टी में डालें या शाम को छिड़कें', frequency: 'हर 15 दिन में' },
+      { plantType: 'चरण 3: कीट व मिलीबग कवच', dosage: '1 लीटर पानी में 5 मि.ली. नीम ऑयल + 2 मि.ली. रीठा घोलकर शाम 6 PM के बाद स्प्रे करें', frequency: 'हर 10–14 दिन (शाम)' },
+    ],
+    bestTime: 'पूरी तरह गंधहीन इनडोर व बालकनी पैक (10–12 गमलों के लिए 3+ महीने पर्याप्त) — पूरे भारत में मुफ़्त डिलीवरी सहित।',
+  },
+  'combo-gulab-gudhal-bloom': {
+    name: 'गुलाब, गुड़हल व मोगरा भरपूर फूल कॉम्बो (4 किग्रा किट)',
+    shortName: 'भरपूर फूल बूस्टर किट (4 किग्रा)',
+    unit: '4 × 1 किग्रा (4 किग्रा)',
+    tagline: 'कली गिरना रोकें और बड़े फूल पाएं: सरसों खली + बोन मील + एप्सम सॉल्ट + वर्मीकम्पोस्ट (₹846 → ₹749 + फ्री डिलीवरी)',
+    description: 'यदि आपके गुलाब, गुड़हल, मोगरा, अपराजिता या नींबू में सिर्फ पत्ते आ रहे हैं या कलियां गिर रही हैं, तो यह 4 किग्रा कॉम्बो अचूक जैविक उपाय है। ₹97 की सबसे बड़ी बचत और पूरे भारत में ₹0 डिलीवरी चार्ज।',
+    ingredients: [
+      'शुद्ध कोल्ड-प्रेस्ड सरसों खली 1 किग्रा (₹249 मूल्य) — 48 घंटे लिक्विड चाय हेतु 4-1-1 एनपीके बूस्टर',
+      'स्टीम्ड ऑर्गेनिक बोन मील 1 किग्रा (₹249 मूल्य) — मजबूत जड़ों व कलियों को टिकाने वाला फॉस्फोरस + कैल्शियम',
+      'गार्डन एप्सम सॉल्ट 1 किग्रा (₹199 मूल्य) — बड़े आकार व चटक रंग के फूलों के लिए MgSO₄',
+      'शुद्ध वर्मीकम्पोस्ट 1 किग्रा (₹149 मूल्य) — जड़ों तक पोषण पहुंचाने वाली जीवाणु खाद',
+      'अलग-अलग कुल मूल्य: ₹846 → कॉम्बो कीमत: ₹749 (₹97 की महाबचत + ऑल-इंडिया मुफ़्त डिलीवरी!)',
+    ],
+    dosageGuide: [
+      { plantType: 'सरसों लिक्विड फूल चाय', dosage: '1 लीटर पानी में 50 ग्राम सरसों खली 48 घंटे भिगोएं; 1:5 पानी मिलाकर जड़ों में दें', frequency: 'हर 15 दिन में' },
+      { plantType: 'बोन मील कली सुरक्षा', dosage: 'हल्की गुड़ाई के बाद 2 चम्मच बोन मील + 1 मुट्ठी वर्मीकम्पोस्ट गमले में मिलाएं', frequency: 'महीने में 1 बार' },
+      { plantType: 'एप्सम फूल चमक स्प्रे', dosage: 'कली दिखने पर शाम को 1 चम्मच/लीटर एप्सम सॉल्ट पानी से पत्तियों पर हल्का स्प्रे करें', frequency: 'हर 15 दिन में' },
+    ],
+    bestTime: 'सुबह या शाम 5 PM के बाद नम मिट्टी में दें; तेज मई-जून गर्मी में सरसों पानी की मात्रा आधी रखें।',
+  },
+  'combo-pest-ant-shield': {
+    name: 'चींटी, मिलीबग व फंगस बचाव कॉम्बो (3-पैक सुरक्षा कवच)',
+    shortName: 'चींटी व मिलीबग रेस्क्यू किट (3 पैक)',
+    unit: '2 × 1 किग्रा + 250 मि.ली.',
+    tagline: 'सफेद मिलीबग, लाल-काली चींटी और जड़ फंगस का एक साथ सफाया: नीम ऑयल + नीम खली + चींटी पाउडर (₹547 → ₹499)',
+    description: 'चींटियां ही पौधों पर सफेद मिलीबग फैलाती हैं—सिर्फ स्प्रे करने से कीड़े वापस आ जाते हैं। यह 3-पैक किट गमले की बाहरी रिंग पर चींटी रोकती है, पत्तियों से मिलीबग साफ करती है और मिट्टी के कीड़ों को खत्म करती है।',
+    ingredients: [
+      'कोल्ड-प्रेस्ड नीम ऑयल 250 मि.ली. + रीठा (₹249 मूल्य) — चिपचिपे सफेद मिलीबग व माहू तुरंत हटाए',
+      'शुद्ध कोल्ड-प्रेस्ड नीम खली 1 किग्रा (₹149 मूल्य) — मिट्टी के दीमक, निमेटोड व फंगस मक्खी रोके',
+      'गार्डन चींटी पाउडर 1 किग्रा (₹149 मूल्य) — गमले के बाहर सूखी रिंग बनाकर चींटी रास्ता बंद करे (बाहरी उपयोग हेतु)',
+      'अलग-अलग कुल मूल्य: ₹547 → कॉम्बो कीमत: ₹499 (₹48 बचत • ₹200+ और जोड़ते ही फ्री डिलीवरी!)',
+    ],
+    dosageGuide: [
+      { plantType: 'चरण 1: चींटी रास्ता रोकें', dosage: 'केवल गमले के बाहरी घेरे और बालकनी दीवार किनारे चींटी पाउडर की सूखी लकीर बनाएं', frequency: 'धुलने पर दोबारा लगाएं' },
+      { plantType: 'चरण 2: मिलीबग व कीड़े साफ', dosage: '1 लीटर हल्के गुनगुने पानी में 5 मि.ली. नीम ऑयल + 2 मि.ली. रीठा घोलकर शाम को छिड़कें', frequency: 'दिन 1, 5 और 12 (शाम 6 PM+)' },
+      { plantType: 'चरण 3: मिट्टी सुरक्षा कवच', dosage: 'गमले की ऊपरी 2" मिट्टी में 1–2 बड़े चम्मच नीम खली मिलाएं', frequency: 'हर 20–25 दिन में' },
+    ],
+    bestTime: 'नीम ऑयल स्प्रे हमेशा सूर्यास्त (6 PM+) के बाद ही करें; चींटी पाउडर बच्चों व पालतू जानवरों से दूर सूखे किनारे पर रखें।',
+  },
+  'combo-terrace-potting-pro': {
+    name: 'छत बगीचा 8 किग्रा प्रो पॉटिंग मिक्स कॉम्बो (5 किग्रा ब्लॉक + 3 किग्रा खाद)',
+    shortName: 'छत 8 किग्रा पॉटिंग मिक्स कॉम्बो',
+    unit: '8 किग्रा (75L + 3 किग्रा)',
+    tagline: '25–30 छत गमलों व ग्रो-बैग का पूरा सेटअप: 5 किग्रा कोकोपीट ब्लॉक (75L) + वर्मीकम्पोस्ट + नीम खली + बोन मील (₹946 → ₹849)',
+    description: 'नया छत बगीचा लगाने या एक साथ दर्जनों गमले/ग्रो-बैग तैयार करने के लिए सबसे किफायती प्रो पैक। 5 किग्रा कोकोपीट ब्लॉक 22–25 लीटर पानी में फूलकर ~75 लीटर हल्का बेस बनाता है, जिसके साथ असली वर्मीकम्पोस्ट, नीम खली और बोन मील मिलता है।',
+    ingredients: [
+      'छत बल्क कोकोपीट ब्लॉक 5 किग्रा (₹399 मूल्य) — धुला Low-EC ब्लॉक जो फूलकर ~75 लीटर बनता है',
+      'शुद्ध वर्मीकम्पोस्ट 1 किग्रा (₹149 मूल्य) — नए पौधों के लिए जीवाणु युक्त जैविक आधार खाद',
+      'कोल्ड-प्रेस्ड नीम खली 1 किग्रा (₹149 मूल्य) — नई मिट्टी में जड़ गलन व फंगस से बचाव',
+      'स्टीम्ड ऑर्गेनिक बोन मील 1 किग्रा (₹249 मूल्य) — सब्जियों व फूलों में मजबूत जड़ विकास',
+      'अलग-अलग कुल मूल्य: ₹946 → कॉम्बो कीमत: ₹849 (₹97 की महाबचत + ऑल-इंडिया मुफ़्त डिलीवरी!)',
+    ],
+    dosageGuide: [
+      { plantType: 'चरण 1: ब्लॉक फुलाएं', dosage: 'बड़े टब में 5 किग्रा कोकोपीट पर 22–25 लीटर साफ पानी डालकर 25 मिनट भिगोएं (~75L बनेगा)', frequency: 'मिट्टी बनाने से पहले' },
+      { plantType: 'चरण 2: 25–30 गमलों का मिक्स', dosage: '35% फूला कोकोपीट + 35% बगीचे की मिट्टी + 30% वर्मीकम्पोस्ट में नीम खली व बोन मील मिलाएं', frequency: 'नए गमले / ग्रो-बैग समय' },
+      { plantType: 'चरण 3: गर्मी जड़ ठंडक परत', dosage: 'तेज गर्मी (अप्रैल–जून) में गमले के ऊपर 1" गीला कोकोपीट बिछाकर नमी रोकें', frequency: 'लू से बचाव हेतु' },
+    ],
+    bestTime: 'भिगोने के बाद अतिरिक्त पानी हल्का निचोड़कर मिलाएं; एक साथ पूरा न बनाना हो तो खुरपी से आवश्यक टुकड़ा तोड़कर भिगोएं।',
   },
 };
 
@@ -581,6 +675,30 @@ const APOTHECARY_EN: Record<
     secondaryName: 'Triple Salt-Washed • Expands to ~75 L Media',
     tagline: 'Soak 5 kg compressed coir block in 22–25 L water for 20–30 mins to fill ~25–30 balcony pots',
   },
+  'combo-money-plant-indoor': {
+    name: 'Money Plant, Tulsi & Indoor Leaf Revival Combo (4-in-1 Kit)',
+    shortName: 'Indoor & Money Plant Revival Kit (4 Packs)',
+    secondaryName: 'MRP ₹746 → Save ₹47',
+    tagline: '4-step indoor revival: Neem Oil 250 ml + Vermicompost 1 kg + Neem Khali 1 kg + Epsom Salt 1 kg',
+  },
+  'combo-gulab-gudhal-bloom': {
+    name: 'Gulab, Gudhal & Mogra Heavy Flowering Combo (4 kg Kit)',
+    shortName: 'Heavy Flowering Booster Kit (4 kg)',
+    secondaryName: 'MRP ₹846 → Save ₹97',
+    tagline: 'Pro rose & hibiscus bloom stack: Mustard Cake + Bone Meal + Epsom Salt + Vermicompost (4 kg)',
+  },
+  'combo-pest-ant-shield': {
+    name: 'Chiti, Mealybug & Root Fungus Rescue Combo (3-Pack Shield)',
+    shortName: 'Pest, Ant & Mealybug Rescue Kit',
+    secondaryName: 'MRP ₹547 → Save ₹48',
+    tagline: 'Break the ant-to-mealybug cycle fast: Cold-Pressed Neem Oil 250 ml + Neem Cake 1 kg + Ant Shield 1 kg',
+  },
+  'combo-terrace-potting-pro': {
+    name: 'Terrace Garden 8 kg Pro Potting Mix Combo (5 kg Block + 3 kg Inputs)',
+    shortName: 'Terrace 8 kg Pro Potting Mix Kit',
+    secondaryName: 'MRP ₹946 → Save ₹97',
+    tagline: 'Fill 25–30 balcony grow-bags: 5 kg Low-EC Coco Peat (75 L) + Vermicompost + Neem Cake + Bone Meal',
+  },
 };
 
 const APOTHECARY_HINGLISH: Record<
@@ -648,6 +766,34 @@ const APOTHECARY_HINGLISH: Record<
     secondaryName: 'कोकोपीट 5 किग्रा बल्क • 25–30 Gamlon Ke Liye',
     tagline: '5 kg dry block ko 22–25L paani me 20–30 min bhigone par ~70–75 litre (~25 kg) light potting mix banta hai',
     bestTime: 'Bade tub me 22–25 L paani daalkar 20–30 min bhigoyein ya zarurat jitna tukda tod kar bhigoyein.',
+  },
+  'combo-money-plant-indoor': {
+    name: 'Money Plant & Indoor Revival Combo (4-in-1 Kit)',
+    shortName: 'Indoor & Money Plant Kit (4 Packs)',
+    secondaryName: 'MRP ₹746 → ₹47 Bachat',
+    tagline: 'Peeli patti, mealybug aur gnats ka complete 4-step upay: Neem Oil + Vermicompost + Neem Khali + Epsom Salt',
+    bestTime: '100% odor-free indoor aur balcony combo — order karte hi ₹699+ FREE delivery unlock!',
+  },
+  'combo-gulab-gudhal-bloom': {
+    name: 'Gulab, Gudhal & Mogra Heavy Flowering Kit (4 kg)',
+    shortName: 'Heavy Flowering Combo Kit (4 kg)',
+    secondaryName: 'MRP ₹846 → ₹97 Bachat',
+    tagline: 'Kali girna band aur bharpur phool: Sarso Khali + Bone Meal + Epsom Salt + Vermicompost (4 kg)',
+    bestTime: 'Subah ya shaam halka gudai karke dalein — sabse badi ₹97 bachat + FREE delivery!',
+  },
+  'combo-pest-ant-shield': {
+    name: 'Chiti, Mealybug & Fungus Shield Combo (3 Packs)',
+    shortName: 'Pest, Ant & Mealybug Shield Kit',
+    secondaryName: 'MRP ₹547 → ₹48 Bachat',
+    tagline: 'Mealybug failane wali chiti, leaf pests aur mitti ke fungus ka pakka ilaj: Neem Oil + Neem Khali + Chiti Powder',
+    bestTime: 'Neem Oil shaam 6 PM+ me spray karein aur Chiti Powder gamle ke bahar sookhe rim par dalein.',
+  },
+  'combo-terrace-potting-pro': {
+    name: 'Terrace Garden 8 kg Mega Potting Kit (5 kg Block + 3 kg Khaad)',
+    shortName: 'Terrace 8 kg Mega Potting Kit',
+    secondaryName: 'MRP ₹946 → ₹97 Bachat',
+    tagline: '25–30 terrace gamlon ke liye best value: 5 kg Coco Peat (75L) + Vermicompost + Neem Khali + Bone Meal',
+    bestTime: 'Bade tub me 22–25L paani me cocopeat bhigokar mitti aur khaad ke saath milayein — FREE delivery!',
   },
 };
 

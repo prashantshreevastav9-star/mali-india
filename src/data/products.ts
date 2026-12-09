@@ -3,6 +3,7 @@ import { INDIAN_PLANTS } from './indianPlants';
 
 export const PRODUCT_CATEGORIES: StoreCategory[] = [
   'All',
+  'Combo Packs',
   'Organic Khaad',
   'Live Plants',
 ];
@@ -331,7 +332,186 @@ const tulsiItem = INDIAN_PLANTS.find((p) => p.id === 'rama-tulsi');
 const kadiPattaItem = INDIAN_PLANTS.find((p) => p.id === 'meethi-neem-kadi-patta');
 const mograItem = INDIAN_PLANTS.find((p) => p.id === 'motia-mogra');
 
+export const COMBO_PACKS: Product[] = [
+  {
+    id: 'combo-money-plant-indoor',
+    name: 'Money Plant, Tulsi & Indoor Leaf Revival Combo (4-in-1 Kit)',
+    shortName: 'Indoor & Money Plant Revival Kit (4 Packs)',
+    hindiName: 'मनी प्लांट व इनडोर पौधे बचाव कॉम्बो (4 पैक)',
+    category: 'Combo Packs',
+    price: 699,
+    unit: '4 Packs (~3.9 kg)',
+    badge: 'Save ₹47 • Free Ship',
+    tagline:
+      'Complete 4-step indoor revival stack: Cold-Pressed Neem Oil 250 ml + Vermicompost 1 kg + Neem Khali 1 kg + Epsom Salt 1 kg (MRP ₹746 → ₹699 + Free Shipping)',
+    illustration: 'neem-oil',
+    indoreOnly: false,
+    isLivePlant: false,
+    tags: ['Air Purifier', 'Low Care', 'Pet Safe'],
+    description:
+      'Built for pothos (money plant), Tulsi, Jade, Spider Plant, and indoor palms suffering from yellowing leaves, white mealybugs, or fungus gnats. Includes all four verified Mali India essentials at ₹47 off individual MRP and unlocks All-India FREE Shipping right out of the box.',
+    ingredients: [
+      'Cold-Pressed Neem Oil 250 ml + Reetha (MRP ₹249) — 1500+ PPM Azadirachtin wipeout for mealybugs & aphids',
+      'Pure Vermicompost 1 kg (MRP ₹149) — fine, odor-free, city-sludge-free earthworm nutrition',
+      'Pure Cold-Pressed Neem Khali 1 kg (MRP ₹149) — blocks indoor pot fungus gnats & root larvae',
+      'Garden Epsom Salt 1 kg (MRP ₹199) — pure MgSO4 crystals reviving faded or yellowing indoor foliage',
+      'Total Individual MRP: ₹746 → Combo Price: ₹699 (Save ₹47 + All-India FREE Shipping!)',
+    ],
+    dosageGuide: [
+      {
+        plantType: 'Step 1: Monthly Soil Food',
+        dosage: 'Scratch 100 g Vermicompost + 2 tbsp Neem Khali gently into top 2" pot soil & water',
+        frequency: 'Every 20 days',
+      },
+      {
+        plantType: 'Step 2: Deep Green Foliage',
+        dosage: 'Dissolve 1 tsp Epsom Salt in 1 L water; soil drench or evening foliage mist',
+        frequency: 'Every 15 days',
+      },
+      {
+        plantType: 'Step 3: Mealybug & Gnat Shield',
+        dosage: 'Shake 5 ml Neem Oil + 2 ml Reetha in 1 L water; spray stem joints & under leaves after 6 PM',
+        frequency: 'Every 10–14 days (sunset)',
+      },
+    ],
+    bestTime:
+      'Odor-free indoor formula serving 10–12 pots for 3+ months — ships Pan-India FREE (₹699 threshold met!).',
+  },
+  {
+    id: 'combo-gulab-gudhal-bloom',
+    name: 'Gulab, Gudhal & Mogra Heavy Flowering Combo (4 kg Kit)',
+    shortName: 'Heavy Flowering Booster Kit (4 kg)',
+    hindiName: 'गुलाब, गुड़हल व मोगरा भरपूर फूल कॉम्बो (4 किग्रा)',
+    category: 'Combo Packs',
+    price: 749,
+    unit: '4 × 1 kg (4 kg)',
+    badge: 'Save ₹97 • Free Ship',
+    tagline:
+      'Pro bloom stack stopping bud drop: Sarso Khali 1 kg + Bone Meal 1 kg + Epsom Salt 1 kg + Vermicompost 1 kg (MRP ₹846 → ₹749 + Free Shipping)',
+    illustration: 'rose-booster',
+    indoreOnly: false,
+    isLivePlant: false,
+    tags: ['Flowering', 'Fragrant'],
+    description:
+      'Our #1 seller for Rose, Hibiscus (Gudhal), Jasmine (Mogra), Aparajita, and fruiting pots stuck on green leaves without buds. Combines fast-acting 4-1-1 Sarso Khali liquid tea with slow-release Bone Meal phosphorus/calcium, Epsom Salt petal color, and rich Vermicompost.',
+    ingredients: [
+      'Pure Sarso Khali 1 kg (MRP ₹249) — 4-1-1 cold-pressed mustard flakes for 48-hr fermented bloom tea',
+      'Steam-Sterilized Bone Meal 1 kg (MRP ₹249) — slow-release phosphorus & calcium stopping flower bud drop',
+      'Garden Epsom Salt 1 kg (MRP ₹199) — boosts chlorophyll uptake & richer flower size/colour',
+      'Pure Vermicompost 1 kg (MRP ₹149) — beneficial microbes unlocking soil nutrients around roots',
+      'Total Individual MRP: ₹846 → Combo Price: ₹749 (Save ₹97 + All-India FREE Shipping!)',
+    ],
+    dosageGuide: [
+      {
+        plantType: 'Sarso Liquid Bloom Tea',
+        dosage: 'Soak 50 g Sarso Khali in 1 L water for 48 hrs; dilute 1:5 and pour near damp root zone',
+        frequency: 'Every 15 days',
+      },
+      {
+        plantType: 'Bone Meal Root & Bud Lock',
+        dosage: 'Blend 2 tbsp Bone Meal + 1 handful Vermicompost into top 2" soil after light gudai',
+        frequency: 'Once every 30 days',
+      },
+      {
+        plantType: 'Epsom Petal & Bud Foliar',
+        dosage: 'Dissolve 1 tsp Epsom Salt in 1 L water; mist foliage at dusk when buds start forming',
+        frequency: 'Every 15 days (evening)',
+      },
+    ],
+    bestTime:
+      'Apply in early morning or after 5 PM on moist soil; reduce Sarso tea concentration during peak May–June afternoon heat.',
+  },
+  {
+    id: 'combo-pest-ant-shield',
+    name: 'Chiti, Mealybug & Root Fungus Rescue Combo (3-Pack Shield)',
+    shortName: 'Pest, Ant & Mealybug Rescue Kit',
+    hindiName: 'चींटी, मिलीबग व फंगस सुरक्षा कॉम्बो (3 पैक)',
+    category: 'Combo Packs',
+    price: 499,
+    unit: '2 × 1 kg + 250 ml',
+    badge: 'Save ₹48 • Kit',
+    tagline:
+      'Break the ant-to-mealybug cycle permanently: Cold-Pressed Neem Oil 250 ml + Neem Khali 1 kg + Chiti Powder 1 kg (MRP ₹547 → ₹499)',
+    illustration: 'neem-oil',
+    indoreOnly: false,
+    isLivePlant: false,
+    tags: ['Low Care', 'Pet Safe'],
+    description:
+      'Ants carry and farm white mealybugs up your Hibiscus and Curry Leaf stems — spraying oil alone fails if ants keep returning. This targeted 3-layer kit breaks the cycle: Chiti Powder seals pot rims, Neem Oil melts mealybugs on leaves, and Neem Khali sterilizes soil larvae.',
+    ingredients: [
+      'Cold-Pressed Neem Oil 250 ml + Reetha (MRP ₹249) — pure Azadirachtin emulsion eliminating white mealybugs & aphids',
+      'Pure Cold-Pressed Neem Khali 1 kg (MRP ₹149) — deters soil termites, nematodes & root-rot fungus gnats',
+      'Garden Chiti Powder 1 kg (MRP ₹149) — strong dry balcony & outer pot-rim barrier stopping red/black ants',
+      'Total Individual MRP: ₹547 → Combo Price: ₹499 (Save ₹48 • Add any ₹200+ item for FREE Shipping!)',
+    ],
+    dosageGuide: [
+      {
+        plantType: 'Step 1: Pot-Rim Ant Barrier',
+        dosage: 'Dust a continuous dry ring of Chiti Powder around pot base, stand & balcony edges (external use only)',
+        frequency: 'Reapply after rain or floor wash',
+      },
+      {
+        plantType: 'Step 2: Leaf & Stem Wash',
+        dosage: 'Emulsify 5 ml Neem Oil + 2 ml Reetha in 1 L warm water; drench mealybug clusters at dusk',
+        frequency: 'Days 1, 5 & 12 (6 PM+)',
+      },
+      {
+        plantType: 'Step 3: Soil Larvae Shield',
+        dosage: 'Turn 1–2 tbsp Neem Khali into top 2" pot soil to stop subterranean ants & fungus gnats',
+        frequency: 'Every 20–25 days',
+      },
+    ],
+    bestTime:
+      'Always spray Neem Oil after sunset (6 PM+) to protect pollinators & prevent sunburn; keep Chiti Powder dry and out of reach of children/pets.',
+  },
+  {
+    id: 'combo-terrace-potting-pro',
+    name: 'Terrace Garden 8 kg Pro Potting Mix Combo (5 kg Block + 3 kg Khaad)',
+    shortName: 'Terrace 8 kg Pro Potting Mix Kit',
+    hindiName: 'छत बगीचा 8 किग्रा पॉटिंग मिक्स कॉम्बो (75L + खाद)',
+    category: 'Combo Packs',
+    price: 849,
+    unit: '8 kg (75L + 3 kg)',
+    badge: 'Save ₹97 • 8 kg',
+    tagline:
+      'Fills 25–30 grow-bags lightly: 5 kg Coco Peat (expands to ~75 L!) + Vermicompost + Neem Khali + Bone Meal (MRP ₹946 → ₹849 + Free Ship)',
+    illustration: 'vermicompost',
+    indoreOnly: false,
+    isLivePlant: false,
+    tags: ['Edible', 'Flowering', 'Low Care'],
+    description:
+      'Designed for new terrace gardens, grow-bags, and monsoon/spring repotting marathons. One triple-washed 5 kg Coco Peat block hydrates in 25 L water into ~75 Litres (~25 kg) of fluffy root-aerating coir — paired with Vermicompost, Neem Khali & Bone Meal so every pot thrives from day one.',
+    ingredients: [
+      'Terrace Bulk Coco Peat Block 5 kg (MRP ₹399) — washed Low-EC coir expanding 5x+ into ~75 L medium',
+      'Pure Vermicompost 1 kg (MRP ₹149) — living black organic humus for balanced initial nutrition',
+      'Pure Cold-Pressed Neem Khali 1 kg (MRP ₹149) — organic root guard keeping potting mixes pest-free',
+      'Steam-Sterilized Bone Meal 1 kg (MRP ₹249) — deep phosphorus & calcium boost for sturdy vegetable/flower roots',
+      'Total Individual MRP: ₹946 → Combo Price: ₹849 (Save ₹97 + Heavy Parcel All-India FREE Shipping!)',
+    ],
+    dosageGuide: [
+      {
+        plantType: 'Step 1: Expand Coir Block',
+        dosage: 'Soak 5 kg Coco Peat Block in a large tub with 22–25 L clean water for 25 mins until fully fluffy (~75 L)',
+        frequency: 'Before mixing pots',
+      },
+      {
+        plantType: 'Step 2: 25-Pot Base Recipe',
+        dosage: 'Combine 35% hydrated Coco Peat + 35% garden soil + 30% Vermicompost with Neem Khali & Bone Meal',
+        frequency: 'New terrace pots / grow-bags',
+      },
+      {
+        plantType: 'Step 3: Summer Root Mulch',
+        dosage: 'Spread a 1" cool layer of wet Coco Peat over existing pot tops in peak Indian summer heat',
+        frequency: 'April–June protection',
+      },
+    ],
+    bestTime:
+      'Squeeze out excess dripping water after soaking Coco Peat so roots breathe cleanly; break off smaller dry chunks if potting fewer trays at a time.',
+  },
+];
+
 export const FEATURED_STORE_PRODUCTS: Product[] = [
+  ...COMBO_PACKS,
   ...APOTHECARY_INPUTS,
   ...(luckyBambooItem ? [luckyBambooItem] : []),
   ...(tulsiItem ? [tulsiItem] : []),
@@ -339,5 +519,5 @@ export const FEATURED_STORE_PRODUCTS: Product[] = [
   ...(mograItem ? [mograItem] : []),
 ];
 
-// Full unified catalog (9 apothecary inputs + 176 Indian live plants = 185 items)
-export const PRODUCTS: Product[] = [...APOTHECARY_INPUTS, ...INDIAN_PLANTS];
+// Full unified catalog (4 combo packs + 9 apothecary inputs + 176 Indian live plants = 189 items)
+export const PRODUCTS: Product[] = [...COMBO_PACKS, ...APOTHECARY_INPUTS, ...INDIAN_PLANTS];

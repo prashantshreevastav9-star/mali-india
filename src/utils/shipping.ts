@@ -62,6 +62,10 @@ export const POPULAR_DELIVERY_CITIES: PopularCityPreset[] = [
 ];
 
 const EXACT_WEIGHT_GRAMS: Record<string, number> = {
+  'combo-terrace-potting-pro': 8300,
+  'combo-gulab-gudhal-bloom': 4400,
+  'combo-money-plant-indoor': 3900,
+  'combo-pest-ant-shield': 2750,
   'coco-peat-5kg-block': 5000,
   'vermicompost-neem-blend': 1100,
   'neem-khali-1kg': 1100,

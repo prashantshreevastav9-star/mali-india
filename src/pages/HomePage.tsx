@@ -75,22 +75,22 @@ const TRENDING_SEARCHES: Record<Language, { query: string; label: string }[]> = 
 };
 
 const CURATED_IDS = [
+  'combo-gulab-gudhal-bloom',
+  'combo-money-plant-indoor',
+  'combo-pest-ant-shield',
+  'combo-terrace-potting-pro',
   'vermicompost-neem-blend',
   'neem-khali-1kg',
   'sarso-khali-1kg',
   'bone-meal-wood-ash',
   'epsom-salt-1kg',
   'chiti-powder-1kg',
-  'coco-peat-1kg-brick',
   'cold-pressed-neem-oil',
+  'coco-peat-1kg-brick',
   'brahma-kamal-night-blooming',
   'laxmi-kamal-succulent',
-  'rubber-plant-tineke',
   'rama-tulsi',
   'meethi-neem-kadi-patta',
-  'lucky-bamboo-glass-bowl',
-  'motia-mogra',
-  'snake-plant-zeylanica',
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({

@@ -3,7 +3,7 @@ import type { Env, SocialStatsAdmin, SocialStatsPublic } from './types';
 
 const DEFAULT_USERNAME = 'mali_india777';
 const DEFAULT_FOLLOWERS = 72700;
-const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+const CACHE_TTL_MS = 30 * 60 * 1000;
 const REFRESH_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
 
 interface SocialStatsRow {
@@ -189,7 +189,7 @@ async function fetchLiveFromMeta(
   username: string;
   igUserId: string;
   followersCount: number;
-  views90d: number;
+  views90d: number | null;
 } | { ok: false; error: string }> {
   const isInstagramLoginToken = token.startsWith('IG');
   const host = isInstagramLoginToken
@@ -241,27 +241,37 @@ async function fetchLiveFromMeta(
         : 0;
     const username = profileUsername?.trim() || DEFAULT_USERNAME;
 
-    // Fetch last 90 days in three non-overlapping 30-day windows (Meta's insights window limit)
+    // Fetch last 90 days in four <=23-day chunks (safely inside Meta's 30-day window & PST/UTC boundary rules)
     const nowSec = Math.floor(Date.now() / 1000);
     const daySec = 86400;
-    const windows = [
-      { since: nowSec - 90 * daySec, until: nowSec - 60 * daySec - 1 },
-      { since: nowSec - 60 * daySec, until: nowSec - 30 * daySec - 1 },
-      { since: nowSec - 30 * daySec, until: nowSec },
+    const windows: Array<{ since: number; until: number; retrySince?: number }> = [
+      { since: nowSec - 90 * daySec, until: nowSec - 67 * daySec - 1, retrySince: nowSec - 89 * daySec },
+      { since: nowSec - 67 * daySec, until: nowSec - 44 * daySec - 1 },
+      { since: nowSec - 44 * daySec, until: nowSec - 22 * daySec - 1 },
+      { since: nowSec - 22 * daySec, until: nowSec },
     ];
+
+    const fetchWindowViews = async (since: number, until: number): Promise<number | null> => {
+      const insightsUrl = `${host}/${encodeURIComponent(
+        resolvedId
+      )}/insights?metric=views&metric_type=total_value&period=day&since=${since}&until=${until}&access_token=${encodeURIComponent(
+        token
+      )}`;
+      const r = await fetch(insightsUrl);
+      if (!r.ok) return null;
+      const j = (await r.json()) as InsightsApiResponse;
+      return extractViewsValue(j);
+    };
 
     const windowValues = await Promise.all(
       windows.map(async (w) => {
-        const insightsUrl = `${host}/${encodeURIComponent(
-          resolvedId
-        )}/insights?metric=views&metric_type=total_value&period=day&since=${w.since}&until=${w.until}&access_token=${encodeURIComponent(
-          token
-        )}`;
         try {
-          const r = await fetch(insightsUrl);
-          if (!r.ok) return null;
-          const j = (await r.json()) as InsightsApiResponse;
-          return extractViewsValue(j);
+          const val = await fetchWindowViews(w.since, w.until);
+          if (val !== null) return val;
+          if (w.retrySince !== undefined && w.retrySince < w.until) {
+            return await fetchWindowViews(w.retrySince, w.until);
+          }
+          return null;
         } catch {
           return null;
         }
@@ -269,7 +279,8 @@ async function fetchLiveFromMeta(
     );
 
     const validNumbers = windowValues.filter((v): v is number => v !== null);
-    const views90d = validNumbers.reduce((acc, v) => acc + v, 0);
+    const views90d =
+      validNumbers.length > 0 ? validNumbers.reduce((acc, v) => acc + v, 0) : null;
 
     return {
       ok: true,
@@ -386,7 +397,7 @@ export async function getSocialStats(
         const publicStats: SocialStatsPublic = {
           username: live.username,
           followersCount: live.followersCount || DEFAULT_FOLLOWERS,
-          views90d: live.views90d,
+          views90d: live.views90d ?? 0,
           source: 'instagram_api',
           apiConfigured: true,
           fetchedAt: new Date().toISOString(),
@@ -471,7 +482,7 @@ export async function getSocialStats(
           live.username,
           live.igUserId,
           live.followersCount || row.followers_count || DEFAULT_FOLLOWERS,
-          live.views90d,
+          live.views90d ?? row.views_90d ?? 0,
           nowIso
         )
         .run();

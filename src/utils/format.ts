@@ -18,6 +18,9 @@ export function formatViewsCount(count: number, lang: 'en' | 'hi' | 'hinglish'):
   if (lang === 'hi' && count >= 100_000) {
     return `${(count / 100_000).toFixed(1).replace(/\.0$/, '')} लाख+`;
   }
+  if (count >= 1_000_000) {
+    return `${(count / 1_000_000).toFixed(2).replace(/0$/, '').replace(/\.$/, '')}M+`;
+  }
   return formatCompactCount(count);
 }
 

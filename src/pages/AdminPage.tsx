@@ -19,7 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { getIstDateIso } from '../utils/dates';
-import { formatCompactCount, formatINR } from '../utils/format';
+import { formatCompactCount, formatINR, formatViewsCount } from '../utils/format';
 import {
   adminLoginApi,
   deleteAdminRecordApi,
@@ -1226,7 +1226,7 @@ export const AdminPage: React.FC = () => {
                         Instagram Live Sync (@{data.socialStats?.username ?? 'mali_india777'})
                       </h2>
                       <p className="text-[#4A5951]">
-                        Auto-syncs Followers & Last 90 Days Views via Meta Graph API (6h cache)
+                        Auto-syncs Followers & Last 90 Days Views via Meta Graph API (30m cache)
                       </p>
                     </div>
                     <span className="rounded-full bg-[#EDEAE0] px-2.5 py-0.5 font-semibold text-[#0C472D]">
@@ -1252,7 +1252,7 @@ export const AdminPage: React.FC = () => {
                       </p>
                       <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
                         {data.socialStats?.views90d
-                          ? formatCompactCount(data.socialStats.views90d)
+                          ? formatViewsCount(data.socialStats.views90d, 'en')
                           : 'Not Set'}{' '}
                         {data.socialStats?.views90d ? (
                           <span className="text-[11px] font-sans font-normal text-[#4A5951]">

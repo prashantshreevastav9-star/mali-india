@@ -78,7 +78,7 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
 
             <div className="lg:col-span-4 flex items-center gap-3.5 rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-3">
               <img
-                src="./ambassadors/duo-consult.jpg"
+                src="/ambassadors/duo-consult.jpg"
                 alt="Mali India Plant Clinic Advisory Team"
                 className="h-20 w-24 shrink-0 rounded-xl object-cover object-top"
               />

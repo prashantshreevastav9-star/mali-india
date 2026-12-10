@@ -47,6 +47,12 @@ export const Header: React.FC<HeaderProps> = ({
     onNavigate(route);
   };
 
+  const handleAnchorNav = (e: React.MouseEvent<HTMLAnchorElement>, route: AppRoute) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    handleLinkClick(route);
+  };
+
   return (
     <header className="sticky top-0 z-40 border-b border-[#DCD6C8] bg-[#F7F5EE]/94 backdrop-blur-md print:hidden">
       {/* Subtle Top Indore & Pan-India Courtyard Strip (Desktop & Tablet) */}
@@ -60,24 +66,24 @@ export const Header: React.FC<HeaderProps> = ({
 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 lg:px-8">
         {/* Clickable Mali India Brand Logo -> Home Page */}
-        <button
-          type="button"
-          onClick={() => handleLinkClick('/')}
+        <a
+          href="/"
+          onClick={(e) => handleAnchorNav(e, '/')}
           aria-label="Mali India — Home"
           className="shrink-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0C472D] rounded-lg"
         >
           <MaliIndiaLogo variant="default" layout="horizontal" showTagline hideTaglineOnXs />
-        </button>
+        </a>
 
         {/* Desktop Multi-Page Navigation */}
         <nav aria-label="Primary Page Navigation" className="hidden xl:flex items-center gap-0.5">
           {NAV_ROUTES.map((route) => {
             const isActive = currentRoute === route;
             return (
-              <button
+              <a
                 key={route}
-                type="button"
-                onClick={() => handleLinkClick(route)}
+                href={route}
+                onClick={(e) => handleAnchorNav(e, route)}
                 className={`relative rounded-full px-2 py-2 text-[11.5px] 2xl:px-2.5 2xl:text-[12px] font-medium tracking-wide transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-[#EDEAE0] text-[#0C472D] font-semibold'
@@ -91,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#DF9D26]"
                   />
                 )}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -125,14 +131,14 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => handleLinkClick('/plants')}
+          <a
+            href="/plants"
+            onClick={(e) => handleAnchorNav(e, '/plants')}
             aria-label={t.browseAllPlantsBtn}
             className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] transition-colors hover:border-[#0C472D] hover:text-[#0C472D]"
           >
             <Search className="h-4 w-4" strokeWidth={1.5} />
-          </button>
+          </a>
 
           <button
             type="button"
@@ -148,14 +154,14 @@ export const Header: React.FC<HeaderProps> = ({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={() => handleLinkClick('/consult')}
+          <a
+            href="/consult"
+            onClick={(e) => handleAnchorNav(e, '/consult')}
             className="hidden sm:inline-flex xl:hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-3 py-2 text-[11.5px] 2xl:px-4 2xl:text-xs font-medium tracking-wide text-[#F7F5EE] transition-colors hover:bg-[#083521] whitespace-nowrap"
           >
             <Stethoscope className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
             <span>{t.bookCheckupCta}</span>
-          </button>
+          </a>
 
           {/* Mobile & Tablet Menu Button */}
           <button

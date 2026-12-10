@@ -283,7 +283,7 @@ export interface PaymentConfig {
 export const DEFAULT_PAYMENT_CONFIG: PaymentConfig = {
   upiId: '7610232411-4@ybl',
   payeeName: 'PRASHANT SHRIVASTAVA',
-  qrImageUrl: './images/mali-india-upi-qr.jpg',
+  qrImageUrl: '/images/mali-india-upi-qr.jpg',
   showQr: true,
   updatedAt: null,
 };

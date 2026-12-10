@@ -94,7 +94,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
           {docKey === 'about' && (
             <div className="mt-6 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]">
               <img
-                src="./ambassadors/duo-courtyard.jpg"
+                src="/ambassadors/duo-courtyard.jpg"
                 alt="Mali India Plant Clinic & @mali_india777 Ambassadors"
                 loading="lazy"
                 className="h-64 sm:h-80 w-full object-cover object-top"

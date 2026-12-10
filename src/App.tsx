@@ -9,6 +9,12 @@ import { CartDrawer } from './components/modals/CartDrawer';
 import { CheckoutModal } from './components/modals/CheckoutModal';
 import { ProductModal } from './components/modals/ProductModal';
 import { PRODUCTS } from './data/products';
+import {
+  normalizeAppRoute,
+  ROUTE_SEO_META,
+  SITE_ORIGIN,
+  VALID_APP_ROUTES,
+} from './data/seo';
 import { localizeProduct } from './i18n/catalogHi';
 import { useLanguage } from './i18n/LanguageContext';
 import { UI_TEXT } from './i18n/ui';
@@ -75,28 +81,30 @@ function loadCachedPaymentConfig(): PaymentConfig {
 
 const CART_STORAGE_KEY = 'mali_india_cart_v1';
 
-const VALID_ROUTES = new Set<AppRoute>([
-  '/',
-  '/plants',
-  '/shop',
-  '/clinic',
-  '/consult',
-  '/indore-care',
-  '/guides',
-  '/about',
-  '/contact',
-  '/privacy',
-  '/terms',
-  '/refund-shipping',
-  '/track',
-  '/admin',
-]);
-
-function parseHashRoute(): AppRoute {
+function readRouteFromLocation(): AppRoute {
   if (typeof window === 'undefined') return '/';
-  const raw = window.location.hash.replace(/^#/, '').split('?')[0];
-  const normalized = (raw.startsWith('/') ? raw : `/${raw}`) as AppRoute;
-  return VALID_ROUTES.has(normalized) ? normalized : '/';
+  const rawHash = window.location.hash;
+  if (rawHash.startsWith('#/')) {
+    const hashBody = rawHash.slice(1);
+    const [hashPath, hashQuery] = hashBody.split('?');
+    const normalized = normalizeAppRoute(hashPath);
+    if (VALID_APP_ROUTES.has(normalized)) {
+      const targetUrl = `${normalized}${hashQuery ? `?${hashQuery}` : ''}`;
+      try {
+        window.history.replaceState({}, '', targetUrl);
+      } catch {
+        // Ignore history restriction
+      }
+      return normalized;
+    }
+  }
+  return normalizeAppRoute(window.location.pathname);
+}
+
+function readInitialPlantQuery(): string {
+  if (typeof window === 'undefined') return '';
+  const search = window.location.search || (window.location.hash.includes('?') ? `?${window.location.hash.split('?')[1]}` : '');
+  return new URLSearchParams(search).get('q')?.trim() ?? '';
 }
 
 const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
@@ -125,11 +133,11 @@ function loadSavedCart(): CartItem[] {
 
 export function App(): React.ReactElement {
   const { lang } = useLanguage();
-  const [route, setRoute] = useState<AppRoute>(parseHashRoute);
+  const [route, setRoute] = useState<AppRoute>(readRouteFromLocation);
   const [cartItems, setCartItems] = useState<CartItem[]>(loadSavedCart);
 
   // Cross-page navigation state
-  const [plantSearchPrefill, setPlantSearchPrefill] = useState('');
+  const [plantSearchPrefill, setPlantSearchPrefill] = useState(readInitialPlantQuery);
   const [plantCategoryPrefill, setPlantCategoryPrefill] =
     useState<PlantCategory>('All Plants');
   const [bookingInitialIssue, setBookingInitialIssue] = useState('');
@@ -244,13 +252,29 @@ export function App(): React.ReactElement {
   }, [cartItems]);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setRoute(parseHashRoute());
+    const syncRoute = () => {
+      setRoute(readRouteFromLocation());
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, []);
+
+  // Keep dynamic browser title, description & canonical synced when switching tabs
+  useEffect(() => {
+    const seo = ROUTE_SEO_META[route];
+    document.title = seo.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', seo.description);
+    const canonEl = document.querySelector('link[rel="canonical"]');
+    if (canonEl) {
+      canonEl.setAttribute('href', `${SITE_ORIGIN}${route === '/' ? '/' : route}`);
+    }
+  }, [route]);
 
   const navigate = useCallback(
     (
@@ -275,9 +299,13 @@ export function App(): React.ReactElement {
 
       setRoute(nextRoute);
       if (typeof window !== 'undefined') {
-        const nextHash = `#${nextRoute}`;
-        if (window.location.hash !== nextHash) {
-          window.location.hash = nextHash;
+        const cleanQuery =
+          nextRoute === '/plants' && options?.searchQuery?.trim()
+            ? `?q=${encodeURIComponent(options.searchQuery.trim())}`
+            : '';
+        const targetUrl = `${nextRoute}${cleanQuery}`;
+        if (`${window.location.pathname}${window.location.search}` !== targetUrl || window.location.hash) {
+          window.history.pushState({}, '', targetUrl);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -307,8 +335,8 @@ export function App(): React.ReactElement {
     setBookingInitialIssue(prefillIssue);
     setRoute('/consult');
     if (typeof window !== 'undefined') {
-      if (window.location.hash !== '#/consult') {
-        window.location.hash = '#/consult';
+      if (window.location.pathname !== '/consult' || window.location.hash) {
+        window.history.pushState({}, '', '/consult');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }

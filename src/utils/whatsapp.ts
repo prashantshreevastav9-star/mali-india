@@ -343,7 +343,7 @@ export function buildOrderWhatsApp(params: {
   const cleanPhone = params.phone.replace(/\D/g, '').slice(-10);
   const trackUrl =
     params.orderId && params.orderId !== 'WA-DIRECT'
-      ? `${getSiteOrigin()}/#/track?ref=${encodeURIComponent(params.orderId)}${
+      ? `${getSiteOrigin()}/track?ref=${encodeURIComponent(params.orderId)}${
           cleanPhone.length === 10 ? `&phone=${encodeURIComponent(cleanPhone)}` : ''
         }`
       : '';

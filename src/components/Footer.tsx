@@ -38,31 +38,37 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   const quickChatLink = buildQuickChatWhatsApp(lang);
 
+  const handleAnchorNav = (e: React.MouseEvent<HTMLAnchorElement>, route: AppRoute) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(route);
+  };
+
   return (
     <footer className="bg-[#0C472D] text-[#F7F5EE] pt-14 pb-24 md:pb-12 print:hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-[#F7F5EE]/15 pb-12 lg:grid-cols-12">
           {/* Brand Column with Inverted Logo */}
           <div className="lg:col-span-4 flex flex-col items-start">
-            <button
-              type="button"
-              onClick={() => onNavigate('/')}
+            <a
+              href="/"
+              onClick={(e) => handleAnchorNav(e, '/')}
               aria-label="Mali India Home"
               className="text-left"
             >
               <MaliIndiaLogo variant="inverted" layout="horizontal" showTagline />
-            </button>
+            </a>
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-[#EDEAE0]/85 sm:text-[13px]">
               {f.taglineCopy}
             </p>
-            <button
-              type="button"
-              onClick={() => onNavigate('/consult')}
+            <a
+              href="/consult"
+              onClick={(e) => handleAnchorNav(e, '/consult')}
               className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#F7F5EE]/30 bg-[#F7F5EE]/10 px-4 py-2 text-xs font-medium text-[#F7F5EE] transition-colors hover:bg-[#F7F5EE] hover:text-[#0C472D]"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
               <span>{t.bookCheckupCta}</span>
-            </button>
+            </a>
           </div>
 
           {/* Dedicated Site Pages */}
@@ -73,13 +79,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="mt-4 space-y-2.5 text-xs text-[#EDEAE0]/90">
               {SITE_ROUTES.map((route) => (
                 <li key={route}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(route)}
+                  <a
+                    href={route}
+                    onClick={(e) => handleAnchorNav(e, route)}
                     className="text-left hover:text-white hover:underline"
                   >
                     {f.siteLinks[route]}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -93,13 +99,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="mt-4 space-y-2.5 text-xs text-[#EDEAE0]/90">
               {POLICY_ROUTES.map((route) => (
                 <li key={route}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(route)}
+                  <a
+                    href={route}
+                    onClick={(e) => handleAnchorNav(e, route)}
                     className="text-left hover:text-white hover:underline"
                   >
                     {f.policyLinks[route]}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

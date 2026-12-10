@@ -25,6 +25,7 @@ import {
   handleHealth,
   handleTrackOrder,
 } from './routes/public';
+import { applyEdgeSeoToHtml, normalizeAppRoute, VALID_APP_ROUTES } from '../src/data/seo';
 import type { Env } from './types';
 
 function matchPrefixId(pathname: string, prefix: string): string | null {
@@ -128,6 +129,38 @@ export default {
         const message =
           err instanceof Error ? err.message : 'Unexpected server error occurred.';
         return errorResponse(message, 500);
+      }
+    }
+
+    if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+      const trimmed = url.pathname.replace(/\/+$/, '') || '/';
+      return Response.redirect(new URL(`${trimmed}${url.search}`, url).toString(), 301);
+    }
+
+    const method = request.method;
+    const accept = request.headers.get('Accept') || '';
+    const candidateRoute = normalizeAppRoute(url.pathname);
+    const isKnownPageRoute =
+      url.pathname === '/' ||
+      (VALID_APP_ROUTES.has(candidateRoute) && candidateRoute === url.pathname) ||
+      (!url.pathname.includes('.') && accept.includes('text/html'));
+
+    if ((method === 'GET' || method === 'HEAD') && isKnownPageRoute) {
+      const assetReq = new Request(new URL('/index.html', url).toString(), {
+        method: 'GET',
+        headers: request.headers,
+      });
+      const baseRes = await env.ASSETS.fetch(assetReq);
+      if (baseRes.ok) {
+        const rawHtml = await baseRes.text();
+        const seoHtml = applyEdgeSeoToHtml(rawHtml, request.url);
+        const headers = new Headers(baseRes.headers);
+        headers.set('Content-Type', 'text/html; charset=utf-8');
+        headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+        return new Response(method === 'HEAD' ? null : seoHtml, {
+          status: 200,
+          headers,
+        });
       }
     }
 

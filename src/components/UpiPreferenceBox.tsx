@@ -17,7 +17,8 @@ const UPI_APPS: UpiAppOption[] = ['PhonePe', 'GPay', 'Paytm', 'Any UPI'];
 function sanitizeSafeQrUrl(raw?: string): string {
   const val = raw?.trim() ?? '';
   if (!val || val.startsWith('//')) return '';
-  if (val.startsWith('./') || val.startsWith('/')) return val;
+  if (val.startsWith('./')) return `/${val.slice(2)}`;
+  if (val.startsWith('/')) return val;
   try {
     const parsed = new URL(val);
     if (parsed.protocol === 'https:') return parsed.toString();

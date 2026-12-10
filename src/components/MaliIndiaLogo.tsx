@@ -17,7 +17,7 @@ export const MaliIndiaLogo: React.FC<MaliIndiaLogoProps> = ({
 }) => {
   const primaryColor = variant === 'inverted' ? '#F7F5EE' : '#0C472D';
   const markSrc =
-    variant === 'inverted' ? './images/mali-india-mark-light.png' : './images/mali-india-mark.png';
+    variant === 'inverted' ? '/images/mali-india-mark-light.png' : '/images/mali-india-mark.png';
 
   const emblem = (
     <img

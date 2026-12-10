@@ -718,7 +718,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </a>
 
             <a
-              href={`#/track?ref=${encodeURIComponent(confirmedOrder.orderId)}&phone=${encodeURIComponent(confirmedOrder.phone)}`}
+              href={`/track?ref=${encodeURIComponent(confirmedOrder.orderId)}&phone=${encodeURIComponent(confirmedOrder.phone)}`}
               onClick={onClose}
               className="inline-flex items-center justify-center rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-3 text-xs font-medium text-[#0C472D] hover:bg-[#EDEAE0]"
             >

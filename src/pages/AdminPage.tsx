@@ -266,7 +266,7 @@ export const AdminPage: React.FC = () => {
   // Direct PhonePe / UPI Payment configuration state
   const [upiIdInput, setUpiIdInput] = useState('7610232411-4@ybl');
   const [payeeNameInput, setPayeeNameInput] = useState('PRASHANT SHRIVASTAVA');
-  const [qrUrlInput, setQrUrlInput] = useState('./images/mali-india-upi-qr.jpg');
+  const [qrUrlInput, setQrUrlInput] = useState('/images/mali-india-upi-qr.jpg');
   const [showQrInput, setShowQrInput] = useState(true);
   const [paymentSaving, setPaymentSaving] = useState(false);
 
@@ -887,7 +887,7 @@ export const AdminPage: React.FC = () => {
                                     `• *Total:* ₹${Number(order.total || 0).toLocaleString('en-IN')}`,
                                     order.admin_notes ? `• *Note / Tracking:* ${order.admin_notes}` : '',
                                     '',
-                                    `🔗 Track live: ${window.location.origin}/#/track?ref=${encodeURIComponent(order.id)}&phone=${encodeURIComponent(order.phone)}`,
+                                    `🔗 Track live: ${window.location.origin}/track?ref=${encodeURIComponent(order.id)}&phone=${encodeURIComponent(order.phone)}`,
                                   ]
                                     .filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''))
                                     .join('\n')
@@ -942,7 +942,7 @@ export const AdminPage: React.FC = () => {
                           id={order.id}
                           draft={draft}
                           statuses={ORDER_STATUSES}
-                          notesPlaceholder="Courier / AWB Tracking Note (visible on #/track)"
+                          notesPlaceholder="Courier / AWB Tracking Note (visible on /track)"
                           saving={savingId === order.id}
                           savedFlash={savedFlashId === order.id}
                           confirmDelete={confirmDeleteId === order.id}
@@ -1670,7 +1670,7 @@ export const AdminPage: React.FC = () => {
                           type="text"
                           value={qrUrlInput}
                           onChange={(e) => setQrUrlInput(e.target.value)}
-                          placeholder="./images/mali-india-upi-qr.jpg"
+                          placeholder="/images/mali-india-upi-qr.jpg"
                           className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                         />
                       </div>

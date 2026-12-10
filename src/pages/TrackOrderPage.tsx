@@ -103,12 +103,14 @@ const COPY: Record<
   },
 };
 
-function readInitialParamsFromHash(): { ref: string; phone: string } {
+function readInitialParamsFromLocation(): { ref: string; phone: string } {
   if (typeof window === 'undefined') return { ref: '', phone: '' };
-  const hash = window.location.hash;
-  const qIndex = hash.indexOf('?');
-  if (qIndex === -1) return { ref: '', phone: '' };
-  const params = new URLSearchParams(hash.slice(qIndex + 1));
+  let query = window.location.search;
+  if (!query && window.location.hash.includes('?')) {
+    query = window.location.hash.slice(window.location.hash.indexOf('?'));
+  }
+  if (!query) return { ref: '', phone: '' };
+  const params = new URLSearchParams(query);
   return {
     ref: params.get('ref')?.trim().toUpperCase() || '',
     phone: params.get('phone')?.replace(/\D/g, '').slice(-10) || '',
@@ -119,8 +121,8 @@ export const TrackOrderPage: React.FC = () => {
   const { lang } = useLanguage();
   const c = COPY[lang];
 
-  const [refId, setRefId] = useState(() => readInitialParamsFromHash().ref);
-  const [phone, setPhone] = useState(() => readInitialParamsFromHash().phone);
+  const [refId, setRefId] = useState(() => readInitialParamsFromLocation().ref);
+  const [phone, setPhone] = useState(() => readInitialParamsFromLocation().phone);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [order, setOrder] = useState<TrackOrderResponse['order'] | null>(null);
@@ -152,8 +154,8 @@ export const TrackOrderPage: React.FC = () => {
   );
 
   useEffect(() => {
-    const syncFromHash = () => {
-      const next = readInitialParamsFromHash();
+    const syncFromLocation = () => {
+      const next = readInitialParamsFromLocation();
       if (next.ref) setRefId(next.ref);
       if (next.phone) setPhone(next.phone);
       if (next.ref && next.phone.length === 10) {
@@ -161,9 +163,13 @@ export const TrackOrderPage: React.FC = () => {
       }
     };
 
-    syncFromHash();
-    window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+    syncFromLocation();
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
   }, [performTrackLookup]);
 
   const handleTrack = async (e: React.FormEvent) => {

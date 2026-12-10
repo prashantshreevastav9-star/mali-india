@@ -134,7 +134,7 @@ export const IndoreCarePage: React.FC = () => {
 
               <div className="mt-5 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE]">
                 <img
-                  src="./ambassadors/duo-courtyard.jpg"
+                  src="/ambassadors/duo-courtyard.jpg"
                   alt="Mali India Indore Garden Care Team"
                   loading="lazy"
                   className="h-48 w-full object-cover object-top"

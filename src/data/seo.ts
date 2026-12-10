@@ -421,7 +421,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
     jsonLdScripts
   );
 
-  // Inject clean semantic SEO HTML inside #root before React mounts so search crawlers immediately see H1, nav links, and catalog terms
+  // Place semantic SEO HTML inside <noscript> after empty #root so JS browsers render zero raw-text flash while crawlers & non-JS agents still receive full links & catalog context alongside <head> JSON-LD
   const productLinksHtml = [...COMBO_PACKS, ...APOTHECARY_INPUTS]
     .map(
       (p) =>
@@ -429,8 +429,8 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
     )
     .join('');
 
-  const ssrFallback = `
-    <div id="root">
+  const noscriptSeoHtml = `<div id="root"></div>
+    <noscript>
       <header style="padding:16px 24px;border-bottom:1px solid #DCD6C8;background:#F7F5EE;">
         <nav aria-label="Mali India Site Links">
           <a href="/">Mali India Home</a> ·
@@ -453,8 +453,8 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
             : ''
         }
       </main>
-    </div>`;
+    </noscript>`;
 
-  out = out.replace(/<div id="root"><\/div>/i, ssrFallback.trim());
+  out = out.replace(/<div id="root"><\/div>/i, noscriptSeoHtml);
   return out;
 }

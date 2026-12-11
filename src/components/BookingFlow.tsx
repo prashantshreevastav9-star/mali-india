@@ -16,10 +16,15 @@ import {
   createBookingApi,
   DEFAULT_PAYMENT_CONFIG,
   fetchBookedSlotsApi,
+  prefetchFormToken,
   type PaymentConfig,
 } from '../utils/api';
 import { getNextSevenDays, isSlotPassedForDate, TIME_SLOTS } from '../utils/dates';
-import { isValidIndianMobile } from '../utils/format';
+import {
+  isValidIndianMobile,
+  isValidPersonName,
+  validateUpiUtrInput,
+} from '../utils/validation';
 import { buildConsultationWhatsApp } from '../utils/whatsapp';
 import { UpiPreferenceBox, type UpiAppOption } from './UpiPreferenceBox';
 
@@ -155,6 +160,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const [issueNotes, setIssueNotes] = useState(initialIssue);
   const [upiApp, setUpiApp] = useState<UpiAppOption>('PhonePe');
   const [upiUtr, setUpiUtr] = useState('');
+  const [botTrap, setBotTrap] = useState('');
   const [step, setStep] = useState<'form' | 'summary' | 'confirmed'>(
     initialReceipt ? 'confirmed' : 'form'
   );
@@ -254,7 +260,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
       setErrorMsg(copy.allBooked);
       return;
     }
-    if (!name.trim() || !city.trim()) {
+    if (!isValidPersonName(name) || !isValidPersonName(city)) {
       setErrorMsg(t.errNameCity);
       return;
     }
@@ -262,23 +268,33 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
       setErrorMsg(t.errPhone);
       return;
     }
+    const utrCheck = validateUpiUtrInput(upiUtr);
+    if (!utrCheck.valid) {
+      setErrorMsg(utrCheck.reason || 'Please enter a valid 12-digit UPI UTR reference.');
+      return;
+    }
     setErrorMsg(null);
+    void prefetchFormToken();
     submittedOnceRef.current = false;
     setStep('summary');
   };
 
-  const buildPayload = () => ({
-    name: name.trim(),
-    city: city.trim(),
-    phone: phone.trim(),
-    categories: selectedCategories,
-    bookingDate: selectedDayObj?.iso ?? selectedDayIso,
-    dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
-    timeSlot: selectedSlot,
-    issueNotes: issueNotes.trim(),
-    upiApp,
-    upiUtr: upiUtr.trim() || undefined,
-  });
+  const buildPayload = () => {
+    const utrCheck = validateUpiUtrInput(upiUtr);
+    return {
+      name: name.trim(),
+      city: city.trim(),
+      phone: phone.trim(),
+      categories: selectedCategories,
+      bookingDate: selectedDayObj?.iso ?? selectedDayIso,
+      dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
+      timeSlot: selectedSlot,
+      issueNotes: issueNotes.trim(),
+      upiApp,
+      upiUtr: utrCheck.normalized ?? undefined,
+      _hp: botTrap || undefined,
+    };
+  };
 
   const finalizeReceipt = (
     bookingId: string,
@@ -381,6 +397,16 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     <>
       {step === 'form' && (
         <form onSubmit={handleProceedToSummary} className="space-y-5">
+          <input
+            type="text"
+            name="website"
+            value={botTrap}
+            onChange={(e) => setBotTrap(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="sr-only"
+          />
           {/* Step 1: Plant Categories Multi-Select */}
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">

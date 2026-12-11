@@ -22,6 +22,9 @@ export const ENQUIRY_STATUSES = [
   'closed',
 ] as const;
 
+import { isValidIndianMobile } from '../src/utils/validation';
+import { BASE_SECURITY_HEADERS } from './guard';
+
 export function jsonResponse(
   data: unknown,
   status = 200,
@@ -30,9 +33,9 @@ export function jsonResponse(
   return new Response(JSON.stringify(data), {
     status,
     headers: {
+      ...BASE_SECURITY_HEADERS,
       'content-type': 'application/json; charset=utf-8',
       'cache-control': cacheControl,
-      'x-content-type-options': 'nosniff',
     },
   });
 }
@@ -75,7 +78,7 @@ export function normalizePhoneLast10(
   const digits = phone.replace(/\D/g, '');
   if (digits.length < 10) return '';
   const last10 = digits.slice(-10);
-  if (requireIndianMobile && !/^[6-9]\d{9}$/.test(last10)) {
+  if (requireIndianMobile && !isValidIndianMobile(last10)) {
     return '';
   }
   return last10;

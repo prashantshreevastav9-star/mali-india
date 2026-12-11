@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Home, Loader2, MapPin, MessageCircle, Sprout } from 'lucide-react';
 import { getIndoreServiceAreas } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
-import { createIndoreEnquiryApi } from '../utils/api';
-import { isValidIndianMobile } from '../utils/format';
+import { createIndoreEnquiryApi, prefetchFormToken } from '../utils/api';
+import { isValidIndianMobile, isValidPersonName } from '../utils/validation';
 import { buildIndoreVisitWhatsApp } from '../utils/whatsapp';
 
 const GARDEN_SIZES = ['Balcony', 'Terrace', 'Lawn'] as const;
@@ -19,18 +19,23 @@ export const IndoreCarePage: React.FC = () => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
+  const [botTrap, setBotTrap] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [serverSaved, setServerSaved] = useState(false);
   const [networkFallbackWa, setNetworkFallbackWa] = useState<string | null>(null);
 
+  useEffect(() => {
+    void prefetchFormToken();
+  }, []);
+
   const selectedArea = areas[areaIndex] ?? areas[0];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
-    if (!name.trim() || !isValidIndianMobile(phone)) {
+    if (!isValidPersonName(name) || !isValidIndianMobile(phone)) {
       setErrorMsg(t.errMsg);
       return;
     }
@@ -44,6 +49,7 @@ export const IndoreCarePage: React.FC = () => {
       area: selectedArea,
       gardenSize: t.spaces[gardenSize] ?? gardenSize,
       notes: notes.trim(),
+      _hp: botTrap || undefined,
     });
     setSubmitting(false);
 
@@ -148,6 +154,16 @@ export const IndoreCarePage: React.FC = () => {
             <div className="rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-8">
               {!submittedRef ? (
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  <input
+                    type="text"
+                    name="website"
+                    value={botTrap}
+                    onChange={(e) => setBotTrap(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="sr-only"
+                  />
                   <div className="flex items-center gap-2">
                     <Sprout className="h-5 w-5 text-[#0C472D]" strokeWidth={1.5} />
                     <h2 className="font-serif text-2xl font-semibold text-[#0C472D]">

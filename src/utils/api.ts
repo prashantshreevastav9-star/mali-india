@@ -44,6 +44,98 @@ async function requestApi<T>(
   }
 }
 
+let cachedTokenPromise: Promise<{
+  token: string;
+  minDelayMs: number;
+  fetchedAt: number;
+} | null> | null = null;
+
+/**
+ * Fetches and caches a short-lived HMAC anti-bot token when a user opens a form.
+ */
+export function prefetchFormToken(forceRefresh = false): Promise<{
+  token: string;
+  minDelayMs: number;
+  fetchedAt: number;
+} | null> {
+  if (typeof window === 'undefined') return Promise.resolve(null);
+  if (!forceRefresh && cachedTokenPromise) return cachedTokenPromise;
+
+  cachedTokenPromise = fetch('/api/form-token', { cache: 'no-store' })
+    .then(async (res) => {
+      if (!res.ok) return null;
+      const json = (await res.json()) as {
+        ok?: boolean;
+        token?: string;
+        minDelayMs?: number;
+      };
+      if (!json.ok || !json.token) return null;
+      return {
+        token: json.token,
+        minDelayMs: typeof json.minDelayMs === 'number' ? json.minDelayMs : 0,
+        fetchedAt: Date.now(),
+      };
+    })
+    .catch(() => null);
+
+  return cachedTokenPromise;
+}
+
+async function submitGuardedPost<T>(
+  path: string,
+  payload: Record<string, unknown>,
+  keepalive = false
+): Promise<ApiResult<T>> {
+  const tokenInfo = await prefetchFormToken();
+  if (!keepalive && tokenInfo && tokenInfo.minDelayMs > 0) {
+    const elapsed = Date.now() - tokenInfo.fetchedAt;
+    if (elapsed < tokenInfo.minDelayMs) {
+      await new Promise((r) => setTimeout(r, tokenInfo.minDelayMs - elapsed + 30));
+    }
+  }
+
+  const sendWith = (token?: string) =>
+    requestApi<T>(path, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(token ? { ...payload, _formToken: token } : payload),
+      keepalive,
+    });
+
+  const res = await sendWith(tokenInfo?.token);
+  if (res.ok) {
+    cachedTokenPromise = null;
+    if (!keepalive) void prefetchFormToken(true);
+    return res;
+  }
+
+  if (
+    !keepalive &&
+    (res.code === 'FORM_TOKEN_INVALID' ||
+      res.code === 'FORM_TOKEN_USED' ||
+      res.code === 'SUBMIT_TOO_FAST')
+  ) {
+    const fresh = await prefetchFormToken(true);
+    if (fresh) {
+      const elapsed = Date.now() - fresh.fetchedAt;
+      const waitMs = Math.max(0, fresh.minDelayMs - elapsed + 50);
+      if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs));
+      const retryRes = await sendWith(fresh.token);
+      if (retryRes.ok) {
+        cachedTokenPromise = null;
+        void prefetchFormToken(true);
+      }
+      return retryRes;
+    }
+  }
+
+  return res;
+}
+
+if (typeof window !== 'undefined') {
+  void prefetchFormToken();
+}
+
 export interface ServerOrderItem {
   productId: string;
   name: string;
@@ -88,13 +180,10 @@ export function createOrderApi(payload: {
   paymentMode: string;
   upiApp?: string;
   upiUtr?: string;
+  _hp?: string;
   items: Array<{ productId: string; quantity: number }>;
 }): Promise<ApiResult<CreateOrderResponse>> {
-  return requestApi<CreateOrderResponse>('/api/orders', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+  return submitGuardedPost<CreateOrderResponse>('/api/orders', payload);
 }
 
 export interface TrackOrderResponse {
@@ -160,15 +249,11 @@ export function createBookingApi(
     issueNotes: string;
     upiApp?: string;
     upiUtr?: string;
+    _hp?: string;
   },
   keepalive = false
 ): Promise<ApiResult<CreateBookingResponse>> {
-  return requestApi<CreateBookingResponse>('/api/bookings', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(payload),
-    keepalive,
-  });
+  return submitGuardedPost<CreateBookingResponse>('/api/bookings', payload, keepalive);
 }
 
 export interface CreateIndoreEnquiryResponse {
@@ -190,12 +275,9 @@ export function createIndoreEnquiryApi(payload: {
   area: string;
   gardenSize: string;
   notes: string;
+  _hp?: string;
 }): Promise<ApiResult<CreateIndoreEnquiryResponse>> {
-  return requestApi<CreateIndoreEnquiryResponse>('/api/indore-enquiries', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+  return submitGuardedPost<CreateIndoreEnquiryResponse>('/api/indore-enquiries', payload);
 }
 
 export interface PublicReview {
@@ -239,12 +321,9 @@ export function submitReviewApi(payload: {
   quote: string;
   phone?: string;
   orderOrBookingRef?: string;
+  _hp?: string;
 }): Promise<ApiResult<{ ok: true; reviewId: string; message: string }>> {
-  return requestApi('/api/reviews', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+  return submitGuardedPost('/api/reviews', payload);
 }
 
 export interface PublicSocialStats {

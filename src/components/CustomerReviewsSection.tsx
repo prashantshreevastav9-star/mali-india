@@ -17,10 +17,11 @@ import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute } from '../types';
 import {
   fetchPublicReviewsApi,
+  prefetchFormToken,
   submitReviewApi,
   type PublicReview,
 } from '../utils/api';
-import { isValidIndianMobile } from '../utils/format';
+import { isValidIndianMobile, isValidPersonName } from '../utils/validation';
 
 interface CustomerReviewsSectionProps {
   onNavigate: (route: AppRoute) => void;
@@ -404,6 +405,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   const [quote, setQuote] = useState('');
   const [orderRef, setOrderRef] = useState('');
   const [phone, setPhone] = useState('');
+  const [botTrap, setBotTrap] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitMsg, setSubmitMsg] = useState<string | null>(null);
   const [submitErr, setSubmitErr] = useState<string | null>(null);
@@ -411,6 +413,10 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   useEffect(() => {
     setServiceUsed(copy.serviceOptions[0]);
   }, [lang]);
+
+  useEffect(() => {
+    if (formOpen) void prefetchFormToken();
+  }, [formOpen]);
 
   const loadReviews = useCallback(() => {
     fetchPublicReviewsApi()
@@ -449,7 +455,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
-    if (!authorName.trim() || !city.trim() || quote.trim().length < 10) {
+    if (!isValidPersonName(authorName) || !isValidPersonName(city) || quote.trim().length < 10) {
       setSubmitErr(copy.errBasic);
       return;
     }
@@ -470,6 +476,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
       quote: quote.trim(),
       orderOrBookingRef: orderRef.trim() || undefined,
       phone: phone.trim() || undefined,
+      _hp: botTrap || undefined,
     });
     setSubmitting(false);
 
@@ -549,6 +556,16 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
             onSubmit={handleSubmit}
             className="mt-5 rounded-2xl border border-[#0C472D]/25 bg-[#FFFDF8] p-4 sm:p-6 space-y-4"
           >
+            <input
+              type="text"
+              name="website"
+              value={botTrap}
+              onChange={(e) => setBotTrap(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="sr-only"
+            />
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-serif text-lg font-semibold text-[#0C472D]">{copy.formTitle}</h3>
               <div className="flex items-center gap-1" role="group" aria-label="Star rating">

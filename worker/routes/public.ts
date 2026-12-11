@@ -1,8 +1,19 @@
 import { PRODUCTS } from '../../src/data/products';
 import { getIstDateIso, isSlotPassedForDate, TIME_SLOTS } from '../../src/utils/dates';
 import { calculateShippingQuote, type ShippingCartEntry } from '../../src/utils/shipping';
+import {
+  isValidAddressText,
+  isValidIndianPincode,
+  isValidPersonName,
+  validateUpiUtrInput,
+} from '../../src/utils/validation';
 import { checkRateLimit, ensureSchema, generateServerRef } from '../db';
 import { getGmbSummary } from '../gmb';
+import {
+  consumeFormNonce,
+  isUpiUtrAlreadyUsed,
+  verifyFormSubmissionGuard,
+} from '../guard';
 import { getSocialStats } from '../instagram';
 import {
   cleanMultiline,
@@ -66,7 +77,50 @@ export async function handleHealth(env: Env): Promise<Response> {
   });
 }
 
-interface CreateOrderInput {
+interface GuardedBodyResult<T> {
+  ok: true;
+  body: T;
+  nonceKey: string | null;
+}
+
+type GuardedBodyError = {
+  ok: false;
+  response: Response;
+};
+
+/**
+ * Applies rate limiting, JSON parsing, origin/honeypot checks, and HMAC form-token validation uniformly.
+ */
+async function parseAndGuardSubmission<T extends Record<string, unknown>>(
+  request: Request,
+  env: Env,
+  bucket: string,
+  limit: number,
+  windowMs: number,
+  rateLimitMsg: (retryAfterSec: number) => string
+): Promise<GuardedBodyResult<T> | GuardedBodyError> {
+  const rl = await checkRateLimit(env.DB, bucket, request, limit, windowMs);
+  if (!rl.allowed) {
+    return { ok: false, response: errorResponse(rateLimitMsg(rl.retryAfterSec), 429) };
+  }
+
+  const body = await parseJsonBody<T>(request);
+  if (!body || typeof body !== 'object') {
+    return { ok: false, response: errorResponse('Invalid JSON payload.') };
+  }
+
+  const guard = await verifyFormSubmissionGuard(request, env, body);
+  if (!guard.ok) {
+    return {
+      ok: false,
+      response: errorResponse(guard.error, guard.status, { code: guard.code }),
+    };
+  }
+
+  return { ok: true, body, nonceKey: guard.nonceKey };
+}
+
+interface CreateOrderInput extends Record<string, unknown> {
   customerName?: unknown;
   phone?: unknown;
   address?: unknown;
@@ -84,16 +138,16 @@ export async function handleCreateOrder(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
-  const rl = await checkRateLimit(env.DB, 'order', request, 12, 15 * 60 * 1000);
-  if (!rl.allowed) {
-    return errorResponse(
-      `Too many order attempts from this network. Please retry in ${rl.retryAfterSec}s.`,
-      429
-    );
-  }
-
-  const body = await parseJsonBody<CreateOrderInput>(request);
-  if (!body) return errorResponse('Invalid JSON payload.');
+  const guarded = await parseAndGuardSubmission<CreateOrderInput>(
+    request,
+    env,
+    'order',
+    5,
+    15 * 60 * 1000,
+    (sec) => `Too many order attempts from this network. Please retry in ${sec}s.`
+  );
+  if (!guarded.ok) return guarded.response;
+  const { body, nonceKey } = guarded;
 
   const customerName = cleanText(body.customerName, 100);
   const phone = normalizePhoneLast10(body.phone, true);
@@ -103,16 +157,22 @@ export async function handleCreateOrder(
   const pincode = cleanText(body.pincode, 6);
   const paymentModeRaw = cleanText(body.paymentMode, 60);
   const upiApp = cleanText(body.upiApp, 30) || null;
-  const upiUtr = cleanText(body.upiUtr, 40) || null;
+  const utrCheck = validateUpiUtrInput(body.upiUtr);
 
-  if (!customerName) return errorResponse('Customer name is required.');
-  if (!phone) return errorResponse('Valid 10-digit WhatsApp/mobile number is required.');
-  if (!address || !city || !stateName) {
-    return errorResponse('Complete delivery address, city, and state are required.');
+  if (!isValidPersonName(customerName)) {
+    return errorResponse('Please enter your genuine full name (at least 2 letters).');
   }
-  if (!/^\d{6}$/.test(pincode)) {
-    return errorResponse('Valid 6-digit Indian pincode is required.');
+  if (!phone) return errorResponse('Please enter a genuine 10-digit Indian mobile number.');
+  if (!isValidAddressText(address) || !city || !stateName) {
+    return errorResponse('Please enter a complete house/street delivery address, city, and state.');
   }
+  if (!isValidIndianPincode(pincode)) {
+    return errorResponse('Please enter a valid 6-digit Indian pincode.');
+  }
+  if (!utrCheck.valid) {
+    return errorResponse(utrCheck.reason || 'Please enter a valid 12-digit UPI UTR reference.');
+  }
+  const upiUtr = utrCheck.normalized;
   if (!Array.isArray(body.items) || body.items.length === 0 || body.items.length > 50) {
     return errorResponse('Order bag cannot be empty.');
   }
@@ -212,6 +272,33 @@ export async function handleCreateOrder(
       });
     }
 
+    if (upiUtr && (await isUpiUtrAlreadyUsed(env.DB, upiUtr))) {
+      return errorResponse(
+        'This UPI UTR reference number has already been used for an earlier order or booking. Please verify your latest transaction UTR.',
+        409
+      );
+    }
+
+    const dayCutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const pendingRes = await env.DB.prepare(
+      `SELECT COUNT(*) AS cnt FROM orders WHERE phone = ? AND status = 'pending' AND created_at >= ?`
+    )
+      .bind(phone, dayCutoff)
+      .first<{ cnt: number }>();
+    if (Number(pendingRes?.cnt ?? 0) >= 5) {
+      return errorResponse(
+        'Multiple pending orders already exist for this number today. Please confirm them on WhatsApp (+91 76102 32411) before placing another.',
+        429
+      );
+    }
+
+    const nonceAccepted = await consumeFormNonce(env.DB, nonceKey);
+    if (!nonceAccepted) {
+      return errorResponse('Security token already used. Please submit cleanly again.', 403, {
+        code: 'FORM_TOKEN_USED',
+      });
+    }
+
     await env.DB.prepare(
       `INSERT INTO orders (
         id, customer_name, phone, address, city, state_name, pincode,
@@ -260,7 +347,12 @@ export async function handleCreateOrder(
               label: 'Payment',
               value: `${paymentModeRaw || 'UPI'}${upiApp ? ` (${upiApp})` : ''}`,
             },
-            ...(upiUtr ? [{ label: 'UPI UTR', value: upiUtr, code: true }] : []),
+            upiUtr
+              ? { label: 'UPI UTR (Verify in Bank/PhonePe)', value: upiUtr, code: true }
+              : {
+                  label: 'Payment Verification',
+                  value: '⚠️ UTR NOT ENTERED — Confirm ₹Total in PhonePe/Bank App before Dispatch!',
+                },
           ],
         },
         {
@@ -401,7 +493,7 @@ export async function handleBookedSlots(url: URL, env: Env): Promise<Response> {
   return jsonResponse({ ok: true, date, bookedSlots, databaseConnected: true });
 }
 
-interface CreateBookingInput {
+interface CreateBookingInput extends Record<string, unknown> {
   name?: unknown;
   city?: unknown;
   phone?: unknown;
@@ -419,16 +511,16 @@ export async function handleCreateBooking(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
-  const rl = await checkRateLimit(env.DB, 'booking', request, 12, 15 * 60 * 1000);
-  if (!rl.allowed) {
-    return errorResponse(
-      `Too many booking attempts from this network. Please retry in ${rl.retryAfterSec}s.`,
-      429
-    );
-  }
-
-  const body = await parseJsonBody<CreateBookingInput>(request);
-  if (!body) return errorResponse('Invalid JSON payload.');
+  const guarded = await parseAndGuardSubmission<CreateBookingInput>(
+    request,
+    env,
+    'booking',
+    5,
+    15 * 60 * 1000,
+    (sec) => `Too many booking attempts from this network. Please retry in ${sec}s.`
+  );
+  if (!guarded.ok) return guarded.response;
+  const { body, nonceKey } = guarded;
 
   const name = cleanText(body.name, 100);
   const city = cleanText(body.city, 80);
@@ -438,7 +530,7 @@ export async function handleCreateBooking(
   const timeSlot = cleanText(body.timeSlot, 60);
   const issueNotes = cleanMultiline(body.issueNotes, 600);
   const upiApp = cleanText(body.upiApp, 30) || null;
-  const upiUtr = cleanText(body.upiUtr, 40) || null;
+  const utrCheck = validateUpiUtrInput(body.upiUtr);
   const categories = Array.isArray(body.categories)
     ? body.categories
         .map((c) => cleanText(c, 40))
@@ -446,8 +538,14 @@ export async function handleCreateBooking(
         .slice(0, 10)
     : [];
 
-  if (!name || !city) return errorResponse('Name and city are required.');
-  if (!phone) return errorResponse('Valid 10-digit Indian WhatsApp number is required.');
+  if (!isValidPersonName(name) || !isValidPersonName(city)) {
+    return errorResponse('Please enter your genuine full name and city.');
+  }
+  if (!phone) return errorResponse('Please enter a genuine 10-digit Indian WhatsApp number.');
+  if (!utrCheck.valid) {
+    return errorResponse(utrCheck.reason || 'Please enter a valid 12-digit UPI UTR reference.');
+  }
+  const upiUtr = utrCheck.normalized;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(bookingDate) || !timeSlot) {
     return errorResponse('Preferred consultation date and time slot are required.');
   }
@@ -504,6 +602,32 @@ export async function handleCreateBooking(
       });
     }
 
+    if (upiUtr && (await isUpiUtrAlreadyUsed(env.DB, upiUtr))) {
+      return errorResponse(
+        'This UPI UTR reference number has already been used for an earlier order or booking. Please verify your latest ₹99 payment UTR.',
+        409
+      );
+    }
+
+    const activeCountRow = await env.DB.prepare(
+      `SELECT COUNT(*) AS cnt FROM bookings WHERE phone = ? AND booking_date >= ? AND status IN ('pending', 'confirmed')`
+    )
+      .bind(phone, todayIst)
+      .first<{ cnt: number }>();
+    if (Number(activeCountRow?.cnt ?? 0) >= 2) {
+      return errorResponse(
+        'You already have 2 active consultation slots reserved on this mobile number. Please contact WhatsApp (+91 76102 32411) if you need changes.',
+        409
+      );
+    }
+
+    const nonceAccepted = await consumeFormNonce(env.DB, nonceKey);
+    if (!nonceAccepted) {
+      return errorResponse('Security token already used. Please submit cleanly again.', 403, {
+        code: 'FORM_TOKEN_USED',
+      });
+    }
+
     // Atomic conditional insert guarantees MAX_ACTIVE_BOOKINGS_PER_SLOT is never exceeded
     const insertRes = await env.DB.prepare(
       `INSERT INTO bookings (
@@ -557,7 +681,12 @@ export async function handleCreateBooking(
             { label: 'Date & Slot', value: `${dateLabel} (${bookingDate}) • ${timeSlot}`, bold: true },
             { label: 'Fee', value: '₹99 (15-Min Video Diagnosis)' },
             ...(upiApp ? [{ label: 'UPI App', value: upiApp }] : []),
-            ...(upiUtr ? [{ label: 'UPI UTR', value: upiUtr, code: true }] : []),
+            upiUtr
+              ? { label: 'UPI UTR (Verify ₹99 in Bank/PhonePe)', value: upiUtr, code: true }
+              : {
+                  label: 'Payment Verification',
+                  value: '⚠️ UTR NOT ENTERED — Confirm ₹99 Payment Screenshot before Video Call!',
+                },
           ],
         },
         {
@@ -605,7 +734,7 @@ export async function handleCreateBooking(
   );
 }
 
-interface CreateIndoreEnquiryInput {
+interface CreateIndoreEnquiryInput extends Record<string, unknown> {
   name?: unknown;
   phone?: unknown;
   area?: unknown;
@@ -618,16 +747,16 @@ export async function handleCreateIndoreEnquiry(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
-  const rl = await checkRateLimit(env.DB, 'enquiry', request, 10, 15 * 60 * 1000);
-  if (!rl.allowed) {
-    return errorResponse(
-      `Too many enquiries submitted. Please retry in ${rl.retryAfterSec}s.`,
-      429
-    );
-  }
-
-  const body = await parseJsonBody<CreateIndoreEnquiryInput>(request);
-  if (!body) return errorResponse('Invalid JSON payload.');
+  const guarded = await parseAndGuardSubmission<CreateIndoreEnquiryInput>(
+    request,
+    env,
+    'enquiry',
+    4,
+    15 * 60 * 1000,
+    (sec) => `Too many enquiries submitted. Please retry in ${sec}s.`
+  );
+  if (!guarded.ok) return guarded.response;
+  const { body, nonceKey } = guarded;
 
   const name = cleanText(body.name, 100);
   const phone = normalizePhoneLast10(body.phone, true);
@@ -635,8 +764,8 @@ export async function handleCreateIndoreEnquiry(
   const gardenSize = cleanText(body.gardenSize, 40);
   const notes = cleanMultiline(body.notes, 600);
 
-  if (!name) return errorResponse('Name is required.');
-  if (!phone) return errorResponse('Valid 10-digit phone number is required.');
+  if (!isValidPersonName(name)) return errorResponse('Please enter your genuine full name.');
+  if (!phone) return errorResponse('Please enter a genuine 10-digit Indian mobile number.');
   if (!area || !gardenSize) return errorResponse('Locality and garden space are required.');
 
   const now = new Date().toISOString();
@@ -645,6 +774,12 @@ export async function handleCreateIndoreEnquiry(
 
   if (env.DB) {
     await ensureSchema(env.DB);
+    const nonceAccepted = await consumeFormNonce(env.DB, nonceKey);
+    if (!nonceAccepted) {
+      return errorResponse('Security token already used. Please submit cleanly again.', 403, {
+        code: 'FORM_TOKEN_USED',
+      });
+    }
     await env.DB.prepare(
       `INSERT INTO indore_enquiries (
         id, name, phone, area, garden_size, notes, status, admin_notes, created_at, updated_at
@@ -751,7 +886,7 @@ export async function handleGetReviews(env: Env): Promise<Response> {
   );
 }
 
-interface CreateReviewInput {
+interface CreateReviewInput extends Record<string, unknown> {
   authorName?: unknown;
   city?: unknown;
   serviceUsed?: unknown;
@@ -766,16 +901,16 @@ export async function handleCreateReview(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
-  const rl = await checkRateLimit(env.DB, 'review', request, 6, 30 * 60 * 1000);
-  if (!rl.allowed) {
-    return errorResponse(
-      `Too many review submissions. Please wait ${rl.retryAfterSec}s and try again.`,
-      429
-    );
-  }
-
-  const body = await parseJsonBody<CreateReviewInput>(request);
-  if (!body) return errorResponse('Invalid JSON payload.');
+  const guarded = await parseAndGuardSubmission<CreateReviewInput>(
+    request,
+    env,
+    'review',
+    3,
+    30 * 60 * 1000,
+    (sec) => `Too many review submissions. Please wait ${sec}s and try again.`
+  );
+  if (!guarded.ok) return guarded.response;
+  const { body, nonceKey } = guarded;
 
   const authorName = cleanText(body.authorName, 80);
   const city = cleanText(body.city, 80);
@@ -786,9 +921,11 @@ export async function handleCreateReview(
   const ref = cleanText(body.orderOrBookingRef, 32).toUpperCase();
   const rating = Math.round(Number(body.rating));
 
-  if (!authorName || !city) return errorResponse('Please enter your name and city.');
+  if (!isValidPersonName(authorName) || !isValidPersonName(city)) {
+    return errorResponse('Please enter a genuine name and city.');
+  }
   if (rawPhone && !phone) {
-    return errorResponse('Please enter a valid 10-digit Indian mobile number or leave it blank.');
+    return errorResponse('Please enter a genuine 10-digit Indian mobile number or leave it blank.');
   }
   if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
     return errorResponse('Rating must be between 1 and 5 stars.');
@@ -805,6 +942,12 @@ export async function handleCreateReview(
   }
 
   await ensureSchema(env.DB);
+  const nonceAccepted = await consumeFormNonce(env.DB, nonceKey);
+  if (!nonceAccepted) {
+    return errorResponse('Security token already used. Please submit cleanly again.', 403, {
+      code: 'FORM_TOKEN_USED',
+    });
+  }
   const reviewId = generateServerRef('MI-REV');
   const now = new Date().toISOString();
 

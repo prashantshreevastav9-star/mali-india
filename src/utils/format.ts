@@ -33,8 +33,4 @@ export function generateReferenceId(prefix: string): string {
   return `${prefix}-${code}`;
 }
 
-export function isValidIndianMobile(phone: string): boolean {
-  const digits = phone.replace(/\D/g, '');
-  if (digits.length < 10) return false;
-  return /^[6-9]\d{9}$/.test(digits.slice(-10));
-}
+export { isValidIndianMobile } from './validation';

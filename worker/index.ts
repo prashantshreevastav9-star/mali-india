@@ -1,4 +1,9 @@
-import { errorResponse } from './http';
+import {
+  applySecurityHeaders,
+  createFormChallengeToken,
+  verifyWriteOrigin,
+} from './guard';
+import { errorResponse, jsonResponse } from './http';
 import {
   handleAdminDeleteBooking,
   handleAdminDeleteEnquiry,
@@ -47,6 +52,12 @@ async function routeApiRequest(
   // Public APIs
   if (pathname === '/api/health' && method === 'GET') {
     return handleHealth(env);
+  }
+  if (pathname === '/api/form-token' && method === 'GET') {
+    return jsonResponse({ ok: true, ...(await createFormChallengeToken(env)) });
+  }
+  if ((method === 'POST' || method === 'PATCH' || method === 'DELETE') && !verifyWriteOrigin(request)) {
+    return errorResponse('Cross-origin write request blocked for security.', 403);
   }
   if (pathname === '/api/orders' && method === 'POST') {
     return handleCreateOrder(request, env, ctx);
@@ -157,13 +168,16 @@ export default {
         const headers = new Headers(baseRes.headers);
         headers.set('Content-Type', 'text/html; charset=utf-8');
         headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
-        return new Response(method === 'HEAD' ? null : seoHtml, {
+        const baseResHtml = new Response(method === 'HEAD' ? null : seoHtml, {
           status: 200,
           headers,
         });
+        return applySecurityHeaders(baseResHtml, true);
       }
     }
 
-    return env.ASSETS.fetch(request);
+    const assetRes = await env.ASSETS.fetch(request);
+    const isHtmlAsset = (assetRes.headers.get('content-type') ?? '').includes('text/html');
+    return applySecurityHeaders(assetRes, isHtmlAsset);
   },
 } satisfies ExportedHandler<Env>;

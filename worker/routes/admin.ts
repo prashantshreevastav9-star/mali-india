@@ -34,7 +34,7 @@ export async function handleAdminLogin(request: Request, env: Env): Promise<Resp
     );
   }
 
-  const rl = await checkRateLimit(env.DB, 'admin-login', request, 10, 15 * 60 * 1000);
+  const rl = await checkRateLimit(env.DB, 'admin-login', request, 5, 15 * 60 * 1000);
   if (!rl.allowed) {
     return errorResponse(
       `Too many login attempts. Please wait ${rl.retryAfterSec} seconds before trying again.`,

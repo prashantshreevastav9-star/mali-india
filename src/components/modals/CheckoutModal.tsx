@@ -15,8 +15,19 @@ import { localizeProduct } from '../../i18n/catalogHi';
 import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';
 import type { CartItem } from '../../types';
-import { createOrderApi, DEFAULT_PAYMENT_CONFIG, type PaymentConfig } from '../../utils/api';
-import { formatINR, isValidIndianMobile } from '../../utils/format';
+import {
+  createOrderApi,
+  DEFAULT_PAYMENT_CONFIG,
+  prefetchFormToken,
+  type PaymentConfig,
+} from '../../utils/api';
+import { formatINR } from '../../utils/format';
+import {
+  isValidAddressText,
+  isValidIndianMobile,
+  isValidPersonName,
+  validateUpiUtrInput,
+} from '../../utils/validation';
 import {
   lookupIndianPincode,
   type PincodeResult,
@@ -91,6 +102,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [paymentModeIndex, setPaymentModeIndex] = useState<0 | 1>(0);
   const [upiApp, setUpiApp] = useState<UpiAppOption>('PhonePe');
   const [upiUtr, setUpiUtr] = useState('');
+  const [botTrap, setBotTrap] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [networkFallbackUrl, setNetworkFallbackUrl] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
@@ -193,11 +205,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const pinCheck = pincode.length === 6 && pinLookup?.code === pincode ? pinLookup.result : null;
 
+  useEffect(() => {
+    if (open) void prefetchFormToken();
+  }, [open]);
+
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
 
-    if (!customerName.trim()) {
+    if (!isValidPersonName(customerName)) {
       setErrorMsg(t.errName);
       return;
     }
@@ -228,14 +244,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
     const resolvedCity = city.trim() || check.city || '';
     const resolvedState = stateName.trim() || check.state || '';
-    if (!address.trim() || !resolvedCity || !resolvedState) {
+    if (!isValidAddressText(address) || !resolvedCity || !resolvedState) {
       setErrorMsg(t.errAddr);
       return;
     }
 
     const paymentMethod = t.payModes[paymentModeIndex];
     const cleanUpiApp = paymentModeIndex === 0 ? upiApp : undefined;
-    const cleanUpiUtr = paymentModeIndex === 0 && upiUtr.trim() ? upiUtr.trim() : undefined;
+    const utrCheck = paymentModeIndex === 0 ? validateUpiUtrInput(upiUtr) : { valid: true, normalized: null };
+    if (!utrCheck.valid) {
+      setErrorMsg(utrCheck.reason || 'Please enter a valid 12-digit UPI UTR reference.');
+      return;
+    }
+    const cleanUpiUtr = utrCheck.normalized ?? undefined;
 
     setNetworkFallbackUrl(null);
     setSubmitting(true);
@@ -249,6 +270,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       paymentMode: paymentMethod,
       upiApp: cleanUpiApp,
       upiUtr: cleanUpiUtr,
+      _hp: botTrap || undefined,
       items: items.map((entry) => ({
         productId: entry.product.id,
         quantity: entry.quantity,
@@ -337,6 +359,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     >
       {!confirmedOrder ? (
         <form onSubmit={handleSubmitOrder} className="space-y-5">
+          <input
+            type="text"
+            name="website"
+            value={botTrap}
+            onChange={(e) => setBotTrap(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="sr-only"
+          />
           {/* Compact Bag Summary */}
           <div className="rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/55 p-4 text-xs">
             <div className="flex items-center justify-between font-semibold text-[#0C472D]">

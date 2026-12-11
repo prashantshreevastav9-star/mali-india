@@ -31,7 +31,9 @@ export function normalizeAppRoute(rawPath: string): AppRoute {
 
 export interface RouteSeoMeta {
   title: string;
+  ogTitle?: string;
   description: string;
+  ogDescription?: string;
   keywords: string;
   h1: string;
   ssrIntro: string;
@@ -43,8 +45,11 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   '/': {
     title:
       'Mali India — Online Plant Nursery India, Pure Organic Khaad & ₹99 Plant Clinic (@mali_india777)',
+    ogTitle: 'Mali India — Shuddh Organic Khaad & 175+ Live Plants',
     description:
       'Official Mali India (maliindia.com) plant store & Indore nursery (@mali_india777): Buy 175+ live Indian plants (Tulsi, Money Plant, Gulab, Gudhal, Mogra, Lucky Bamboo), 100% pure zero-filler Organic Khaad (Vermicompost, Neem Khali, Sarso Khali, Bone Meal, Neem Oil), Combo Kits & ₹99 live video plant consultation across India.',
+    ogDescription:
+      'Zero-filler Vermicompost ₹149, Neem Oil, 175+ live plants & ₹99 Plant Clinic. Free Pan-India delivery ₹699+.',
     keywords:
       'Mali India, maliindia, @mali_india777, organic khaad, vermicompost online, neem khali, sarso khali, cold pressed neem oil, online plant nursery India, buy live plants online India, Indore plant nursery, paudhe online, money plant fertilizer, plant clinic India',
     h1: 'Mali India — Pure Organic Khaad, 175+ Live Indian Plants & Plant Care Consultancy',
@@ -55,8 +60,11 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   '/shop': {
     title:
       'Buy Pure Organic Khaad, Vermicompost, Neem Khali & Combo Kits — Mali India Store',
+    ogTitle: 'Buy Pure Organic Khaad & Combo Kits — Mali India Store',
     description:
       'Shop 100% pure zero-filler Organic Khaad & value Combo Packs at Mali India: Money Plant & Indoor Kit (₹699), Heavy Flowering Rose/Hibiscus Kit (₹749), Ant & Mealybug Shield (₹499), Terrace 8kg Potting Mix (₹849), Vermicompost ₹149, Neem Oil ₹249, Neem Khali ₹149, Sarso Khali ₹249 & Coco Peat. Free Pan-India delivery ₹699+.',
+    ogDescription:
+      '100% pure Vermicompost ₹149, Sarso Khali ₹249, Neem Oil ₹249 & Value Combos from ₹499. Free Pan-India delivery ₹699+.',
     keywords:
       'organic khaad online India, Mali India khaad, pure vermicompost 1kg, neem khali fertilizer, sarso khali mustard cake, steamed bone meal, cold pressed neem oil 250ml, epsom salt for plants, coco peat block 5kg, chiti powder for plants, garden combo packs India',
     h1: 'Mali India Organic Khaad, Vermicompost, Neem Oil & Value Combo Kits',
@@ -67,8 +75,11 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   '/plants': {
     title:
       'Buy 175+ Live Indian Plants Online — Tulsi, Money Plant, Gulab, Mogra & Vastu | Mali India',
+    ogTitle: '175+ Live Indian Plants Delivered Safe — Mali India',
     description:
       'Explore 175+ nursery-acclimatized live Indian plants at Mali India: Sacred Rama & Krishna Tulsi, Shami, Aparajita, Lucky Bamboo Bowl, Brahma Kamal, Laxmi Kamal, Curry Leaf (Kadi Patta), Desi Pink Rose, Hibiscus (Gudhal), Motia Mogra & air-purifying indoor plants with safe Pan-India coco-plug shipping.',
+    ogDescription:
+      'Order Sacred Tulsi, Lucky Bamboo Bowls, Money Plant, Gulab, Gudhal & Aparajita in safe coco-plug packs across India.',
     keywords:
       'buy live plants online India, online plant nursery India, Mali India plants, tulsi plant online, money plant indoor, lucky bamboo glass bowl, brahma kamal plant, laxmi kamal succulent, aprajita plant, curry leaf kadi patta, mogra plant, hibiscus rose nursery Indore',
     h1: '175+ Live Indian Home, Vastu, Flowering & Kitchen Garden Plants',
@@ -79,8 +90,11 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   '/clinic': {
     title:
       'Plant Clinic — Cure Yellow Leaves, Mealybugs, Fungus & Bud Drop Naturally | Mali India',
+    ogTitle: 'Mali India Plant Clinic — Cure Yellow Leaves & Mealybugs',
     description:
       'Free symptom finder & ₹99 live video plant diagnosis from Mali India (@mali_india777): fix yellow Money Plant leaves, white mealybugs on Gudhal, ants in pots, overwatering root rot, and flower bud drop using organic home care routines.',
+    ogDescription:
+      'Free organic symptom finder & ₹99 1-on-1 live WhatsApp video plant diagnosis from Indore experts.',
     keywords:
       'plant clinic India, mealybug treatment organic, yellow leaves money plant cure, hibiscus bud drop solution, neem oil spray dosage, Mali India plant doctor, Indore gardener consultation',
     h1: 'Mali India Plant Clinic — Symptom Diagnosis & Natural Cure',
@@ -91,8 +105,11 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   '/consult': {
     title:
       '₹99 Live Video Plant Consultation — Book 1-on-1 Mali Expert Session | Mali India',
+    ogTitle: 'Book ₹99 Live Video Plant Consultation — Mali India',
     description:
       'Book an affordable ₹99 1-on-1 live WhatsApp Video / Phone Plant Consultation anywhere in India with Mali India Indore experts. Get exact sunlight, watering, soil mix & organic fertilizer schedules.',
+    ogDescription:
+      'Show your plant live on video for ₹99 & get an exact Hindi/Hinglish soil, sunlight & organic khaad plan.',
     keywords:
       'plant consultation India, online gardener advice 99, Mali India booking, balcony garden setup consultation, houseplant care expert India',
     h1: 'Book ₹99 1-on-1 Live Plant Consultation Across India',
@@ -103,8 +120,11 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   '/indore-care': {
     title:
       'Mali Service in Indore (452xxx) — Balcony Setup & Home Gardener Visit | Mali India',
+    ogTitle: 'Home Mali Service in Indore (452xxx) — Mali India',
     description:
       'Book trusted home gardener visits & balcony/terrace garden setup across Vijay Nagar, Palasia, Saket, Bicholi Mardana & Bypass Indore (452xxx) with Mali India.',
+    ogDescription:
+      'Book trusted Indore home gardener visits, soil repotting & balcony makeover across Vijay Nagar, Palasia & 452xxx.',
     keywords:
       'mali in Indore, home gardener service Indore, Vijay Nagar plant nursery Indore, balcony makeover Indore, terrace kitchen garden Indore 452010',
     h1: 'Indore Home Mali Visit, Repotting & Balcony Setup (452xxx)',
@@ -115,8 +135,11 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   '/guides': {
     title:
       'Hindi & Hinglish Gardening Care Guides — Sarso Khali, Neem Oil, Coco Peat | Mali India',
+    ogTitle: 'Hindi Gardening Guides — Sarso Khali, Neem Oil & Coco Peat',
     description:
       'Step-by-step Indian gardening care guides by Mali India: how to make Sarso Khali liquid tea, cold-pressed Neem Oil + Reetha mealybug spray, hydrating 5 kg Coco Peat block & seasonal pruning calendars.',
+    ogDescription:
+      'Step-by-step Hindi & Hinglish guides for Sarso Khali liquid tea, Neem Oil spray & flowering boosters.',
     keywords:
       'sarso khali fertilizer how to use, neem oil spray recipe plants, coco peat how to hydrate, gardening guides Hindi Hinglish, Mali India YouTube Instagram tips',
     h1: 'Mali India Seasonal Plant Care & Organic Khaad Guides',
@@ -363,6 +386,31 @@ function escapeJsonForScript(obj: unknown): string {
   return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
 
+function resolveRouteOpenGraphMedia(route: AppRoute): { imageUrl: string; imageAlt: string } {
+  if (route === '/shop') {
+    return {
+      imageUrl: `${SITE_ORIGIN}/images/og-shop.jpg`,
+      imageAlt: 'Mali India Pure Organic Khaad, Sarso Khali, Vermicompost & Value Combo Kits',
+    };
+  }
+  if (route === '/plants') {
+    return {
+      imageUrl: `${SITE_ORIGIN}/images/og-plants.jpg`,
+      imageAlt: 'Mali India 175+ Live Indian Nursery Plants — Lucky Bamboo, Tulsi & Money Plant',
+    };
+  }
+  if (route === '/clinic' || route === '/consult' || route === '/guides' || route === '/indore-care') {
+    return {
+      imageUrl: `${SITE_ORIGIN}/images/og-clinic.jpg`,
+      imageAlt: 'Mali India Plant Clinic — Cure Yellow Leaves, Mealybugs & Book ₹99 Consultation',
+    };
+  }
+  return {
+    imageUrl: `${SITE_ORIGIN}/images/og-home.jpg`,
+    imageAlt: 'Mali India — Shuddh Organic Khaad, Cold-Pressed Neem Oil & 175+ Live Nursery Plants',
+  };
+}
+
 export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
   let url: URL;
   try {
@@ -374,12 +422,9 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
   const route = normalizeAppRoute(url.pathname);
   const meta = ROUTE_SEO_META[route];
   const canonicalUrl = `${SITE_ORIGIN}${route === '/' ? '/' : route}`;
-  const ogImageUrl =
-    route === '/shop'
-      ? `${SITE_ORIGIN}/images/combo-gulab-gudhal-bloom.jpg`
-      : route === '/plants'
-        ? `${SITE_ORIGIN}/images/lucky-bamboo-hero.jpg`
-        : `${SITE_ORIGIN}/mali-india-logo-ref.jpg`;
+  const ogTitle = meta.ogTitle ?? meta.title;
+  const ogDescription = meta.ogDescription ?? meta.description;
+  const { imageUrl: ogImageUrl, imageAlt: ogImageAlt } = resolveRouteOpenGraphMedia(route);
 
   const robotsTag = meta.noIndex
     ? '<meta name="robots" content="noindex, nofollow" />'
@@ -394,7 +439,11 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
   out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
   out = out.replace(
     /<meta\s+name="description"[\s\S]*?\/>/i,
-    `<meta name="description" content="${escapeHtml(meta.description)}" />\n    ${keywordsTag}\n    ${robotsTag}`
+    `<meta name="description" content="${escapeHtml(meta.description)}" />`
+  );
+  out = out.replace(
+    /<meta\s+name="keywords"[\s\S]*?\/>/i,
+    `${keywordsTag}\n    ${robotsTag}`
   );
   out = out.replace(
     /<link\s+rel="canonical"[\s\S]*?\/>/i,
@@ -406,15 +455,39 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
   );
   out = out.replace(
     /<meta\s+property="og:title"[\s\S]*?\/>/i,
-    `<meta property="og:title" content="${escapeHtml(meta.title)}" />`
+    `<meta property="og:title" content="${escapeHtml(ogTitle)}" />`
   );
   out = out.replace(
     /<meta\s+property="og:description"[\s\S]*?\/>/i,
-    `<meta property="og:description" content="${escapeHtml(meta.description)}" />`
+    `<meta property="og:description" content="${escapeHtml(ogDescription)}" />`
   );
   out = out.replace(
     /<meta\s+property="og:image"[\s\S]*?\/>/i,
     `<meta property="og:image" content="${ogImageUrl}" />`
+  );
+  out = out.replace(
+    /<meta\s+property="og:image:secure_url"[\s\S]*?\/>/i,
+    `<meta property="og:image:secure_url" content="${ogImageUrl}" />`
+  );
+  out = out.replace(
+    /<meta\s+property="og:image:alt"[\s\S]*?\/>/i,
+    `<meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}" />`
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:title"[\s\S]*?\/>/i,
+    `<meta name="twitter:title" content="${escapeHtml(ogTitle)}" />`
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:description"[\s\S]*?\/>/i,
+    `<meta name="twitter:description" content="${escapeHtml(ogDescription)}" />`
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:image"[\s\S]*?\/>/i,
+    `<meta name="twitter:image" content="${ogImageUrl}" />`
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:image:alt"[\s\S]*?\/>/i,
+    `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}" />`
   );
   out = out.replace(
     /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i,

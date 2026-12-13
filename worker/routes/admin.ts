@@ -6,7 +6,7 @@ import {
 import { checkRateLimit, clearRateLimit, ensureSchema } from '../db';
 import { getGmbDetails, updateGmbConfig } from '../gmb';
 import { getSocialStats, updateSocialConfig } from '../instagram';
-import { getPaymentConfig, updatePaymentConfig } from '../payment';
+import { getAdminPaymentConfig, updatePaymentConfig } from '../payment';
 import {
   BOOKING_STATUSES,
   cleanMultiline,
@@ -22,6 +22,7 @@ import type {
   Env,
   IndoreEnquiryRecord,
   OrderRecord,
+  PaymentProvider,
   ReviewRecord,
 } from '../types';
 
@@ -60,7 +61,7 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
   const [{ adminStats }, { adminSummary: gmbStats }, paymentConfig] = await Promise.all([
     getSocialStats(env, false),
     getGmbDetails(env, false),
-    getPaymentConfig(env),
+    getAdminPaymentConfig(env),
   ]);
 
   const integrations = {
@@ -228,17 +229,39 @@ export async function handleAdminUpdatePaymentSettings(
     payeeName?: unknown;
     qrImageUrl?: unknown;
     showQr?: unknown;
+    provider?: unknown;
+    paytmMid?: unknown;
+    phonepeClientId?: unknown;
+    phonepeClientSecret?: unknown;
+    phonepeClientVersion?: unknown;
+    phonepeEnvironment?: unknown;
+    clearProviderSecrets?: unknown;
   }>(request);
 
   if (!body) return errorResponse('Invalid JSON payload.');
 
   try {
+    const rawEnv = typeof body.phonepeEnvironment === 'string' ? body.phonepeEnvironment.trim() : undefined;
     const paymentConfig = await updatePaymentConfig(env, {
       upiId: typeof body.upiId === 'string' ? cleanText(body.upiId, 120) : undefined,
       payeeName: typeof body.payeeName === 'string' ? cleanText(body.payeeName, 120) : undefined,
       qrImageUrl:
         typeof body.qrImageUrl === 'string' ? cleanText(body.qrImageUrl, 400) : undefined,
       showQr: typeof body.showQr === 'boolean' ? body.showQr : undefined,
+      provider: typeof body.provider === 'string' ? (cleanText(body.provider, 30) as PaymentProvider) : undefined,
+      paytmMid: typeof body.paytmMid === 'string' ? cleanText(body.paytmMid, 60) : undefined,
+      phonepeClientId:
+        typeof body.phonepeClientId === 'string' ? cleanText(body.phonepeClientId, 160) : undefined,
+      phonepeClientSecret:
+        typeof body.phonepeClientSecret === 'string'
+          ? cleanText(body.phonepeClientSecret, 220)
+          : undefined,
+      phonepeClientVersion:
+        typeof body.phonepeClientVersion === 'string'
+          ? cleanText(body.phonepeClientVersion, 12)
+          : undefined,
+      phonepeEnvironment: rawEnv === 'sandbox' ? 'sandbox' : rawEnv === 'production' ? 'production' : undefined,
+      clearProviderSecrets: body.clearProviderSecrets === true,
     });
     return jsonResponse({ ok: true, paymentConfig });
   } catch (err) {

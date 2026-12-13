@@ -42,6 +42,7 @@ import {
   saveShippingLocation,
 } from '../../utils/shippingPrefs';
 import { buildOrderWhatsApp } from '../../utils/whatsapp';
+import { UpiGatewayLiveCard } from '../UpiGatewayLiveCard';
 import { UpiPreferenceBox, type UpiAppOption } from '../UpiPreferenceBox';
 import { ModalShell } from './ModalShell';
 
@@ -81,6 +82,7 @@ interface ConfirmedOrderSnapshot {
   baseShipping?: number;
   total: number;
   serverSaved?: boolean;
+  createdAt?: string;
 }
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
@@ -334,6 +336,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       baseShipping: apiRes.data.order.baseShipping ?? shipQuote.baseShippingFee,
       total: apiRes.data.order.total,
       serverSaved: apiRes.data.serverSaved,
+      createdAt: apiRes.data.order.createdAt,
     };
 
     saveShippingLocation({
@@ -730,12 +733,25 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
 
           <div className="mx-auto max-w-md space-y-3">
-            <UpiPreferenceBox
-              compact
-              amountInr={confirmedOrder.total}
-              transactionNote={confirmedOrder.orderId}
-              paymentConfig={paymentConfig}
-            />
+            {confirmedOrder.serverSaved && confirmedOrder.paymentMethod === t.payModes[0] ? (
+              <UpiGatewayLiveCard
+                kind="order"
+                refId={confirmedOrder.orderId}
+                phone={confirmedOrder.phone}
+                amountInr={confirmedOrder.total}
+                initialUtr={confirmedOrder.upiUtr}
+                createdAt={confirmedOrder.createdAt}
+                paymentConfig={paymentConfig}
+              />
+            ) : (
+              <UpiPreferenceBox
+                compact
+                amountInr={confirmedOrder.total}
+                transactionNote={confirmedOrder.orderId}
+                transactionRef={confirmedOrder.orderId}
+                paymentConfig={paymentConfig}
+              />
+            )}
           </div>
 
           <div className="flex flex-col justify-center gap-3 sm:flex-row">

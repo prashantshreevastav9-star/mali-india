@@ -259,17 +259,24 @@ export async function consumeFormNonce(
 
 export async function isUpiUtrAlreadyUsed(
   db: D1Database,
-  normalizedUtr: string
+  normalizedUtr: string,
+  exclude?: { table: 'orders' | 'bookings'; id: string }
 ): Promise<boolean> {
   await ensureSchema(db);
+  const excludeOrder = exclude?.table === 'orders' ? exclude.id : '';
+  const excludeBooking = exclude?.table === 'bookings' ? exclude.id : '';
   const [orderHit, bookingHit] = await Promise.all([
     db
-      .prepare(`SELECT id FROM orders WHERE UPPER(REPLACE(upi_utr, ' ', '')) = ? LIMIT 1`)
-      .bind(normalizedUtr)
+      .prepare(
+        `SELECT id FROM orders WHERE UPPER(REPLACE(upi_utr, ' ', '')) = ? AND id != ? LIMIT 1`
+      )
+      .bind(normalizedUtr, excludeOrder)
       .first<{ id: string }>(),
     db
-      .prepare(`SELECT id FROM bookings WHERE UPPER(REPLACE(upi_utr, ' ', '')) = ? LIMIT 1`)
-      .bind(normalizedUtr)
+      .prepare(
+        `SELECT id FROM bookings WHERE UPPER(REPLACE(upi_utr, ' ', '')) = ? AND id != ? LIMIT 1`
+      )
+      .bind(normalizedUtr, excludeBooking)
       .first<{ id: string }>(),
   ]);
   return Boolean(orderHit || bookingHit);

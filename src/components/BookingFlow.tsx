@@ -26,6 +26,7 @@ import {
   validateUpiUtrInput,
 } from '../utils/validation';
 import { buildConsultationWhatsApp } from '../utils/whatsapp';
+import { UpiGatewayLiveCard } from './UpiGatewayLiveCard';
 import { UpiPreferenceBox, type UpiAppOption } from './UpiPreferenceBox';
 
 const LATEST_BOOKING_KEY = 'mali_india_latest_booking_v1';
@@ -33,6 +34,9 @@ const RECEIPT_TTL_MS = 24 * 60 * 60 * 1000;
 
 interface SavedBookingReceipt {
   bookingId: string;
+  phone?: string;
+  upiUtr?: string;
+  createdAt?: string;
   dateLabel: string;
   timeSlot: string;
   whatsappUrl: string;
@@ -299,10 +303,16 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const finalizeReceipt = (
     bookingId: string,
     serverSaved: boolean,
-    alreadyBooked = false
+    alreadyBooked = false,
+    createdAt?: string
   ) => {
+    const cleanPhone = phone.replace(/\D/g, '').slice(-10);
+    const cleanUtr = validateUpiUtrInput(upiUtr).normalized ?? undefined;
     const receipt: SavedBookingReceipt = {
       bookingId,
+      phone: cleanPhone || undefined,
+      upiUtr: cleanUtr,
+      createdAt,
       dateLabel: selectedDayObj?.fullLabel ?? 'Next available day',
       timeSlot: t.timeSlots[selectedSlot] ?? selectedSlot,
       whatsappUrl: makeWhatsappUrl(serverSaved ? bookingId : undefined),
@@ -330,7 +340,8 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
       finalizeReceipt(
         res.data.booking.bookingId,
         res.data.serverSaved,
-        Boolean(res.data.alreadyBooked)
+        Boolean(res.data.alreadyBooked),
+        res.data.booking.createdAt
       );
       return;
     }
@@ -367,7 +378,8 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
         finalizeReceipt(
           res.data.booking.bookingId,
           res.data.serverSaved,
-          Boolean(res.data.alreadyBooked)
+          Boolean(res.data.alreadyBooked),
+          res.data.booking.createdAt
         );
       } else if (res.code === 'SLOT_TAKEN') {
         persistBookingReceipt(null);
@@ -747,16 +759,29 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
           </div>
 
           <div className="mx-auto max-w-md space-y-3">
-            <UpiPreferenceBox
-              compact
-              amountInr={99}
-              transactionNote={
-                confirmedReceipt.serverSaved
-                  ? confirmedReceipt.bookingId
-                  : 'Mali India Video Checkup'
-              }
-              paymentConfig={paymentConfig}
-            />
+            {confirmedReceipt.serverSaved && confirmedReceipt.phone ? (
+              <UpiGatewayLiveCard
+                kind="booking"
+                refId={confirmedReceipt.bookingId}
+                phone={confirmedReceipt.phone}
+                amountInr={99}
+                initialUtr={confirmedReceipt.upiUtr}
+                createdAt={confirmedReceipt.createdAt}
+                paymentConfig={paymentConfig}
+              />
+            ) : (
+              <UpiPreferenceBox
+                compact
+                amountInr={99}
+                transactionNote={
+                  confirmedReceipt.serverSaved
+                    ? confirmedReceipt.bookingId
+                    : 'Mali India Video Checkup'
+                }
+                transactionRef={confirmedReceipt.serverSaved ? confirmedReceipt.bookingId : undefined}
+                paymentConfig={paymentConfig}
+              />
+            )}
           </div>
 
           <div className="flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap">

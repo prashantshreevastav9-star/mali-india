@@ -25,6 +25,7 @@ import {
 } from '../http';
 import { sendStructuredTelegramAlert } from '../notify';
 import { DEFAULT_PAYMENT_CONFIG, getPaymentConfig } from '../payment';
+import { verifyPaymentWithConfiguredProvider } from '../verifier';
 import type {
   BookingRecord,
   Env,
@@ -1027,4 +1028,330 @@ export async function handleGetPaymentConfig(env: Env): Promise<Response> {
   } catch {
     return jsonResponse({ ok: true, payment: DEFAULT_PAYMENT_CONFIG }, 200, 'no-store');
   }
+}
+
+type PaymentTargetKind = 'order' | 'booking';
+
+interface TargetPaymentRow {
+  table: 'orders' | 'bookings';
+  id: string;
+  customerName: string;
+  phone: string;
+  amountInr: number;
+  upiUtr: string | null;
+  status: string;
+  createdAt: string;
+}
+
+async function fetchTargetPaymentRecord(
+  db: D1Database,
+  kind: PaymentTargetKind,
+  ref: string,
+  phone: string
+): Promise<TargetPaymentRow | null> {
+  if (kind === 'order') {
+    const row = await db
+      .prepare(
+        `SELECT id, customer_name, phone, total, upi_utr, status, created_at
+         FROM orders WHERE UPPER(id) = ? AND phone = ? LIMIT 1`
+      )
+      .bind(ref, phone)
+      .first<{
+        id: string;
+        customer_name: string;
+        phone: string;
+        total: number;
+        upi_utr: string | null;
+        status: string;
+        created_at: string;
+      }>();
+    if (!row) return null;
+    return {
+      table: 'orders',
+      id: row.id,
+      customerName: row.customer_name,
+      phone: row.phone,
+      amountInr: Number(row.total),
+      upiUtr: row.upi_utr,
+      status: row.status,
+      createdAt: row.created_at,
+    };
+  }
+
+  const row = await db
+    .prepare(
+      `SELECT id, name, phone, fee_inr, upi_utr, status, created_at
+       FROM bookings WHERE UPPER(id) = ? AND phone = ? LIMIT 1`
+    )
+    .bind(ref, phone)
+    .first<{
+      id: string;
+      name: string;
+      phone: string;
+      fee_inr: number;
+      upi_utr: string | null;
+      status: string;
+      created_at: string;
+    }>();
+  if (!row) return null;
+  return {
+    table: 'bookings',
+    id: row.id,
+    customerName: row.name,
+    phone: row.phone,
+    amountInr: Number(row.fee_inr || 99),
+    upiUtr: row.upi_utr,
+    status: row.status,
+    createdAt: row.created_at,
+  };
+}
+
+async function confirmPaymentAtomically(
+  env: Env,
+  ctx: ExecutionContext,
+  target: TargetPaymentRow,
+  verifiedUtr: string,
+  providerLabel: string
+): Promise<boolean> {
+  if (!env.DB) return false;
+  const now = new Date().toISOString();
+  const res = await env.DB.prepare(
+    `UPDATE ${target.table}
+     SET status = 'confirmed',
+         upi_utr = COALESCE(NULLIF(TRIM(upi_utr), ''), ?),
+         updated_at = ?
+     WHERE id = ? AND status = 'pending'`
+  )
+    .bind(verifiedUtr, now, target.id)
+    .run();
+
+  if (res.meta.changes) {
+    ctx.waitUntil(
+      sendStructuredTelegramAlert(env, {
+        title: `✅ AUTO-VERIFIED PAYMENT (${providerLabel})`,
+        sections: [
+          {
+            fields: [
+              { label: target.table === 'orders' ? 'Order ID' : 'Booking ID', value: target.id, code: true },
+              { label: 'Amount Paid', value: `₹${target.amountInr}`, bold: true },
+              { label: 'Verified UTR', value: verifiedUtr, code: true },
+              { label: 'Customer', value: `${target.customerName} (${target.phone})` },
+            ],
+          },
+        ],
+        footer: 'Server verified via configured payment provider • Auto-marked CONFIRMED in #/admin',
+      })
+    );
+    return true;
+  }
+  return false;
+}
+
+export async function handlePaymentStatusCheck(
+  request: Request,
+  url: URL,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const rl = await checkRateLimit(env.DB, 'payment-status', request, 45, 10 * 60 * 1000);
+  if (!rl.allowed) {
+    return errorResponse(
+      `Too many status checks. Please wait ${rl.retryAfterSec}s.`,
+      429
+    );
+  }
+
+  const kindRaw = cleanText(url.searchParams.get('kind'), 20).toLowerCase();
+  const kind: PaymentTargetKind = kindRaw === 'booking' ? 'booking' : 'order';
+  const ref = cleanText(url.searchParams.get('ref'), 32).toUpperCase();
+  const phone = normalizePhoneLast10(url.searchParams.get('phone'));
+
+  if (!ref || !phone) {
+    return errorResponse('Valid reference ID and 10-digit phone are required.');
+  }
+  if (!env.DB) {
+    return errorResponse('Payment status storage is not configured.', 503);
+  }
+
+  await ensureSchema(env.DB);
+  const target = await fetchTargetPaymentRecord(env.DB, kind, ref, phone);
+  if (!target) {
+    return errorResponse('No matching order or booking found.', 404);
+  }
+
+  const paymentCfg = await getPaymentConfig(env);
+  let effectiveStatus = target.status;
+  let effectiveUtr = target.upiUtr;
+
+  if (effectiveStatus === 'pending' && paymentCfg.autoVerifyEnabled) {
+    const verification = await verifyPaymentWithConfiguredProvider(env, {
+      table: target.table,
+      refId: target.id,
+      expectedInr: target.amountInr,
+    });
+    if (verification.verified && verification.utr) {
+      const transitioned = await confirmPaymentAtomically(
+        env,
+        ctx,
+        target,
+        verification.utr,
+        verification.provider
+      );
+      if (transitioned) {
+        effectiveStatus = 'confirmed';
+        effectiveUtr = effectiveUtr || verification.utr;
+      }
+    }
+  }
+
+  const createdMs = Date.parse(target.createdAt);
+  const expiresAtIso = Number.isFinite(createdMs)
+    ? new Date(createdMs + 15 * 60 * 1000).toISOString()
+    : null;
+
+  return jsonResponse({
+    ok: true,
+    kind,
+    ref: target.id,
+    status: effectiveStatus,
+    amountInr: target.amountInr,
+    upiUtr: effectiveUtr,
+    provider: paymentCfg.provider,
+    autoVerifyEnabled: paymentCfg.autoVerifyEnabled,
+    createdAt: target.createdAt,
+    expiresAt: expiresAtIso,
+  });
+}
+
+interface SubmitUtrInput extends Record<string, unknown> {
+  kind?: unknown;
+  ref?: unknown;
+  phone?: unknown;
+  utr?: unknown;
+}
+
+export async function handlePaymentSubmitUtr(
+  request: Request,
+  env: Env,
+  ctx: ExecutionContext
+): Promise<Response> {
+  const guarded = await parseAndGuardSubmission<SubmitUtrInput>(
+    request,
+    env,
+    'submit-utr',
+    10,
+    15 * 60 * 1000,
+    (sec) => `Too many UTR verification attempts. Please wait ${sec}s.`
+  );
+  if (!guarded.ok) return guarded.response;
+  const { body, nonceKey } = guarded;
+
+  const kind: PaymentTargetKind =
+    cleanText(body.kind, 20).toLowerCase() === 'booking' ? 'booking' : 'order';
+  const ref = cleanText(body.ref, 32).toUpperCase();
+  const phone = normalizePhoneLast10(body.phone);
+  const utrCheck = validateUpiUtrInput(body.utr);
+
+  if (!ref || !phone) {
+    return errorResponse('Valid reference ID and registered 10-digit mobile number are required.');
+  }
+  if (!utrCheck.valid || !utrCheck.normalized) {
+    return errorResponse(
+      utrCheck.reason || 'Please enter your genuine 12-digit UPI UTR from PhonePe, GPay, or Paytm.'
+    );
+  }
+  if (!env.DB) {
+    return errorResponse('Database is not bound.', 503);
+  }
+
+  await ensureSchema(env.DB);
+  const target = await fetchTargetPaymentRecord(env.DB, kind, ref, phone);
+  if (!target) {
+    return errorResponse('No matching order or booking found for this phone number.', 404);
+  }
+  if (target.status === 'cancelled') {
+    return errorResponse('Cancelled entries cannot accept a payment UTR.', 409);
+  }
+
+  const normalizedUtr = utrCheck.normalized;
+  if (target.upiUtr && target.upiUtr.trim().toUpperCase() !== normalizedUtr) {
+    return errorResponse(
+      'A UPI UTR has already been locked for this reference. Message WhatsApp (+91 76102 32411) for manual assistance.',
+      409
+    );
+  }
+
+  if (await isUpiUtrAlreadyUsed(env.DB, normalizedUtr, { table: target.table, id: target.id })) {
+    return errorResponse(
+      'This UPI UTR reference number has already been used for another order or consultation.',
+      409
+    );
+  }
+
+  const nonceAccepted = await consumeFormNonce(env.DB, nonceKey);
+  if (!nonceAccepted) {
+    return errorResponse('Security token already used. Please submit cleanly again.', 403, {
+      code: 'FORM_TOKEN_USED',
+    });
+  }
+
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `UPDATE ${target.table} SET upi_utr = ?, updated_at = ? WHERE id = ?`
+  )
+    .bind(normalizedUtr, now, target.id)
+    .run();
+
+  const paymentCfg = await getPaymentConfig(env);
+  let finalStatus = target.status;
+  let autoVerified = false;
+
+  if (finalStatus === 'pending' && paymentCfg.autoVerifyEnabled) {
+    const verification = await verifyPaymentWithConfiguredProvider(env, {
+      table: target.table,
+      refId: target.id,
+      expectedInr: target.amountInr,
+    });
+    if (verification.verified && verification.utr) {
+      const transitioned = await confirmPaymentAtomically(
+        env,
+        ctx,
+        target,
+        verification.utr,
+        verification.provider
+      );
+      if (transitioned) {
+        finalStatus = 'confirmed';
+        autoVerified = true;
+      }
+    }
+  }
+
+  if (!autoVerified) {
+    ctx.waitUntil(
+      sendStructuredTelegramAlert(env, {
+        title: `💳 UTR SUBMITTED (${target.table === 'orders' ? 'ORDER' : 'CONSULT'})`,
+        sections: [
+          {
+            fields: [
+              { label: target.table === 'orders' ? 'Order ID' : 'Booking ID', value: target.id, code: true },
+              { label: 'Amount Due', value: `₹${target.amountInr}`, bold: true },
+              { label: 'Submitted UTR', value: normalizedUtr, code: true },
+              { label: 'Customer', value: `${target.customerName} (${target.phone})` },
+            ],
+          },
+        ],
+        footer: 'PhonePe/Bank app me ₹Amount aur UTR match karke #/admin me Confirm dabaein.',
+      })
+    );
+  }
+
+  return jsonResponse({
+    ok: true,
+    kind,
+    ref: target.id,
+    upiUtr: normalizedUtr,
+    status: finalStatus,
+    autoVerified,
+  });
 }

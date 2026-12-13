@@ -351,7 +351,11 @@ export function fetchSocialStatsApi(): Promise<
   return requestApi('/api/social-stats');
 }
 
+export type PaymentProvider = 'manual' | 'paytm_business' | 'phonepe_pg';
+
 export interface PaymentConfig {
+  provider?: PaymentProvider;
+  autoVerifyEnabled?: boolean;
   upiId: string;
   payeeName: string;
   qrImageUrl: string;
@@ -359,7 +363,19 @@ export interface PaymentConfig {
   updatedAt?: string | null;
 }
 
+export interface AdminPaymentConfig extends PaymentConfig {
+  provider: PaymentProvider;
+  autoVerifyEnabled: boolean;
+  paytmMid: string;
+  phonepeClientId: string;
+  phonepeClientVersion: string;
+  phonepeEnvironment: 'sandbox' | 'production';
+  hasPhonepeSecret: boolean;
+}
+
 export const DEFAULT_PAYMENT_CONFIG: PaymentConfig = {
+  provider: 'manual',
+  autoVerifyEnabled: false,
   upiId: '7610232411-4@ybl',
   payeeName: 'PRASHANT SHRIVASTAVA',
   qrImageUrl: '/images/mali-india-upi-qr.jpg',
@@ -371,6 +387,46 @@ export function fetchPaymentConfigApi(): Promise<
   ApiResult<{ ok: true; payment: PaymentConfig }>
 > {
   return requestApi('/api/payment-config');
+}
+
+export interface PaymentStatusResponse {
+  ok: true;
+  kind: 'order' | 'booking';
+  ref: string;
+  status: string;
+  amountInr: number;
+  upiUtr: string | null;
+  provider: PaymentProvider;
+  autoVerifyEnabled: boolean;
+  createdAt: string;
+  expiresAt: string | null;
+}
+
+export function fetchPaymentStatusApi(
+  kind: 'order' | 'booking',
+  ref: string,
+  phone: string
+): Promise<ApiResult<PaymentStatusResponse>> {
+  const qs = new URLSearchParams({ kind, ref: ref.trim(), phone: phone.trim() });
+  return requestApi<PaymentStatusResponse>(`/api/payments/status?${qs.toString()}`);
+}
+
+export function submitPaymentUtrApi(payload: {
+  kind: 'order' | 'booking';
+  ref: string;
+  phone: string;
+  utr: string;
+}): Promise<
+  ApiResult<{
+    ok: true;
+    kind: 'order' | 'booking';
+    ref: string;
+    upiUtr: string;
+    status: string;
+    autoVerified: boolean;
+  }>
+> {
+  return submitGuardedPost('/api/payments/submit-utr', payload);
 }
 
 // --- Admin APIs ---
@@ -470,7 +526,7 @@ export interface AdminOverviewResponse {
   };
   socialStats?: AdminSocialStats;
   gmbStats?: GmbAdminStats;
-  paymentConfig?: PaymentConfig;
+  paymentConfig?: AdminPaymentConfig;
   stats: {
     totalOrders: number;
     pendingOrders: number;
@@ -609,8 +665,15 @@ export function updateAdminPaymentSettingsApi(
     payeeName?: string;
     qrImageUrl?: string;
     showQr?: boolean;
+    provider?: PaymentProvider;
+    paytmMid?: string;
+    phonepeClientId?: string;
+    phonepeClientSecret?: string;
+    phonepeClientVersion?: string;
+    phonepeEnvironment?: 'sandbox' | 'production';
+    clearProviderSecrets?: boolean;
   }
-): Promise<ApiResult<{ ok: true; paymentConfig: PaymentConfig }>> {
+): Promise<ApiResult<{ ok: true; paymentConfig: AdminPaymentConfig }>> {
   return requestApi('/api/admin/payment-settings', {
     method: 'POST',
     headers: {

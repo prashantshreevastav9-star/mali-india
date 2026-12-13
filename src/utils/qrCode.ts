@@ -503,6 +503,7 @@ export function buildUpiPayUri(params: {
   payeeName: string;
   amountInr?: number;
   transactionNote?: string;
+  transactionRef?: string;
 }): string {
   const cleanPa = params.upiId.trim();
   const cleanPn = params.payeeName.trim().replace(/\s+/g, ' ').slice(0, 50) || 'Mali India';
@@ -513,6 +514,12 @@ export function buildUpiPayUri(params: {
   ];
   if (typeof params.amountInr === 'number' && params.amountInr > 0) {
     parts.push(`am=${params.amountInr.toFixed(2)}`);
+  }
+  if (params.transactionRef?.trim()) {
+    const cleanTr = params.transactionRef.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 35);
+    if (cleanTr) {
+      parts.push(`tr=${encodeURIComponent(cleanTr)}`);
+    }
   }
   if (params.transactionNote?.trim()) {
     const cleanTn = params.transactionNote.trim().replace(/\s+/g, ' ').slice(0, 50);

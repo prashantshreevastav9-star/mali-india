@@ -35,6 +35,7 @@ import {
   type AdminOrderRow,
   type AdminOverviewResponse,
   type AdminReviewRow,
+  type PaymentProvider,
 } from '../utils/api';
 
 const TOKEN_STORAGE_KEY = 'mali_india_admin_token_v1';
@@ -263,11 +264,17 @@ export const AdminPage: React.FC = () => {
   const [gmbPlaceIdInput, setGmbPlaceIdInput] = useState('');
   const [gmbSaving, setGmbSaving] = useState(false);
 
-  // Direct PhonePe / UPI Payment configuration state
+  // Direct PhonePe / UPI Payment & Auto-Verify Gateway state
+  const [payProvider, setPayProvider] = useState<PaymentProvider>('manual');
   const [upiIdInput, setUpiIdInput] = useState('7610232411-4@ybl');
   const [payeeNameInput, setPayeeNameInput] = useState('PRASHANT SHRIVASTAVA');
   const [qrUrlInput, setQrUrlInput] = useState('/images/mali-india-upi-qr.jpg');
   const [showQrInput, setShowQrInput] = useState(true);
+  const [paytmMidInput, setPaytmMidInput] = useState('');
+  const [phonepeClientIdInput, setPhonepeClientIdInput] = useState('');
+  const [phonepeSecretInput, setPhonepeSecretInput] = useState('');
+  const [phonepeVersionInput, setPhonepeVersionInput] = useState('1');
+  const [phonepeEnvInput, setPhonepeEnvInput] = useState<'sandbox' | 'production'>('production');
   const [paymentSaving, setPaymentSaving] = useState(false);
 
   const showNotice = useCallback((msg: string) => {
@@ -335,10 +342,18 @@ export const AdminPage: React.FC = () => {
         }
         setGmbPlaceIdInput(res.data.gmbStats?.placeId || res.data.integrations.gmbPlaceId || '');
         if (res.data.paymentConfig) {
+          setPayProvider(res.data.paymentConfig.provider || 'manual');
           setUpiIdInput(res.data.paymentConfig.upiId || '7610232411-4@ybl');
           setPayeeNameInput(res.data.paymentConfig.payeeName || 'PRASHANT SHRIVASTAVA');
           setQrUrlInput(res.data.paymentConfig.qrImageUrl ?? '');
           setShowQrInput(res.data.paymentConfig.showQr);
+          setPaytmMidInput(res.data.paymentConfig.paytmMid || '');
+          setPhonepeClientIdInput(res.data.paymentConfig.phonepeClientId || '');
+          setPhonepeVersionInput(res.data.paymentConfig.phonepeClientVersion || '1');
+          setPhonepeEnvInput(
+            res.data.paymentConfig.phonepeEnvironment === 'sandbox' ? 'sandbox' : 'production'
+          );
+          setPhonepeSecretInput('');
         }
         return;
       }
@@ -1675,6 +1690,84 @@ export const AdminPage: React.FC = () => {
                         />
                       </div>
 
+                      <div>
+                        <label className="block font-semibold text-[#0C472D] mb-1">
+                          Payment Verification Mode (₹0 Extra Fee)
+                        </label>
+                        <select
+                          value={payProvider}
+                          onChange={(e) => setPayProvider(e.target.value as PaymentProvider)}
+                          className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-medium text-[#1C2621]"
+                        >
+                          <option value="manual">Direct UPI + 15m Timer &amp; Locked UTR (Manual Confirm in App)</option>
+                          <option value="paytm_business">Paytm for Business (Auto-Verify with Paytm MID)</option>
+                          <option value="phonepe_pg">PhonePe Business PG Official (OAuth v2 Auto-Verify)</option>
+                        </select>
+                      </div>
+
+                      {payProvider === 'paytm_business' && (
+                        <div className="rounded-xl border border-[#DF9D26]/50 bg-[#F7F5EE] p-3 space-y-2">
+                          <p className="text-[11px] font-semibold text-[#0C472D]">
+                            Paytm for Business Auto-Verify Config (Checks exact Order Ref + Paise)
+                          </p>
+                          <input
+                            type="text"
+                            value={paytmMidInput}
+                            onChange={(e) => setPaytmMidInput(e.target.value)}
+                            placeholder="Paytm Merchant ID (MID)"
+                            className="w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
+                          />
+                        </div>
+                      )}
+
+                      {payProvider === 'phonepe_pg' && (
+                        <div className="rounded-xl border border-[#DF9D26]/50 bg-[#F7F5EE] p-3 space-y-2">
+                          <p className="text-[11px] font-semibold text-[#0C472D]">
+                            PhonePe Standard Checkout v2 Credentials{' '}
+                            {data.paymentConfig?.hasPhonepeSecret ? '(Secret Stored Safely)' : ''}
+                          </p>
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            <input
+                              type="text"
+                              value={phonepeClientIdInput}
+                              onChange={(e) => setPhonepeClientIdInput(e.target.value)}
+                              placeholder="Client ID"
+                              className="w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
+                            />
+                            <input
+                              type="password"
+                              value={phonepeSecretInput}
+                              onChange={(e) => setPhonepeSecretInput(e.target.value)}
+                              placeholder={
+                                data.paymentConfig?.hasPhonepeSecret
+                                  ? 'Leave blank to keep saved Client Secret'
+                                  : 'Client Secret'
+                              }
+                              className="w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
+                            />
+                            <input
+                              type="text"
+                              value={phonepeVersionInput}
+                              onChange={(e) => setPhonepeVersionInput(e.target.value)}
+                              placeholder="Client Version (default: 1)"
+                              className="w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
+                            />
+                            <select
+                              value={phonepeEnvInput}
+                              onChange={(e) =>
+                                setPhonepeEnvInput(
+                                  e.target.value === 'sandbox' ? 'sandbox' : 'production'
+                                )
+                              }
+                              className="w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 text-xs"
+                            >
+                              <option value="production">Production (Live)</option>
+                              <option value="sandbox">Sandbox (Test)</option>
+                            </select>
+                          </div>
+                        </div>
+                      )}
+
                       <label className="inline-flex items-center gap-2 cursor-pointer text-[#1C2621]">
                         <input
                           type="checkbox"
@@ -1692,10 +1785,16 @@ export const AdminPage: React.FC = () => {
                           onClick={() => {
                             setPaymentSaving(true);
                             void updateAdminPaymentSettingsApi(token, {
+                              provider: payProvider,
                               upiId: upiIdInput.trim(),
                               payeeName: payeeNameInput.trim(),
                               qrImageUrl: qrUrlInput.trim(),
                               showQr: showQrInput,
+                              paytmMid: paytmMidInput.trim(),
+                              phonepeClientId: phonepeClientIdInput.trim(),
+                              phonepeClientSecret: phonepeSecretInput.trim() || undefined,
+                              phonepeClientVersion: phonepeVersionInput.trim() || '1',
+                              phonepeEnvironment: phonepeEnvInput,
                             })
                               .then((res) => {
                                 if (res.ok && res.data) {

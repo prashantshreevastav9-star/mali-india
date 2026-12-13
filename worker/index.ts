@@ -28,6 +28,8 @@ import {
   handleGetReviews,
   handleGetSocialStats,
   handleHealth,
+  handlePaymentStatusCheck,
+  handlePaymentSubmitUtr,
   handleTrackOrder,
 } from './routes/public';
 import { applyEdgeSeoToHtml, normalizeAppRoute, VALID_APP_ROUTES } from '../src/data/seo';
@@ -85,6 +87,12 @@ async function routeApiRequest(
   }
   if (pathname === '/api/payment-config' && method === 'GET') {
     return handleGetPaymentConfig(env);
+  }
+  if (pathname === '/api/payments/status' && method === 'GET') {
+    return handlePaymentStatusCheck(request, url, env, ctx);
+  }
+  if (pathname === '/api/payments/submit-utr' && method === 'POST') {
+    return handlePaymentSubmitUtr(request, env, ctx);
   }
 
   // Admin APIs (Protected by ADMIN_PASSWORD HMAC session)

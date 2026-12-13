@@ -133,12 +133,24 @@ export interface GmbAdminStats extends GmbSummary {
   lastError: string;
 }
 
+export type PaymentProvider = 'manual' | 'paytm_business' | 'phonepe_pg';
+
 export interface PaymentConfig {
+  provider: PaymentProvider;
+  autoVerifyEnabled: boolean;
   upiId: string;
   payeeName: string;
   qrImageUrl: string;
   showQr: boolean;
   updatedAt: string | null;
+}
+
+export interface AdminPaymentConfig extends PaymentConfig {
+  paytmMid: string;
+  phonepeClientId: string;
+  phonepeClientVersion: string;
+  phonepeEnvironment: 'sandbox' | 'production';
+  hasPhonepeSecret: boolean;
 }
 
 export interface SocialStatsPublic {

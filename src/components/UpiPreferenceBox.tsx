@@ -151,6 +151,7 @@ interface UpiPreferenceBoxProps {
   onSelectApp?: (app: UpiAppOption) => void;
   amountInr?: number;
   transactionNote?: string;
+  transactionRef?: string;
   utrValue?: string;
   onUtrChange?: (val: string) => void;
   paymentConfig?: PaymentConfig;
@@ -162,6 +163,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
   onSelectApp,
   amountInr,
   transactionNote,
+  transactionRef,
   utrValue,
   onUtrChange,
   paymentConfig = DEFAULT_PAYMENT_CONFIG,
@@ -189,8 +191,9 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
         payeeName,
         amountInr,
         transactionNote,
+        transactionRef,
       }),
-    [upiId, payeeName, amountInr, transactionNote]
+    [upiId, payeeName, amountInr, transactionNote, transactionRef]
   );
 
   const dynamicQr = useMemo(() => {

@@ -1467,7 +1467,7 @@ export const AdminPage: React.FC = () => {
                         Google Business Profile (GMB)
                       </h2>
                       <p className="text-[#4A5951]">
-                        Auto-syncs MALI INDIA stars, photos & verified Google reviews every 12h
+                        Auto-syncs MALI INDIA stars, photos & verified Google reviews every 2h
                       </p>
                     </div>
                     <span
@@ -1514,11 +1514,11 @@ export const AdminPage: React.FC = () => {
                       <strong className="text-[#0C472D]">Places Auto-Sync Status:</strong>{' '}
                       {data.gmbStats?.rating !== null && data.gmbStats?.rating !== undefined ? (
                         <span className="font-semibold text-[#0C472D]">
-                          ✓ {data.gmbStats.reviews.length} review cards live (12h D1 cache)
+                          ✓ {data.gmbStats.reviews.length} review cards live (2h D1 cache)
                         </span>
                       ) : data.gmbStats?.placeName ? (
                         <span className="font-semibold text-[#0C472D]">
-                          ✓ Connected to {data.gmbStats.placeName} — 0 public Google reviews yet (auto-syncs every 12h as reviews arrive)
+                          ✓ Connected to {data.gmbStats.placeName} — 0 public Google reviews yet (auto-syncs every 2h as reviews arrive)
                         </span>
                       ) : (
                         <span className="text-[#A84A2D]">

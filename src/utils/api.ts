@@ -290,6 +290,8 @@ export interface PublicReview {
   serviceUsed: string;
   rating: number;
   quote: string;
+  ratingOnly?: boolean;
+  ownerReply?: string;
   source: 'website' | 'google';
   verified: boolean;
   createdAt: string;

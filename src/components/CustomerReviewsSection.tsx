@@ -345,16 +345,39 @@ const ReviewCard: React.FC<{
           ))}
         </div>
 
-        {/* Exact Verbatim Review Text */}
-        <p className="mt-2.5 text-xs leading-relaxed text-[#1C2621]">“{shownQuote}”</p>
-        {isLong && (
-          <button
-            type="button"
-            onClick={() => setExpanded((v) => !v)}
-            className="mt-1 text-[11px] font-semibold text-[#0C472D] underline"
-          >
-            {expanded ? (lang === 'hi' ? 'कम देखें' : 'Show less') : lang === 'hi' ? 'पूरा पढ़ें' : 'Read full review'}
-          </button>
+        {/* Exact Verbatim Review Text (or clean badge for rating-only Google reviews) */}
+        {item.ratingOnly || !item.quote.trim() ? (
+          <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-[#DF9D26]/40 bg-[#FFFDF8] px-2.5 py-1.5 text-[11.5px] font-medium text-[#0C472D]">
+            <span>
+              {lang === 'hi'
+                ? 'Google Maps पर 5-स्टार सत्यापित रेटिंग'
+                : lang === 'hinglish'
+                  ? 'Google Maps par 5-star verified rating'
+                  : '5-star verified rating on Google Maps'}
+            </span>
+          </p>
+        ) : (
+          <>
+            <p className="mt-2.5 text-xs leading-relaxed text-[#1C2621]">“{shownQuote}”</p>
+            {isLong && (
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                className="mt-1 text-[11px] font-semibold text-[#0C472D] underline"
+              >
+                {expanded ? (lang === 'hi' ? 'कम देखें' : 'Show less') : lang === 'hi' ? 'पूरा पढ़ें' : 'Read full review'}
+              </button>
+            )}
+          </>
+        )}
+
+        {item.ownerReply && (
+          <div className="mt-3 rounded-r-xl border-l-2 border-[#0C472D]/55 bg-[#F7F5EE]/90 px-3 py-2 text-[11px] leading-relaxed text-[#4A5951]">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#0C472D]">
+              {lang === 'hi' ? 'Mali India का जवाब' : 'Response from Mali India'}
+            </p>
+            <p className="mt-0.5">{item.ownerReply}</p>
+          </div>
         )}
       </div>
 
@@ -744,7 +767,17 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
             <span>Loading verified reviews...</span>
           </div>
         ) : reviews.length > 0 ? (
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div
+            className={`mt-6 grid grid-cols-1 gap-4 ${
+              reviews.length === 1
+                ? 'max-w-md'
+                : reviews.length === 2
+                  ? 'sm:grid-cols-2'
+                  : reviews.length === 3
+                    ? 'sm:grid-cols-2 lg:grid-cols-3'
+                    : 'sm:grid-cols-2 lg:grid-cols-4'
+            }`}
+          >
             {reviews.slice(0, 8).map((item) => (
               <ReviewCard
                 key={item.id}

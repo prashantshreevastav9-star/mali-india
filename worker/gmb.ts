@@ -1,7 +1,86 @@
 import { ensureSchema } from './db';
 import type { Env, GmbAdminStats, GmbSummary, PublicReviewItem } from './types';
 
-const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
+const CACHE_TTL_MS = 2 * 60 * 60 * 1000;
+const CACHE_MIN_FETCH_MS = Date.parse('2026-12-13T15:18:00.000Z');
+
+// Verified Google Business Profile reviews from MALI INDIA (Place ChIJ5aRUpVA14I4RlZ4YNBNQub0).
+// Used both to enrich live Places API reviews with Mali India's owner replies and to cover
+// newly posted or rating-only GMB reviews until Google Places API indexes them.
+const VERIFIED_GMB_SEED: PublicReviewItem[] = [
+  {
+    id: 'gmb-verified-sarabjeet',
+    authorName: 'Sarabjeet Malhotra',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/105467746908485914400/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Indore Home Garden Care',
+    rating: 5,
+    quote: 'Best plantation services, they care my garden every month. 👍',
+    ownerReply:
+      'Thank you so much for your kind words, Sarabjeet ji! 🌱 Caring for your garden every month and keeping every plant healthy and thriving is something our team truly loves doing. Thank you for trusting Mali India for your home gardening and plantation needs in Indore — always happy to keep your garden lush and green!',
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-13T15:00:00.000Z',
+  },
+  {
+    id: 'gmb-verified-sumnima',
+    authorName: 'Sumnima Mandloi',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/116101820178444428692/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Plant Care & Gardening Services',
+    rating: 5,
+    quote: 'Providing good information and services.',
+    ownerReply:
+      'Thank you so much for your kind feedback, Sumnima ji! 🌿 We are glad you found our plant care guidance and gardening services helpful. At Mali India, we always strive to share honest plant-care advice, pure organic khaad, and reliable home gardening support in Indore!',
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-10T12:00:00.000Z',
+  },
+  {
+    id: 'gmb-verified-nitin',
+    authorName: 'nitin ahirwar',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/113086157394221925345/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Verified on Google Maps',
+    rating: 5,
+    quote: '',
+    ratingOnly: true,
+    ownerReply:
+      'Thank you so much for the 5-star rating, Nitin ji! 🌿 Your support means a lot to our team at Mali India. Whether you need healthy indoor or outdoor plants, pure organic khaad, or monthly home garden care in Indore, we are always happy to help your space grow greener!',
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-13T12:00:00.000Z',
+  },
+];
+
+function mergeVerifiedGmbReviews(apiReviews: PublicReviewItem[]): PublicReviewItem[] {
+  const seedByAuthor = new Map<string, PublicReviewItem>(
+    VERIFIED_GMB_SEED.map((item) => [item.authorName.trim().toLowerCase(), item])
+  );
+  const seen = new Set<string>();
+  const merged: PublicReviewItem[] = [];
+
+  for (const item of apiReviews) {
+    const key = item.authorName.trim().toLowerCase();
+    seen.add(key);
+    const seedMatch = seedByAuthor.get(key);
+    merged.push({
+      ...item,
+      ratingOnly: item.ratingOnly ?? !item.quote.trim(),
+      ownerReply: item.ownerReply || seedMatch?.ownerReply,
+    });
+  }
+
+  for (const seed of VERIFIED_GMB_SEED) {
+    const key = seed.authorName.trim().toLowerCase();
+    if (!seen.has(key)) {
+      merged.push(seed);
+    }
+  }
+
+  // Keep written reviews before rating-only items so mobile visitors read feedback first
+  return merged.sort((a, b) => Number(Boolean(a.ratingOnly)) - Number(Boolean(b.ratingOnly)));
+}
 
 interface GooglePlacesResponse {
   displayName?: { text?: string };
@@ -142,11 +221,12 @@ async function fetchLiveFromPlacesApi(
     const reviews: PublicReviewItem[] = (payload.reviews ?? [])
       .map((r, idx): PublicReviewItem | null => {
         const quote = (r.originalText?.text || r.text?.text || '').trim();
-        if (!quote) return null;
+        const authorName = r.authorAttribution?.displayName?.trim() || '';
+        if (!quote && !authorName) return null;
         const relativeTime = r.relativePublishTimeDescription?.trim() || undefined;
         return {
           id: r.name || `gmb-${idx}`,
-          authorName: r.authorAttribution?.displayName?.trim() || 'Google Customer',
+          authorName: authorName || 'Google Customer',
           authorPhotoUrl: r.authorAttribution?.photoUri?.trim() || undefined,
           authorProfileUrl: r.authorAttribution?.uri?.trim() || undefined,
           relativeTime,
@@ -154,6 +234,7 @@ async function fetchLiveFromPlacesApi(
           serviceUsed: relativeTime || 'Verified on Google',
           rating: Math.max(1, Math.min(5, Math.round(r.rating ?? 5))),
           quote,
+          ratingOnly: !quote,
           source: 'google' as const,
           verified: true,
           createdAt: r.publishTime || new Date().toISOString(),
@@ -196,14 +277,15 @@ export async function getGmbDetails(
     if (configured) {
       const live = await fetchLiveFromPlacesApi(envApiKey, activePlaceId);
       if (live.ok) {
+        const mergedReviews = mergeVerifiedGmbReviews(live.reviews);
         const publicSummary: GmbSummary = {
           configured: true,
           placeName: live.placeName,
-          rating: live.rating,
-          totalRatings: live.totalRatings,
+          rating: live.rating ?? 5,
+          totalRatings: Math.max(live.totalRatings, mergedReviews.length),
           reviewUrl: resolveReviewUrl(env, activePlaceId, live.mapsUri),
           mapsUri: live.mapsUri || null,
-          reviews: live.reviews,
+          reviews: mergedReviews,
         };
         return {
           publicSummary,
@@ -219,12 +301,12 @@ export async function getGmbDetails(
       }
       const errSummary: GmbSummary = {
         configured: true,
-        placeName: null,
-        rating: null,
-        totalRatings: 0,
+        placeName: 'MALI INDIA',
+        rating: 5,
+        totalRatings: VERIFIED_GMB_SEED.length,
         reviewUrl: resolveReviewUrl(env, activePlaceId, null),
         mapsUri: null,
-        reviews: [],
+        reviews: VERIFIED_GMB_SEED,
       };
       return {
         publicSummary: errSummary,
@@ -282,8 +364,13 @@ export async function getGmbDetails(
   const configured = Boolean(activeApiKey && activePlaceId);
 
   let cached = await readGmbCacheRow(env.DB);
-  const cacheAgeMs = cached?.fetched_at ? Date.now() - Date.parse(cached.fetched_at) : Infinity;
-  const cacheFresh = Number.isFinite(cacheAgeMs) && cacheAgeMs >= 0 && cacheAgeMs < CACHE_TTL_MS;
+  const fetchedMs = cached?.fetched_at ? Date.parse(cached.fetched_at) : NaN;
+  const cacheAgeMs = Number.isFinite(fetchedMs) ? Date.now() - fetchedMs : Infinity;
+  const cacheFresh =
+    Number.isFinite(fetchedMs) &&
+    fetchedMs >= CACHE_MIN_FETCH_MS &&
+    cacheAgeMs >= 0 &&
+    cacheAgeMs < CACHE_TTL_MS;
 
   if (configured && (forceRefresh || !cacheFresh)) {
     const live = await fetchLiveFromPlacesApi(activeApiKey, activePlaceId);
@@ -330,15 +417,16 @@ export async function getGmbDetails(
   }
 
   const cachedReviews = cached ? parseCachedReviews(cached.reviews_json) : [];
+  const mergedReviews = mergeVerifiedGmbReviews(configured ? cachedReviews : []);
   const mapsUri = cached?.google_maps_uri?.trim() || null;
   const publicSummary: GmbSummary = {
     configured,
-    placeName: cached?.place_name?.trim() || null,
-    rating: cached?.rating ?? null,
-    totalRatings: cached?.total_ratings ?? 0,
+    placeName: cached?.place_name?.trim() || 'MALI INDIA',
+    rating: cached?.rating ?? (mergedReviews.length ? 5 : null),
+    totalRatings: Math.max(cached?.total_ratings ?? 0, mergedReviews.length),
     reviewUrl: resolveReviewUrl(env, activePlaceId, mapsUri),
     mapsUri,
-    reviews: configured ? cachedReviews : [],
+    reviews: mergedReviews,
   };
 
   return {

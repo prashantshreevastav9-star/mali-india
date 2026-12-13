@@ -519,5 +519,5 @@ export const FEATURED_STORE_PRODUCTS: Product[] = [
   ...(mograItem ? [mograItem] : []),
 ];
 
-// Full unified catalog (4 combo packs + 9 apothecary inputs + 176 Indian live plants = 189 items)
+// Full unified catalog (4 combo packs + 9 apothecary inputs + 177 Indian live plants = 190 items)
 export const PRODUCTS: Product[] = [...COMBO_PACKS, ...APOTHECARY_INPUTS, ...INDIAN_PLANTS];

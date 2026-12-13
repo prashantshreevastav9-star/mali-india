@@ -37,7 +37,7 @@ export const PRODUCT_PHOTO_URLS: Record<string, string> = {
   'lemongrass-gavati-chaha': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gardenology.org-IMG_2892_rbgs11jan.jpg/960px-Gardenology.org-IMG_2892_rbgs11jan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
   'kali-mirch-vine': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Black_Pepper_%28Piper_nigrum%29_fruits.jpg/960px-Black_Pepper_%28Piper_nigrum%29_fruits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
   'maghai-paan-bel': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Piper_betle_plant.jpg/960px-Piper_betle_plant.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
-  'banarasi-paan-bel': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Piper_betle_plant.jpg/960px-Piper_betle_plant.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
+  'banarasi-paan-bel': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Betel_Leaf_%28Piper_Betle%29.jpg/960px-Betel_Leaf_%28Piper_Betle%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
   'long-coriander-culantro': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Hombay3.jpg/960px-Hombay3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
   'meethi-tulsi-stevia': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Stevia_rebaudiana_flowers.jpg/960px-Stevia_rebaudiana_flowers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail',
   'living-ginger-adrak': 'https://upload.wikimedia.org/wikipedia/commons/c/c1/Ginger_Plant_vs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',

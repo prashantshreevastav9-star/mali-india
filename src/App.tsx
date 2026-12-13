@@ -146,6 +146,7 @@ export function App(): React.ReactElement {
   // Quick overlays available from any page
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
@@ -499,6 +500,8 @@ export function App(): React.ReactElement {
         currentRoute={route}
         cartSubtotal={cartSubtotal}
         hideTrigger={cartOpen || checkoutOpen || bookingModalOpen || quickViewProduct !== null}
+        open={assistantOpen}
+        onOpenChange={setAssistantOpen}
         onAddToCart={(product) => handleAddToCart(product, 1)}
         onQuickView={(product) => setQuickViewProduct(product)}
         onNavigate={(r) => navigate(r)}
@@ -507,9 +510,11 @@ export function App(): React.ReactElement {
 
       <Toast
         message={toastMessage}
+        topRight={assistantOpen}
         onDismiss={() => setToastMessage(null)}
         onAction={() => {
           setToastMessage(null);
+          setAssistantOpen(false);
           setCartOpen(true);
         }}
       />

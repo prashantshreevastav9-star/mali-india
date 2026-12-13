@@ -42,22 +42,22 @@ const SYMPTOM_PATTERNS: Array<{
   extraProductId?: string;
 }> = [
   {
-    regex: /(mealy|aphid|whitefly|white\s*bug|keeda|keede|kida|kide|fungus|mildew|chiti|ant\b|ants|sticky|safed)/i,
+    regex: /(mealy|aphid|whitefly|white\s*bug|\bkeed[ae]\b|\bkid[ae]\b|fungus|mildew|\bchiti\b|\bants?\b|sticky|\bsafed\b)/i,
     diagnosisKey: 'pests-fungus',
     extraProductId: 'combo-pest-ant-shield',
   },
   {
-    regex: /(yellow|peela|pila|pili|peele|drop|jhad|sukh|sukha|dying|mar\s*rah|marna|weak|root\s*rot)/i,
+    regex: /(\byellow|\bpeel[aei]|\bpil[aei]|leaf\s*drop|\bjhad|\bsukh|dying|\bmar\s*rah|marna|root\s*rot)/i,
     diagnosisKey: 'yellowing',
     extraProductId: 'combo-money-plant-indoor',
   },
   {
-    regex: /(no\s*flower|phool\s*nahi|kali|bud|fruit|fal|nimbu|bloom|fruiting|tomato)/i,
+    regex: /(no\s*flower|phool\s*nahi|\bkali\b|\bbuds?\b|\bfruit|\bfal\b|\bnimbu\b|\bbloom|\bfruiting)/i,
     diagnosisKey: 'no-flowers',
     extraProductId: 'combo-gulab-gudhal-bloom',
   },
   {
-    regex: /(indoor|winter|thand|sardi|bamboo|brown\s*tip|droop|kam\s*dhoop|bedroom|living\s*room)/i,
+    regex: /(\bindoor\b|\bwinter\b|\bthand|\bsardi|\bbamboo\b|brown\s*tip|droop|kam\s*dhoop|bedroom|living\s*room)/i,
     diagnosisKey: 'winter-indoor',
     extraProductId: 'combo-money-plant-indoor',
   },
@@ -179,7 +179,7 @@ export function generateAssistantReply(
   const pinMatch = query.match(/\b([1-8]\d{5})\b/);
   if (
     pinMatch ||
-    /(deliver|shipping|pincode|pin\s*code|cod|cash\s*on|kitne\s*din|free\s*ship|charge|indore\s*(delivery|cod))/i.test(q)
+    /(\bdeliver|\bshipping|\bpincode|\bpin\s*code|\bcod\b|cash\s*on|kitne\s*din|free\s*ship|charge|indore\s*(delivery|cod))/i.test(q)
   ) {
     const sample = findProductById('vermicompost-neem-blend');
     const quote = calculateShippingQuote({

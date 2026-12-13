@@ -25,6 +25,8 @@ interface MaliAssistantWidgetProps {
   currentRoute: AppRoute;
   cartSubtotal: number;
   hideTrigger: boolean;
+  open: boolean;
+  onOpenChange: (nextOpen: boolean) => void;
   onAddToCart: (product: Product) => void;
   onQuickView: (product: Product) => void;
   onNavigate: (route: AppRoute) => void;
@@ -110,6 +112,8 @@ export const MaliAssistantWidget: React.FC<MaliAssistantWidgetProps> = ({
   currentRoute,
   cartSubtotal,
   hideTrigger,
+  open,
+  onOpenChange: setOpen,
   onAddToCart,
   onQuickView,
   onNavigate,
@@ -118,7 +122,6 @@ export const MaliAssistantWidget: React.FC<MaliAssistantWidgetProps> = ({
   const { lang } = useLanguage();
   const c = COPY[lang];
 
-  const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [addedId, setAddedId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [

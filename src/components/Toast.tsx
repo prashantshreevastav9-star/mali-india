@@ -9,6 +9,7 @@ interface ToastProps {
   onDismiss: () => void;
   onAction?: () => void;
   actionLabel?: string;
+  topRight?: boolean;
 }
 
 export const Toast: React.FC<ToastProps> = ({
@@ -16,13 +17,16 @@ export const Toast: React.FC<ToastProps> = ({
   onDismiss,
   onAction,
   actionLabel,
+  topRight = false,
 }) => {
   const { lang } = useLanguage();
   const resolvedLabel = actionLabel ?? UI_TEXT[lang].toast.viewCart;
 
   return (
     <div
-      className="pointer-events-none fixed right-4 bottom-20 z-50 md:bottom-6 print:hidden"
+      className={`pointer-events-none fixed z-[60] print:hidden ${
+        topRight ? 'top-20 right-3 sm:right-5' : 'right-4 bottom-20 md:bottom-6'
+      }`}
       aria-live="polite"
     >
       <AnimatePresence>

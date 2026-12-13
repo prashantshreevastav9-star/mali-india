@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { MaliAssistantWidget } from './components/MaliAssistantWidget';
 import { MobileBottomBar } from './components/MobileBottomBar';
 import { Toast } from './components/Toast';
 import { BookingModal } from './components/modals/BookingModal';
@@ -395,6 +396,7 @@ export function App(): React.ReactElement {
   };
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const cartSubtotal = cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
   const renderPage = () => {
     switch (route) {
@@ -491,6 +493,16 @@ export function App(): React.ReactElement {
         cartCount={cartCount}
         onNavigate={(r) => navigate(r)}
         onOpenCart={() => setCartOpen(true)}
+      />
+
+      <MaliAssistantWidget
+        currentRoute={route}
+        cartSubtotal={cartSubtotal}
+        hideTrigger={cartOpen || checkoutOpen || bookingModalOpen || quickViewProduct !== null}
+        onAddToCart={(product) => handleAddToCart(product, 1)}
+        onQuickView={(product) => setQuickViewProduct(product)}
+        onNavigate={(r) => navigate(r)}
+        onBookCheckup={(issue) => handleBookFromAnywhere(issue)}
       />
 
       <Toast

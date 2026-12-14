@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { Product } from '../types';
 import { formatINR } from '../utils/format';
+import { FREE_SHIPPING_THRESHOLD } from '../utils/shipping';
 import { ProductPhoto } from './ProductPhoto';
 
 interface ProductCardProps {
@@ -22,8 +23,23 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const t = UI_TEXT[lang].productCard;
   const view = localizeProduct(product, lang);
 
+  const savings =
+    product.compareAtPrice && product.compareAtPrice > product.price
+      ? product.compareAtPrice - product.price
+      : 0;
+  const amountForFreeShip =
+    product.category === 'Combo Packs' && product.price < FREE_SHIPPING_THRESHOLD
+      ? FREE_SHIPPING_THRESHOLD - product.price
+      : 0;
+
   return (
-    <article className="group courtyard-card flex flex-col justify-between rounded-3xl p-2.5 sm:p-3.5 transition-all duration-200 hover:border-[#0C472D]/55">
+    <article
+      className={`group courtyard-card relative flex flex-col justify-between rounded-3xl p-2.5 sm:p-3.5 transition-all duration-200 hover:border-[#0C472D]/55 ${
+        product.isPopular
+          ? 'border-[#DF9D26]/80 shadow-[0_10px_28px_-18px_rgba(223,157,38,0.65)]'
+          : ''
+      }`}
+    >
       <div>
         {/* Jharokha Arch Real Plant Photo Frame */}
         <button
@@ -38,6 +54,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             fallbackIllustration={product.illustration}
             className="transition-transform duration-500 group-hover:scale-105"
           />
+
+          {product.isPopular && (
+            <span className="absolute top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#F7F5EE]/50 bg-[#0C472D]/95 px-2.5 py-0.5 text-[9px] sm:text-[9.5px] font-semibold uppercase tracking-wider text-[#DF9D26] shadow-sm backdrop-blur-xs">
+              {lang === 'hi'
+                ? '★ सबसे पसंदीदा'
+                : lang === 'hinglish'
+                  ? '★ Smart Buyers Pick'
+                  : '★ Most Popular'}
+            </span>
+          )}
 
           {/* Subtle bottom vignette for unobstructed pill legibility */}
           <div
@@ -109,20 +135,44 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
       {/* Price + Mobile-First Actions */}
       <div className="mt-3 border-t border-[#DCD6C8] px-0.5 pt-3 sm:px-1">
-        <div className="flex items-baseline justify-between gap-2">
-          <div>
-            <span className="font-serif text-xl sm:text-2xl font-semibold text-[#1C2621]">
-              {formatINR(product.price)}
-            </span>
-            <span className="ml-1.5 hidden sm:inline text-[10px] text-[#4A5951]">
+        <div className="flex items-end justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-baseline gap-1.5">
+              <span className="font-serif text-xl sm:text-2xl font-semibold text-[#1C2621]">
+                {formatINR(product.price)}
+              </span>
+              {savings > 0 && product.compareAtPrice && (
+                <span className="text-[11px] sm:text-xs font-medium text-[#4A5951]/75 line-through">
+                  {formatINR(product.compareAtPrice)}
+                </span>
+              )}
+              {savings > 0 && (
+                <span className="rounded-full bg-[#DF9D26]/20 px-1.5 py-0.5 text-[9px] sm:text-[9.5px] font-bold text-[#8A5A00]">
+                  {lang === 'hi'
+                    ? `₹${savings} बचत`
+                    : `Save ${formatINR(savings)}`}
+                </span>
+              )}
+            </div>
+            <span className="hidden sm:inline text-[10px] text-[#4A5951]">
               {view.unit}
             </span>
           </div>
-          <span className="inline-flex items-center gap-0.5 text-[10px] text-[#4A5951]">
+          <span className="shrink-0 inline-flex items-center gap-0.5 text-[10px] text-[#4A5951]">
             <Leaf className="h-3 w-3 text-[#0C472D]" strokeWidth={1.5} />
             {t.organic}
           </span>
         </div>
+
+        {amountForFreeShip > 0 && (
+          <p className="mt-1.5 rounded-lg border border-[#DF9D26]/40 bg-[#FFFDF5] px-2 py-1 text-[9.5px] sm:text-[10px] font-medium leading-tight text-[#8A5A00]">
+            {lang === 'hi'
+              ? `+${formatINR(amountForFreeShip)} जोड़ें → मुफ़्त डिलीवरी!`
+              : lang === 'hinglish'
+                ? `+${formatINR(amountForFreeShip)} add karein → FREE Shipping!`
+                : `Add ${formatINR(amountForFreeShip)}+ → Unlock FREE Ship!`}
+          </p>
+        )}
 
         <div className="mt-2.5 flex items-center gap-1.5">
           <button

@@ -5,15 +5,18 @@ import {
   Leaf,
   ShieldCheck,
   ShoppingBag,
+  Sparkles,
   Stethoscope,
   Sun,
   Truck,
 } from 'lucide-react';
+import { PRODUCTS } from '../../data/products';
 import { localizeProduct } from '../../i18n/catalogHi';
 import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';
 import type { Product } from '../../types';
 import { formatINR } from '../../utils/format';
+import { FREE_SHIPPING_THRESHOLD } from '../../utils/shipping';
 import { DeliveryRateChecker } from '../DeliveryRateChecker';
 import { ProductPhoto } from '../ProductPhoto';
 import { ModalShell } from './ModalShell';
@@ -105,11 +108,23 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           <div className="sm:col-span-7 flex flex-col justify-between space-y-4">
             <div>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <div>
+                <div className="flex flex-wrap items-baseline gap-2">
                   <span className="font-serif text-3xl font-semibold text-[#0C472D]">
                     {formatINR(product.price)}
                   </span>
-                  <span className="ml-2 text-xs text-[#4A5951]">{t.gstIncl}</span>
+                  {product.compareAtPrice && product.compareAtPrice > product.price && (
+                    <>
+                      <span className="text-sm font-medium text-[#4A5951]/75 line-through">
+                        {formatINR(product.compareAtPrice)}
+                      </span>
+                      <span className="rounded-full bg-[#DF9D26]/22 px-2.5 py-0.5 text-[11px] font-bold text-[#8A5A00]">
+                        {lang === 'hi'
+                          ? `₹${product.compareAtPrice - product.price} की बचत`
+                          : `Save ${formatINR(product.compareAtPrice - product.price)}`}
+                      </span>
+                    </>
+                  )}
+                  <span className="text-xs text-[#4A5951]">{t.gstIncl}</span>
                 </div>
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
@@ -121,6 +136,53 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   {view.badge}
                 </span>
               </div>
+
+              {product.category === 'Combo Packs' &&
+                product.price * quantity < FREE_SHIPPING_THRESHOLD && (
+                  <div className="mt-3 rounded-2xl border border-[#DF9D26]/55 bg-[#FFFDF5] p-3">
+                    <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#A84A2D]">
+                      <Sparkles className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
+                      <span>
+                        {lang === 'hi'
+                          ? 'स्मार्ट बचत टिप — मुफ़्त डिलीवरी पाएं'
+                          : lang === 'hinglish'
+                            ? 'Smart Choice — ₹49 Delivery Fee Bachayein'
+                            : 'Smart Upgrade — Save Delivery Fee'}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[11.5px] leading-relaxed text-[#4A5951]">
+                      {lang === 'hi'
+                        ? `₹${product.price * quantity} + ₹49 अनुमानित डिलीवरी के बजाय नीचे से कोई 1 पैक जोड़ें → कुल ₹${FREE_SHIPPING_THRESHOLD}+ और पूरे भारत में मुफ़्त डिलीवरी!`
+                        : lang === 'hinglish'
+                          ? `${formatINR(product.price * quantity)} + ₹49 shipping dene ke bajaye neeche se 1 extra khaad pack add karein → ₹${FREE_SHIPPING_THRESHOLD}+ par All-India FREE Shipping!`
+                          : `Instead of paying ₹49 est. shipping on ${formatINR(product.price * quantity)}, pair 1 non-duplicate pouch below to unlock All-India FREE Shipping at ₹${FREE_SHIPPING_THRESHOLD}+.`}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {['sarso-khali-1kg', 'bone-meal-wood-ash']
+                        .map((id) => PRODUCTS.find((p) => p.id === id))
+                        .filter((p): p is Product => Boolean(p))
+                        .map((addon) => {
+                          const av = localizeProduct(addon, lang);
+                          return (
+                            <button
+                              key={addon.id}
+                              type="button"
+                              onClick={() => {
+                                onAddToCart(product, quantity);
+                                onAddToCart(addon, 1);
+                                onClose();
+                              }}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D]/35 bg-[#F7F5EE] px-3 py-1.5 text-[11px] font-semibold text-[#0C472D] transition-colors hover:bg-[#0C472D] hover:text-[#F7F5EE]"
+                            >
+                              <span>
+                                + {av.displayName} ({formatINR(addon.price)})
+                              </span>
+                            </button>
+                          );
+                        })}
+                    </div>
+                  </div>
+                )}
 
               {/* Plant Environment Badges */}
               {product.isLivePlant && view.sunlight && view.water && (

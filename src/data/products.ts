@@ -340,6 +340,7 @@ export const COMBO_PACKS: Product[] = [
     hindiName: 'मनी प्लांट व इनडोर पौधे बचाव कॉम्बो (4 पैक)',
     category: 'Combo Packs',
     price: 699,
+    compareAtPrice: 746,
     unit: '4 Packs (~3.9 kg)',
     badge: 'Save ₹47 • Free Ship',
     tagline:
@@ -384,6 +385,8 @@ export const COMBO_PACKS: Product[] = [
     hindiName: 'गुलाब, गुड़हल व मोगरा भरपूर फूल कॉम्बो (4 किग्रा)',
     category: 'Combo Packs',
     price: 749,
+    compareAtPrice: 846,
+    isPopular: true,
     unit: '4 × 1 kg (4 kg)',
     badge: 'Save ₹97 • Free Ship',
     tagline:
@@ -428,6 +431,7 @@ export const COMBO_PACKS: Product[] = [
     hindiName: 'चींटी, मिलीबग व फंगस सुरक्षा कॉम्बो (3 पैक)',
     category: 'Combo Packs',
     price: 499,
+    compareAtPrice: 547,
     unit: '2 × 1 kg + 250 ml',
     badge: 'Save ₹48 • Kit',
     tagline:
@@ -471,6 +475,7 @@ export const COMBO_PACKS: Product[] = [
     hindiName: 'छत बगीचा 8 किग्रा पॉटिंग मिक्स कॉम्बो (75L + खाद)',
     category: 'Combo Packs',
     price: 849,
+    compareAtPrice: 946,
     unit: '8 kg (75L + 3 kg)',
     badge: 'Save ₹97 • 8 kg',
     tagline:

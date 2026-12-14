@@ -80,6 +80,8 @@ export interface Product {
   plantCategory?: Exclude<PlantCategory, 'All Plants'>;
   category: Exclude<StoreCategory, 'All'>;
   price: number;
+  compareAtPrice?: number;
+  isPopular?: boolean;
   unit: string;
   badge: string;
   indoreOnly?: boolean;

@@ -21,7 +21,13 @@ import { ProductPhoto } from '../ProductPhoto';
 
 export { FREE_SHIPPING_THRESHOLD };
 
-const UPSELL_IDS = ['combo-pest-ant-shield', 'vermicompost-neem-blend', 'cold-pressed-neem-oil'];
+const UPSELL_IDS = [
+  'sarso-khali-1kg',
+  'bone-meal-wood-ash',
+  'combo-pest-ant-shield',
+  'cold-pressed-neem-oil',
+  'vermicompost-neem-blend',
+];
 
 const UPSELL_LABELS: Record<Language, string> = {
   en: `Quick Add to Unlock FREE ₹${FREE_SHIPPING_THRESHOLD}+ Shipping`,
@@ -70,11 +76,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     };
   }, [open, onClose]);
 
-  const cartIds = new Set(items.map((item) => item.product.id));
-  const upsellProducts = UPSELL_IDS.filter((id) => !cartIds.has(id))
-    .map((id) => PRODUCTS.find((p) => p.id === id))
-    .filter((p): p is Product => Boolean(p));
-
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   const shipQuote = useMemo(
     () =>
@@ -90,6 +91,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const shipping = shipQuote.finalShippingFee;
   const total = subtotal + shipping;
   const remainingForFree = shipQuote.amountForFree;
+  const cartIds = new Set(items.map((item) => item.product.id));
+  const upsellProducts = UPSELL_IDS.filter((id) => !cartIds.has(id))
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p))
+    .sort((a, b) => {
+      const aUnlocks = a.price >= remainingForFree ? 1 : 0;
+      const bUnlocks = b.price >= remainingForFree ? 1 : 0;
+      if (aUnlocks !== bUnlocks) return bUnlocks - aUnlocks;
+      return Math.abs(a.price - remainingForFree) - Math.abs(b.price - remainingForFree);
+    })
+    .slice(0, 3);
   const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
   const shippingNotice = formatShippingZoneSummary(shipQuote, lang);
 
@@ -209,7 +221,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                                 {title}
                               </h4>
                               <p className="text-[11px] text-[#4A5951]">
-                                {formatINR(product.price)} • {view.unit}
+                                {formatINR(product.price)}
+                                {product.compareAtPrice && product.compareAtPrice > product.price && (
+                                  <span className="ml-1 line-through opacity-65">
+                                    {formatINR(product.compareAtPrice)}
+                                  </span>
+                                )}{' '}
+                                • {view.unit}
                               </p>
                             </div>
                             <button
@@ -273,7 +291,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <div className="rounded-2xl border border-[#DF9D26]/45 bg-[#FFFDF8] p-3">
                     <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#A84A2D]">
                       <Sparkles className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
-                      <span>{UPSELL_LABELS[lang]}</span>
+                      <span>
+                        {lang === 'hi'
+                          ? `${formatINR(remainingForFree)} और जोड़कर ${formatINR(shipQuote.baseShippingFee)} डिलीवरी बचाएं`
+                          : lang === 'hinglish'
+                            ? `${formatINR(remainingForFree)} add karke ${formatINR(shipQuote.baseShippingFee)} shipping bachayein`
+                            : `${UPSELL_LABELS[lang]} (Save ${formatINR(shipQuote.baseShippingFee)})`}
+                      </span>
                     </div>
                     <div className="mt-2 flex gap-1.5 overflow-x-auto no-scrollbar">
                       {upsellProducts.map((up) => {

@@ -3,6 +3,7 @@ import { ArrowRight, Leaf, Sprout, Truck } from 'lucide-react';
 import { KhaadProofAndCalculator } from '../components/KhaadProofAndCalculator';
 import { DeliveryRateChecker } from '../components/DeliveryRateChecker';
 import { ProductCard } from '../components/ProductCard';
+import { SmartValueAndGifting } from '../components/SmartValueAndGifting';
 import { FEATURED_STORE_PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
 import { getStoreCategoryLabel } from '../i18n/catalogHi';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -116,6 +117,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               onAddToCart={onAddToCart}
             />
           ))}
+        </div>
+
+        <div className="mt-6">
+          <SmartValueAndGifting onQuickView={onQuickView} onAddToCart={onAddToCart} />
         </div>
 
         <div className="mt-6">

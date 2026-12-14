@@ -151,9 +151,22 @@ export default {
       }
     }
 
-    if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
-      const trimmed = url.pathname.replace(/\/+$/, '') || '/';
-      return Response.redirect(new URL(`${trimmed}${url.search}`, url).toString(), 301);
+    // Canonical single-hop 301 redirect: enforce https, apex maliindia.com, and strip trailing slashes.
+    // Check cf-visitor so we never loop behind Cloudflare edge regardless of SSL mode.
+    const isApexOrWww = url.hostname === 'maliindia.com' || url.hostname === 'www.maliindia.com';
+    const cfVisitor = request.headers.get('cf-visitor') || '';
+    const isVisitorHttp = cfVisitor ? cfVisitor.includes('"scheme":"http"') : url.protocol === 'http:';
+    const hasTrailingSlash = url.pathname.length > 1 && url.pathname.endsWith('/');
+    if (
+      (isApexOrWww && (url.hostname === 'www.maliindia.com' || isVisitorHttp)) ||
+      hasTrailingSlash
+    ) {
+      const targetOrigin = isApexOrWww ? 'https://maliindia.com' : url.origin;
+      const trimmedPath = hasTrailingSlash ? url.pathname.replace(/\/+$/, '') || '/' : url.pathname;
+      const targetUrl = `${targetOrigin}${trimmedPath}${url.search}`;
+      if (targetUrl !== request.url) {
+        return Response.redirect(targetUrl, 301);
+      }
     }
 
     const method = request.method;

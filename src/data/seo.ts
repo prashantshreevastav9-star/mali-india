@@ -264,6 +264,29 @@ export function buildStructuredJsonLd(route: AppRoute, origin = SITE_ORIGIN): Re
       'https://wa.me/917610232411',
       'https://g.page/r/CZWeGDQTULm9EBM/review',
     ],
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '5.0',
+      reviewCount: '3',
+      bestRating: '5',
+      worstRating: '1',
+    },
+    review: [
+      {
+        '@type': 'Review',
+        author: { '@type': 'Person', name: 'Sarabjeet Malhotra' },
+        datePublished: '2026-12-13',
+        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5', worstRating: '1' },
+        reviewBody: 'Best plantation services, they care my garden every month. 👍',
+      },
+      {
+        '@type': 'Review',
+        author: { '@type': 'Person', name: 'Sumnima Mandloi' },
+        datePublished: '2026-12-10',
+        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5', worstRating: '1' },
+        reviewBody: 'Providing good information and services.',
+      },
+    ],
   };
 
   const websiteSchema: Record<string, unknown> = {
@@ -324,6 +347,39 @@ export function buildStructuredJsonLd(route: AppRoute, origin = SITE_ORIGIN): Re
             price: String(item.price),
             availability: 'https://schema.org/InStock',
             seller: { '@type': 'Organization', name: 'Mali India' },
+            hasMerchantReturnPolicy: {
+              '@type': 'MerchantReturnPolicy',
+              applicableCountry: 'IN',
+              returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+              merchantReturnLink: `${origin}/refund-shipping`,
+            },
+            shippingDetails: {
+              '@type': 'OfferShippingDetails',
+              shippingRate: {
+                '@type': 'MonetaryAmount',
+                value: item.price >= 699 ? '0' : '49',
+                currency: 'INR',
+              },
+              shippingDestination: {
+                '@type': 'DefinedRegion',
+                addressCountry: 'IN',
+              },
+              deliveryTime: {
+                '@type': 'ShippingDeliveryTime',
+                handlingTime: {
+                  '@type': 'QuantitativeValue',
+                  minValue: 1,
+                  maxValue: 2,
+                  unitCode: 'DAY',
+                },
+                transitTime: {
+                  '@type': 'QuantitativeValue',
+                  minValue: 3,
+                  maxValue: 5,
+                  unitCode: 'DAY',
+                },
+              },
+            },
           },
         },
       })),

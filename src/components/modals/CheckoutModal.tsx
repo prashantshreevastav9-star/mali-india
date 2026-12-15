@@ -42,6 +42,7 @@ import {
   saveShippingLocation,
 } from '../../utils/shippingPrefs';
 import { buildOrderWhatsApp } from '../../utils/whatsapp';
+import { DpdpConsentCheckbox, DPDP_CONSENT_ERROR } from '../DpdpConsentCheckbox';
 import { UpiGatewayLiveCard } from '../UpiGatewayLiveCard';
 import { UpiPreferenceBox, type UpiAppOption } from '../UpiPreferenceBox';
 import { ModalShell } from './ModalShell';
@@ -105,6 +106,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [upiApp, setUpiApp] = useState<UpiAppOption>('PhonePe');
   const [upiUtr, setUpiUtr] = useState('');
   const [botTrap, setBotTrap] = useState('');
+  const [dpdpConsent, setDpdpConsent] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [networkFallbackUrl, setNetworkFallbackUrl] = useState<string | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<ConfirmedOrderSnapshot | null>(null);
@@ -121,6 +123,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       setErrorMsg(null);
       setNetworkFallbackUrl(null);
       setUpiUtr('');
+      setDpdpConsent(false);
       const saved = readSavedShippingLocation();
       if (saved.pincode) {
         setPincode((prev) => prev || saved.pincode || '');
@@ -248,6 +251,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     const resolvedState = stateName.trim() || check.state || '';
     if (!isValidAddressText(address) || !resolvedCity || !resolvedState) {
       setErrorMsg(t.errAddr);
+      return;
+    }
+    if (!dpdpConsent) {
+      setErrorMsg(DPDP_CONSENT_ERROR[lang]);
       return;
     }
 
@@ -633,6 +640,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
             )}
           </div>
+
+          <DpdpConsentCheckbox
+            id="checkout-dpdp-consent"
+            checked={dpdpConsent}
+            onChange={(v) => {
+              setDpdpConsent(v);
+              if (v && errorMsg === DPDP_CONSENT_ERROR[lang]) setErrorMsg(null);
+            }}
+            lang={lang}
+            purpose="order"
+          />
 
           {errorMsg && (
             <div className="space-y-2 rounded-xl border border-[#8E1B24]/30 bg-[#8E1B24]/10 px-3.5 py-3 text-xs font-medium text-[#8E1B24]">

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Check, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Check, Mail, MapPin, MessageCircle, Phone, ShieldCheck, Trash2 } from 'lucide-react';
+import { DpdpConsentCheckbox, DPDP_CONSENT_ERROR } from '../components/DpdpConsentCheckbox';
 import { BUSINESS_INFO } from '../data/legal';
 import { getLegalDocument } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -7,7 +8,7 @@ import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, LegalDocKey } from '../types';
 import type { PublicSocialStats } from '../utils/api';
 import { formatCompactCount, generateReferenceId } from '../utils/format';
-import { buildContactWhatsApp } from '../utils/whatsapp';
+import { buildContactWhatsApp, buildWhatsAppLink } from '../utils/whatsapp';
 
 const DOC_ROUTE_KEYS: { key: LegalDocKey; route: AppRoute }[] = [
   { key: 'about', route: '/about' },
@@ -35,13 +36,33 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
   const [contactMessage, setContactMessage] = useState('');
   const [contactError, setContactError] = useState<string | null>(null);
   const [contactRef, setContactRef] = useState<string | null>(null);
+  const [contactConsent, setContactConsent] = useState(false);
+  const [clearedLocal, setClearedLocal] = useState(false);
 
   const selectedTopic = t.topics[contactTopicIndex] ?? t.topics[0];
+
+  const handleClearBrowserStorage = () => {
+    try {
+      [
+        'mali_india_cart_v1',
+        'mali_india_ship_loc_v1',
+        'mali_india_latest_booking_v1',
+        'mali_india_lang_v1',
+      ].forEach((k) => window.localStorage.removeItem(k));
+    } catch {
+      // Ignore storage quota errors
+    }
+    setClearedLocal(true);
+  };
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactName.trim() || !contactReach.trim() || !contactMessage.trim()) {
       setContactError(t.errMsg);
+      return;
+    }
+    if (!contactConsent) {
+      setContactError(DPDP_CONSENT_ERROR[lang]);
       return;
     }
     setContactError(null);
@@ -203,6 +224,17 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
                     <p className="text-xs font-medium text-[#8E1B24]">{contactError}</p>
                   )}
 
+                  <DpdpConsentCheckbox
+                    id="lp-dpdp-consent"
+                    checked={contactConsent}
+                    onChange={(v) => {
+                      setContactConsent(v);
+                      if (v && contactError === DPDP_CONSENT_ERROR[lang]) setContactError(null);
+                    }}
+                    lang={lang}
+                    purpose="contact"
+                  />
+
                   <div className="flex flex-wrap items-center gap-3">
                     <button
                       type="submit"
@@ -245,6 +277,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
                       onClick={() => {
                         setContactRef(null);
                         setContactMessage('');
+                        setContactConsent(false);
                       }}
                       className="rounded-full border border-[#DCD6C8] px-4 py-2 text-xs font-medium"
                     >
@@ -264,6 +297,87 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
                   {BUSINESS_INFO.phoneDisplay}
                 </span>
               </div>
+            </div>
+          )}
+
+          {/* DPDP User Controls & Browser Data Wipe on /privacy */}
+          {docKey === 'privacy' && (
+            <div className="mt-8 rounded-2xl border border-[#0C472D]/25 bg-[#F7F5EE] p-5 sm:p-6 space-y-4">
+              <div className="flex items-start gap-3">
+                <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#0C472D] text-[#DF9D26]">
+                  <ShieldCheck className="h-5 w-5" strokeWidth={1.6} />
+                </div>
+                <div>
+                  <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0C472D]">
+                    {lang === 'hi'
+                      ? 'अपना डेटा नियंत्रित करें (DPDP अधिकार)'
+                      : lang === 'hinglish'
+                        ? 'Apna Data Control Karein (Consent Withdraw / Delete)'
+                        : 'Manage Your Data & Withdraw Consent (DPDP Controls)'}
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-[#4A5951]">
+                    {lang === 'hi'
+                      ? `शिकायत अधिकारी: ${BUSINESS_INFO.grievanceOfficer} • किसी भी विज्ञापन ट्रैकर का उपयोग नहीं। आप अपने ब्राउज़र में सेव शॉपिंग बैग, पिनकोड व बुकिंग डेटा एक क्लिक में मिटा सकते हैं या अपना ऑर्डर/संपर्क रिकॉर्ड हटाने का अनुरोध भेज सकते हैं।`
+                      : lang === 'hinglish'
+                        ? `Grievance Officer: ${BUSINESS_INFO.grievanceOfficer} • Koi third-party ad pixel ya tracking cookie nahi hai. Apna browser data 1 click me clear karein ya WhatsApp/Email se server record delete karwayein.`
+                        : `Grievance Officer: ${BUSINESS_INFO.grievanceOfficer} • Zero third-party ad pixels or tracking cookies are active. Wipe local convenience storage below in 1 tap or request server record deletion/consent withdrawal directly.`}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleClearBrowserStorage}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#A84A2D]/40 bg-[#FFFDF8] px-4 py-2 text-xs font-semibold text-[#A84A2D] hover:bg-[#A84A2D] hover:text-[#F7F5EE] transition-colors"
+                >
+                  <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                  <span>
+                    {lang === 'hi'
+                      ? 'ब्राउज़र डेटा अभी साफ करें'
+                      : 'Clear Saved Browser Data'}
+                  </span>
+                </button>
+
+                <a
+                  href={`mailto:${BUSINESS_INFO.email}?subject=${encodeURIComponent(
+                    'DPDP Privacy Request — Access / Correction / Consent Withdrawal / Deletion'
+                  )}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
+                  <span>
+                    {lang === 'hi'
+                      ? 'डेटा हटाने का ईमेल भेजें'
+                      : 'Request Record Deletion (Email)'}
+                  </span>
+                </a>
+
+                <a
+                  href={buildWhatsAppLink(
+                    lang === 'hi'
+                      ? 'नमस्ते माली इंडिया 🌿 DPDP गोपनीयता अनुरोध: मैं अपने व्यक्तिगत डेटा की जानकारी / सुधार / सहमति वापस / रिकॉर्ड हटाने का अनुरोध कर रहा/रही हूँ। नाम व मोबाइल नंबर: '
+                      : 'Namaste Mali India 🌿 DPDP Privacy Request: I would like to withdraw consent / update or delete my saved consultation or order details. Name & registered mobile: '
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D]/30 bg-[#FFFDF8] px-4 py-2 text-xs font-semibold text-[#0C472D] hover:border-[#0C472D]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+                  <span>
+                    {lang === 'hi' ? 'व्हाट्सएप अनुरोध' : 'WhatsApp Privacy Desk'}
+                  </span>
+                </a>
+              </div>
+
+              {clearedLocal && (
+                <p className="inline-flex items-center gap-1.5 rounded-xl border border-[#0C472D]/25 bg-[#EDEAE0] px-3 py-1.5 text-xs font-medium text-[#0C472D]">
+                  <Check className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={2} />
+                  {lang === 'hi'
+                    ? 'ब्राउज़र में सेव शॉपिंग बैग, पिनकोड और बुकिंग कैश सफलतापूर्वक हटा दिया गया।'
+                    : 'Cleared local browser cart, pincode cache, language & booking receipt storage.'}
+                </p>
+              )}
             </div>
           )}
         </article>

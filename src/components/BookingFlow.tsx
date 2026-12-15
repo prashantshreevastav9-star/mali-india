@@ -27,6 +27,7 @@ import {
 } from '../utils/validation';
 import { buildConsultationWhatsApp } from '../utils/whatsapp';
 import { UpiGatewayLiveCard } from './UpiGatewayLiveCard';
+import { DpdpConsentCheckbox, DPDP_CONSENT_ERROR } from './DpdpConsentCheckbox';
 import { UpiPreferenceBox, type UpiAppOption } from './UpiPreferenceBox';
 
 const LATEST_BOOKING_KEY = 'mali_india_latest_booking_v1';
@@ -165,6 +166,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const [upiApp, setUpiApp] = useState<UpiAppOption>('PhonePe');
   const [upiUtr, setUpiUtr] = useState('');
   const [botTrap, setBotTrap] = useState('');
+  const [dpdpConsent, setDpdpConsent] = useState(false);
   const [step, setStep] = useState<'form' | 'summary' | 'confirmed'>(
     initialReceipt ? 'confirmed' : 'form'
   );
@@ -275,6 +277,10 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     const utrCheck = validateUpiUtrInput(upiUtr);
     if (!utrCheck.valid) {
       setErrorMsg(utrCheck.reason || 'Please enter a valid 12-digit UPI UTR reference.');
+      return;
+    }
+    if (!dpdpConsent) {
+      setErrorMsg(DPDP_CONSENT_ERROR[lang]);
       return;
     }
     setErrorMsg(null);
@@ -598,6 +604,17 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
             />
           </div>
 
+          <DpdpConsentCheckbox
+            id={`${idPrefix}-dpdp-consent`}
+            checked={dpdpConsent}
+            onChange={(v) => {
+              setDpdpConsent(v);
+              if (v && errorMsg === DPDP_CONSENT_ERROR[lang]) setErrorMsg(null);
+            }}
+            lang={lang}
+            purpose="booking"
+          />
+
           {errorMsg && (
             <p className="rounded-xl border border-[#8E1B24]/30 bg-[#8E1B24]/10 px-3.5 py-2 text-xs font-medium text-[#8E1B24]">
               {errorMsg}
@@ -673,6 +690,17 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
             utrValue={upiUtr}
             onUtrChange={setUpiUtr}
             paymentConfig={paymentConfig}
+          />
+
+          <DpdpConsentCheckbox
+            id={`${idPrefix}-dpdp-consent`}
+            checked={dpdpConsent}
+            onChange={(v) => {
+              setDpdpConsent(v);
+              if (v && errorMsg === DPDP_CONSENT_ERROR[lang]) setErrorMsg(null);
+            }}
+            lang={lang}
+            purpose="booking"
           />
 
           {errorMsg && (

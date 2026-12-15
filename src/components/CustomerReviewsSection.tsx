@@ -22,6 +22,7 @@ import {
   type PublicReview,
 } from '../utils/api';
 import { isValidIndianMobile, isValidPersonName } from '../utils/validation';
+import { DpdpConsentCheckbox, DPDP_CONSENT_ERROR } from './DpdpConsentCheckbox';
 
 interface CustomerReviewsSectionProps {
   onNavigate: (route: AppRoute) => void;
@@ -428,6 +429,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   const [quote, setQuote] = useState('');
   const [orderRef, setOrderRef] = useState('');
   const [phone, setPhone] = useState('');
+  const [dpdpConsent, setDpdpConsent] = useState(false);
   const [botTrap, setBotTrap] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitMsg, setSubmitMsg] = useState<string | null>(null);
@@ -486,6 +488,10 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
       setSubmitErr(copy.errPhone);
       return;
     }
+    if (!dpdpConsent) {
+      setSubmitErr(DPDP_CONSENT_ERROR[lang]);
+      return;
+    }
 
     setSubmitting(true);
     setSubmitErr(null);
@@ -511,6 +517,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
       setOrderRef('');
       setPhone('');
       setRating(5);
+      setDpdpConsent(false);
       return;
     }
 
@@ -662,6 +669,17 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
               onChange={(e) => setQuote(e.target.value)}
               placeholder={copy.quotePh}
               className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
+            />
+
+            <DpdpConsentCheckbox
+              id="review-dpdp-consent"
+              checked={dpdpConsent}
+              onChange={(v) => {
+                setDpdpConsent(v);
+                if (v && submitErr === DPDP_CONSENT_ERROR[lang]) setSubmitErr(null);
+              }}
+              lang={lang}
+              purpose="review"
             />
 
             {submitErr && (

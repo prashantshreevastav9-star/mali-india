@@ -167,10 +167,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         </div>
 
         <div className="mt-6 flex flex-col items-start justify-between gap-3 text-[11px] text-[#EDEAE0]/75 sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} {BUSINESS_INFO.brandName} ({BUSINESS_INFO.tagline}).{' '}
-            {f.rightsSuffix}
-          </p>
+          <div className="space-y-1">
+            <p>
+              © {new Date().getFullYear()} {BUSINESS_INFO.brandName} ({BUSINESS_INFO.tagline}).{' '}
+              {f.rightsSuffix}
+            </p>
+            <p className="text-[10.5px] text-[#EDEAE0]/65">
+              {lang === 'hi'
+                ? `आवश्यक ब्राउज़र स्टोरेज मात्र • कोई विज्ञापन ट्रैकिंग पिक्सेल नहीं • शिकायत अधिकारी (DPDP): ${BUSINESS_INFO.grievanceOfficer} (${BUSINESS_INFO.email})`
+                : `Essential browser storage only • Zero ad-tracking pixels • DPDP Grievance Officer: ${BUSINESS_INFO.grievanceOfficer} (${BUSINESS_INFO.email})`}
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-3">
             <p>{f.bottomNote}</p>
             <button

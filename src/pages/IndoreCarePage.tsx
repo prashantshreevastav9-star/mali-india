@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Check, Home, Loader2, MapPin, MessageCircle, Sprout } from 'lucide-react';
+import { DpdpConsentCheckbox, DPDP_CONSENT_ERROR } from '../components/DpdpConsentCheckbox';
 import { getIndoreServiceAreas } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
@@ -20,6 +21,7 @@ export const IndoreCarePage: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [botTrap, setBotTrap] = useState('');
+  const [dpdpConsent, setDpdpConsent] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
@@ -37,6 +39,10 @@ export const IndoreCarePage: React.FC = () => {
     if (submitting) return;
     if (!isValidPersonName(name) || !isValidIndianMobile(phone)) {
       setErrorMsg(t.errMsg);
+      return;
+    }
+    if (!dpdpConsent) {
+      setErrorMsg(DPDP_CONSENT_ERROR[lang]);
       return;
     }
 
@@ -260,6 +266,17 @@ export const IndoreCarePage: React.FC = () => {
                       className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                     />
                   </div>
+
+                  <DpdpConsentCheckbox
+                    id="indore-dpdp-consent"
+                    checked={dpdpConsent}
+                    onChange={(v) => {
+                      setDpdpConsent(v);
+                      if (v && errorMsg === DPDP_CONSENT_ERROR[lang]) setErrorMsg(null);
+                    }}
+                    lang={lang}
+                    purpose="enquiry"
+                  />
 
                   {errorMsg && (
                     <div className="space-y-2 rounded-xl border border-[#8E1B24]/30 bg-[#8E1B24]/10 px-3.5 py-2.5 text-xs font-medium text-[#8E1B24]">

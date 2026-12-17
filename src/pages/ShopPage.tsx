@@ -113,6 +113,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             <ProductCard
               key={product.id}
               product={product}
+              priority
               onQuickView={onQuickView}
               onAddToCart={onAddToCart}
             />

@@ -12,12 +12,14 @@ interface ProductCardProps {
   product: Product;
   onQuickView: (product: Product) => void;
   onAddToCart: (product: Product) => void;
+  priority?: boolean;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   onQuickView,
   onAddToCart,
+  priority = false,
 }) => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].productCard;
@@ -52,6 +54,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             productId={product.id}
             alt={view.displayName}
             fallbackIllustration={product.illustration}
+            priority={priority}
             className="transition-transform duration-500 group-hover:scale-105"
           />
 

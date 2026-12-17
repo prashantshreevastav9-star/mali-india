@@ -1,6 +1,11 @@
-import type { AppRoute } from '../types';
+import type { AppRoute, Product } from '../types';
 import { APOTHECARY_INPUTS, COMBO_PACKS } from './products';
 import { PRODUCT_PHOTO_URLS } from './plantPhotos';
+import {
+  computeZoneWeightFee,
+  estimateProductWeightGrams,
+  FREE_SHIPPING_THRESHOLD,
+} from '../utils/shipping';
 
 export const SITE_ORIGIN = 'https://maliindia.com';
 
@@ -221,7 +226,91 @@ function absoluteAssetUrl(pathOrUrl: string | undefined, origin: string): string
   return `${origin}${normalized.startsWith('/') ? normalized : `/${normalized}`}`;
 }
 
-export function buildStructuredJsonLd(route: AppRoute, origin = SITE_ORIGIN): Record<string, unknown>[] {
+function getMerchantCatalog(): Product[] {
+  return [...COMBO_PACKS, ...APOTHECARY_INPUTS].filter((item) => !item.indoreOnly);
+}
+
+function buildProductRichDescription(item: Product): string {
+  const ingredientsText = item.ingredients.length
+    ? ` Ingredients / Pack Contents: ${item.ingredients.join('; ')}.`
+    : '';
+  const combined = `${item.description} Pack Size: ${item.unit}.${ingredientsText} Dispatched fresh from Mali India Indore with Pan-India delivery (Free above ₹${FREE_SHIPPING_THRESHOLD}).`;
+  return combined.length > 4800 ? `${combined.slice(0, 4797)}...` : combined;
+}
+
+function buildProductSchemaNode(item: Product, origin: string): Record<string, unknown> {
+  const weightGrams = estimateProductWeightGrams(item);
+  const weightKg = Number((weightGrams / 1000).toFixed(2));
+  const shippingFee =
+    item.price >= FREE_SHIPPING_THRESHOLD
+      ? 0
+      : computeZoneWeightFee('west-central', weightGrams).fee;
+  const itemUrl = `${origin}/shop?item=${encodeURIComponent(item.id)}`;
+
+  return {
+    '@type': 'Product',
+    name: item.name,
+    description: buildProductRichDescription(item),
+    image: absoluteAssetUrl(PRODUCT_PHOTO_URLS[item.id], origin),
+    sku: item.id,
+    mpn: item.id,
+    category: item.category,
+    weight: {
+      '@type': 'QuantitativeValue',
+      value: weightKg,
+      unitCode: 'KGM',
+    },
+    brand: { '@type': 'Brand', name: 'Mali India' },
+    offers: {
+      '@type': 'Offer',
+      url: itemUrl,
+      priceCurrency: 'INR',
+      price: String(item.price),
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@type': 'Organization', name: 'Mali India' },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IN',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+        merchantReturnLink: `${origin}/refund-shipping`,
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: String(shippingFee),
+          currency: 'INR',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'IN',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 1,
+            maxValue: 2,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 3,
+            maxValue: 5,
+            unitCode: 'DAY',
+          },
+        },
+      },
+    },
+  };
+}
+
+export function buildStructuredJsonLd(
+  route: AppRoute,
+  origin = SITE_ORIGIN,
+  focusedProductId?: string | null
+): Record<string, unknown>[] {
   const organizationSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'GardenStore',
@@ -358,8 +447,17 @@ export function buildStructuredJsonLd(route: AppRoute, origin = SITE_ORIGIN): Re
     });
   }
 
-  if (route === '/' || route === '/shop') {
-    const shopCatalog = [...COMBO_PACKS, ...APOTHECARY_INPUTS];
+  const shopCatalog = getMerchantCatalog();
+  const focusedProduct = focusedProductId
+    ? shopCatalog.find((item) => item.id === focusedProductId) ?? null
+    : null;
+
+  if (focusedProduct) {
+    graphs.push({
+      '@context': 'https://schema.org',
+      ...buildProductSchemaNode(focusedProduct, origin),
+    });
+  } else if (route === '/' || route === '/shop') {
     graphs.push({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
@@ -369,55 +467,7 @@ export function buildStructuredJsonLd(route: AppRoute, origin = SITE_ORIGIN): Re
       itemListElement: shopCatalog.map((item, idx) => ({
         '@type': 'ListItem',
         position: idx + 1,
-        item: {
-          '@type': 'Product',
-          name: item.name,
-          description: item.tagline,
-          image: absoluteAssetUrl(PRODUCT_PHOTO_URLS[item.id], origin),
-          sku: item.id,
-          brand: { '@type': 'Brand', name: 'Mali India' },
-          offers: {
-            '@type': 'Offer',
-            url: `${origin}/shop`,
-            priceCurrency: 'INR',
-            price: String(item.price),
-            availability: 'https://schema.org/InStock',
-            seller: { '@type': 'Organization', name: 'Mali India' },
-            hasMerchantReturnPolicy: {
-              '@type': 'MerchantReturnPolicy',
-              applicableCountry: 'IN',
-              returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-              merchantReturnLink: `${origin}/refund-shipping`,
-            },
-            shippingDetails: {
-              '@type': 'OfferShippingDetails',
-              shippingRate: {
-                '@type': 'MonetaryAmount',
-                value: item.price >= 699 ? '0' : '49',
-                currency: 'INR',
-              },
-              shippingDestination: {
-                '@type': 'DefinedRegion',
-                addressCountry: 'IN',
-              },
-              deliveryTime: {
-                '@type': 'ShippingDeliveryTime',
-                handlingTime: {
-                  '@type': 'QuantitativeValue',
-                  minValue: 1,
-                  maxValue: 2,
-                  unitCode: 'DAY',
-                },
-                transitTime: {
-                  '@type': 'QuantitativeValue',
-                  minValue: 3,
-                  maxValue: 5,
-                  unitCode: 'DAY',
-                },
-              },
-            },
-          },
-        },
+        item: buildProductSchemaNode(item, origin),
       })),
     });
   }
@@ -474,6 +524,47 @@ function escapeHtml(input: string): string {
     .replace(/"/g, '&quot;');
 }
 
+function escapeXml(input: string): string {
+  return escapeHtml(input).replace(/'/g, '&apos;');
+}
+
+export function buildMerchantCenterXmlFeed(origin = SITE_ORIGIN): string {
+  const itemsXml = getMerchantCatalog()
+    .map((item) => {
+      const itemUrl = `${origin}/shop?item=${encodeURIComponent(item.id)}`;
+      const imageUrl = absoluteAssetUrl(PRODUCT_PHOTO_URLS[item.id], origin);
+      const weightKg = (estimateProductWeightGrams(item) / 1000).toFixed(2);
+      return `    <item>
+      <g:id>${escapeXml(item.id)}</g:id>
+      <g:title>${escapeXml(item.name)}</g:title>
+      <g:description>${escapeXml(buildProductRichDescription(item))}</g:description>
+      <g:link>${escapeXml(itemUrl)}</g:link>
+      <g:image_link>${escapeXml(imageUrl)}</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>${item.price}.00 INR</g:price>
+      <g:brand>Mali India</g:brand>
+      <g:mpn>${escapeXml(item.id)}</g:mpn>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Home &amp; Garden &gt; Lawn &amp; Garden &gt; Gardening</g:google_product_category>
+      <g:product_type>${escapeXml(item.category)}</g:product_type>
+      <g:shipping_weight>${weightKg} kg</g:shipping_weight>
+    </item>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
+  <channel>
+    <title>Mali India — Pure Organic Khaad &amp; Combo Store</title>
+    <link>${escapeXml(`${origin}/shop`)}</link>
+    <description>Pure zero-filler organic khaad, cold-pressed neem oil, and gardening combo kits by Mali India (Indore) with Pan-India shipping.</description>
+${itemsXml}
+  </channel>
+</rss>
+`;
+}
+
 function escapeJsonForScript(obj: unknown): string {
   return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
@@ -513,25 +604,41 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
 
   const route = normalizeAppRoute(url.pathname);
   const meta = ROUTE_SEO_META[route];
-  const canonicalUrl = `${SITE_ORIGIN}${route === '/' ? '/' : route}`;
-  const ogTitle = meta.ogTitle ?? meta.title;
-  const ogDescription = meta.ogDescription ?? meta.description;
-  const { imageUrl: ogImageUrl, imageAlt: ogImageAlt } = resolveRouteOpenGraphMedia(route);
+  const shopCatalog = getMerchantCatalog();
+  const focusedItemId = url.searchParams.get('item')?.trim() ?? '';
+  const focusedProduct = focusedItemId
+    ? shopCatalog.find((p) => p.id === focusedItemId) ?? null
+    : null;
+
+  const pageTitle = focusedProduct
+    ? `${focusedProduct.name} — ₹${focusedProduct.price} | Mali India Organic Store`
+    : meta.title;
+  const pageDescription = focusedProduct ? focusedProduct.description : meta.description;
+  const canonicalUrl = focusedProduct
+    ? `${SITE_ORIGIN}/shop?item=${encodeURIComponent(focusedProduct.id)}`
+    : `${SITE_ORIGIN}${route === '/' ? '/' : route}`;
+  const ogTitle = focusedProduct ? pageTitle : meta.ogTitle ?? meta.title;
+  const ogDescription = focusedProduct ? pageDescription : meta.ogDescription ?? meta.description;
+  const routeMedia = resolveRouteOpenGraphMedia(route);
+  const ogImageUrl = focusedProduct
+    ? absoluteAssetUrl(PRODUCT_PHOTO_URLS[focusedProduct.id], SITE_ORIGIN)
+    : routeMedia.imageUrl;
+  const ogImageAlt = focusedProduct ? focusedProduct.name : routeMedia.imageAlt;
 
   const robotsTag = meta.noIndex
     ? '<meta name="robots" content="noindex, nofollow" />'
     : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />';
 
   const keywordsTag = `<meta name="keywords" content="${escapeHtml(meta.keywords)}" />`;
-  const jsonLdScripts = buildStructuredJsonLd(route, SITE_ORIGIN)
+  const jsonLdScripts = buildStructuredJsonLd(route, SITE_ORIGIN, focusedProduct?.id)
     .map((block) => `<script type="application/ld+json">${escapeJsonForScript(block)}</script>`)
     .join('\n    ');
 
   let out = rawHtml;
-  out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(meta.title)}</title>`);
+  out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(pageTitle)}</title>`);
   out = out.replace(
     /<meta\s+name="description"[\s\S]*?\/>/i,
-    `<meta name="description" content="${escapeHtml(meta.description)}" />`
+    `<meta name="description" content="${escapeHtml(pageDescription)}" />`
   );
   out = out.replace(
     /<meta\s+name="keywords"[\s\S]*?\/>/i,
@@ -586,13 +693,30 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
     jsonLdScripts
   );
 
-  // Place semantic SEO HTML inside <noscript> after empty #root so JS browsers render zero raw-text flash while crawlers & non-JS agents still receive full links & catalog context alongside <head> JSON-LD
-  const productLinksHtml = [...COMBO_PACKS, ...APOTHECARY_INPUTS]
-    .map(
-      (p) =>
-        `<li><strong>${escapeHtml(p.name)}</strong> — ₹${p.price} (${escapeHtml(p.unit)}): ${escapeHtml(p.tagline)}</li>`
-    )
+  // Place semantic SEO HTML inside <noscript> after empty #root so JS browsers render zero raw-text flash while crawlers & non-JS agents still receive full links, product photos & catalog context alongside <head> JSON-LD
+  const productLinksHtml = shopCatalog
+    .map((p) => {
+      const itemImg = absoluteAssetUrl(PRODUCT_PHOTO_URLS[p.id], SITE_ORIGIN);
+      const itemLink = `/shop?item=${encodeURIComponent(p.id)}`;
+      return `<li><a href="${escapeHtml(itemLink)}"><img src="${escapeHtml(itemImg)}" alt="${escapeHtml(p.name)}" width="320" height="320" /><strong>${escapeHtml(p.name)}</strong></a> — ₹${p.price} (${escapeHtml(p.unit)}): ${escapeHtml(p.description)}</li>`;
+    })
     .join('');
+
+  const catalogOrItemHtml = focusedProduct
+    ? `<article>
+        <h1>${escapeHtml(focusedProduct.name)}</h1>
+        <p><strong>Price: ₹${focusedProduct.price} INR</strong> · Pack Size: ${escapeHtml(focusedProduct.unit)} · Brand: Mali India</p>
+        <img src="${escapeHtml(ogImageUrl)}" alt="${escapeHtml(focusedProduct.name)}" width="640" height="640" />
+        <p>${escapeHtml(buildProductRichDescription(focusedProduct))}</p>
+        <p><a href="/shop">View All Organic Khaad &amp; Combo Packs</a></p>
+      </article>`
+    : `<h1 style="font-family:serif;color:#0C472D;">${escapeHtml(meta.h1)}</h1>
+        <p>${escapeHtml(meta.ssrIntro)}</p>
+        ${
+          route === '/' || route === '/shop' || route === '/plants'
+            ? `<section aria-label="Mali India Catalog Summary"><h2>Organic Khaad, Value Combo Packs &amp; Live Plants — Pan-India Delivery</h2><ul>${productLinksHtml}</ul></section>`
+            : ''
+        }`;
 
   const noscriptSeoHtml = `<div id="root"></div>
     <noscript>
@@ -610,13 +734,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
         </nav>
       </header>
       <main style="max-width:72rem;margin:0 auto;padding:24px;color:#1C2621;">
-        <h1 style="font-family:serif;color:#0C472D;">${escapeHtml(meta.h1)}</h1>
-        <p>${escapeHtml(meta.ssrIntro)}</p>
-        ${
-          route === '/' || route === '/shop' || route === '/plants'
-            ? `<section aria-label="Mali India Catalog Summary"><h2>Organic Khaad, Value Combo Packs &amp; Live Plants — Pan-India Delivery</h2><ul>${productLinksHtml}</ul></section>`
-            : ''
-        }
+        ${catalogOrItemHtml}
       </main>
     </noscript>`;
 

@@ -35,7 +35,7 @@ export const ProductPhoto: React.FC<ProductPhotoProps> = ({
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#EDEAE0] via-[#F7F5EE] to-[#DCD6C8]/60"
+          className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-br from-[#EDEAE0] via-[#F7F5EE] to-[#DCD6C8]/60"
         />
       )}
       <img
@@ -46,9 +46,7 @@ export const ProductPhoto: React.FC<ProductPhotoProps> = ({
         referrerPolicy="no-referrer"
         onLoad={() => setLoaded(true)}
         onError={() => setErrored(true)}
-        className={`h-full w-full object-cover object-center transition-all duration-500 ${
-          loaded ? 'opacity-100' : 'opacity-0'
-        }`}
+        className="relative z-[1] h-full w-full object-cover object-center transition-opacity duration-300 opacity-100"
       />
     </div>
   );

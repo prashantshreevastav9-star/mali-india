@@ -32,7 +32,12 @@ import {
   handlePaymentSubmitUtr,
   handleTrackOrder,
 } from './routes/public';
-import { applyEdgeSeoToHtml, normalizeAppRoute, VALID_APP_ROUTES } from '../src/data/seo';
+import {
+  applyEdgeSeoToHtml,
+  buildMerchantCenterXmlFeed,
+  normalizeAppRoute,
+  VALID_APP_ROUTES,
+} from '../src/data/seo';
 import type { Env } from './types';
 
 function matchPrefixId(pathname: string, prefix: string): string | null {
@@ -170,6 +175,19 @@ export default {
     }
 
     const method = request.method;
+    if ((method === 'GET' || method === 'HEAD') && url.pathname === '/merchant-feed.xml') {
+      const feedOrigin = isApexOrWww ? 'https://maliindia.com' : url.origin;
+      const feedXml = buildMerchantCenterXmlFeed(feedOrigin);
+      const feedRes = new Response(method === 'HEAD' ? null : feedXml, {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/xml; charset=utf-8',
+          'Cache-Control': 'public, max-age=300',
+        },
+      });
+      return applySecurityHeaders(feedRes, false);
+    }
+
     const accept = request.headers.get('Accept') || '';
     const candidateRoute = normalizeAppRoute(url.pathname);
     const isKnownPageRoute =

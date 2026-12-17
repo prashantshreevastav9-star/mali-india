@@ -110,6 +110,15 @@ function readInitialPlantQuery(): string {
 
 const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
 
+function readInitialItemProduct(): Product | null {
+  if (typeof window === 'undefined') return null;
+  const search =
+    window.location.search ||
+    (window.location.hash.includes('?') ? `?${window.location.hash.split('?')[1]}` : '');
+  const itemId = new URLSearchParams(search).get('item')?.trim() ?? '';
+  return itemId ? PRODUCT_BY_ID.get(itemId) ?? null : null;
+}
+
 function loadSavedCart(): CartItem[] {
   if (typeof window === 'undefined') return [];
   try {
@@ -148,7 +157,7 @@ export function App(): React.ReactElement {
   const [cartOpen, setCartOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(readInitialItemProduct);
 
   // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -256,6 +265,7 @@ export function App(): React.ReactElement {
   useEffect(() => {
     const syncRoute = () => {
       setRoute(readRouteFromLocation());
+      setQuickViewProduct(readInitialItemProduct());
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('popstate', syncRoute);
@@ -266,8 +276,14 @@ export function App(): React.ReactElement {
     };
   }, []);
 
-  // Keep dynamic browser title, description & canonical synced when switching tabs
+  // Keep dynamic browser title, description & canonical synced when switching tabs or deep-linked items
   useEffect(() => {
+    if (quickViewProduct) {
+      document.title = `${quickViewProduct.name} — ₹${quickViewProduct.price} | Mali India`;
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl) descEl.setAttribute('content', quickViewProduct.description);
+      return;
+    }
     const seo = ROUTE_SEO_META[route];
     document.title = seo.title;
     const descEl = document.querySelector('meta[name="description"]');
@@ -276,7 +292,32 @@ export function App(): React.ReactElement {
     if (canonEl) {
       canonEl.setAttribute('href', `${SITE_ORIGIN}${route === '/' ? '/' : route}`);
     }
-  }, [route]);
+  }, [route, quickViewProduct]);
+
+  const openQuickView = useCallback((product: Product) => {
+    setQuickViewProduct(product);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('item', product.id);
+      const nextRelative = `${url.pathname}${url.search}`;
+      if (`${window.location.pathname}${window.location.search}` !== nextRelative) {
+        window.history.replaceState({}, '', nextRelative);
+      }
+    }
+  }, []);
+
+  const closeQuickView = useCallback(() => {
+    setQuickViewProduct(null);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('item')) {
+        url.searchParams.delete('item');
+        const searchStr = url.searchParams.toString();
+        const nextRelative = `${url.pathname}${searchStr ? `?${searchStr}` : ''}`;
+        window.history.replaceState({}, '', nextRelative);
+      }
+    }
+  }, []);
 
   const navigate = useCallback(
     (
@@ -299,6 +340,7 @@ export function App(): React.ReactElement {
         setBookingInitialIssue('');
       }
 
+      setQuickViewProduct(null);
       setRoute(nextRoute);
       if (typeof window !== 'undefined') {
         const cleanQuery =
@@ -406,7 +448,7 @@ export function App(): React.ReactElement {
           <HomePage
             socialStats={socialStats}
             onNavigate={navigate}
-            onQuickView={(product) => setQuickViewProduct(product)}
+            onQuickView={openQuickView}
             onAddToCart={(product) => handleAddToCart(product, 1)}
             onBookCheckup={handleBookQuickModal}
           />
@@ -416,14 +458,14 @@ export function App(): React.ReactElement {
           <PlantsPage
             initialSearch={plantSearchPrefill}
             initialCategory={plantCategoryPrefill}
-            onQuickView={(product) => setQuickViewProduct(product)}
+            onQuickView={openQuickView}
             onAddToCart={(product) => handleAddToCart(product, 1)}
           />
         );
       case '/shop':
         return (
           <ShopPage
-            onQuickView={(product) => setQuickViewProduct(product)}
+            onQuickView={openQuickView}
             onAddToCart={(product) => handleAddToCart(product, 1)}
             onNavigate={(r) => navigate(r)}
           />
@@ -432,7 +474,7 @@ export function App(): React.ReactElement {
         return (
           <ClinicPage
             onAddToCart={(product) => handleAddToCart(product, 1)}
-            onQuickViewProduct={(product) => setQuickViewProduct(product)}
+            onQuickViewProduct={openQuickView}
             onBookWithSymptom={(issue) => handleBookFromAnywhere(issue)}
           />
         );
@@ -503,7 +545,7 @@ export function App(): React.ReactElement {
         open={assistantOpen}
         onOpenChange={setAssistantOpen}
         onAddToCart={(product) => handleAddToCart(product, 1)}
-        onQuickView={(product) => setQuickViewProduct(product)}
+        onQuickView={openQuickView}
         onNavigate={(r) => navigate(r)}
         onBookCheckup={(issue) => handleBookFromAnywhere(issue)}
       />
@@ -528,7 +570,7 @@ export function App(): React.ReactElement {
 
       <ProductModal
         product={quickViewProduct}
-        onClose={() => setQuickViewProduct(null)}
+        onClose={closeQuickView}
         onAddToCart={(product, qty) => handleAddToCart(product, qty)}
         onBookForProduct={(productName) => {
           setQuickViewProduct(null);

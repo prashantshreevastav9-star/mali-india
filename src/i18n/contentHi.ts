@@ -222,13 +222,13 @@ export const FAQ_ITEMS_HI: FaqItem[] = [
     id: 'faq-5',
     question: 'यदि मुझे अपना ₹99 वीडियो कॉल समय बदलना हो तो क्या करें?',
     answer:
-      'आप अपने तय समय से 4 घंटे पहले तक व्हाट्सएप (+91 7610232411) या ईमेल (contact@maliindia.com) पर संदेश भेजकर एक बार बिल्कुल मुफ्त समय बदल सकते हैं।',
+      'आप अपने तय समय से 4 घंटे पहले तक व्हाट्सएप (+91 7610232411) या ईमेल (contact@maliindia.com) पर संदेश भेजकर एक बार बिल्कुल मुफ्त समय बदल सकते हैं। बुकिंग नॉन-रिफंडेबल है।',
   },
   {
     id: 'faq-6',
-    question: 'शिपिंग चार्ज और क्षतिग्रस्त पौधे का रिप्लेसमेंट कैसे होता है?',
+    question: 'शिपिंग चार्ज और रिटर्न / रिफंड नियम क्या हैं?',
     answer:
-      'डिलीवरी चार्ज आपके शहर, राज्य व वजन के अनुसार ₹39 (इंदौर) से शुरू होता है और ₹699 या उससे अधिक के सभी पैन-इंडिया ऑर्डर पर शिपिंग बिल्कुल मुफ़्त हो जाती है (मूल डिलीवरी शुल्क की बचत चेकआउट पर दिखती है)। यदि कोई पौधा या बोतल रास्ते में क्षतिग्रस्त मिले, तो डिलीवरी के 24 घंटे के भीतर बिना काटा गया (uncut) अनबॉक्सिंग वीडियो भेजें—हम फ्री रिप्लेसमेंट या 5–7 कार्यदिवस में रिफंड देते हैं।',
+      'डिलीवरी चार्ज आपके शहर, राज्य व वजन के अनुसार ₹39 (इंदौर) से शुरू होता है और ₹699+ के सभी पैन-इंडिया ऑर्डर पर शिपिंग बिल्कुल मुफ़्त हो जाती है। जीवित पौधे व जैविक खाद नश्वर (perishable) कृषि उत्पाद होने के कारण किसी भी ऑर्डर पर रिटर्न, रिफंड या एक्सचेंज नहीं होता (सभी ऑर्डर फाइनल हैं; व्हाट्सएप पर देखभाल सहायता मुफ़्त मिलती है)।',
   },
 ];
 
@@ -403,26 +403,32 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
   'refund-shipping': {
     key: 'refund-shipping',
     route: '/refund-shipping',
-    title: 'रिफंड, कैंसिलेशन व शिपिंग नीति',
-    subtitle: 'वीडियो परामर्श, पैन-इंडिया कूरियर व जीवित पौधों की स्पष्ट समय-सीमा',
+    title: 'शिपिंग व नो-रिटर्न (अंतिम बिक्री) नीति',
+    subtitle: 'जीवित पौधों व जैविक खाद हेतु स्पष्ट नो-रिटर्न/नो-एक्सचेंज और पैन-इंडिया शिपिंग नियम',
     lastUpdated: 'अपडेटेड दिसंबर 2026',
     sections: [
       {
-        heading: '1. ₹99 लाइव वीडियो परामर्श — रिशेड्यूल व कैंसिलेशन',
+        heading: '1. रिटर्न, रिफंड व एक्सचेंज नीति — कोई रिटर्न / एक्सचेंज नहीं',
         paragraphs: [
-          'आप अपनी तय कॉल से 4 घंटे पहले तक व्हाट्सएप (+91 7610232411) या ईमेल (contact@maliindia.com) पर एक बार बिल्कुल मुफ्त समय बदल सकते हैं। 4 घंटे पहले तक रद्द करने पर ₹99 पूरा रिफंड मिलता है।',
+          'जीवित नर्सरी पौधों की नाजुक प्रकृति और शुद्ध जैविक खाद व तेलों की गुणवत्ता सुरक्षा के कारण, माली इंडिया किसी भी स्टोर उत्पाद या पौधे पर ऑर्डर/डिस्पैच के बाद रिटर्न, रिफंड या एक्सचेंज स्वीकार नहीं करता। कृपया चेकआउट से पहले पता व उत्पाद ध्यान से जांच लें — सभी बिक्री अंतिम (Final Sale) मानी जाती हैं।',
         ],
       },
       {
         heading: '2. पैन-इंडिया डिस्पैच व डिलीवरी समय',
         paragraphs: [
-          'जैविक खाद, नीम तेल, धुला कोकोपीट व कोको-प्लग पौधे 24–48 कार्य घंटों में इंदौर से डिस्पैच किए जाते हैं। पैन-इंडिया कूरियर में 3–5 कार्यदिवस लगते हैं (इंदौर 452xxx में सेम-डे/नेक्स्ट-डे)। ₹699 व उससे ऊपर के सभी पैन-इंडिया ऑर्डर पर शिपिंग मुफ़्त है (और मुफ़्त हुई डिलीवरी वैल्यू भी चेकआउट में दिखती है)।',
+          'जैविक खाद, नीम तेल, धुला कोकोपीट व कोको-प्लग पौधे 1–2 कार्यदिवसों (24–48 कार्य घंटों, सोम–शनि) में इंदौर से डिस्पैच किए जाते हैं। मुख्य शहरों में कूरियर में 3–5 कार्यदिवस (दूरस्थ/पहाड़ी क्षेत्रों में 5–7 दिन, इंदौर 452xxx में सेम-डे/नेक्स्ट-डे) लगते हैं। ₹699+ के सभी पैन-इंडिया ऑर्डर पर शिपिंग मुफ़्त है।',
         ],
       },
       {
-        heading: '3. रिफंड समय-सीमा (5–7 कार्यदिवस) व अनबॉक्सिंग नियम',
+        heading: '3. कूरियर के बाद पौधे की देखभाल सहायता',
         paragraphs: [
-          'स्वीकृत रिफंड 5–7 कार्यदिवसों में मूल भुगतान माध्यम में वापस किया जाता है। क्षतिग्रस्त पौधे, कांच बाउल या लीक हुई बोतल के मुफ्त रिप्लेसमेंट हेतु डिलीवरी के 24 घंटे के भीतर बिना कटा (uncut) अनबॉक्सिंग वीडियो +91 7610232411 पर साझा करना अनिवार्य है।',
+          'यात्रा के दौरान पौधों की कुछ पत्तियाँ झुकना या झड़ना सामान्य प्रक्रिया है—यह रिटर्न या रिफंड के दायरे में नहीं आता। छाया और हल्के पानी से पौधे 3–5 दिन में संभल जाते हैं। किसी भी देखभाल सलाह के लिए व्हाट्सएप (+91 7610232411) पर मुफ़्त मार्गदर्शन पाएं।',
+        ],
+      },
+      {
+        heading: '4. ₹99 लाइव वीडियो परामर्श — रिशेड्यूल नियम',
+        paragraphs: [
+          '₹99 लाइव वीडियो जांच के समय से 4 घंटे पहले तक व्हाट्सएप (+91 7610232411) पर एक बार मुफ़्त समय बदला जा सकता है; परामर्श बुकिंग नॉन-रिफंडेबल है।',
         ],
       },
     ],
@@ -641,13 +647,13 @@ export const FAQ_ITEMS_HINGLISH: FaqItem[] = [
     id: 'faq-5',
     question: 'Agar mujhe apna ₹99 video slot reschedule karna ho to?',
     answer:
-      'Appointment time se 4 ghante pehle tak WhatsApp (+91 7610232411) par message karke aap bilkul free ek baar time change kar sakte hain.',
+      'Appointment time se 4 ghante pehle tak WhatsApp (+91 7610232411) par message karke aap bilkul free ek baar time change kar sakte hain. Consultation booking non-refundable hoti hai.',
   },
   {
     id: 'faq-6',
-    question: 'Shipping charge aur damaged plant replacement rule kya hai?',
+    question: 'Shipping charge aur return / refund policy kya hai?',
     answer:
-      'Delivery charge aapke City, State aur parcel weight ke hisab se automatically calculate hota hai (₹39 se start) — aur ₹699 ya usse zyada ke sabhi All-India orders par delivery bilkul FREE ho jaati hai (kitna delivery charge waive hua wo bhi checkout me dikhta hai). Agar raaste me koi plant ya bottle damage ho, to 24 ghante ke andar uncut unboxing video bhej dein — free replacement ya 5–7 din me refund mil jaayega.',
+      'Delivery charge aapke City, State aur weight ke hisab se calculate hota hai (₹39 se start) — aur ₹699+ ke sabhi All-India orders par delivery bilkul FREE ho jaati hai. Live plants aur organic khaad perishable items hone ki wajah se kisi bhi product par Return, Refund ya Exchange nahi hota (All Sales Final • WhatsApp par free plant care help hamesha milti hai).',
   },
 ];
 

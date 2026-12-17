@@ -40,12 +40,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-5',
     question: 'What if I need to reschedule my ₹99 consultation slot?',
     answer:
-      'You can reschedule your ₹99 Live Video Checkup once completely free of charge up to 4 hours before your scheduled time slot simply by messaging our team on WhatsApp (+91 7610232411) or emailing contact@maliindia.com.',
+      'You can reschedule your ₹99 Live Video Checkup once completely free of charge up to 4 hours before your scheduled time slot simply by messaging our team on WhatsApp (+91 7610232411) or emailing contact@maliindia.com. Bookings are non-refundable.',
   },
   {
     id: 'faq-6',
-    question: 'How does shipping & damaged plant replacement work?',
+    question: 'What are the shipping charges & return/refund policy?',
     answer:
-      'Delivery charges are calculated automatically by your City, State & parcel weight starting ₹39 (Indore) — and ALL-India orders of ₹699 or above qualify for 100% FREE shipping (showing the exact waived delivery value at checkout). For transit damage, share a continuous uncut unboxing video within 24 hours of delivery for a free replacement or 5–7 business day refund.',
+      'Delivery charges are calculated automatically by your City, State & parcel weight starting ₹39 (Indore) — and ALL-India orders of ₹699+ qualify for FREE shipping. Because live nursery plants and organic fertilisers are perishable items, all orders are final: Mali India strictly does NOT accept returns, refunds, or exchanges once ordered/dispatched (free WhatsApp plant recovery guidance is included).',
   },
 ];

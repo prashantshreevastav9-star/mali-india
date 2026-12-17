@@ -49,8 +49,8 @@ const TRUST_PILLARS: Record<
       icon: 'video',
     },
     {
-      title: '24-Hr Replacement Guarantee',
-      desc: 'Share a continuous unboxing clip within 24 hours of delivery for a prompt free replacement.',
+      title: 'Safe Coco-Plug & Kraft Pack',
+      desc: 'Breathable plant packing & leak-safe pouches. Strictly no return/exchange on dispatched orders.',
       icon: 'shield',
     },
   ],
@@ -71,8 +71,8 @@ const TRUST_PILLARS: Record<
       icon: 'video',
     },
     {
-      title: '24-घंटे रिप्लेसमेंट गारंटी',
-      desc: 'डिलीवरी के 24 घंटे के भीतर बिना कटा अनबॉक्सिंग वीडियो भेजने पर तुरंत मुफ्त रिप्लेसमेंट।',
+      title: 'सुरक्षित कोको-प्लग व क्राफ्ट पैकिंग',
+      desc: 'हवादार पौधा पैकिंग व लीक-प्रूफ पाउच। ऑर्डर पर नो-रिटर्न व नो-एक्सचेंज नीति लागू (अंतिम बिक्री)।',
       icon: 'shield',
     },
   ],
@@ -93,8 +93,8 @@ const TRUST_PILLARS: Record<
       icon: 'video',
     },
     {
-      title: '24-Hr Unboxing Guarantee',
-      desc: 'Transit me kisi bhi nuksan par 24 ghante ke andar unboxing video bhejein — free replacement.',
+      title: 'Safe Coco-Plug & Kraft Pack',
+      desc: 'Breathable plant packing + leak-safe kraft box. Orders final (No Return/Exchange policy).',
       icon: 'shield',
     },
   ],

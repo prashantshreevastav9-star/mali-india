@@ -176,7 +176,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
       {
         heading: '2. Scope of Services & Pricing in INR (₹)',
         paragraphs: [
-          'All consultancy fees (including the ₹99 Live Video Garden Checkup) and organic store product prices listed on Mali India are stated transparently in Indian Rupees (INR / ₹) inclusive of GST where applicable. Delivery charges vary fairly by destination State/City and parcel weight starting ₹39, and become ₹0 FREE All-India on orders of ₹699 or above—displayed transparently prior to checkout. See our Refund, Cancellation & Shipping Policy (/refund-shipping) for complete dispatch & replacement rules.',
+          'All consultancy fees (including the ₹99 Live Video Garden Checkup) and organic store product prices listed on Mali India are stated transparently in Indian Rupees (INR / ₹) inclusive of GST where applicable. Delivery charges vary fairly by destination State/City and parcel weight starting ₹39, and become ₹0 FREE All-India on orders of ₹699 or above—displayed transparently prior to checkout. See our Shipping, Return & Final-Sale Policy (/refund-shipping) for complete dispatch & no-return rules.',
         ],
       },
       {
@@ -202,34 +202,35 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
   'refund-shipping': {
     key: 'refund-shipping',
     route: '/refund-shipping',
-    title: 'Refund, Cancellation & Shipping Policy',
-    subtitle: 'Clear timelines for Video Consultations, Pan-India Courier Dispatch & Live Plant Care',
+    title: 'Shipping, Return & Final-Sale Policy',
+    subtitle: 'Transparent No-Return Policy for Live Plants & Organic Inputs + Pan-India Dispatch Rules',
     lastUpdated: 'Updated December 2026',
     sections: [
       {
-        heading: '1. ₹99 Live Video Consultation — Rescheduling & Cancellation',
+        heading: '1. Return, Refund & Exchange Policy — Strictly No Returns / All Sales Final',
         paragraphs: [
-          'Life gets busy—you may reschedule your ₹99 Live Video Garden Checkup completely free of charge up to 4 hours prior to your confirmed appointment slot by contacting us on WhatsApp (+91 7610232411) or email (contact@maliindia.com).',
-          'Cancellations requested at least 4 hours before the scheduled slot qualify for a full ₹99 refund. Missed calls without prior notice (no-show) may be rescheduled once at our discretion within 48 hours.',
+          'Due to the perishable biological nature of live nursery plants and hygiene/purity standards for openable organic composts, oils, and soil amendments, Mali India strictly does NOT accept returns, refunds, or exchanges on any store product once ordered/dispatched.',
+          'Please verify your delivery address, pincode, and selected items carefully before completing checkout. Every order is considered final sale.',
         ],
       },
       {
         heading: '2. Pan-India Dispatch & Delivery Timeline',
         paragraphs: [
-          'Organic Compost & Manures, Cold-Pressed Neem Oil, and Washed Coco Peat are packed securely in plastic-minimized kraft packaging and dispatched within 24–48 business hours. Standard Pan-India courier delivery takes 3–5 business days depending on your Indian pincode (Indore 452xxx orders arrive Same-Day / Next-Day).',
-          'Shipping is complimentary All-India on all store orders of ₹699 or above (with the waived city delivery charge displayed clearly in cart & checkout); orders below ₹699 carry dynamic destination-based packaging & courier charges calculated automatically from your city, state, pincode, and weight.',
+          'Organic Compost & Manures, Cold-Pressed Neem Oil, Washed Coco Peat, and hardy Coco-Plug plants are packed securely in breathable / plastic-minimized kraft packaging and dispatched within 1–2 business days (24–48 business hours, Mon–Sat). Standard Pan-India courier delivery takes 3–5 business days across metros (up to 5–7 days for remote / hill pincodes; Indore 452xxx orders arrive Same-Day / Next-Day).',
+          'Shipping is complimentary All-India on all store orders of ₹699 or above; orders below ₹699 carry transparent destination & weight-based courier charges calculated at checkout.',
         ],
       },
       {
-        heading: '3. Order Cancellation & Refund Timeline (5–7 Business Days)',
+        heading: '3. Natural Transit Stress & Complimentary Care Support',
         paragraphs: [
-          'Orders can be cancelled before dispatch confirmation for a 100% refund. Once an approved refund is initiated for a cancelled order, missed consultation, or verified damaged item, the amount is credited back to your original payment method (UPI, bank account, or card) within 5–7 business days.',
+          'Live plants travelling via courier may show normal temporary leaf droop, a few shed leaves, or mild soil settling—this does not qualify for returns, refunds, or replacements. Place the plant in bright indirect shade, water lightly once dry, and recovery typically begins within 3–5 days.',
+          'Free post-delivery plant recovery advice is always available via WhatsApp (+91 7610232411) or email (contact@maliindia.com).',
         ],
       },
       {
-        heading: '4. Live Plant & Transit Damage Replacement Policy',
+        heading: '4. ₹99 Live Video Consultation — Rescheduling Policy',
         paragraphs: [
-          'To keep replacement verification fair and transparent, requests for damaged live plants, broken glass bowls, or leaked bottles must be raised within 24 hours of delivery strictly upon sharing a continuous, uncut unboxing video showing the sealed shipping label and the damaged item on WhatsApp (+91 7610232411) or email (contact@maliindia.com). Verified claims receive a free replacement dispatch or full refund.',
+          'For ₹99 Live Video Garden Checkup bookings, you may reschedule your appointment slot once free of charge up to 4 hours prior to the confirmed time by messaging WhatsApp (+91 7610232411). Consultation bookings are also non-refundable once confirmed.',
         ],
       },
     ],

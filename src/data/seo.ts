@@ -185,14 +185,14 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
     breadcrumbName: 'Terms',
   },
   '/refund-shipping': {
-    title: 'Shipping & Transit Guarantee Policy — Pan-India Live Plants & Khaad | Mali India',
+    title: 'Shipping & Final-Sale No-Return Policy — Pan-India Live Plants & Khaad | Mali India',
     description:
-      'All-India courier rates starting ₹39, FREE Pan-India shipping above ₹699, and 48-hour live plant transit protection guarantee at Mali India.',
-    keywords: 'Mali India shipping policy, free shipping organic khaad, live plant transit guarantee',
-    h1: 'Pan-India Shipping & Live Transit Replacement Guarantee',
+      'All-India courier rates starting ₹39, FREE Pan-India shipping above ₹699, 1–2 day dispatch, and clear final-sale no-return/no-exchange policy for live plants & organic khaad.',
+    keywords: 'Mali India shipping policy, free shipping organic khaad, Mali India no return policy',
+    h1: 'Pan-India Shipping & Final-Sale (No-Return) Policy',
     ssrIntro:
-      'Fast dispatch within 24–48 hrs across India and complimentary Pan-India shipping on orders ₹699+.',
-    breadcrumbName: 'Shipping & Refunds',
+      'Fast dispatch within 1–2 business days across India, FREE shipping on orders ₹699+, and clear final-sale rules for perishable plants & organic inputs.',
+    breadcrumbName: 'Shipping & Returns',
   },
   '/track': {
     title: 'Track Your Order Live — Mali India',

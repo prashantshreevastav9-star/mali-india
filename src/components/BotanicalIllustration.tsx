@@ -16,12 +16,12 @@ const TerracottaPot: React.FC<{ cx?: number; topY?: number; width?: number }> = 
   return (
     <g>
       {/* Subtle ground shadow */}
-      <ellipse cx={cx} cy={topY + 42} rx={bottomHalf + 8} ry="5" fill="#1C2621" fillOpacity="0.12" />
+      <ellipse cx={cx} cy={topY + 42} rx={bottomHalf + 8} ry="5" fill="#0D1B18" fillOpacity="0.12" />
       {/* Pot body */}
       <path
         d={`M${cx - half + 4} ${topY + 9} L${cx + half - 4} ${topY + 9} L${cx + bottomHalf} ${topY + 41} C${cx + bottomHalf - 2} ${topY + 44} ${cx - bottomHalf + 2} ${topY + 44} ${cx - bottomHalf} ${topY + 41} Z`}
         fill="#B65A38"
-        stroke="#0C472D"
+        stroke="#013230"
         strokeWidth="1.2"
       />
       {/* Warm terracotta highlight stripe */}
@@ -40,13 +40,13 @@ const TerracottaPot: React.FC<{ cx?: number; topY?: number; width?: number }> = 
         height="10"
         rx="4"
         fill="#C66B47"
-        stroke="#0C472D"
+        stroke="#013230"
         strokeWidth="1.2"
       />
       {/* Decorative brass/white chalk ring */}
       <path
         d={`M${cx - half + 8} ${topY + 23} Q${cx} ${topY + 27} ${cx + half - 8} ${topY + 23}`}
-        stroke="#F7F5EE"
+        stroke="#F3EBDD"
         strokeWidth="1.2"
         strokeDasharray="3 3"
         opacity="0.65"
@@ -65,8 +65,8 @@ const JharokhaHalo: React.FC<{ accent?: string }> = ({ accent = '#DF9D26' }) => 
     {/* Scalloped courtyard arch frame */}
     <path
       d="M36 176 V92 C36 52 68 24 110 24 C152 24 184 52 184 92 V176 Z"
-      fill="#F7F5EE"
-      stroke="#DCD6C8"
+      fill="#F3EBDD"
+      stroke="#D3C5AF"
       strokeWidth="1.2"
     />
     <path
@@ -91,13 +91,13 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
         <svg viewBox="0 0 220 200" fill="none" className={className} aria-hidden="true">
           <JharokhaHalo />
           {/* Tulsi Vrindavan Pedestal Pot */}
-          <rect x="74" y="128" width="72" height="10" rx="3" fill="#B65A38" stroke="#0C472D" strokeWidth="1.2" />
-          <path d="M80 138 H140 L146 172 H74 L80 138 Z" fill="#A84A2D" stroke="#0C472D" strokeWidth="1.2" />
-          <rect x="92" y="146" width="36" height="18" rx="3" fill="#F7F5EE" fillOpacity="0.22" stroke="#F7F5EE" strokeWidth="0.9" />
+          <rect x="74" y="128" width="72" height="10" rx="3" fill="#B65A38" stroke="#013230" strokeWidth="1.2" />
+          <path d="M80 138 H140 L146 172 H74 L80 138 Z" fill="#D14918" stroke="#013230" strokeWidth="1.2" />
+          <rect x="92" y="146" width="36" height="18" rx="3" fill="#F3EBDD" fillOpacity="0.22" stroke="#F3EBDD" strokeWidth="0.9" />
           {/* Sacred Tulsi Stems & Opposite Leaves + Manjari */}
-          <path d="M110 128 V60" stroke="#0C472D" strokeWidth="2.2" strokeLinecap="round" />
-          <path d="M110 112 C94 102 82 90 76 76" stroke="#0C472D" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M110 108 C126 98 138 86 144 72" stroke="#0C472D" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M110 128 V60" stroke="#013230" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M110 112 C94 102 82 90 76 76" stroke="#013230" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M110 108 C126 98 138 86 144 72" stroke="#013230" strokeWidth="1.8" strokeLinecap="round" />
           {[
             [110, 56, 0],
             [97, 74, -35],
@@ -116,8 +116,8 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
               rx="10"
               ry="5.5"
               transform={`rotate(${rot} ${lx} ${ly})`}
-              fill={idx % 3 === 0 ? '#18643D' : '#0C472D'}
-              stroke="#083521"
+              fill={idx % 3 === 0 ? '#18643D' : '#013230'}
+              stroke="#002220"
               strokeWidth="0.8"
             />
           ))}
@@ -155,7 +155,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
                     rx="7.5"
                     ry="3.8"
                     transform={`rotate(${branch.dir * (25 + li * 5)} ${branch.cx + offsetX} ${branch.cy + offsetY})`}
-                    fill={li % 2 === 0 ? '#0C472D' : '#1E7347'}
+                    fill={li % 2 === 0 ? '#013230' : '#1E7347'}
                   />
                 );
               })}
@@ -171,11 +171,11 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
           <JharokhaHalo />
           <TerracottaPot />
           {/* Rosette of fleshy medicinal Aloe & herbal blades */}
-          <path d="M110 128 C96 100 66 80 54 64 C72 68 92 92 106 128 Z" fill="#1C6B43" stroke="#0C472D" strokeWidth="1.1" />
-          <path d="M110 128 C124 100 154 80 166 64 C148 68 128 92 114 128 Z" fill="#1C6B43" stroke="#0C472D" strokeWidth="1.1" />
-          <path d="M107 128 C96 92 84 62 82 44 C94 56 105 88 112 128 Z" fill="#257D4F" stroke="#0C472D" strokeWidth="1.1" />
-          <path d="M113 128 C124 92 136 62 138 44 C126 56 115 88 108 128 Z" fill="#257D4F" stroke="#0C472D" strokeWidth="1.1" />
-          <path d="M110 128 C105 90 105 56 110 34 C115 56 115 90 110 128 Z" fill="#0C472D" />
+          <path d="M110 128 C96 100 66 80 54 64 C72 68 92 92 106 128 Z" fill="#1C6B43" stroke="#013230" strokeWidth="1.1" />
+          <path d="M110 128 C124 100 154 80 166 64 C148 68 128 92 114 128 Z" fill="#1C6B43" stroke="#013230" strokeWidth="1.1" />
+          <path d="M107 128 C96 92 84 62 82 44 C94 56 105 88 112 128 Z" fill="#257D4F" stroke="#013230" strokeWidth="1.1" />
+          <path d="M113 128 C124 92 136 62 138 44 C126 56 115 88 108 128 Z" fill="#257D4F" stroke="#013230" strokeWidth="1.1" />
+          <path d="M110 128 C105 90 105 56 110 34 C115 56 115 90 110 128 Z" fill="#013230" />
           {/* Tiny haldi-gold healing flower stalk */}
           <circle cx="110" cy="34" r="3" fill="#DF9D26" />
         </svg>
@@ -187,9 +187,9 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
           <JharokhaHalo />
           <TerracottaPot />
           {/* Bushy green Mogra / Parijat shrub */}
-          <path d="M110 128 C108 102 96 86 78 72" stroke="#0C472D" strokeWidth="2" strokeLinecap="round" />
-          <path d="M110 128 C112 98 124 80 144 68" stroke="#0C472D" strokeWidth="2" strokeLinecap="round" />
-          <path d="M110 128 V62" stroke="#0C472D" strokeWidth="2" strokeLinecap="round" />
+          <path d="M110 128 C108 102 96 86 78 72" stroke="#013230" strokeWidth="2" strokeLinecap="round" />
+          <path d="M110 128 C112 98 124 80 144 68" stroke="#013230" strokeWidth="2" strokeLinecap="round" />
+          <path d="M110 128 V62" stroke="#013230" strokeWidth="2" strokeLinecap="round" />
           {[
             [88, 92, -30],
             [132, 90, 30],
@@ -205,7 +205,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
               rx="11"
               ry="6"
               transform={`rotate(${r} ${x} ${y})`}
-              fill="#0C472D"
+              fill="#013230"
             />
           ))}
           {/* White star-like Mogra / Parijat blooms with Haldi orange center */}
@@ -224,7 +224,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
                   ry="6"
                   transform={`rotate(${deg} ${fx} ${fy})`}
                   fill="#FFFDF8"
-                  stroke="#DCD6C8"
+                  stroke="#D3C5AF"
                   strokeWidth="0.8"
                 />
               ))}
@@ -237,12 +237,12 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
     case 'hibiscus-gudhal':
       return (
         <svg viewBox="0 0 220 200" fill="none" className={className} aria-hidden="true">
-          <JharokhaHalo accent="#A84A2D" />
+          <JharokhaHalo accent="#D14918" />
           <TerracottaPot />
-          <path d="M110 128 V76 M110 106 L82 86 M110 98 L138 78" stroke="#0C472D" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M110 128 V76 M110 106 L82 86 M110 98 L138 78" stroke="#013230" strokeWidth="2.2" strokeLinecap="round" />
           <ellipse cx="86" cy="100" rx="12" ry="6.5" transform="rotate(-25 86 100)" fill="#18643D" />
-          <ellipse cx="134" cy="96" rx="12" ry="6.5" transform="rotate(25 134 96)" fill="#0C472D" />
-          <ellipse cx="98" cy="78" rx="10" ry="5.5" transform="rotate(-35 98 78)" fill="#0C472D" />
+          <ellipse cx="134" cy="96" rx="12" ry="6.5" transform="rotate(25 134 96)" fill="#013230" />
+          <ellipse cx="98" cy="78" rx="10" ry="5.5" transform="rotate(-35 98 78)" fill="#013230" />
           {/* 5-Petal Sacred Red-Terracotta Gudhal Bloom */}
           <g transform="translate(110 62)">
             {[0, 72, 144, 216, 288].map((deg) => (
@@ -269,10 +269,10 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
     case 'flowering-gulab':
       return (
         <svg viewBox="0 0 220 200" fill="none" className={className} aria-hidden="true">
-          <JharokhaHalo accent="#A84A2D" />
+          <JharokhaHalo accent="#D14918" />
           <TerracottaPot />
-          <path d="M110 128 V72 M110 104 L84 82 M110 96 L136 80" stroke="#0C472D" strokeWidth="2" strokeLinecap="round" />
-          <ellipse cx="86" cy="94" rx="11" ry="5.5" transform="rotate(-28 86 94)" fill="#0C472D" />
+          <path d="M110 128 V72 M110 104 L84 82 M110 96 L136 80" stroke="#013230" strokeWidth="2" strokeLinecap="round" />
+          <ellipse cx="86" cy="94" rx="11" ry="5.5" transform="rotate(-28 86 94)" fill="#013230" />
           <ellipse cx="134" cy="92" rx="11" ry="5.5" transform="rotate(28 134 92)" fill="#18643D" />
           {/* Layered Gulab / Marigold blooms */}
           {[
@@ -281,8 +281,8 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
             [138, 74, 11, '#C95E4B'],
           ].map(([cx, cy, r, fill], idx) => (
             <g key={idx}>
-              <circle cx={cx as number} cy={cy as number} r={r as number} fill={fill as string} stroke="#0C472D" strokeWidth="0.9" />
-              <circle cx={cx as number} cy={cy as number} r={(r as number) * 0.62} fill="#F7F5EE" fillOpacity="0.22" />
+              <circle cx={cx as number} cy={cy as number} r={r as number} fill={fill as string} stroke="#013230" strokeWidth="0.9" />
+              <circle cx={cx as number} cy={cy as number} r={(r as number) * 0.62} fill="#F3EBDD" fillOpacity="0.22" />
               <circle cx={cx as number} cy={cy as number} r={(r as number) * 0.28} fill="#DF9D26" />
             </g>
           ))}
@@ -304,7 +304,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
           {/* Twining green creeper */}
           <path
             d="M110 128 C90 112 80 90 92 68 C104 48 128 54 134 78 C138 96 126 112 118 122"
-            stroke="#0C472D"
+            stroke="#013230"
             strokeWidth="2"
             fill="none"
           />
@@ -343,7 +343,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
             'M114 128 C126 92 148 68 170 56',
           ].map((d, idx) => (
             <g key={idx}>
-              <path d={d} stroke="#0C472D" strokeWidth="2" strokeLinecap="round" />
+              <path d={d} stroke="#013230" strokeWidth="2" strokeLinecap="round" />
             </g>
           ))}
           {/* Feather leaflets */}
@@ -364,7 +364,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
               rx="14"
               ry="3.5"
               transform={`rotate(${rot} ${lx} ${ly})`}
-              fill={idx % 2 === 0 ? '#0C472D' : '#1E7347'}
+              fill={idx % 2 === 0 ? '#013230' : '#1E7347'}
             />
           ))}
         </svg>
@@ -378,7 +378,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
           {/* Architectural upright Sansevieria swords with golden border */}
           <path d="M90 128 C82 96 82 68 88 52 C96 68 98 98 98 128 Z" fill="#185C3A" stroke="#DF9D26" strokeWidth="1.2" />
           <path d="M126 128 C134 96 134 68 128 52 C120 68 118 98 118 128 Z" fill="#185C3A" stroke="#DF9D26" strokeWidth="1.2" />
-          <path d="M104 128 C98 88 100 54 110 34 C120 54 122 88 116 128 Z" fill="#0C472D" stroke="#DF9D26" strokeWidth="1.3" />
+          <path d="M104 128 C98 88 100 54 110 34 C120 54 122 88 116 128 Z" fill="#013230" stroke="#DF9D26" strokeWidth="1.3" />
           {/* Variegated horizontal bands */}
           <line x1="103" y1="68" x2="117" y2="68" stroke="#5EA479" strokeWidth="2" strokeOpacity="0.55" />
           <line x1="102" y1="88" x2="118" y2="88" stroke="#5EA479" strokeWidth="2" strokeOpacity="0.55" />
@@ -392,7 +392,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
           <TerracottaPot />
           {/* Coir moss pole + trailing heart-shaped Pothos */}
           <rect x="105" y="48" width="10" height="80" rx="4" fill="#9E7B56" stroke="#6E5235" strokeWidth="1" />
-          <path d="M110 122 C88 110 76 86 92 68 C104 54 128 60 132 82 C136 100 148 112 156 126" stroke="#0C472D" strokeWidth="2" fill="none" />
+          <path d="M110 122 C88 110 76 86 92 68 C104 54 128 60 132 82 C136 100 148 112 156 126" stroke="#013230" strokeWidth="2" fill="none" />
           {[
             [86, 94, -30],
             [92, 68, -20],
@@ -405,7 +405,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
               d={`M${x} ${y} C${x - 10} ${y - 8} ${x - 12} ${y + 6} ${x} ${y + 12} C${x + 12} ${y + 6} ${x + 10} ${y - 8} ${x} ${y} Z`}
               transform={`rotate(${rot} ${x} ${y})`}
               fill={idx % 2 === 0 ? '#1B6E43' : '#2E8654'}
-              stroke="#0C472D"
+              stroke="#013230"
               strokeWidth="0.9"
             />
           ))}
@@ -434,7 +434,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
               cx={cx}
               cy={cy}
               r="9"
-              fill={idx % 2 === 0 ? '#1E7347' : '#0C472D'}
+              fill={idx % 2 === 0 ? '#1E7347' : '#013230'}
               stroke="#DF9D26"
               strokeWidth="0.6"
             />
@@ -449,13 +449,13 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
           <TerracottaPot />
           {/* Sturdy mini tree trunk & leafy citrus crown */}
           <path d="M110 128 V76 M110 98 L86 78 M110 92 L134 74" stroke="#5A3F2B" strokeWidth="3.2" strokeLinecap="round" />
-          <circle cx="110" cy="64" r="30" fill="#0C472D" fillOpacity="0.92" />
+          <circle cx="110" cy="64" r="30" fill="#013230" fillOpacity="0.92" />
           <circle cx="88" cy="76" r="18" fill="#18643D" />
           <circle cx="132" cy="76" r="18" fill="#18643D" />
           {/* Bright Kagzi Nimbu / Anar fruits */}
-          <circle cx="94" cy="68" r="6.5" fill="#DF9D26" stroke="#F7F5EE" strokeWidth="0.9" />
-          <circle cx="122" cy="58" r="6.5" fill="#DF9D26" stroke="#F7F5EE" strokeWidth="0.9" />
-          <circle cx="128" cy="80" r="6" fill="#E3AB3B" stroke="#F7F5EE" strokeWidth="0.9" />
+          <circle cx="94" cy="68" r="6.5" fill="#DF9D26" stroke="#F3EBDD" strokeWidth="0.9" />
+          <circle cx="122" cy="58" r="6.5" fill="#DF9D26" stroke="#F3EBDD" strokeWidth="0.9" />
+          <circle cx="128" cy="80" r="6" fill="#E3AB3B" stroke="#F3EBDD" strokeWidth="0.9" />
         </svg>
       );
 
@@ -465,15 +465,15 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
           <JharokhaHalo />
           <path
             d="M66 56 L154 56 L162 154 C162 160 157 164 150 164 H70 C63 164 58 160 58 154 L66 56 Z"
-            fill="#EDEAE0"
-            stroke="#0C472D"
+            fill="#E9DEC9"
+            stroke="#013230"
             strokeWidth="1.5"
           />
-          <path d="M65 72 H155" stroke="#DCD6C8" strokeWidth="1.2" strokeDasharray="3 3" />
-          <rect x="77" y="88" width="66" height="54" rx="8" fill="#F7F5EE" stroke="#0C472D" strokeWidth="1.2" />
+          <path d="M65 72 H155" stroke="#D3C5AF" strokeWidth="1.2" strokeDasharray="3 3" />
+          <rect x="77" y="88" width="66" height="54" rx="8" fill="#F3EBDD" stroke="#013230" strokeWidth="1.2" />
           <path
             d="M110 126 V100 M110 112 C102 108 98 100 102 95 C107 98 110 104 110 112 Z M110 109 C118 105 122 97 118 92 C113 95 110 101 110 109 Z"
-            stroke="#0C472D"
+            stroke="#013230"
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -485,27 +485,27 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
     case 'rose-booster':
       return (
         <svg viewBox="0 0 220 200" fill="none" className={className} aria-hidden="true">
-          <JharokhaHalo accent="#A84A2D" />
-          <rect x="74" y="86" width="72" height="72" rx="14" fill="#EDEAE0" stroke="#0C472D" strokeWidth="1.5" />
-          <rect x="82" y="72" width="56" height="14" rx="4" fill="#0C472D" />
-          <path d="M110 66 V34" stroke="#0C472D" strokeWidth="1.5" strokeLinecap="round" />
+          <JharokhaHalo accent="#D14918" />
+          <rect x="74" y="86" width="72" height="72" rx="14" fill="#E9DEC9" stroke="#013230" strokeWidth="1.5" />
+          <rect x="82" y="72" width="56" height="14" rx="4" fill="#013230" />
+          <path d="M110 66 V34" stroke="#013230" strokeWidth="1.5" strokeLinecap="round" />
           <path
             d="M110 54 C97 48 92 34 103 28 C110 32 112 43 110 54 Z"
             fill="#DF9D26"
             fillOpacity="0.28"
-            stroke="#0C472D"
+            stroke="#013230"
             strokeWidth="1.4"
           />
           <path
             d="M110 54 C123 48 128 34 117 28 C110 32 108 43 110 54 Z"
             fill="#DF9D26"
             fillOpacity="0.45"
-            stroke="#0C472D"
+            stroke="#013230"
             strokeWidth="1.4"
           />
           <circle cx="110" cy="39" r="4" fill="#DF9D26" />
-          <line x1="90" y1="114" x2="130" y2="114" stroke="#0C472D" strokeWidth="1.3" />
-          <line x1="96" y1="126" x2="124" y2="126" stroke="#4A5951" strokeWidth="1.1" />
+          <line x1="90" y1="114" x2="130" y2="114" stroke="#013230" strokeWidth="1.3" />
+          <line x1="96" y1="126" x2="124" y2="126" stroke="#405651" strokeWidth="1.1" />
           <circle cx="110" cy="141" r="4" fill="#DF9D26" />
         </svg>
       );
@@ -514,13 +514,13 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
       return (
         <svg viewBox="0 0 220 200" fill="none" className={className} aria-hidden="true">
           <JharokhaHalo />
-          <path d="M52 132 H168 L160 156 H60 L52 132 Z" fill="#EDEAE0" stroke="#0C472D" strokeWidth="1.5" />
-          <path d="M56 132 H164" stroke="#0C472D" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M52 132 H168 L160 156 H60 L52 132 Z" fill="#E9DEC9" stroke="#013230" strokeWidth="1.5" />
+          <path d="M56 132 H164" stroke="#013230" strokeWidth="2.5" strokeLinecap="round" />
           {[72, 86, 100, 114, 128, 142].map((x, idx) => (
             <g key={x}>
               <path
                 d={`M${x} 131 V${idx % 2 === 0 ? 86 : 94}`}
-                stroke="#0C472D"
+                stroke="#013230"
                 strokeWidth="1.5"
                 strokeLinecap="round"
               />
@@ -530,7 +530,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
                 rx="5"
                 ry="3"
                 transform={`rotate(-25 ${x - 5} ${idx % 2 === 0 ? 85 : 93})`}
-                fill="#0C472D"
+                fill="#013230"
                 fillOpacity="0.85"
               />
               <ellipse
@@ -539,7 +539,7 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
                 rx="5"
                 ry="3"
                 transform={`rotate(25 ${x + 5} ${idx % 2 === 0 ? 87 : 95})`}
-                fill={idx === 2 ? '#DF9D26' : '#0C472D'}
+                fill={idx === 2 ? '#DF9D26' : '#013230'}
               />
             </g>
           ))}
@@ -550,20 +550,20 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
       return (
         <svg viewBox="0 0 220 200" fill="none" className={className} aria-hidden="true">
           <JharokhaHalo />
-          <rect x="84" y="76" width="52" height="86" rx="10" fill="#DF9D26" fillOpacity="0.24" stroke="#0C472D" strokeWidth="1.5" />
-          <rect x="97" y="54" width="26" height="22" rx="4" fill="#EDEAE0" stroke="#0C472D" strokeWidth="1.4" />
-          <rect x="102" y="36" width="16" height="18" rx="6" fill="#0C472D" />
-          <rect x="92" y="96" width="36" height="44" rx="4" fill="#F7F5EE" stroke="#0C472D" strokeWidth="1.1" />
+          <rect x="84" y="76" width="52" height="86" rx="10" fill="#DF9D26" fillOpacity="0.24" stroke="#013230" strokeWidth="1.5" />
+          <rect x="97" y="54" width="26" height="22" rx="4" fill="#E9DEC9" stroke="#013230" strokeWidth="1.4" />
+          <rect x="102" y="36" width="16" height="18" rx="6" fill="#013230" />
+          <rect x="92" y="96" width="36" height="44" rx="4" fill="#F3EBDD" stroke="#013230" strokeWidth="1.1" />
           <path
             d="M110 130 V106 M110 120 C103 117 101 111 106 108 M110 114 C117 111 119 105 114 102"
-            stroke="#0C472D"
+            stroke="#013230"
             strokeWidth="1.4"
             strokeLinecap="round"
           />
           <path
             d="M156 58 C156 58 164 68 164 74 C164 78.4 160.4 82 156 82 C151.6 82 148 78.4 148 74 C148 68 156 58 156 58 Z"
             fill="#DF9D26"
-            stroke="#0C472D"
+            stroke="#013230"
             strokeWidth="1.2"
           />
         </svg>
@@ -575,13 +575,13 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
           <JharokhaHalo />
           <path
             d="M64 114 H156 C154 146 135 162 110 162 C85 162 66 146 64 114 Z"
-            fill="#EDEAE0"
-            stroke="#0C472D"
+            fill="#E9DEC9"
+            stroke="#013230"
             strokeWidth="1.5"
           />
-          <path d="M74 114 Q110 92 146 114" fill="#DCD6C8" stroke="#0C472D" strokeWidth="1.2" />
-          <path d="M110 96 V50" stroke="#0C472D" strokeWidth="1.6" strokeLinecap="round" />
-          <path d="M110 68 C94 64 88 52 98 44 C108 46 111 58 110 68 Z" fill="#0C472D" />
+          <path d="M74 114 Q110 92 146 114" fill="#D3C5AF" stroke="#013230" strokeWidth="1.2" />
+          <path d="M110 96 V50" stroke="#013230" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M110 68 C94 64 88 52 98 44 C108 46 111 58 110 68 Z" fill="#013230" />
           <path d="M110 60 C124 56 130 44 120 37 C111 40 109 50 110 60 Z" fill="#DF9D26" />
         </svg>
       );
@@ -590,25 +590,25 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
       return (
         <svg viewBox="0 0 220 200" fill="none" className={className} aria-hidden="true">
           <JharokhaHalo />
-          <rect x="68" y="156" width="84" height="10" rx="3" fill="#8A5E3B" stroke="#0C472D" strokeWidth="1.2" />
+          <rect x="68" y="156" width="84" height="10" rx="3" fill="#8A5E3B" stroke="#013230" strokeWidth="1.2" />
           <path
             d="M66 114 C64 144 82 156 110 156 C138 156 156 144 154 114 Z"
-            fill="#EDEAE0"
+            fill="#E9DEC9"
             fillOpacity="0.65"
-            stroke="#0C472D"
+            stroke="#013230"
             strokeWidth="1.4"
           />
-          <ellipse cx="110" cy="114" rx="44" ry="8" fill="#F7F5EE" stroke="#0C472D" strokeWidth="1.3" />
-          <ellipse cx="92" cy="144" rx="9" ry="5" fill="#F7F5EE" stroke="#4A5951" strokeWidth="1" />
-          <ellipse cx="110" cy="146" rx="10" ry="5" fill="#DCD6C8" stroke="#4A5951" strokeWidth="1" />
-          <ellipse cx="128" cy="144" rx="9" ry="5" fill="#F7F5EE" stroke="#4A5951" strokeWidth="1" />
-          <rect x="93" y="68" width="8" height="68" rx="3" fill="#0C472D" />
-          <rect x="106" y="46" width="9" height="90" rx="3" fill="#0C472D" />
-          <rect x="120" y="76" width="8" height="60" rx="3" fill="#0C472D" />
+          <ellipse cx="110" cy="114" rx="44" ry="8" fill="#F3EBDD" stroke="#013230" strokeWidth="1.3" />
+          <ellipse cx="92" cy="144" rx="9" ry="5" fill="#F3EBDD" stroke="#405651" strokeWidth="1" />
+          <ellipse cx="110" cy="146" rx="10" ry="5" fill="#D3C5AF" stroke="#405651" strokeWidth="1" />
+          <ellipse cx="128" cy="144" rx="9" ry="5" fill="#F3EBDD" stroke="#405651" strokeWidth="1" />
+          <rect x="93" y="68" width="8" height="68" rx="3" fill="#013230" />
+          <rect x="106" y="46" width="9" height="90" rx="3" fill="#013230" />
+          <rect x="120" y="76" width="8" height="60" rx="3" fill="#013230" />
           <rect x="90" y="96" width="41" height="5" rx="2" fill="#8E1B24" />
-          <path d="M106 54 C90 48 80 38 78 30 C92 32 101 41 106 54 Z" fill="#0C472D" />
-          <path d="M115 50 C130 43 142 33 145 25 C130 27 121 37 115 50 Z" fill="#0C472D" />
-          <path d="M93 74 C79 70 70 62 68 55 C80 57 88 64 93 74 Z" fill="#0C472D" />
+          <path d="M106 54 C90 48 80 38 78 30 C92 32 101 41 106 54 Z" fill="#013230" />
+          <path d="M115 50 C130 43 142 33 145 25 C130 27 121 37 115 50 Z" fill="#013230" />
+          <path d="M93 74 C79 70 70 62 68 55 C80 57 88 64 93 74 Z" fill="#013230" />
           <path d="M128 80 C140 74 148 68 152 60 C141 62 133 69 128 80 Z" fill="#DF9D26" />
         </svg>
       );
@@ -617,13 +617,13 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
       return (
         <svg viewBox="0 0 220 200" fill="none" className={className} aria-hidden="true">
           <JharokhaHalo />
-          <rect x="88" y="48" width="68" height="96" rx="6" transform="rotate(7 88 48)" fill="#EDEAE0" stroke="#4A5951" strokeWidth="1.2" />
-          <rect x="64" y="56" width="74" height="102" rx="6" fill="#F7F5EE" stroke="#0C472D" strokeWidth="1.5" />
-          <path d="M64 78 L101 102 L138 78" stroke="#0C472D" strokeWidth="1.3" />
+          <rect x="88" y="48" width="68" height="96" rx="6" transform="rotate(7 88 48)" fill="#E9DEC9" stroke="#405651" strokeWidth="1.2" />
+          <rect x="64" y="56" width="74" height="102" rx="6" fill="#F3EBDD" stroke="#013230" strokeWidth="1.5" />
+          <path d="M64 78 L101 102 L138 78" stroke="#013230" strokeWidth="1.3" />
           <ellipse cx="88" cy="134" rx="6" ry="4" transform="rotate(-20 88 134)" fill="#DF9D26" />
-          <ellipse cx="102" cy="138" rx="6" ry="4" transform="rotate(15 102 138)" fill="#0C472D" />
-          <ellipse cx="115" cy="133" rx="6" ry="4" transform="rotate(-10 115 133)" fill="#4A5951" />
-          <path d="M101 124 V108 M101 114 C94 111 92 105 97 103 M101 112 C108 109 110 103 105 101" stroke="#0C472D" strokeWidth="1.4" strokeLinecap="round" />
+          <ellipse cx="102" cy="138" rx="6" ry="4" transform="rotate(15 102 138)" fill="#013230" />
+          <ellipse cx="115" cy="133" rx="6" ry="4" transform="rotate(-10 115 133)" fill="#405651" />
+          <path d="M101 124 V108 M101 114 C94 111 92 105 97 103 M101 112 C108 109 110 103 105 101" stroke="#013230" strokeWidth="1.4" strokeLinecap="round" />
         </svg>
       );
 
@@ -631,13 +631,13 @@ export const BotanicalIllustration: React.FC<BotanicalIllustrationProps> = ({
       return (
         <svg viewBox="0 0 220 200" fill="none" className={className} aria-hidden="true">
           <JharokhaHalo />
-          <path d="M98 92 L76 42 C88 46 98 62 106 86 Z" fill="#EDEAE0" stroke="#0C472D" strokeWidth="1.5" strokeLinejoin="round" />
-          <path d="M114 92 L134 40 C122 46 114 62 106 86 Z" fill="#DCD6C8" stroke="#0C472D" strokeWidth="1.5" strokeLinejoin="round" />
-          <circle cx="106" cy="92" r="5" fill="#DF9D26" stroke="#0C472D" strokeWidth="1.3" />
-          <path d="M102 98 C90 116 80 136 82 156 C84 162 92 162 95 154 C98 136 102 118 106 102" fill="#0C472D" />
-          <path d="M110 98 C122 116 132 136 130 156 C128 162 120 162 117 154 C114 136 110 118 106 102" fill="#0C472D" />
-          <path d="M148 110 C156 98 164 94 170 90" stroke="#0C472D" strokeWidth="1.4" strokeLinecap="round" />
-          <ellipse cx="163" cy="86" rx="7" ry="4" transform="rotate(-25 163 86)" fill="#0C472D" fillOpacity="0.85" />
+          <path d="M98 92 L76 42 C88 46 98 62 106 86 Z" fill="#E9DEC9" stroke="#013230" strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M114 92 L134 40 C122 46 114 62 106 86 Z" fill="#D3C5AF" stroke="#013230" strokeWidth="1.5" strokeLinejoin="round" />
+          <circle cx="106" cy="92" r="5" fill="#DF9D26" stroke="#013230" strokeWidth="1.3" />
+          <path d="M102 98 C90 116 80 136 82 156 C84 162 92 162 95 154 C98 136 102 118 106 102" fill="#013230" />
+          <path d="M110 98 C122 116 132 136 130 156 C128 162 120 162 117 154 C114 136 110 118 106 102" fill="#013230" />
+          <path d="M148 110 C156 98 164 94 170 90" stroke="#013230" strokeWidth="1.4" strokeLinecap="round" />
+          <ellipse cx="163" cy="86" rx="7" ry="4" transform="rotate(-25 163 86)" fill="#013230" fillOpacity="0.85" />
         </svg>
       );
   }

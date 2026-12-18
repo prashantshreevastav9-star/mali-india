@@ -157,22 +157,22 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
         <div className="courtyard-card rounded-3xl p-5 sm:p-8">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#A84A2D]/25 bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
-                <Sprout className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#D14918]/25 bg-[#F3EBDD] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#D14918]">
+                <Sprout className="h-3.5 w-3.5 text-[#013230]" strokeWidth={1.6} />
                 <span>
                   {INDIAN_PLANTS.length} {t.badgeSuffix}
                 </span>
               </div>
-              <h1 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-[#0C472D] sm:text-4xl">
+              <h1 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-[#013230] sm:text-4xl">
                 {t.title}
               </h1>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#405651]">
                 {t.subtitle}
               </p>
             </div>
 
             <div className="text-left lg:text-right">
-              <span className="inline-block rounded-full bg-[#0C472D] px-3.5 py-1.5 text-xs font-semibold text-[#F7F5EE]">
+              <span className="inline-block rounded-full bg-[#013230] px-3.5 py-1.5 text-xs font-semibold text-[#F3EBDD]">
                 {t.showingPrefix} {filteredPlants.length} {t.ofWord} {INDIAN_PLANTS.length}{' '}
                 {t.plantsWord}
               </span>
@@ -183,7 +183,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4A5951]"
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#405651]"
                 strokeWidth={1.6}
               />
               <input
@@ -194,14 +194,14 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                   setVisibleCount(PAGE_SIZE);
                 }}
                 placeholder={t.searchPlaceholder}
-                className="w-full rounded-full border border-[#0C472D]/35 bg-[#FFFDF8] py-2.5 pr-10 pl-10 text-xs sm:text-sm text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none"
+                className="w-full rounded-full border border-[#013230]/35 bg-[#FFFDF8] py-2.5 pr-10 pl-10 text-xs sm:text-sm text-[#0D1B18] placeholder:text-[#405651]/70 focus:border-[#013230] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-[#4A5951] hover:text-[#0C472D]"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-[#405651] hover:text-[#013230]"
                 >
                   <X className="h-3.5 w-3.5" strokeWidth={1.75} />
                 </button>
@@ -214,8 +214,8 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                 onClick={() => setQuizOpen((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-semibold transition-colors ${
                   quizOpen
-                    ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                    : 'border-[#DF9D26]/60 bg-[#FFFDF8] text-[#0C472D] hover:border-[#0C472D]'
+                    ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
+                    : 'border-[#DF9D26]/60 bg-[#FFFDF8] text-[#013230] hover:border-[#013230]'
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
@@ -229,8 +229,8 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                 onClick={() => setFiltersOpen((prev) => !prev)}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors ${
                   filtersOpen || sunlightFilter !== 'All' || tagFilter !== 'All' || deliveryFilter !== 'all'
-                    ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                    : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
+                    ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
+                    : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#0D1B18] hover:border-[#013230]'
                 }`}
               >
                 <Filter className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -243,7 +243,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                 onChange={(e) =>
                   setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')
                 }
-                className="rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-xs font-medium text-[#1C2621] focus:border-[#0C472D] focus:outline-none"
+                className="rounded-full border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-xs font-medium text-[#0D1B18] focus:border-[#013230] focus:outline-none"
               >
                 <option value="featured">{t.sortPopular}</option>
                 <option value="price-asc">{t.sortPriceAsc}</option>
@@ -254,7 +254,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
 
           {/* Quick Hindi/English Search Shortcuts */}
           <div className="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-            <span className="shrink-0 text-[10.5px] font-medium text-[#4A5951]">
+            <span className="shrink-0 text-[10.5px] font-medium text-[#405651]">
               {t.quickFind}
             </span>
             {QUICK_SEARCH_CHIPS.map((chip) => {
@@ -269,8 +269,8 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                   }}
                   className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                     active
-                      ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                      : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
+                      ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
+                      : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#405651] hover:border-[#013230]'
                   }`}
                 >
                   {chip[lang]}
@@ -281,16 +281,16 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
 
           {/* Expandable Smart Filter Controls */}
           {filtersOpen && (
-            <div className="mt-4 space-y-3 border-t border-[#DCD6C8] pt-4 text-xs">
+            <div className="mt-4 space-y-3 border-t border-[#D3C5AF] pt-4 text-xs">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-[#0C472D]">
+                  <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-[#013230]">
                     {t.sunlightLabel}
                   </label>
                   <select
                     value={sunlightFilter}
                     onChange={(e) => setSunlightFilter(e.target.value as 'All' | SunlightLevel)}
-                    className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs focus:border-[#013230] focus:outline-none"
                   >
                     {SUNLIGHT_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -301,13 +301,13 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-[#0C472D]">
+                  <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-[#013230]">
                     {t.benefitLabel}
                   </label>
                   <select
                     value={tagFilter}
                     onChange={(e) => setTagFilter(e.target.value as 'All' | PlantTag)}
-                    className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs focus:border-[#013230] focus:outline-none"
                   >
                     {TAG_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -318,7 +318,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-[#0C472D]">
+                  <label className="block text-[10.5px] font-semibold uppercase tracking-wider text-[#013230]">
                     {t.deliveryLabel}
                   </label>
                   <select
@@ -326,7 +326,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                     onChange={(e) =>
                       setDeliveryFilter(e.target.value as 'all' | 'pan-india' | 'indore')
                     }
-                    className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs focus:border-[#013230] focus:outline-none"
                   >
                     <option value="all">{t.deliveryAll}</option>
                     <option value="pan-india">{t.deliveryPanIndia}</option>
@@ -379,14 +379,14 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                 }}
                 className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                    : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D] hover:text-[#0C472D]'
+                    ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
+                    : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#405651] hover:border-[#013230] hover:text-[#013230]'
                 }`}
               >
                 <span>{getPlantCategoryLabel(category, lang)}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] ${
-                    active ? 'bg-[#F7F5EE]/15 text-[#F7F5EE]' : 'bg-[#EDEAE0] text-[#4A5951]'
+                    active ? 'bg-[#F3EBDD]/15 text-[#F3EBDD]' : 'bg-[#E9DEC9] text-[#405651]'
                   }`}
                 >
                   {count}
@@ -399,7 +399,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
             <button
               type="button"
               onClick={resetAllFilters}
-              className="shrink-0 rounded-full border border-[#A84A2D]/40 bg-[#A84A2D]/10 px-3 py-2 text-xs font-semibold text-[#A84A2D]"
+              className="shrink-0 rounded-full border border-[#D14918]/40 bg-[#D14918]/10 px-3 py-2 text-xs font-semibold text-[#D14918]"
             >
               {t.resetAll}
             </button>
@@ -422,7 +422,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
 
             {visibleCount < filteredPlants.length && (
               <div className="mt-8 flex flex-col items-center gap-3 text-center">
-                <p className="text-xs text-[#4A5951]">
+                <p className="text-xs text-[#405651]">
                   {t.showingMatchesPrefix} {visiblePlants.length} {t.ofWord}{' '}
                   {filteredPlants.length} {t.matchingPlants}
                 </p>
@@ -430,7 +430,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                    className="rounded-full bg-[#0C472D] px-6 py-3 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                    className="rounded-full bg-[#013230] px-6 py-3 text-xs font-semibold text-[#F3EBDD] hover:bg-[#002220]"
                   >
                     {t.loadWord} {Math.min(PAGE_SIZE, filteredPlants.length - visibleCount)}{' '}
                     {t.morePlantsWord}
@@ -438,7 +438,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisibleCount(filteredPlants.length)}
-                    className="rounded-full border border-[#0C472D] px-5 py-3 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
+                    className="rounded-full border border-[#013230] px-5 py-3 text-xs font-semibold text-[#013230] hover:bg-[#E9DEC9]"
                   >
                     {t.showAll} ({filteredPlants.length})
                   </button>
@@ -447,16 +447,16 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
             )}
           </>
         ) : (
-          <div className="mt-8 rounded-3xl border border-[#DCD6C8] bg-[#EDEAE0]/50 p-10 text-center">
-            <Sprout className="mx-auto h-10 w-10 text-[#4A5951]" strokeWidth={1.4} />
-            <h2 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
+          <div className="mt-8 rounded-3xl border border-[#D3C5AF] bg-[#E9DEC9]/50 p-10 text-center">
+            <Sprout className="mx-auto h-10 w-10 text-[#405651]" strokeWidth={1.4} />
+            <h2 className="mt-3 font-serif text-2xl font-semibold text-[#013230]">
               {t.emptyTitle}
             </h2>
-            <p className="mt-1.5 text-xs text-[#4A5951]">{t.emptyDesc}</p>
+            <p className="mt-1.5 text-xs text-[#405651]">{t.emptyDesc}</p>
             <button
               type="button"
               onClick={resetAllFilters}
-              className="mt-5 rounded-full bg-[#0C472D] px-6 py-2.5 text-xs font-semibold text-[#F7F5EE]"
+              className="mt-5 rounded-full bg-[#013230] px-6 py-2.5 text-xs font-semibold text-[#F3EBDD]"
             >
               {t.resetFiltersBtn}
             </button>

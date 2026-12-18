@@ -555,7 +555,7 @@ export function downloadUpiQrPng(params: {
   ctx.fillRect(0, 0, width, height);
 
   // Header band
-  ctx.fillStyle = '#0C472D';
+  ctx.fillStyle = '#013230';
   ctx.fillRect(0, 0, width, 108);
 
   ctx.textAlign = 'center';
@@ -563,7 +563,7 @@ export function downloadUpiQrPng(params: {
   ctx.font = 'bold 28px Georgia, serif';
   ctx.fillText('MALI INDIA • DIRECT UPI', width / 2, 48);
 
-  ctx.fillStyle = '#F7F5EE';
+  ctx.fillStyle = '#F3EBDD';
   ctx.font = '600 18px system-ui, -apple-system, sans-serif';
   ctx.fillText('Pure Organic Care • 0% Extra Fee', width / 2, 82);
 
@@ -586,21 +586,21 @@ export function downloadUpiQrPng(params: {
   // Footer details below QR
   const infoY = startY + qrDrawSize + 54;
   if (typeof params.amountInr === 'number' && params.amountInr > 0) {
-    ctx.fillStyle = '#0C472D';
+    ctx.fillStyle = '#013230';
     ctx.font = 'bold 34px system-ui, -apple-system, sans-serif';
     ctx.fillText(`PAY EXACT: ₹${params.amountInr.toFixed(2).replace(/\.00$/, '')}`, width / 2, infoY);
   }
 
-  ctx.fillStyle = '#1C2621';
+  ctx.fillStyle = '#0D1B18';
   ctx.font = 'bold 22px monospace';
   ctx.fillText(`UPI: ${params.upiId}`, width / 2, infoY + 46);
 
-  ctx.fillStyle = '#4A5951';
+  ctx.fillStyle = '#405651';
   ctx.font = '600 18px system-ui, -apple-system, sans-serif';
   ctx.fillText(params.payeeName.slice(0, 40), width / 2, infoY + 80);
 
   if (params.transactionNote?.trim()) {
-    ctx.fillStyle = '#4A5951';
+    ctx.fillStyle = '#405651';
     ctx.font = '500 15px system-ui, -apple-system, sans-serif';
     ctx.fillText(`Ref: ${params.transactionNote.trim().slice(0, 42)}`, width / 2, infoY + 112);
   }

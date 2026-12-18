@@ -211,14 +211,14 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
         <div className="courtyard-card rounded-3xl p-5 sm:p-8 royal-brass-hairline">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D]/25 bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#0C472D]">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#013230]/25 bg-[#F3EBDD] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#013230]">
                 <Compass className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
                 <span>{q.badge}</span>
               </div>
-              <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-medium text-[#0C472D]">
+              <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-medium text-[#013230]">
                 {q.title}
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-[#4A5951]">{q.sub}</p>
+              <p className="mt-1 text-xs sm:text-sm text-[#405651]">{q.sub}</p>
             </div>
 
             <button
@@ -228,7 +228,7 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
                 setGoal('vastu');
                 setNeed('lowcare');
               }}
-              className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-1.5 text-[11px] font-semibold text-[#4A5951] hover:border-[#0C472D] hover:text-[#0C472D]"
+              className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#D3C5AF] bg-[#FFFDF8] px-3 py-1.5 text-[11px] font-semibold text-[#405651] hover:border-[#013230] hover:text-[#013230]"
             >
               <RotateCcw className="h-3 w-3" strokeWidth={1.7} />
               <span>{q.resetBtn}</span>
@@ -237,8 +237,8 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
 
           {/* 3-Column Pill Selectors */}
           <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <div className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-3.5">
-              <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#A84A2D]">
+            <div className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-3.5">
+              <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#D14918]">
                 <Sun className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                 <span>{q.lightLabel}</span>
               </p>
@@ -250,8 +250,8 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
                     onClick={() => setLight(opt.id)}
                     className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                       light === opt.id
-                        ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                        : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
+                        ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
+                        : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#0D1B18] hover:border-[#013230]'
                     }`}
                   >
                     {opt.label}
@@ -260,8 +260,8 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-3.5">
-              <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#A84A2D]">
+            <div className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-3.5">
+              <p className="mb-2 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#D14918]">
                 <Sparkles className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                 <span>{q.goalLabel}</span>
               </p>
@@ -273,8 +273,8 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
                     onClick={() => setGoal(opt.id)}
                     className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                       goal === opt.id
-                        ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                        : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
+                        ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
+                        : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#0D1B18] hover:border-[#013230]'
                     }`}
                   >
                     {opt.label}
@@ -283,8 +283,8 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-3.5">
-              <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-[#A84A2D]">
+            <div className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-3.5">
+              <p className="mb-2 text-[10.5px] font-semibold uppercase tracking-wider text-[#D14918]">
                 {q.needLabel}
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -295,8 +295,8 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
                     onClick={() => setNeed(opt.id)}
                     className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                       need === opt.id
-                        ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                        : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
+                        ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
+                        : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#0D1B18] hover:border-[#013230]'
                     }`}
                   >
                     {opt.label}
@@ -309,7 +309,7 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
           {/* 4 Live Results */}
           <div className="mt-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#013230]">
                 {q.matchedTitle}
               </p>
               {onNavigate && (
@@ -318,7 +318,7 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
                   onClick={() =>
                     onNavigate('/plants', { plantCategory: GOAL_TO_CATEGORY[goal] })
                   }
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0C472D] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#013230] hover:underline"
                 >
                   <span>{q.browseMoreBtn}</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -332,34 +332,34 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
                 return (
                   <div
                     key={plant.id}
-                    className="flex flex-col justify-between rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-3 transition-all hover:border-[#0C472D]"
+                    className="flex flex-col justify-between rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-3 transition-all hover:border-[#013230]"
                   >
                     <button
                       type="button"
                       onClick={() => onQuickView(plant)}
                       className="text-left"
                     >
-                      <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#DCD6C8] bg-[#EDEAE0]">
+                      <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#D3C5AF] bg-[#E9DEC9]">
                         <ProductPhoto
                           productId={plant.id}
                           alt={view.displayName}
                           fallbackIllustration={plant.illustration}
                         />
                       </div>
-                      <p className="mt-2 font-serif text-sm font-semibold text-[#0C472D] line-clamp-1">
+                      <p className="mt-2 font-serif text-sm font-semibold text-[#013230] line-clamp-1">
                         {view.displayName}
                       </p>
-                      <p className="text-[11px] text-[#4A5951] line-clamp-1">{view.placement}</p>
+                      <p className="text-[11px] text-[#405651] line-clamp-1">{view.placement}</p>
                     </button>
 
-                    <div className="mt-2.5 flex items-center justify-between border-t border-[#DCD6C8] pt-2">
-                      <span className="text-xs font-bold text-[#0C472D]">
+                    <div className="mt-2.5 flex items-center justify-between border-t border-[#D3C5AF] pt-2">
+                      <span className="text-xs font-bold text-[#013230]">
                         {formatINR(plant.price)}
                       </span>
                       <button
                         type="button"
                         onClick={() => onAddToCart(plant)}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#0C472D] px-2.5 py-1 text-[11px] font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#013230] px-2.5 py-1 text-[11px] font-semibold text-[#F3EBDD] hover:bg-[#002220]"
                       >
                         <ShoppingBag className="h-3 w-3 text-[#DF9D26]" strokeWidth={1.6} />
                         <span>{q.addBtn}</span>

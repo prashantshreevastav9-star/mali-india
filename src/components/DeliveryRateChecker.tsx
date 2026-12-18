@@ -196,26 +196,26 @@ export const DeliveryRateChecker: React.FC<DeliveryRateCheckerProps> = ({
 
   return (
     <div
-      className={`rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] ${
+      className={`rounded-2xl border border-[#D3C5AF] bg-[#F3EBDD] ${
         compact ? 'p-3' : 'p-4 sm:p-5 courtyard-card'
       }`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-start gap-2">
-          <Truck className="mt-0.5 h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.7} />
+          <Truck className="mt-0.5 h-4 w-4 shrink-0 text-[#013230]" strokeWidth={1.7} />
           <div>
-            <p className={`${compact ? 'text-xs' : 'text-sm'} font-semibold text-[#0C472D]`}>
+            <p className={`${compact ? 'text-xs' : 'text-sm'} font-semibold text-[#013230]`}>
               {compact ? c.compactTitle : c.title}
             </p>
-            {!compact && <p className="mt-0.5 text-xs text-[#4A5951]">{c.subtitle}</p>}
+            {!compact && <p className="mt-0.5 text-xs text-[#405651]">{c.subtitle}</p>}
           </div>
         </div>
         {quote.locationKnown && (
           <span
             className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10.5px] font-bold ${
               quote.qualifiesFree
-                ? 'bg-[#0C472D] text-[#F7F5EE]'
-                : 'bg-[#DF9D26]/20 text-[#1C2621]'
+                ? 'bg-[#013230] text-[#F3EBDD]'
+                : 'bg-[#DF9D26]/20 text-[#0D1B18]'
             }`}
           >
             {quote.qualifiesFree ? c.freeBadge : formatINR(quote.finalShippingFee)}
@@ -227,7 +227,7 @@ export const DeliveryRateChecker: React.FC<DeliveryRateCheckerProps> = ({
       <form onSubmit={handleSubmit} className="mt-2.5 flex items-center gap-1.5">
         <div className="relative flex-1">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#4A5951]"
+            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#405651]"
             strokeWidth={1.6}
           />
           <input
@@ -250,15 +250,15 @@ export const DeliveryRateChecker: React.FC<DeliveryRateCheckerProps> = ({
               }
             }}
             placeholder={c.placeholder}
-            className={`w-full rounded-xl border border-[#DCD6C8] bg-white pl-8 pr-3 ${
+            className={`w-full rounded-xl border border-[#D3C5AF] bg-white pl-8 pr-3 ${
               compact ? 'py-1.5 text-xs' : 'py-2 text-xs sm:text-sm'
-            } text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none`}
+            } text-[#0D1B18] placeholder:text-[#405651]/70 focus:border-[#013230] focus:outline-none`}
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className={`shrink-0 rounded-xl bg-[#0C472D] font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60 ${
+          className={`shrink-0 rounded-xl bg-[#013230] font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60 ${
             compact ? 'px-3 py-1.5 text-[11px]' : 'px-4 py-2 text-xs'
           }`}
         >
@@ -268,7 +268,7 @@ export const DeliveryRateChecker: React.FC<DeliveryRateCheckerProps> = ({
 
       {/* Quick City Pills */}
       <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-        <span className="shrink-0 text-[10px] font-semibold text-[#4A5951]">
+        <span className="shrink-0 text-[10px] font-semibold text-[#405651]">
           {c.quickCitiesLabel}
         </span>
         {POPULAR_DELIVERY_CITIES.map((preset) => {
@@ -282,8 +282,8 @@ export const DeliveryRateChecker: React.FC<DeliveryRateCheckerProps> = ({
               onClick={() => handleQuickCity(preset)}
               className={`shrink-0 rounded-full border px-2 py-0.5 text-[10.5px] font-medium transition-colors ${
                 isSelected
-                  ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                  : 'border-[#DCD6C8] bg-[#EDEAE0]/50 text-[#1C2621] hover:border-[#0C472D]'
+                  ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
+                  : 'border-[#D3C5AF] bg-[#E9DEC9]/50 text-[#0D1B18] hover:border-[#013230]'
               }`}
             >
               {preset.city}
@@ -294,8 +294,8 @@ export const DeliveryRateChecker: React.FC<DeliveryRateCheckerProps> = ({
 
       {/* Status / Quote Output */}
       {loading && (
-        <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[#4A5951]">
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0C472D]" />
+        <p className="mt-2 flex items-center gap-1.5 text-[11px] text-[#405651]">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#013230]" />
           {c.checkingPin}
         </p>
       )}
@@ -312,40 +312,40 @@ export const DeliveryRateChecker: React.FC<DeliveryRateCheckerProps> = ({
           className={`mt-2.5 rounded-xl border px-3 py-2 text-[11.5px] leading-relaxed ${
             quote.locationKnown
               ? quote.qualifiesFree
-                ? 'border-[#0C472D]/30 bg-[#0C472D]/8 text-[#0C472D]'
-                : 'border-[#DCD6C8] bg-[#EDEAE0]/50 text-[#1C2621]'
-              : 'border-dashed border-[#DCD6C8] bg-[#EDEAE0]/30 text-[#4A5951]'
+                ? 'border-[#013230]/30 bg-[#013230]/8 text-[#013230]'
+                : 'border-[#D3C5AF] bg-[#E9DEC9]/50 text-[#0D1B18]'
+              : 'border-dashed border-[#D3C5AF] bg-[#E9DEC9]/30 text-[#405651]'
           }`}
         >
           {quote.locationKnown ? (
             <div className="space-y-1">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#0C472D]">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#013230]">
                   <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.7} />
                   {placeDisplay} • {quote.etaLabel}
                 </span>
                 <span className="text-[11px] font-bold">
                   {quote.qualifiesFree ? (
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="line-through text-[#4A5951] font-normal">
+                      <span className="line-through text-[#405651] font-normal">
                         {formatINR(quote.baseShippingFee)}
                       </span>
-                      <span className="rounded bg-[#0C472D] px-1.5 py-0.5 text-[10px] text-[#F7F5EE]">
+                      <span className="rounded bg-[#013230] px-1.5 py-0.5 text-[10px] text-[#F3EBDD]">
                         FREE
                       </span>
                     </span>
                   ) : (
-                    <span className="text-[#0C472D]">
+                    <span className="text-[#013230]">
                       {c.chargeLabel}: {formatINR(quote.finalShippingFee)}
                     </span>
                   )}
                 </span>
               </div>
 
-              <p className={quote.qualifiesFree ? 'font-medium text-[#0C472D]' : 'text-[#4A5951]'}>
+              <p className={quote.qualifiesFree ? 'font-medium text-[#013230]' : 'text-[#405651]'}>
                 {quote.qualifiesFree ? (
                   <span className="inline-flex items-start gap-1">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0C472D]" />
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#013230]" />
                     <span>{c.freeReason(quote.baseShippingFee, placeDisplay)}</span>
                   </span>
                 ) : (

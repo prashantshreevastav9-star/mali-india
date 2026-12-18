@@ -45,9 +45,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="bg-[#0C472D] text-[#F7F5EE] pt-14 pb-24 md:pb-12 print:hidden">
+    <footer className="border-t-2 border-[#E85A24]/75 bg-[#013230] text-[#F3EBDD] pt-14 pb-24 md:pb-12 print:hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-[#F7F5EE]/15 pb-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 border-b border-[#F3EBDD]/15 pb-12 lg:grid-cols-12">
           {/* Brand Column with Inverted Logo */}
           <div className="lg:col-span-4 flex flex-col items-start">
             <a
@@ -58,15 +58,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             >
               <MaliIndiaLogo variant="inverted" layout="horizontal" showTagline />
             </a>
-            <p className="mt-4 max-w-sm text-xs leading-relaxed text-[#EDEAE0]/85 sm:text-[13px]">
+            <p className="mt-4 max-w-sm text-xs leading-relaxed text-[#E9DEC9]/85 sm:text-[13px]">
               {f.taglineCopy}
             </p>
             <a
               href="/consult"
               onClick={(e) => handleAnchorNav(e, '/consult')}
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#F7F5EE]/30 bg-[#F7F5EE]/10 px-4 py-2 text-xs font-medium text-[#F7F5EE] transition-colors hover:bg-[#F7F5EE] hover:text-[#0C472D]"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#E85A24] px-4 py-2 text-xs font-semibold text-[#FFFDF8] shadow-[0_8px_20px_-6px_rgba(232,90,36,0.55)] transition-colors hover:bg-[#CE4713]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FFE6C7]" />
               <span>{t.bookCheckupCta}</span>
             </a>
           </div>
@@ -76,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
               {f.exploreHeading}
             </h4>
-            <ul className="mt-4 space-y-2.5 text-xs text-[#EDEAE0]/90">
+            <ul className="mt-4 space-y-2.5 text-xs text-[#E9DEC9]/90">
               {SITE_ROUTES.map((route) => (
                 <li key={route}>
                   <a
@@ -96,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
               {f.complianceHeading}
             </h4>
-            <ul className="mt-4 space-y-2.5 text-xs text-[#EDEAE0]/90">
+            <ul className="mt-4 space-y-2.5 text-xs text-[#E9DEC9]/90">
               {POLICY_ROUTES.map((route) => (
                 <li key={route}>
                   <a
@@ -116,7 +116,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
               {f.deskHeading}
             </h4>
-            <ul className="mt-4 space-y-3 text-xs text-[#EDEAE0]/90">
+            <ul className="mt-4 space-y-3 text-xs text-[#E9DEC9]/90">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DF9D26]" strokeWidth={1.5} />
                 <span>{BUSINESS_INFO.address}</span>
@@ -166,13 +166,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-[11px] text-[#EDEAE0]/75 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-[11px] text-[#E9DEC9]/75 sm:flex-row sm:items-center">
           <div className="space-y-1">
             <p>
               © {new Date().getFullYear()} {BUSINESS_INFO.brandName} ({BUSINESS_INFO.tagline}).{' '}
               {f.rightsSuffix}
             </p>
-            <p className="text-[10.5px] text-[#EDEAE0]/65">
+            <p className="text-[10.5px] text-[#E9DEC9]/65">
               {lang === 'hi'
                 ? `आवश्यक ब्राउज़र स्टोरेज मात्र • कोई विज्ञापन ट्रैकिंग पिक्सेल नहीं • शिकायत अधिकारी (DPDP): ${BUSINESS_INFO.grievanceOfficer} (${BUSINESS_INFO.email})`
                 : `Essential browser storage only • Zero ad-tracking pixels • DPDP Grievance Officer: ${BUSINESS_INFO.grievanceOfficer} (${BUSINESS_INFO.email})`}
@@ -183,7 +183,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => onNavigate('/admin')}
-              className="text-[10.5px] text-[#EDEAE0]/60 hover:text-[#DF9D26] hover:underline"
+              className="text-[10.5px] text-[#E9DEC9]/60 hover:text-[#DF9D26] hover:underline"
             >
               Owner Admin
             </button>

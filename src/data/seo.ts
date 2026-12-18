@@ -710,7 +710,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
         <p>${escapeHtml(buildProductRichDescription(focusedProduct))}</p>
         <p><a href="/shop">View All Organic Khaad &amp; Combo Packs</a></p>
       </article>`
-    : `<h1 style="font-family:serif;color:#0C472D;">${escapeHtml(meta.h1)}</h1>
+    : `<h1 style="font-family:serif;color:#013230;">${escapeHtml(meta.h1)}</h1>
         <p>${escapeHtml(meta.ssrIntro)}</p>
         ${
           route === '/' || route === '/shop' || route === '/plants'
@@ -720,7 +720,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
 
   const noscriptSeoHtml = `<div id="root"></div>
     <noscript>
-      <header style="padding:16px 24px;border-bottom:1px solid #DCD6C8;background:#F7F5EE;">
+      <header style="padding:16px 24px;border-bottom:1px solid #D3C5AF;background:#F3EBDD;">
         <nav aria-label="Mali India Site Links">
           <a href="/">Mali India Home</a> ·
           <a href="/shop">Organic Khaad &amp; Combo Packs</a> ·
@@ -733,7 +733,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
           <a href="/contact">Contact</a>
         </nav>
       </header>
-      <main style="max-width:72rem;margin:0 auto;padding:24px;color:#1C2621;">
+      <main style="max-width:72rem;margin:0 auto;padding:24px;color:#0D1B18;">
         ${catalogOrItemHtml}
       </main>
     </noscript>`;

@@ -36,14 +36,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         <div className="courtyard-card rounded-3xl p-5 sm:p-8">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
-                <Leaf className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#D14918]">
+                <Leaf className="h-3.5 w-3.5 text-[#013230]" strokeWidth={1.6} />
                 <span>{t.badge}</span>
               </div>
-              <h1 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-[#0C472D] sm:text-4xl">
+              <h1 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-[#013230] sm:text-4xl">
                 {t.title}
               </h1>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#405651]">
                 {t.subtitle}
               </p>
             </div>
@@ -51,7 +51,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('/plants')}
-              className="inline-flex items-center gap-2 self-start rounded-full border border-[#0C472D] bg-[#F7F5EE] px-4 py-2.5 text-xs font-semibold text-[#0C472D] hover:bg-[#0C472D] hover:text-[#F7F5EE]"
+              className="inline-flex items-center gap-2 self-start rounded-full border border-[#013230] bg-[#F3EBDD] px-4 py-2.5 text-xs font-semibold text-[#013230] hover:bg-[#013230] hover:text-[#F3EBDD]"
             >
               <Sprout className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
               <span>{t.browseAllBtn}</span>
@@ -74,8 +74,8 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   onClick={() => setActiveCategory(category)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
                     active
-                      ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                      : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
+                      ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
+                      : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#405651] hover:border-[#013230]'
                   }`}
                 >
                   <span>{getStoreCategoryLabel(category, lang)}</span>
@@ -88,16 +88,16 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
         </div>
 
-        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-[#0C472D]/20 bg-[#EDEAE0]/70 px-4 py-3 text-xs text-[#1C2621]">
+        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-[#013230]/20 bg-[#E9DEC9]/70 px-4 py-3 text-xs text-[#0D1B18]">
           <div className="flex items-start sm:items-center gap-2">
-            <Truck className="mt-0.5 sm:mt-0 h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.5} />
+            <Truck className="mt-0.5 sm:mt-0 h-4 w-4 shrink-0 text-[#013230]" strokeWidth={1.5} />
             <span>{t.guaranteeBar}</span>
           </div>
           {activeCategory === 'Live Plants' && (
             <button
               type="button"
               onClick={() => onNavigate('/plants')}
-              className="shrink-0 font-semibold text-[#0C472D] underline"
+              className="shrink-0 font-semibold text-[#013230] underline"
             >
               {t.liveBannerBtn}
             </button>

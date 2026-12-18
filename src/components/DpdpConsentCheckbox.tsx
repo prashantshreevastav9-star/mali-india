@@ -68,23 +68,23 @@ export const DpdpConsentCheckbox: React.FC<DpdpConsentCheckboxProps> = ({
   return (
     <label
       htmlFor={id}
-      className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#4A5951] hover:border-[#0C472D]/45"
+      className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-[#405651] hover:border-[#013230]/45"
     >
       <input
         id={id}
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-1 h-4 w-4 shrink-0 rounded border-[#0C472D]/40 accent-[#0C472D]"
+        className="mt-1 h-4 w-4 shrink-0 rounded border-[#013230]/40 accent-[#013230]"
       />
       <span>
         {prefix}{' '}
-        <strong className="font-medium text-[#1C2621]">{PURPOSE_COPY[lang][purpose]}</strong>{' '}
+        <strong className="font-medium text-[#0D1B18]">{PURPOSE_COPY[lang][purpose]}</strong>{' '}
         <a
           href="/privacy"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-[#0C472D] underline"
+          className="font-semibold text-[#013230] underline"
         >
           {lang === 'hi' ? 'गोपनीयता नीति' : 'Privacy Policy'}
         </a>
@@ -93,7 +93,7 @@ export const DpdpConsentCheckbox: React.FC<DpdpConsentCheckboxProps> = ({
           href="/terms"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-semibold text-[#0C472D] underline"
+          className="font-semibold text-[#013230] underline"
         >
           {lang === 'hi' ? 'शर्तें' : 'Terms'}
         </a>

@@ -31,11 +31,11 @@ export const ProductPhoto: React.FC<ProductPhotoProps> = ({
   }
 
   return (
-    <div className={`relative h-full w-full overflow-hidden bg-[#EDEAE0] ${className}`}>
+    <div className={`relative h-full w-full overflow-hidden bg-[#E9DEC9] ${className}`}>
       {!loaded && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-br from-[#EDEAE0] via-[#F7F5EE] to-[#DCD6C8]/60"
+          className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-br from-[#E9DEC9] via-[#F3EBDD] to-[#D3C5AF]/60"
         />
       )}
       <img

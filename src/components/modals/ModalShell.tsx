@@ -54,7 +54,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0D1B18]/55 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#1C2621]/55 backdrop-blur-xs"
           />
 
           {/* Modal Panel */}
@@ -63,23 +63,23 @@ export const ModalShell: React.FC<ModalShellProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.22 }}
-            className={`relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#D3C5AF] bg-[#F3EBDD] text-[#0D1B18] sm:rounded-3xl ${maxWidthClass}`}
+            className={`relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] sm:rounded-3xl ${maxWidthClass}`}
           >
             {/* Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-[#D3C5AF] bg-[#E9DEC9]/60 px-5 py-4 sm:px-7 sm:py-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[#DCD6C8] bg-[#EDEAE0]/60 px-5 py-4 sm:px-7 sm:py-5">
               <div>
-                <h2 className="font-serif text-2xl font-semibold leading-tight text-[#013230]">
+                <h2 className="font-serif text-2xl font-semibold leading-tight text-[#0C472D]">
                   {title}
                 </h2>
                 {subtitle && (
-                  <p className="mt-1 text-xs leading-relaxed text-[#405651]">{subtitle}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#4A5951]">{subtitle}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={`Close ${title}`}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D3C5AF] bg-[#F3EBDD] text-[#405651] transition-colors hover:border-[#013230] hover:text-[#013230]"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] transition-colors hover:border-[#0C472D] hover:text-[#0C472D]"
               >
                 <X className="h-4 w-4" strokeWidth={1.5} />
               </button>

@@ -507,7 +507,7 @@ export function App(): React.ReactElement {
   };
 
   return (
-    <div className="flex min-h-screen flex-col text-[#0D1B18]">
+    <div className="flex min-h-screen flex-col text-[#1C2621]">
       <Header
         currentRoute={route}
         cartCount={cartCount}

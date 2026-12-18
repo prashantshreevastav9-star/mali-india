@@ -186,17 +186,17 @@ export const TrackOrderPage: React.FC = () => {
     <div className="py-8 sm:py-12">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="courtyard-card rounded-3xl p-6 sm:p-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#013230]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#0C472D]">
             <Truck className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
             <span>{c.badge}</span>
           </div>
 
-          <h1 className="mt-3 font-serif text-3xl font-medium text-[#013230]">{c.title}</h1>
-          <p className="mt-1.5 text-xs sm:text-sm text-[#405651]">{c.subtitle}</p>
+          <h1 className="mt-3 font-serif text-3xl font-medium text-[#0C472D]">{c.title}</h1>
+          <p className="mt-1.5 text-xs sm:text-sm text-[#4A5951]">{c.subtitle}</p>
 
           <form onSubmit={handleTrack} className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             <div>
-              <label htmlFor="track-ref" className="block text-xs font-medium text-[#0D1B18]">
+              <label htmlFor="track-ref" className="block text-xs font-medium text-[#1C2621]">
                 {c.refLabel}
               </label>
               <input
@@ -205,12 +205,12 @@ export const TrackOrderPage: React.FC = () => {
                 value={refId}
                 onChange={(e) => setRefId(e.target.value.toUpperCase())}
                 placeholder={c.refPh}
-                className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="track-phone" className="block text-xs font-medium text-[#0D1B18]">
+              <label htmlFor="track-phone" className="block text-xs font-medium text-[#1C2621]">
                 {c.phoneLabel}
               </label>
               <input
@@ -219,7 +219,7 @@ export const TrackOrderPage: React.FC = () => {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={c.phonePh}
-                className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
               />
             </div>
 
@@ -227,7 +227,7 @@ export const TrackOrderPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#013230] px-5 py-2.5 text-sm font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0C472D] px-5 py-2.5 text-sm font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin text-[#DF9D26]" />
@@ -247,17 +247,17 @@ export const TrackOrderPage: React.FC = () => {
           )}
 
           {order && (
-            <div className="mt-7 space-y-5 border-t border-[#D3C5AF] pt-6">
+            <div className="mt-7 space-y-5 border-t border-[#DCD6C8] pt-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <p className="text-xs text-[#405651]">
+                  <p className="text-xs text-[#4A5951]">
                     {order.customerName} • {order.city} — {order.pincode}
                   </p>
-                  <p className="font-serif text-2xl font-semibold text-[#013230]">
+                  <p className="font-serif text-2xl font-semibold text-[#0C472D]">
                     {order.orderId}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#013230] px-3.5 py-1 text-xs font-semibold text-[#F3EBDD]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-3.5 py-1 text-xs font-semibold text-[#F7F5EE]">
                   <PackageCheck className="h-3.5 w-3.5 text-[#DF9D26]" />
                   <span>{c.statusLabels[order.status] ?? order.status}</span>
                 </span>
@@ -276,13 +276,13 @@ export const TrackOrderPage: React.FC = () => {
                         key={st}
                         className={`rounded-xl border px-3 py-2 text-center text-[11px] font-semibold ${
                           done
-                            ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                            : 'border-[#D3C5AF] bg-[#FFFDF8] text-[#405651]'
+                            ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                            : 'border-[#DCD6C8] bg-[#FFFDF8] text-[#4A5951]'
                         }`}
                       >
                         <CheckCircle2
                           className={`mx-auto mb-1 h-4 w-4 ${
-                            done ? 'text-[#DF9D26]' : 'text-[#D3C5AF]'
+                            done ? 'text-[#DF9D26]' : 'text-[#DCD6C8]'
                           }`}
                         />
                         <span>{c.statusLabels[st] ?? st}</span>
@@ -294,32 +294,32 @@ export const TrackOrderPage: React.FC = () => {
 
               {order.trackingNote && (
                 <div className="rounded-2xl border border-[#DF9D26]/50 bg-[#FFFDF8] p-4 text-xs">
-                  <p className="font-semibold text-[#013230]">{c.noteLabel}</p>
-                  <p className="mt-1 text-[#0D1B18]">{order.trackingNote}</p>
+                  <p className="font-semibold text-[#0C472D]">{c.noteLabel}</p>
+                  <p className="mt-1 text-[#1C2621]">{order.trackingNote}</p>
                 </div>
               )}
 
-              <div className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-4 text-xs">
-                <p className="font-semibold text-[#013230]">{c.itemsTitle}</p>
-                <ul className="mt-2 space-y-1.5 text-[#405651]">
+              <div className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-4 text-xs">
+                <p className="font-semibold text-[#0C472D]">{c.itemsTitle}</p>
+                <ul className="mt-2 space-y-1.5 text-[#4A5951]">
                   {order.items.map((item) => (
                     <li key={item.productId} className="flex justify-between">
                       <span>
                         {item.shortName} × {item.quantity}
                       </span>
-                      <span className="font-medium text-[#0D1B18]">
+                      <span className="font-medium text-[#1C2621]">
                         {formatINR(item.price * item.quantity)}
                       </span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-3 flex justify-between border-t border-[#D3C5AF] pt-2.5 font-semibold text-[#013230]">
+                <div className="mt-3 flex justify-between border-t border-[#DCD6C8] pt-2.5 font-semibold text-[#0C472D]">
                   <span>Total ({order.paymentMode})</span>
                   <span>{formatINR(order.total)}</span>
                 </div>
               </div>
 
-              <p className="text-[11px] text-[#405651]">
+              <p className="text-[11px] text-[#4A5951]">
                 {c.updatedLabel}: {new Date(order.updatedAt).toLocaleString('en-IN')}
               </p>
             </div>

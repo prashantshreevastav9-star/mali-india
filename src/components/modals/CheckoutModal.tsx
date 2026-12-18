@@ -380,26 +380,26 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             className="sr-only"
           />
           {/* Compact Bag Summary */}
-          <div className="rounded-2xl border border-[#D3C5AF] bg-[#E9DEC9]/55 p-4 text-xs">
-            <div className="flex items-center justify-between font-semibold text-[#013230]">
+          <div className="rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/55 p-4 text-xs">
+            <div className="flex items-center justify-between font-semibold text-[#0C472D]">
               <span>
                 {items.reduce((a, b) => a + b.quantity, 0)} {t.itemsInBag}
               </span>
               <span className="font-serif text-lg">{formatINR(total)}</span>
             </div>
-            <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[#405651]">
+            <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[#4A5951]">
               <span>
                 {t.subtotal} {formatINR(subtotal)} + {t.shippingWord}:
               </span>
               {shipping === 0 ? (
-                <span className="inline-flex items-center gap-1 font-semibold text-[#013230]">
-                  <span className="line-through font-normal text-[#405651]">
+                <span className="inline-flex items-center gap-1 font-semibold text-[#0C472D]">
+                  <span className="line-through font-normal text-[#4A5951]">
                     {formatINR(shipQuote.baseShippingFee)}
                   </span>
                   <span>{UI_TEXT[lang].cart.free}</span>
                 </span>
               ) : (
-                <span className="font-semibold text-[#013230]">
+                <span className="font-semibold text-[#0C472D]">
                   {formatINR(shipping)}
                   {!shipQuote.locationKnown ? ' (Est.)' : ''}
                 </span>
@@ -409,8 +409,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <p
               className={`mt-2 rounded-xl px-2.5 py-1.5 text-[11px] font-medium ${
                 shipQuote.qualifiesFree
-                  ? 'bg-[#013230]/10 text-[#013230]'
-                  : 'bg-[#F3EBDD] text-[#405651] border border-[#D3C5AF]'
+                  ? 'bg-[#0C472D]/10 text-[#0C472D]'
+                  : 'bg-[#F7F5EE] text-[#4A5951] border border-[#DCD6C8]'
               }`}
             >
               {shipQuote.locationKnown
@@ -426,7 +426,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           {/* Customer & Address Fields */}
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <div>
-              <label htmlFor="checkout-name" className="block text-xs font-medium text-[#0D1B18]">
+              <label htmlFor="checkout-name" className="block text-xs font-medium text-[#1C2621]">
                 {t.nameLabel}
               </label>
               <input
@@ -435,11 +435,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder={t.namePlaceholder}
-                className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="checkout-phone" className="block text-xs font-medium text-[#0D1B18]">
+              <label htmlFor="checkout-phone" className="block text-xs font-medium text-[#1C2621]">
                 {t.phoneLabel}
               </label>
               <input
@@ -448,13 +448,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={t.phonePlaceholder}
-                className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="checkout-address" className="block text-xs font-medium text-[#0D1B18]">
+            <label htmlFor="checkout-address" className="block text-xs font-medium text-[#1C2621]">
               {t.addressLabel}
             </label>
             <input
@@ -463,13 +463,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder={t.addressPlaceholder}
-              className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             <div>
-              <label htmlFor="checkout-pin" className="block text-xs font-medium text-[#0D1B18]">
+              <label htmlFor="checkout-pin" className="block text-xs font-medium text-[#1C2621]">
                 {t.pinLabel}
               </label>
               <input
@@ -480,12 +480,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 value={pincode}
                 onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
                 placeholder={t.pinPlaceholder}
-                className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="checkout-city" className="block text-xs font-medium text-[#0D1B18]">
+              <label htmlFor="checkout-city" className="block text-xs font-medium text-[#1C2621]">
                 {t.cityLabel}
               </label>
               <input
@@ -494,12 +494,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={t.cityPlaceholder}
-                className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="checkout-state" className="block text-xs font-medium text-[#0D1B18]">
+              <label htmlFor="checkout-state" className="block text-xs font-medium text-[#1C2621]">
                 {t.stateLabel}
               </label>
               <input
@@ -508,14 +508,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 value={stateName}
                 onChange={(e) => setStateName(e.target.value)}
                 placeholder={t.statePlaceholder}
-                className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
               />
             </div>
           </div>
 
           {pinLoading && (
-            <div className="flex items-center gap-2 rounded-xl border border-[#D3C5AF] bg-[#E9DEC9]/50 px-3.5 py-2.5 text-xs text-[#405651]">
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#013230]" strokeWidth={1.8} />
+            <div className="flex items-center gap-2 rounded-xl border border-[#DCD6C8] bg-[#EDEAE0]/50 px-3.5 py-2.5 text-xs text-[#4A5951]">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0C472D]" strokeWidth={1.8} />
               <span>{PIN_CHECKING_COPY[lang]}</span>
             </div>
           )}
@@ -525,25 +525,25 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs ${
                 !pinCheck.valid || (hasIndoreOnlyItem && !pinCheck.isIndore)
                   ? 'border-[#8E1B24]/30 bg-[#8E1B24]/10 text-[#8E1B24]'
-                  : 'border-[#013230]/25 bg-[#E9DEC9]/50 text-[#0D1B18]'
+                  : 'border-[#0C472D]/25 bg-[#EDEAE0]/50 text-[#1C2621]'
               }`}
             >
               {!pinCheck.valid || (hasIndoreOnlyItem && !pinCheck.isIndore) ? (
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8E1B24]" strokeWidth={1.6} />
               ) : (
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#013230]" strokeWidth={1.6} />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.6} />
               )}
               <div>
                 <p
                   className={`font-semibold ${
                     !pinCheck.valid || (hasIndoreOnlyItem && !pinCheck.isIndore)
                       ? 'text-[#8E1B24]'
-                      : 'text-[#013230]'
+                      : 'text-[#0C472D]'
                   }`}
                 >
                   {pinCheck.headline}
                 </p>
-                <p className="mt-0.5 leading-relaxed text-[#405651]">{pinCheck.detail}</p>
+                <p className="mt-0.5 leading-relaxed text-[#4A5951]">{pinCheck.detail}</p>
                 {pinCheck.valid && hasIndoreOnlyItem && !pinCheck.isIndore && (
                   <p className="mt-1 font-medium text-[#8E1B24]">{t.indoreWarn}</p>
                 )}
@@ -556,34 +556,34 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <div
               className={`rounded-2xl border px-4 py-3 text-xs ${
                 shipQuote.qualifiesFree
-                  ? 'border-[#013230]/30 bg-[#013230]/8 text-[#013230]'
-                  : 'border-[#DF9D26]/40 bg-[#FFFDF8] text-[#0D1B18]'
+                  ? 'border-[#0C472D]/30 bg-[#0C472D]/8 text-[#0C472D]'
+                  : 'border-[#DF9D26]/40 bg-[#FFFDF8] text-[#1C2621]'
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-[#013230]">
-                  <Truck className="h-4 w-4 shrink-0 text-[#013230]" strokeWidth={1.6} />
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#0C472D]">
+                  <Truck className="h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.6} />
                   {shipQuote.zoneLabel}
                 </span>
                 <span className="font-bold">
                   {shipQuote.qualifiesFree ? (
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="line-through text-[#405651] font-normal">
+                      <span className="line-through text-[#4A5951] font-normal">
                         {formatINR(shipQuote.baseShippingFee)}
                       </span>
-                      <span className="rounded-full bg-[#013230] px-2 py-0.5 text-[10px] text-[#F3EBDD]">
+                      <span className="rounded-full bg-[#0C472D] px-2 py-0.5 text-[10px] text-[#F7F5EE]">
                         {UI_TEXT[lang].cart.free}
                       </span>
                     </span>
                   ) : (
-                    <span className="text-[#013230]">
+                    <span className="text-[#0C472D]">
                       {t.shippingWord}: {formatINR(shipQuote.finalShippingFee)}
                     </span>
                   )}
                 </span>
               </div>
-              <p className="mt-1 text-[11px] text-[#405651]">{shipSummary.title}</p>
-              <p className="mt-1 flex items-start gap-1.5 text-[11.5px] font-medium text-[#013230]">
+              <p className="mt-1 text-[11px] text-[#4A5951]">{shipSummary.title}</p>
+              <p className="mt-1 flex items-start gap-1.5 text-[11.5px] font-medium text-[#0C472D]">
                 <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#DF9D26]" strokeWidth={1.6} />
                 <span>{shipSummary.savingsLine}</span>
               </p>
@@ -592,7 +592,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
           {/* Payment Method Selection */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#013230]">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
               {t.payModeLabel}
             </label>
             <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -605,18 +605,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     onClick={() => setPaymentModeIndex(idx as 0 | 1)}
                     className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-left text-xs font-medium transition-colors ${
                       active
-                        ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                        : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#0D1B18] hover:border-[#013230]'
+                        ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                        : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
                     }`}
                   >
                     {idx === 0 ? (
                       <CreditCard
-                        className={`h-4 w-4 ${active ? 'text-[#DF9D26]' : 'text-[#013230]'}`}
+                        className={`h-4 w-4 ${active ? 'text-[#DF9D26]' : 'text-[#0C472D]'}`}
                         strokeWidth={1.5}
                       />
                     ) : (
                       <MessageCircle
-                        className={`h-4 w-4 ${active ? 'text-[#DF9D26]' : 'text-[#013230]'}`}
+                        className={`h-4 w-4 ${active ? 'text-[#DF9D26]' : 'text-[#0C472D]'}`}
                         strokeWidth={1.5}
                       />
                     )}
@@ -663,7 +663,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   href={networkFallbackUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#013230] px-4 py-2 text-[11px] font-semibold text-[#F3EBDD] hover:bg-[#002220]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-[11px] font-semibold text-[#F7F5EE] hover:bg-[#083521]"
                 >
                   <MessageCircle className="h-3.5 w-3.5 text-[#DF9D26]" />
                   <span>{t.sendWaPay}</span>
@@ -672,15 +672,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
           )}
 
-          <div className="flex flex-col gap-3 border-t border-[#D3C5AF] pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs text-[#405651]">
-              <ShieldCheck className="h-4 w-4 text-[#013230]" strokeWidth={1.5} />
+          <div className="flex flex-col gap-3 border-t border-[#DCD6C8] pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#4A5951]">
+              <ShieldCheck className="h-4 w-4 text-[#0C472D]" strokeWidth={1.5} />
               {t.courierNote}
             </span>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center rounded-full bg-[#013230] px-6 py-3 text-xs font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-full bg-[#0C472D] px-6 py-3 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
             >
               {t.placeOrder} • {formatINR(total)}
             </button>
@@ -688,34 +688,34 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         </form>
       ) : (
         <div className="space-y-5 py-2 text-center">
-          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#013230] text-[#DF9D26]">
+          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#0C472D] text-[#DF9D26]">
             <Check className="h-6 w-6" strokeWidth={2} />
           </div>
 
           <div>
-            <span className="rounded-full bg-[#DF9D26]/20 px-3 py-1 text-[11px] font-semibold text-[#0D1B18]">
+            <span className="rounded-full bg-[#DF9D26]/20 px-3 py-1 text-[11px] font-semibold text-[#1C2621]">
               {t.orderLogged}: {confirmedOrder.orderId}
             </span>
-            <h3 className="mt-3 font-serif text-2xl font-semibold text-[#013230]">
+            <h3 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
               {t.oneTapTitle}
             </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#405651]">
+            <p className="mt-1.5 text-xs leading-relaxed text-[#4A5951]">
               {t.oneTapBody} ({formatINR(confirmedOrder.total)})
             </p>
             {confirmedOrder.serverSaved && (
-              <p className="mt-1 text-[11px] font-medium text-[#013230]">
+              <p className="mt-1 text-[11px] font-medium text-[#0C472D]">
                 ✓ {ORDER_SAVED_COPY[lang].saved}
               </p>
             )}
           </div>
 
-          <div className="mx-auto max-w-md rounded-2xl border border-[#D3C5AF] bg-[#E9DEC9]/60 p-4 text-left text-xs text-[#0D1B18]">
-            <p className="font-semibold text-[#013230]">{t.deliveryAddress}</p>
-            <p className="mt-1 text-[#405651]">
+          <div className="mx-auto max-w-md rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/60 p-4 text-left text-xs text-[#1C2621]">
+            <p className="font-semibold text-[#0C472D]">{t.deliveryAddress}</p>
+            <p className="mt-1 text-[#4A5951]">
               {confirmedOrder.address}, {confirmedOrder.city} — {confirmedOrder.pincode}
             </p>
-            <p className="mt-2 font-semibold text-[#013230]">{t.itemsOrdered}</p>
-            <ul className="mt-1 space-y-1 text-[#405651]">
+            <p className="mt-2 font-semibold text-[#0C472D]">{t.itemsOrdered}</p>
+            <ul className="mt-1 space-y-1 text-[#4A5951]">
               {confirmedOrder.items.map((entry) => {
                 const view = localizeProduct(entry.product, lang);
                 const label = view.displayName;
@@ -724,20 +724,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <span>
                       {label} × {entry.quantity}
                     </span>
-                    <span className="font-medium text-[#0D1B18]">
+                    <span className="font-medium text-[#1C2621]">
                       {formatINR(entry.product.price * entry.quantity)}
                     </span>
                   </li>
                 );
               })}
             </ul>
-            <div className="mt-2 border-t border-[#D3C5AF] pt-2 flex justify-between text-[11px]">
-              <span className="text-[#405651]">{t.shippingWord}</span>
-              <span className="font-semibold text-[#013230]">
+            <div className="mt-2 border-t border-[#DCD6C8] pt-2 flex justify-between text-[11px]">
+              <span className="text-[#4A5951]">{t.shippingWord}</span>
+              <span className="font-semibold text-[#0C472D]">
                 {confirmedOrder.shipping === 0 ? (
                   <span>
                     {confirmedOrder.baseShipping && confirmedOrder.baseShipping > 0 && (
-                      <span className="mr-1.5 line-through font-normal text-[#405651]">
+                      <span className="mr-1.5 line-through font-normal text-[#4A5951]">
                         {formatINR(confirmedOrder.baseShipping)}
                       </span>
                     )}
@@ -777,7 +777,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               href={whatsappSummaryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#013230] px-6 py-3 text-xs font-medium text-[#F3EBDD] hover:bg-[#002220]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3 text-xs font-medium text-[#F7F5EE] hover:bg-[#083521]"
             >
               <MessageCircle className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
               <span>{t.sendWaPay}</span>
@@ -786,7 +786,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <a
               href={`/track?ref=${encodeURIComponent(confirmedOrder.orderId)}&phone=${encodeURIComponent(confirmedOrder.phone)}`}
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-full border border-[#013230] bg-[#F3EBDD] px-5 py-3 text-xs font-medium text-[#013230] hover:bg-[#E9DEC9]"
+              className="inline-flex items-center justify-center rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-3 text-xs font-medium text-[#0C472D] hover:bg-[#EDEAE0]"
             >
               {ORDER_SAVED_COPY[lang].trackBtn}
             </a>
@@ -794,7 +794,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-full border border-[#D3C5AF] px-6 py-3 text-xs font-medium text-[#0D1B18] hover:border-[#013230]"
+              className="inline-flex items-center justify-center rounded-full border border-[#DCD6C8] px-6 py-3 text-xs font-medium text-[#1C2621] hover:border-[#0C472D]"
             >
               {t.continueBtn}
             </button>

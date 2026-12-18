@@ -5,38 +5,36 @@
   --font-wordmark: "Playfair Display", "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --color-canvas: #F3EBDD;
-  --color-linen: #E9DEC9;
-  --color-forest: #013230;
-  --color-forest-dark: #002220;
-  --color-olive: #0D1B18;
-  --color-moss: #405651;
-  --color-clay: #D3C5AF;
+  --color-canvas: #F7F5EE;
+  --color-linen: #EDEAE0;
+  --color-forest: #0C472D;
+  --color-forest-dark: #083521;
+  --color-olive: #1C2621;
+  --color-moss: #4A5951;
+  --color-clay: #DCD6C8;
   --color-haldi: #DF9D26;
-  --color-terracotta: #D14918;
-  --color-ember: #E85A24;
-  --color-ember-bright: #FF6B35;
+  --color-terracotta: #A84A2D;
   --color-brass: #C6922C;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F3EBDD;
-    color: #0D1B18;
+    background-color: #F7F5EE;
+    color: #1C2621;
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
     overflow-x: clip;
   }
 
   body {
-    background-color: #F3EBDD;
+    background-color: #F7F5EE;
     background-image:
-      radial-gradient(rgba(1, 50, 48, 0.038) 1px, transparent 1px),
-      radial-gradient(rgba(232, 90, 36, 0.025) 1px, transparent 1px);
+      radial-gradient(rgba(12, 71, 45, 0.035) 1px, transparent 1px),
+      radial-gradient(rgba(168, 74, 45, 0.025) 1px, transparent 1px);
     background-size: 28px 28px;
     background-position: 0 0, 14px 14px;
-    color: #0D1B18;
+    color: #1C2621;
     overflow-x: clip;
   }
 
@@ -51,41 +49,17 @@
 }
 
 /* Courtyard & royal botanical surface helpers */
-.sanctuary-hero {
-  background-color: #013230;
-  background-image:
-    radial-gradient(ellipse 65% 55% at 78% 28%, rgba(255, 118, 56, 0.16), transparent 68%),
-    radial-gradient(ellipse 55% 60% at 12% 88%, rgba(16, 86, 78, 0.42), transparent 65%),
-    radial-gradient(rgba(243, 235, 221, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 30px 30px;
-}
-
-.text-sunbeam {
-  background: linear-gradient(112deg, #FFE6C7 0%, #FF8243 46%, #F3C468 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .courtyard-card {
-  background: linear-gradient(180deg, rgba(255, 253, 249, 0.94) 0%, rgba(235, 224, 205, 0.72) 100%);
-  border: 1px solid #D3C5AF;
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.88) 0%, rgba(237, 234, 224, 0.68) 100%);
+  border: 1px solid #DCD6C8;
   box-shadow:
-    0 14px 34px -22px rgba(1, 50, 48, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.86);
-  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.26s ease;
-}
-
-.courtyard-card-interactive:hover {
-  transform: translateY(-2px);
-  border-color: rgba(1, 50, 48, 0.45);
-  box-shadow:
-    0 20px 42px -22px rgba(1, 50, 48, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    0 12px 30px -20px rgba(12, 71, 45, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .royal-brass-hairline {
-  border-color: rgba(232, 90, 36, 0.28);
+  border-color: rgba(198, 146, 44, 0.34);
 }
 
 .jharokha-arch {
@@ -108,16 +82,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F3EBDD;
+  background: #F7F5EE;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D3C5AF;
+  background: #DCD6C8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #405651;
+  background: #4A5951;
 }
 
 @media (prefers-reduced-motion: reduce) {

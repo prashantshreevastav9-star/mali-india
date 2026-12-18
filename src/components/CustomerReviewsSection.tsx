@@ -209,7 +209,7 @@ const REVIEWS_COPY: Record<
 };
 
 function renderPillarIcon(type: 'sprout' | 'truck' | 'video' | 'shield') {
-  const cls = 'h-4 w-4 text-[#013230]';
+  const cls = 'h-4 w-4 text-[#0C472D]';
   switch (type) {
     case 'sprout':
       return <Sprout className={cls} strokeWidth={1.6} />;
@@ -265,13 +265,13 @@ const ReviewAuthorAvatar: React.FC<{ name: string; photoUrl?: string }> = ({ nam
         loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
-        className="h-9 w-9 shrink-0 rounded-full border border-[#D3C5AF] object-cover"
+        className="h-9 w-9 shrink-0 rounded-full border border-[#DCD6C8] object-cover"
       />
     );
   }
 
   return (
-    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#013230] font-serif text-sm font-semibold text-[#F3EBDD]">
+    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0C472D] font-serif text-sm font-semibold text-[#F7F5EE]">
       {initial}
     </span>
   );
@@ -301,23 +301,23 @@ const ReviewCard: React.FC<{
                   href={item.authorProfileUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block truncate font-serif text-sm font-semibold text-[#013230] hover:underline"
+                  className="block truncate font-serif text-sm font-semibold text-[#0C472D] hover:underline"
                 >
                   {item.authorName}
                 </a>
               ) : (
-                <p className="truncate font-serif text-sm font-semibold text-[#013230]">
+                <p className="truncate font-serif text-sm font-semibold text-[#0C472D]">
                   {item.authorName}
                 </p>
               )}
-              <p className="truncate text-[10.5px] text-[#405651]">
+              <p className="truncate text-[10.5px] text-[#4A5951]">
                 {dateLabel || (item.source === 'google' ? 'Google Maps' : item.city)}
               </p>
             </div>
           </div>
 
           <span
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D3C5AF] bg-[#FFFDF8] px-2 py-0.5 text-[10px] font-semibold text-[#013230]"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-2 py-0.5 text-[10px] font-semibold text-[#0C472D]"
             title={item.source === 'google' ? googleBadge : verifiedBadge}
           >
             {item.source === 'google' ? (
@@ -327,7 +327,7 @@ const ReviewCard: React.FC<{
               </>
             ) : (
               <>
-                <CheckCircle2 className="h-3 w-3 text-[#013230]" />
+                <CheckCircle2 className="h-3 w-3 text-[#0C472D]" />
                 <span>{verifiedBadge}</span>
               </>
             )}
@@ -340,7 +340,7 @@ const ReviewCard: React.FC<{
             <Star
               key={idx}
               className={`h-3.5 w-3.5 ${
-                idx < item.rating ? 'fill-[#DF9D26] text-[#DF9D26]' : 'text-[#D3C5AF]'
+                idx < item.rating ? 'fill-[#DF9D26] text-[#DF9D26]' : 'text-[#DCD6C8]'
               }`}
             />
           ))}
@@ -348,7 +348,7 @@ const ReviewCard: React.FC<{
 
         {/* Exact Verbatim Review Text (or clean badge for rating-only Google reviews) */}
         {item.ratingOnly || !item.quote.trim() ? (
-          <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-[#DF9D26]/40 bg-[#FFFDF8] px-2.5 py-1.5 text-[11.5px] font-medium text-[#013230]">
+          <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-[#DF9D26]/40 bg-[#FFFDF8] px-2.5 py-1.5 text-[11.5px] font-medium text-[#0C472D]">
             <span>
               {lang === 'hi'
                 ? 'Google Maps पर 5-स्टार सत्यापित रेटिंग'
@@ -359,12 +359,12 @@ const ReviewCard: React.FC<{
           </p>
         ) : (
           <>
-            <p className="mt-2.5 text-xs leading-relaxed text-[#0D1B18]">“{shownQuote}”</p>
+            <p className="mt-2.5 text-xs leading-relaxed text-[#1C2621]">“{shownQuote}”</p>
             {isLong && (
               <button
                 type="button"
                 onClick={() => setExpanded((v) => !v)}
-                className="mt-1 text-[11px] font-semibold text-[#013230] underline"
+                className="mt-1 text-[11px] font-semibold text-[#0C472D] underline"
               >
                 {expanded ? (lang === 'hi' ? 'कम देखें' : 'Show less') : lang === 'hi' ? 'पूरा पढ़ें' : 'Read full review'}
               </button>
@@ -373,8 +373,8 @@ const ReviewCard: React.FC<{
         )}
 
         {item.ownerReply && (
-          <div className="mt-3 rounded-r-xl border-l-2 border-[#013230]/55 bg-[#F3EBDD]/90 px-3 py-2 text-[11px] leading-relaxed text-[#405651]">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#013230]">
+          <div className="mt-3 rounded-r-xl border-l-2 border-[#0C472D]/55 bg-[#F7F5EE]/90 px-3 py-2 text-[11px] leading-relaxed text-[#4A5951]">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#0C472D]">
               {lang === 'hi' ? 'Mali India का जवाब' : 'Response from Mali India'}
             </p>
             <p className="mt-0.5">{item.ownerReply}</p>
@@ -382,7 +382,7 @@ const ReviewCard: React.FC<{
         )}
       </div>
 
-      <footer className="mt-3 border-t border-[#D3C5AF] pt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#405651]">
+      <footer className="mt-3 border-t border-[#DCD6C8] pt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#4A5951]">
         <span className="truncate">
           {item.source === 'google'
             ? lang === 'hi'
@@ -395,7 +395,7 @@ const ReviewCard: React.FC<{
             href={item.authorProfileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-0.5 font-semibold text-[#013230] hover:underline"
+            className="shrink-0 inline-flex items-center gap-0.5 font-semibold text-[#0C472D] hover:underline"
           >
             <ExternalLink className="h-3 w-3" />
           </a>
@@ -525,24 +525,24 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   };
 
   return (
-    <section className="border-t border-[#D3C5AF] py-12">
+    <section className="border-t border-[#DCD6C8] py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <HeartHandshake className="h-5 w-5 text-[#D14918]" strokeWidth={1.5} />
-              <h2 className="font-serif text-2xl font-medium text-[#013230] sm:text-3xl">
+              <HeartHandshake className="h-5 w-5 text-[#A84A2D]" strokeWidth={1.5} />
+              <h2 className="font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
                 {t.testimonialsTitle}
               </h2>
               {gmbRating !== null && gmbCount > 0 && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#DF9D26]/50 bg-[#FFFDF8] px-2.5 py-0.5 text-xs font-semibold text-[#013230]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#DF9D26]/50 bg-[#FFFDF8] px-2.5 py-0.5 text-xs font-semibold text-[#0C472D]">
                   <Star className="h-3.5 w-3.5 fill-[#DF9D26] text-[#DF9D26]" />
                   <span>{gmbRating.toFixed(1)} Google</span>
-                  <span className="text-[#405651]">({gmbCount})</span>
+                  <span className="text-[#4A5951]">({gmbCount})</span>
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-[#405651]">{copy.subtitleNoFake}</p>
+            <p className="mt-1 text-xs text-[#4A5951]">{copy.subtitleNoFake}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -551,7 +551,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                 href={gmbReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#D3C5AF] bg-[#FFFDF8] px-3.5 py-1.5 text-xs font-semibold text-[#013230] hover:border-[#013230]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-1.5 text-xs font-semibold text-[#0C472D] hover:border-[#0C472D]"
               >
                 <span>{copy.googleCta}</span>
                 <ExternalLink className="h-3 w-3" />
@@ -564,7 +564,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                 setFormOpen((v) => !v);
                 setSubmitErr(null);
               }}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#013230] bg-[#013230] px-3.5 py-1.5 text-xs font-semibold text-[#F3EBDD] hover:bg-[#002220]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D] bg-[#0C472D] px-3.5 py-1.5 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
             >
               <MessageSquarePlus className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
               <span>{formOpen ? copy.closeBtn : copy.writeBtn}</span>
@@ -573,7 +573,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('/about')}
-              className="text-xs font-semibold text-[#013230] hover:underline"
+              className="text-xs font-semibold text-[#0C472D] hover:underline"
             >
               {t.ourStoryLink}
             </button>
@@ -584,7 +584,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
         {formOpen && (
           <form
             onSubmit={handleSubmit}
-            className="mt-5 rounded-2xl border border-[#013230]/25 bg-[#FFFDF8] p-4 sm:p-6 space-y-4"
+            className="mt-5 rounded-2xl border border-[#0C472D]/25 bg-[#FFFDF8] p-4 sm:p-6 space-y-4"
           >
             <input
               type="text"
@@ -597,7 +597,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
               className="sr-only"
             />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-serif text-lg font-semibold text-[#013230]">{copy.formTitle}</h3>
+              <h3 className="font-serif text-lg font-semibold text-[#0C472D]">{copy.formTitle}</h3>
               <div className="flex items-center gap-1" role="group" aria-label="Star rating">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -609,7 +609,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                   >
                     <Star
                       className={`h-5 w-5 ${
-                        star <= rating ? 'fill-[#DF9D26] text-[#DF9D26]' : 'text-[#D3C5AF]'
+                        star <= rating ? 'fill-[#DF9D26] text-[#DF9D26]' : 'text-[#DCD6C8]'
                       }`}
                     />
                   </button>
@@ -623,20 +623,20 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
                 placeholder={copy.namePh}
-                className="rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2 text-xs focus:border-[#013230] focus:outline-none"
+                className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
               />
               <input
                 type="text"
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={copy.cityPh}
-                className="rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2 text-xs focus:border-[#013230] focus:outline-none"
+                className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
               />
               <select
                 value={serviceUsed}
                 onChange={(e) => setServiceUsed(e.target.value)}
                 aria-label={copy.servicePh}
-                className="rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2 text-xs focus:border-[#013230] focus:outline-none"
+                className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
               >
                 {copy.serviceOptions.map((opt) => (
                   <option key={opt} value={opt}>
@@ -652,14 +652,14 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                 value={orderRef}
                 onChange={(e) => setOrderRef(e.target.value)}
                 placeholder={copy.refPh}
-                className="rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2 text-xs focus:border-[#013230] focus:outline-none"
+                className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
               />
               <input
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={copy.phonePh}
-                className="rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2 text-xs focus:border-[#013230] focus:outline-none"
+                className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
               />
             </div>
 
@@ -668,7 +668,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
               value={quote}
               onChange={(e) => setQuote(e.target.value)}
               placeholder={copy.quotePh}
-              className="w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2 text-xs focus:border-[#013230] focus:outline-none"
+              className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2 text-xs focus:border-[#0C472D] focus:outline-none"
             />
 
             <DpdpConsentCheckbox
@@ -688,7 +688,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
               </p>
             )}
             {submitMsg && (
-              <p className="rounded-xl border border-[#013230]/30 bg-[#E9DEC9] px-3 py-2 text-xs font-medium text-[#013230]">
+              <p className="rounded-xl border border-[#0C472D]/30 bg-[#EDEAE0] px-3 py-2 text-xs font-medium text-[#0C472D]">
                 ✓ {submitMsg}
               </p>
             )}
@@ -697,7 +697,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 rounded-full bg-[#013230] px-5 py-2.5 text-xs font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-[#0C472D] px-5 py-2.5 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
               >
                 {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin text-[#DF9D26]" />}
                 <span>{copy.submitBtn}</span>
@@ -710,21 +710,21 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
         {(gmbPlaceName || (gmbRating !== null && gmbCount > 0)) && (
           <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[#DF9D26]/45 bg-[#FFFDF8] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#D3C5AF] bg-[#F3EBDD]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#DCD6C8] bg-[#F7F5EE]">
                 <GoogleBadgeIcon className="h-6 w-6" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-serif text-base font-semibold text-[#013230]">
+                  <span className="font-serif text-base font-semibold text-[#0C472D]">
                     {gmbPlaceName || 'MALI INDIA'}
                   </span>
-                  <span className="rounded-full bg-[#E9DEC9] px-2 py-0.5 text-[10px] font-semibold text-[#013230]">
+                  <span className="rounded-full bg-[#EDEAE0] px-2 py-0.5 text-[10px] font-semibold text-[#0C472D]">
                     Google Business Profile
                   </span>
                 </div>
                 {gmbRating !== null && gmbCount > 0 ? (
-                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-[#0D1B18]">
-                    <span className="font-serif text-lg font-bold text-[#013230]">
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-[#1C2621]">
+                    <span className="font-serif text-lg font-bold text-[#0C472D]">
                       {gmbRating.toFixed(1)}
                     </span>
                     <span className="inline-flex items-center gap-0.5">
@@ -734,18 +734,18 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                           className={`h-3.5 w-3.5 ${
                             idx < Math.round(gmbRating)
                               ? 'fill-[#DF9D26] text-[#DF9D26]'
-                              : 'text-[#D3C5AF]'
+                              : 'text-[#DCD6C8]'
                           }`}
                         />
                       ))}
                     </span>
-                    <span className="text-[#405651]">
+                    <span className="text-[#4A5951]">
                       ({gmbCount}{' '}
                       {lang === 'hi' ? 'सत्यापित Google रिव्यू' : 'verified Google reviews'})
                     </span>
                   </div>
                 ) : (
-                  <p className="mt-1 text-xs text-[#405651]">
+                  <p className="mt-1 text-xs text-[#4A5951]">
                     {lang === 'hi'
                       ? 'सत्यापित Google प्रोफ़ाइल लिंक हो चुकी है — पहले ग्राहक Google रिव्यू की प्रतीक्षा है'
                       : 'Verified Google listing connected live — share your first Google review'}
@@ -760,7 +760,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                   href={gmbMapsUri || gmbReviewUrl || undefined}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#013230] bg-[#013230] px-3.5 py-1.5 text-xs font-semibold text-[#F3EBDD] hover:bg-[#002220]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D] bg-[#0C472D] px-3.5 py-1.5 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
                 >
                   <span>
                     {gmbCount > 0
@@ -780,8 +780,8 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
 
         {/* Live Verified / GMB Reviews OR Authentic Trust Pillars (never fake placeholder reviews) */}
         {loading ? (
-          <div className="mt-6 flex items-center justify-center py-8 text-xs text-[#405651]">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#013230]" />
+          <div className="mt-6 flex items-center justify-center py-8 text-xs text-[#4A5951]">
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#0C472D]" />
             <span>Loading verified reviews...</span>
           </div>
         ) : reviews.length > 0 ? (
@@ -814,27 +814,27 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                   key={pillar.title}
                   className="courtyard-card rounded-2xl p-4 flex flex-col gap-2"
                 >
-                  <div className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D3C5AF] bg-[#E9DEC9]">
+                  <div className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#EDEAE0]">
                     {renderPillarIcon(pillar.icon)}
                   </div>
-                  <h3 className="font-serif text-lg font-semibold text-[#013230]">
+                  <h3 className="font-serif text-lg font-semibold text-[#0C472D]">
                     {pillar.title}
                   </h3>
-                  <p className="text-xs leading-relaxed text-[#405651]">{pillar.desc}</p>
+                  <p className="text-xs leading-relaxed text-[#4A5951]">{pillar.desc}</p>
                 </div>
               ))}
             </div>
-            <p className="text-center text-xs text-[#405651]">{copy.emptyNotice}</p>
+            <p className="text-center text-xs text-[#4A5951]">{copy.emptyNotice}</p>
           </div>
         )}
 
-        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#405651]">
-          <Home className="h-3.5 w-3.5 text-[#013230]" strokeWidth={1.5} />
+        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#4A5951]">
+          <Home className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.5} />
           <span>{t.needHelpPick}</span>
           <button
             type="button"
             onClick={() => onNavigate('/consult')}
-            className="font-semibold text-[#013230] underline"
+            className="font-semibold text-[#0C472D] underline"
           >
             {t.bookLiveCheckupLink}
           </button>

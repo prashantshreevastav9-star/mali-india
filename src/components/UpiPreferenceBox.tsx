@@ -255,27 +255,27 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
     <div className="rounded-2xl border border-[#DF9D26]/55 bg-[#FFFDF8] p-3.5 sm:p-4 text-xs text-left">
       {/* Header + Amount Pill */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 font-semibold text-[#013230]">
+        <div className="flex items-center gap-1.5 font-semibold text-[#0C472D]">
           <QrCode className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.8} />
           <span>{c.title}</span>
         </div>
         {hasAmount && amountInr !== undefined && (
-          <span className="rounded-full bg-[#013230] px-3 py-0.5 font-serif text-sm font-semibold text-[#DF9D26]">
+          <span className="rounded-full bg-[#0C472D] px-3 py-0.5 font-serif text-sm font-semibold text-[#DF9D26]">
             {c.payAmount}: {formatINR(amountInr)}
           </span>
         )}
       </div>
 
-      {!compact && <p className="mt-1.5 text-[11px] leading-relaxed text-[#405651]">{c.sub}</p>}
+      {!compact && <p className="mt-1.5 text-[11px] leading-relaxed text-[#4A5951]">{c.sub}</p>}
 
       {/* Scannable Live Auto-Amount QR, Copy ID & Amount, + Open UPI App Box */}
-      <div className="mt-3 rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] p-3 space-y-2.5">
+      <div className="mt-3 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#405651]">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#4A5951]">
               {c.upiLabel} • {payeeName}
             </p>
-            <p className="mt-0.5 font-mono text-sm font-bold text-[#013230] select-all break-all">
+            <p className="mt-0.5 font-mono text-sm font-bold text-[#0C472D] select-all break-all">
               {upiId}
             </p>
           </div>
@@ -285,8 +285,8 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
               onClick={handleCopyUpi}
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                 copiedUpi
-                  ? 'bg-[#013230] text-[#DF9D26]'
-                  : 'bg-[#013230] text-[#F3EBDD] hover:bg-[#002220]'
+                  ? 'bg-[#0C472D] text-[#DF9D26]'
+                  : 'bg-[#0C472D] text-[#F7F5EE] hover:bg-[#083521]'
               }`}
             >
               {copiedUpi ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -299,8 +299,8 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
                 onClick={handleCopyAmount}
                 className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                   copiedAmt
-                    ? 'border-[#013230] bg-[#013230] text-[#DF9D26]'
-                    : 'border-[#013230] bg-[#FFFDF8] text-[#013230] hover:bg-[#E9DEC9]'
+                    ? 'border-[#0C472D] bg-[#0C472D] text-[#DF9D26]'
+                    : 'border-[#0C472D] bg-[#FFFDF8] text-[#0C472D] hover:bg-[#EDEAE0]'
                 }`}
               >
                 {copiedAmt ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
@@ -313,7 +313,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
             {hasAmount && (
               <a
                 href={upiDeepLink}
-                className="inline-flex items-center gap-1 rounded-full border border-[#D3C5AF] bg-[#FFFDF8] px-3 py-1.5 text-[11px] font-semibold text-[#013230] hover:border-[#013230] transition-colors"
+                className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-1.5 text-[11px] font-semibold text-[#0C472D] hover:border-[#0C472D] transition-colors"
               >
                 <ExternalLink className="h-3 w-3 text-[#DF9D26]" />
                 <span>{c.openAppBtn}</span>
@@ -324,7 +324,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
               <button
                 type="button"
                 onClick={() => setCompactQrOpen((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-full border border-[#D3C5AF] bg-[#FFFDF8] px-2.5 py-1.5 text-[11px] font-semibold text-[#013230] hover:border-[#013230]"
+                className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-2.5 py-1.5 text-[11px] font-semibold text-[#0C472D] hover:border-[#0C472D]"
               >
                 <QrCode className="h-3.5 w-3.5 text-[#DF9D26]" />
                 <span>{compactQrOpen ? c.hideQr : c.showQr}</span>
@@ -337,8 +337,8 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
           <p
             className={`rounded-lg px-2.5 py-1.5 text-[10.5px] leading-snug ${
               isOverGalleryLimit
-                ? 'border border-[#DF9D26]/50 bg-[#DF9D26]/12 font-medium text-[#0D1B18]'
-                : 'text-[#405651]'
+                ? 'border border-[#DF9D26]/50 bg-[#DF9D26]/12 font-medium text-[#1C2621]'
+                : 'text-[#4A5951]'
             }`}
           >
             {isOverGalleryLimit ? c.tipOver2k : c.tipUnder2k}
@@ -347,7 +347,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
 
         {/* Live Auto-Filled Amount Dynamic QR OR Original PhonePe QR */}
         {showQrCard && (
-          <div className="mt-2 flex flex-col items-center rounded-xl border border-[#D3C5AF] bg-[#0D1B18] p-3 text-center">
+          <div className="mt-2 flex flex-col items-center rounded-xl border border-[#DCD6C8] bg-[#1C2621] p-3 text-center">
             {canShowDynamicQr && dynamicQr && (
               <>
                 <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-[#DF9D26]/20 px-2.5 py-0.5 text-[10px] font-semibold text-[#DF9D26]">
@@ -379,7 +379,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
                   <button
                     type="button"
                     onClick={handleDownloadBillQr}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#DF9D26] px-3 py-1 font-semibold text-[#0D1B18] hover:bg-[#c88a1e]"
+                    className="inline-flex items-center gap-1 rounded-full bg-[#DF9D26] px-3 py-1 font-semibold text-[#1C2621] hover:bg-[#c88a1e]"
                   >
                     {qrSavedFlash ? (
                       <Check className="h-3 w-3" />
@@ -392,7 +392,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
                     <button
                       type="button"
                       onClick={() => setUseStaticQr(true)}
-                      className="text-[10.5px] font-medium text-[#E9DEC9]/80 underline hover:text-[#DF9D26]"
+                      className="text-[10.5px] font-medium text-[#EDEAE0]/80 underline hover:text-[#DF9D26]"
                     >
                       {c.useStaticQr}
                     </button>
@@ -410,7 +410,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
                   className="w-44 sm:w-48 rounded-lg object-contain shadow-md"
                 />
                 <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-[11px]">
-                  <span className="font-semibold text-[#F3EBDD]">{payeeName}</span>
+                  <span className="font-semibold text-[#F7F5EE]">{payeeName}</span>
                   <a
                     href={staticQrUrl}
                     download="Mali-India-UPI-QR.jpg"
@@ -425,7 +425,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
                     <button
                       type="button"
                       onClick={() => setUseStaticQr(false)}
-                      className="text-[10.5px] font-medium text-[#E9DEC9]/80 underline hover:text-[#DF9D26]"
+                      className="text-[10.5px] font-medium text-[#EDEAE0]/80 underline hover:text-[#DF9D26]"
                     >
                       {c.useDynamicQr}
                     </button>
@@ -440,7 +440,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
       {/* App Chips (Full Checkout / Summary mode) */}
       {!compact && onSelectApp && (
         <div className="mt-3">
-          <p className="mb-1.5 flex items-center gap-1 text-[11px] font-semibold text-[#013230]">
+          <p className="mb-1.5 flex items-center gap-1 text-[11px] font-semibold text-[#0C472D]">
             <Smartphone className="h-3.5 w-3.5 text-[#DF9D26]" />
             <span>{c.appLabel}:</span>
           </p>
@@ -454,8 +454,8 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
                   onClick={() => onSelectApp(app)}
                   className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
                     active
-                      ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                      : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#0D1B18] hover:border-[#013230]'
+                      ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                      : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
                   }`}
                 >
                   {app}
@@ -469,7 +469,7 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
       {/* Optional UTR Ref Field */}
       {!compact && onUtrChange && (
         <div className="mt-3">
-          <label className="block text-[11px] font-semibold text-[#013230] mb-1">
+          <label className="block text-[11px] font-semibold text-[#0C472D] mb-1">
             {c.utrLabel}
           </label>
           <input
@@ -478,12 +478,12 @@ export const UpiPreferenceBox: React.FC<UpiPreferenceBoxProps> = ({
             value={utrValue ?? ''}
             onChange={(e) => onUtrChange(e.target.value.replace(/[^a-zA-Z0-9-]/g, ''))}
             placeholder={c.utrPh}
-            className="w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs font-mono text-[#0D1B18] focus:border-[#013230] focus:outline-none"
+            className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-mono text-[#1C2621] focus:border-[#0C472D] focus:outline-none"
           />
         </div>
       )}
 
-      <p className="mt-2.5 rounded-lg bg-[#E9DEC9]/70 px-2.5 py-1.5 text-[11px] font-medium text-[#013230]">
+      <p className="mt-2.5 rounded-lg bg-[#EDEAE0]/70 px-2.5 py-1.5 text-[11px] font-medium text-[#0C472D]">
         📸 {c.screenshotNote}
       </p>
     </div>

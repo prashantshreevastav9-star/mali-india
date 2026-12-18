@@ -252,15 +252,15 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
           {/* LEFT: Asli vs Nakli Khaad 60-Second Water Glass Proof */}
           <div className="lg:col-span-6 courtyard-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#013230]/25 bg-[#F3EBDD] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#013230]">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D]/25 bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#0C472D]">
                 <Droplets className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
                 <span>{c.proofEyebrow}</span>
               </div>
 
-              <h3 className="mt-3 font-serif text-2xl sm:text-[1.85rem] font-medium text-[#013230]">
+              <h3 className="mt-3 font-serif text-2xl sm:text-[1.85rem] font-medium text-[#0C472D]">
                 {c.proofTitle}
               </h3>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#405651]">
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
                 {c.proofSub}
               </p>
 
@@ -275,8 +275,8 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
                       onClick={() => setStepId(st.id)}
                       className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-colors ${
                         selected
-                          ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                          : 'border-[#D3C5AF] bg-[#FFFDF8] text-[#0D1B18] hover:border-[#013230]'
+                          ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                          : 'border-[#DCD6C8] bg-[#FFFDF8] text-[#1C2621] hover:border-[#0C472D]'
                       }`}
                     >
                       {st.label}
@@ -287,22 +287,22 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
 
               {/* Side-by-Side Comparison */}
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-[#013230]/30 bg-[#013230] p-4 text-[#F3EBDD]">
+                <div className="rounded-2xl border border-[#0C472D]/30 bg-[#0C472D] p-4 text-[#F7F5EE]">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#DF9D26]">
                     <CheckCircle2 className="h-4 w-4 shrink-0" strokeWidth={2} />
                     <span>{c.realTitle}</span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#E9DEC9]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#EDEAE0]">
                     {activeStep.real}
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#D14918]/35 bg-[#FFFDF8] p-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#D14918]">
+                <div className="rounded-2xl border border-[#A84A2D]/35 bg-[#FFFDF8] p-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#A84A2D]">
                     <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={2} />
                     <span>{c.fakeTitle}</span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#405651]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#4A5951]">
                     {activeStep.fake}
                   </p>
                 </div>
@@ -310,15 +310,15 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
             </div>
 
             {showStoreButton && onNavigate && (
-              <div className="mt-4 pt-3 border-t border-[#D3C5AF] flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#013230]">
+              <div className="mt-4 pt-3 border-t border-[#DCD6C8] flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0C472D]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
                   <span>0% Municipal Waste • 0% Urea</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => onNavigate('/shop')}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#013230] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0C472D] hover:underline"
                 >
                   <span>{c.viewStoreBtn}</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -328,21 +328,21 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
           </div>
 
           {/* RIGHT: Interactive Gamla & Compost Dose Calculator */}
-          <div className="lg:col-span-6 rounded-3xl border border-[#013230]/25 bg-[#FFFDF8] p-5 sm:p-7 shadow-xs flex flex-col justify-between">
+          <div className="lg:col-span-6 rounded-3xl border border-[#0C472D]/25 bg-[#FFFDF8] p-5 sm:p-7 shadow-xs flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D14918]/30 bg-[#E9DEC9] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#D14918]">
-                <Calculator className="h-3.5 w-3.5 text-[#013230]" strokeWidth={1.7} />
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#A84A2D]/30 bg-[#EDEAE0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#A84A2D]">
+                <Calculator className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.7} />
                 <span>{c.calcEyebrow}</span>
               </div>
 
-              <h3 className="mt-3 font-serif text-2xl sm:text-[1.85rem] font-medium text-[#013230]">
+              <h3 className="mt-3 font-serif text-2xl sm:text-[1.85rem] font-medium text-[#0C472D]">
                 {c.calcTitle}
               </h3>
-              <p className="mt-1 text-xs sm:text-sm text-[#405651]">{c.calcSub}</p>
+              <p className="mt-1 text-xs sm:text-sm text-[#4A5951]">{c.calcSub}</p>
 
               {/* Pot Size Picker */}
               <div className="mt-4">
-                <p className="mb-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#405651]">
+                <p className="mb-1.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#4A5951]">
                   {c.potSizeLabel}
                 </p>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -355,8 +355,8 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
                         onClick={() => setPotSize(p.id)}
                         className={`rounded-xl border px-2.5 py-2 text-center text-[11px] font-semibold transition-colors ${
                           selected
-                            ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                            : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#0D1B18] hover:border-[#013230]'
+                            ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                            : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
                         }`}
                       >
                         {p.label[lang]}
@@ -368,7 +368,7 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
 
               {/* Number of Pots Stepper */}
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#405651]">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4A5951]">
                   {c.potCountLabel}:
                 </span>
                 <div className="flex items-center gap-2">
@@ -379,30 +379,30 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
                       onClick={() => setPotCount(quickNum)}
                       className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${
                         potCount === quickNum
-                          ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                          : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#405651]'
+                          ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                          : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951]'
                       }`}
                     >
                       {quickNum}
                     </button>
                   ))}
-                  <div className="flex items-center rounded-full border border-[#013230]/35 bg-[#F3EBDD]">
+                  <div className="flex items-center rounded-full border border-[#0C472D]/35 bg-[#F7F5EE]">
                     <button
                       type="button"
                       aria-label="Decrease pot count"
                       onClick={() => setPotCount((n) => Math.max(1, n - 1))}
-                      className="px-2.5 py-1 text-xs font-bold text-[#013230]"
+                      className="px-2.5 py-1 text-xs font-bold text-[#0C472D]"
                     >
                       −
                     </button>
-                    <span className="min-w-[2ch] text-center text-xs font-bold text-[#013230]">
+                    <span className="min-w-[2ch] text-center text-xs font-bold text-[#0C472D]">
                       {potCount}
                     </span>
                     <button
                       type="button"
                       aria-label="Increase pot count"
                       onClick={() => setPotCount((n) => Math.min(40, n + 1))}
-                      className="px-2.5 py-1 text-xs font-bold text-[#013230]"
+                      className="px-2.5 py-1 text-xs font-bold text-[#0C472D]"
                     >
                       +
                     </button>
@@ -411,24 +411,24 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
               </div>
 
               {/* Calculation Result Card */}
-              <div className="mt-4 rounded-2xl border border-[#DF9D26]/45 bg-[#F3EBDD] p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#D14918]">
+              <div className="mt-4 rounded-2xl border border-[#DF9D26]/45 bg-[#F7F5EE] p-4">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-[#A84A2D]">
                   {c.resultHeading}
                 </p>
                 <div className="mt-2 grid grid-cols-2 gap-3">
                   <div>
-                    <p className="text-[11px] text-[#405651]">{c.monthlyDoseLabel}</p>
-                    <p className="font-serif text-2xl font-bold text-[#013230]">{displayWeight}</p>
+                    <p className="text-[11px] text-[#4A5951]">{c.monthlyDoseLabel}</p>
+                    <p className="font-serif text-2xl font-bold text-[#0C472D]">{displayWeight}</p>
                   </div>
                   <div>
-                    <p className="text-[11px] text-[#405651]">{c.packsLabel}</p>
-                    <p className="font-serif text-2xl font-bold text-[#013230]">
+                    <p className="text-[11px] text-[#4A5951]">{c.packsLabel}</p>
+                    <p className="font-serif text-2xl font-bold text-[#0C472D]">
                       {recommendedPacks} <span className="text-xs font-sans font-semibold">{c.packsWord}</span>
                     </p>
                   </div>
                 </div>
-                <div className="mt-2.5 border-t border-[#D3C5AF] pt-2 text-[11px] text-[#0D1B18]">
-                  <strong className="text-[#013230]">{c.ratioLabel}:</strong> {c.ratioValue}
+                <div className="mt-2.5 border-t border-[#DCD6C8] pt-2 text-[11px] text-[#1C2621]">
+                  <strong className="text-[#0C472D]">{c.ratioLabel}:</strong> {c.ratioValue}
                 </div>
               </div>
             </div>
@@ -439,7 +439,7 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
                 <button
                   type="button"
                   onClick={() => onAddToCart(vermicompostPack)}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#013230] px-4 py-2.5 text-xs font-semibold text-[#F3EBDD] hover:bg-[#002220] whitespace-nowrap"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2.5 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521] whitespace-nowrap"
                 >
                   <ShoppingBag className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                   <span>
@@ -451,7 +451,7 @@ export const KhaadProofAndCalculator: React.FC<KhaadProofAndCalculatorProps> = (
                 <button
                   type="button"
                   onClick={() => onAddToCart(neemOilPack)}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#013230]/35 bg-[#F3EBDD] px-4 py-2.5 text-xs font-semibold text-[#013230] hover:border-[#013230] whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0C472D]/35 bg-[#F7F5EE] px-4 py-2.5 text-xs font-semibold text-[#0C472D] hover:border-[#0C472D] whitespace-nowrap"
                 >
                   <span>
                     {c.neemUpsellBtn} ({formatINR(neemOilPack.price)})

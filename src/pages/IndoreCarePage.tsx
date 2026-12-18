@@ -107,20 +107,20 @@ export const IndoreCarePage: React.FC = () => {
           {/* Left Service Overview */}
           <div className="lg:col-span-6 space-y-5">
             <div className="courtyard-card rounded-3xl p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#D14918]/30 bg-[#F3EBDD] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#D14918]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#A84A2D]/30 bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
                 <MapPin className="h-3.5 w-3.5" strokeWidth={1.6} />
                 <span>{t.badge}</span>
               </div>
 
-              <h1 className="mt-3 font-serif text-3xl font-medium text-[#013230] sm:text-4xl">
+              <h1 className="mt-3 font-serif text-3xl font-medium text-[#0C472D] sm:text-4xl">
                 {t.title}
               </h1>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#405651]">{t.desc}</p>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#4A5951]">{t.desc}</p>
 
-              <ul className="mt-5 space-y-3 border-t border-[#D3C5AF] pt-4 text-xs sm:text-sm text-[#0D1B18]">
+              <ul className="mt-5 space-y-3 border-t border-[#DCD6C8] pt-4 text-xs sm:text-sm text-[#1C2621]">
                 {t.bullets.map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DF9D26]/25 text-[#013230]">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DF9D26]/25 text-[#0C472D]">
                       <Check className="h-3 w-3" strokeWidth={2} />
                     </span>
                     <span>{pt}</span>
@@ -128,15 +128,15 @@ export const IndoreCarePage: React.FC = () => {
                 ))}
               </ul>
 
-              <div className="mt-6 rounded-2xl border border-[#D3C5AF] bg-[#F3EBDD] p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#013230]">
+              <div className="mt-6 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0C472D]">
                   {t.areasTitle}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {areas.map((loc) => (
                     <span
                       key={loc}
-                      className="rounded-full border border-[#D3C5AF] bg-[#E9DEC9]/60 px-2.5 py-0.5 text-[11px] text-[#405651]"
+                      className="rounded-full border border-[#DCD6C8] bg-[#EDEAE0]/60 px-2.5 py-0.5 text-[11px] text-[#4A5951]"
                     >
                       {loc}
                     </span>
@@ -144,7 +144,7 @@ export const IndoreCarePage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-5 overflow-hidden rounded-2xl border border-[#D3C5AF] bg-[#F3EBDD]">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE]">
                 <img
                   src="/ambassadors/duo-courtyard.jpg"
                   alt="Mali India Indore Garden Care Team"
@@ -157,7 +157,7 @@ export const IndoreCarePage: React.FC = () => {
 
           {/* Right Enquiry Form */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-[#D3C5AF] bg-[#FFFDF8] p-5 sm:p-8">
+            <div className="rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-8">
               {!submittedRef ? (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <input
@@ -171,8 +171,8 @@ export const IndoreCarePage: React.FC = () => {
                     className="sr-only"
                   />
                   <div className="flex items-center gap-2">
-                    <Sprout className="h-5 w-5 text-[#013230]" strokeWidth={1.5} />
-                    <h2 className="font-serif text-2xl font-semibold text-[#013230]">
+                    <Sprout className="h-5 w-5 text-[#0C472D]" strokeWidth={1.5} />
+                    <h2 className="font-serif text-2xl font-semibold text-[#0C472D]">
                       {t.formTitle}
                     </h2>
                   </div>
@@ -180,7 +180,7 @@ export const IndoreCarePage: React.FC = () => {
                   <div>
                     <label
                       htmlFor="indore-page-area"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#013230]"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]"
                     >
                       {t.localityLabel}
                     </label>
@@ -188,7 +188,7 @@ export const IndoreCarePage: React.FC = () => {
                       id="indore-page-area"
                       value={areaIndex}
                       onChange={(e) => setAreaIndex(Number(e.target.value))}
-                      className="mt-2 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                      className="mt-2 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                     >
                       {areas.map((loc, idx) => (
                         <option key={loc} value={idx}>
@@ -199,7 +199,7 @@ export const IndoreCarePage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#013230]">
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
                       {t.spaceLabel}
                     </label>
                     <div className="mt-2 grid grid-cols-3 gap-2.5">
@@ -212,8 +212,8 @@ export const IndoreCarePage: React.FC = () => {
                             onClick={() => setGardenSize(size)}
                             className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors ${
                               active
-                                ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                                : 'border-[#D3C5AF] bg-[#E9DEC9]/50 text-[#0D1B18]'
+                                ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                                : 'border-[#DCD6C8] bg-[#EDEAE0]/50 text-[#1C2621]'
                             }`}
                           >
                             <Home className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -226,7 +226,7 @@ export const IndoreCarePage: React.FC = () => {
 
                   <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="ind-name" className="block text-xs font-medium text-[#0D1B18]">
+                      <label htmlFor="ind-name" className="block text-xs font-medium text-[#1C2621]">
                         {t.nameLabel}
                       </label>
                       <input
@@ -235,11 +235,11 @@ export const IndoreCarePage: React.FC = () => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder={t.namePlaceholder}
-                        className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label htmlFor="ind-phone" className="block text-xs font-medium text-[#0D1B18]">
+                      <label htmlFor="ind-phone" className="block text-xs font-medium text-[#1C2621]">
                         {t.phoneLabel}
                       </label>
                       <input
@@ -248,13 +248,13 @@ export const IndoreCarePage: React.FC = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder={t.phonePlaceholder}
-                        className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="ind-notes" className="block text-xs font-medium text-[#0D1B18]">
+                    <label htmlFor="ind-notes" className="block text-xs font-medium text-[#1C2621]">
                       {t.notesLabel}
                     </label>
                     <textarea
@@ -263,7 +263,7 @@ export const IndoreCarePage: React.FC = () => {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder={t.notesPlaceholder}
-                      className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                     />
                   </div>
 
@@ -286,7 +286,7 @@ export const IndoreCarePage: React.FC = () => {
                           href={networkFallbackWa}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full bg-[#013230] px-4 py-2 text-[11px] font-semibold text-[#F3EBDD]"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-[11px] font-semibold text-[#F7F5EE]"
                         >
                           <MessageCircle className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
                           <span>{t.confirmWaBtn}</span>
@@ -298,7 +298,7 @@ export const IndoreCarePage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#013230] px-6 py-3.5 text-sm font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3.5 text-sm font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
                   >
                     {submitting && <Loader2 className="h-4 w-4 animate-spin text-[#DF9D26]" />}
                     <span>{t.submitBtn}</span>
@@ -306,22 +306,22 @@ export const IndoreCarePage: React.FC = () => {
                 </form>
               ) : (
                 <div className="space-y-5 py-6 text-center">
-                  <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#013230] text-[#DF9D26]">
+                  <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#0C472D] text-[#DF9D26]">
                     <Check className="h-6 w-6" strokeWidth={2} />
                   </div>
                   <div>
-                    <span className="rounded-full bg-[#E9DEC9] px-3 py-1 text-[11px] font-semibold text-[#013230]">
+                    <span className="rounded-full bg-[#EDEAE0] px-3 py-1 text-[11px] font-semibold text-[#0C472D]">
                       {t.refPrefix} {submittedRef}
                     </span>
                     {serverSaved && (
-                      <p className="mt-1.5 text-[11px] font-medium text-[#013230]">
+                      <p className="mt-1.5 text-[11px] font-medium text-[#0C472D]">
                         ✓ Saved in Mali India Indore Register
                       </p>
                     )}
-                    <h3 className="mt-3 font-serif text-2xl font-semibold text-[#013230]">
+                    <h3 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
                       {t.successTitle}
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#405651]">
+                    <p className="mt-1.5 text-xs sm:text-sm text-[#4A5951]">
                       {t.successDescPrefix} <strong>{selectedArea}</strong> (
                       {t.spaces[gardenSize]}) {t.successDescSuffix}
                     </p>
@@ -331,7 +331,7 @@ export const IndoreCarePage: React.FC = () => {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#013230] px-6 py-3 text-xs font-semibold text-[#F3EBDD]"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3 text-xs font-semibold text-[#F7F5EE]"
                     >
                       <MessageCircle className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
                       <span>{t.confirmWaBtn}</span>
@@ -339,7 +339,7 @@ export const IndoreCarePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSubmittedRef(null)}
-                      className="rounded-full border border-[#D3C5AF] px-6 py-3 text-xs font-medium text-[#0D1B18]"
+                      className="rounded-full border border-[#DCD6C8] px-6 py-3 text-xs font-medium text-[#1C2621]"
                     >
                       {t.anotherBtn}
                     </button>

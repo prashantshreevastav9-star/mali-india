@@ -36,8 +36,8 @@ const SYMPTOM_ICONS: Record<SymptomKey, React.ReactNode> = {
 
 const SEASON_ICONS = [
   <Sun key="garmi" className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.6} />,
-  <CloudRain key="baarish" className="h-4 w-4 text-[#013230]" strokeWidth={1.6} />,
-  <Snowflake key="sardi" className="h-4 w-4 text-[#405651]" strokeWidth={1.6} />,
+  <CloudRain key="baarish" className="h-4 w-4 text-[#0C472D]" strokeWidth={1.6} />,
+  <Snowflake key="sardi" className="h-4 w-4 text-[#4A5951]" strokeWidth={1.6} />,
 ];
 
 export const ClinicPage: React.FC<ClinicPageProps> = ({
@@ -64,33 +64,33 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
         <div className="courtyard-card rounded-3xl p-5 sm:p-8">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#D14918]">
-                <Stethoscope className="h-3.5 w-3.5 text-[#013230]" strokeWidth={1.6} />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
+                <Stethoscope className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
                 <span>{t.badge}</span>
               </div>
-              <h1 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-[#013230] sm:text-4xl">
+              <h1 className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-[#0C472D] sm:text-4xl">
                 {t.title}
               </h1>
-              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#405651]">
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
                 {t.subtitle}
               </p>
             </div>
 
-            <div className="lg:col-span-4 flex items-center gap-3.5 rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-3">
+            <div className="lg:col-span-4 flex items-center gap-3.5 rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-3">
               <img
                 src="/ambassadors/duo-consult.jpg"
                 alt="Mali India Plant Clinic Advisory Team"
                 className="h-20 w-24 shrink-0 rounded-xl object-cover object-top"
               />
               <div className="text-xs">
-                <p className="font-semibold text-[#013230]">@mali_india777</p>
-                <p className="mt-0.5 text-[11px] text-[#405651] leading-snug">
+                <p className="font-semibold text-[#0C472D]">@mali_india777</p>
+                <p className="mt-0.5 text-[11px] text-[#4A5951] leading-snug">
                   {t.bookCta}
                 </p>
                 <button
                   type="button"
                   onClick={() => onBookWithSymptom(diagnosis.bookingPreFill)}
-                  className="mt-2 rounded-full bg-[#013230] px-3 py-1 text-[10.5px] font-semibold text-[#F3EBDD] hover:bg-[#002220]"
+                  className="mt-2 rounded-full bg-[#0C472D] px-3 py-1 text-[10.5px] font-semibold text-[#F7F5EE] hover:bg-[#083521]"
                 >
                   ₹99 Live Help →
                 </button>
@@ -116,15 +116,15 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
                 onClick={() => setSelectedKey(item.key)}
                 className={`flex items-start gap-2.5 rounded-2xl border p-3.5 sm:p-4 text-left transition-all ${
                   isActive
-                    ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                    : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#0D1B18] hover:border-[#013230]'
+                    ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                    : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
                 }`}
               >
                 <span
                   className={`mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
                     isActive
-                      ? 'border-[#DF9D26]/60 bg-[#F3EBDD]/10 text-[#DF9D26]'
-                      : 'border-[#D3C5AF] bg-[#E9DEC9] text-[#013230]'
+                      ? 'border-[#DF9D26]/60 bg-[#F7F5EE]/10 text-[#DF9D26]'
+                      : 'border-[#DCD6C8] bg-[#EDEAE0] text-[#0C472D]'
                   }`}
                 >
                   {SYMPTOM_ICONS[item.key]}
@@ -135,7 +135,7 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
                   </span>
                   <span
                     className={`mt-0.5 hidden sm:block text-xs ${
-                      isActive ? 'text-[#E9DEC9]/85' : 'text-[#405651]'
+                      isActive ? 'text-[#EDEAE0]/85' : 'text-[#4A5951]'
                     }`}
                   >
                     {item.sublabel}
@@ -161,50 +161,50 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
                 <div className="lg:col-span-7 flex flex-col justify-between gap-5">
                   <div className="space-y-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-[#013230]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-[#0C472D]">
                         <Leaf className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
                         {t.assessmentTag}
                       </span>
-                      <span className="text-xs font-medium text-[#D14918]">
+                      <span className="text-xs font-medium text-[#A84A2D]">
                         {diagnosis.label}
                       </span>
                     </div>
 
                     <div>
-                      <h2 className="font-serif text-xl font-semibold text-[#013230] sm:text-2xl">
+                      <h2 className="font-serif text-xl font-semibold text-[#0C472D] sm:text-2xl">
                         {t.rootCauseHeading}
                       </h2>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#0D1B18]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#1C2621]">
                         {diagnosis.rootCause}
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-[#D3C5AF] bg-[#F3EBDD] p-4 sm:p-5">
-                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#013230]">
+                    <div className="rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-4 sm:p-5">
+                      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
                         <Check className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.75} />
                         <span>{t.homeActionHeading}</span>
                       </div>
-                      <p className="mt-2 text-sm leading-relaxed text-[#405651]">
+                      <p className="mt-2 text-sm leading-relaxed text-[#4A5951]">
                         {diagnosis.homeAction}
                       </p>
                     </div>
 
-                    <div className="flex items-start gap-2 text-xs text-[#405651]">
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D14918]" strokeWidth={1.5} />
+                    <div className="flex items-start gap-2 text-xs text-[#4A5951]">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#A84A2D]" strokeWidth={1.5} />
                       <p className="leading-relaxed">{diagnosis.warningNote}</p>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 border-t border-[#D3C5AF] pt-4">
+                  <div className="flex flex-wrap items-center gap-3 border-t border-[#DCD6C8] pt-4">
                     <button
                       type="button"
                       onClick={() => onBookWithSymptom(diagnosis.bookingPreFill)}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#013230] px-5 py-3 text-xs sm:text-sm font-medium text-[#F3EBDD] hover:bg-[#002220]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0C472D] px-5 py-3 text-xs sm:text-sm font-medium text-[#F7F5EE] hover:bg-[#083521]"
                     >
                       <Stethoscope className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
                       <span>{t.bookCta}</span>
                     </button>
-                    <span className="text-xs text-[#405651]">
+                    <span className="text-xs text-[#4A5951]">
                       {t.prefillPrefix} “{diagnosis.label}” {t.prefillSuffix}
                     </span>
                   </div>
@@ -212,19 +212,19 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
 
                 {/* Recommended Input */}
                 <div className="lg:col-span-5">
-                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#D3C5AF] bg-[#F3EBDD] p-5">
+                  <div className="flex h-full flex-col justify-between rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-5">
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#405651]">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4A5951]">
                           {t.recommendedHeading}
                         </span>
-                        <span className="rounded-full bg-[#DF9D26]/20 px-2.5 py-0.5 text-[10px] font-semibold text-[#0D1B18]">
+                        <span className="rounded-full bg-[#DF9D26]/20 px-2.5 py-0.5 text-[10px] font-semibold text-[#1C2621]">
                           {t.organicBadge}
                         </span>
                       </div>
 
                       <div className="mt-4 flex items-center gap-4">
-                        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#D3C5AF] bg-[#E9DEC9]/55">
+                        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/55">
                           <ProductPhoto
                             productId={recommendedProduct.id}
                             alt={recView.displayName}
@@ -232,33 +232,33 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
                           />
                         </div>
                         <div>
-                          <h3 className="font-serif text-lg font-semibold leading-snug text-[#013230]">
+                          <h3 className="font-serif text-lg font-semibold leading-snug text-[#0C472D]">
                             {recView.displayName}
                           </h3>
-                          <p className="mt-1 text-xs text-[#405651]">{recView.unit}</p>
-                          <p className="mt-1 font-serif text-xl font-semibold text-[#0D1B18]">
+                          <p className="mt-1 text-xs text-[#4A5951]">{recView.unit}</p>
+                          <p className="mt-1 font-serif text-xl font-semibold text-[#1C2621]">
                             {formatINR(recommendedProduct.price)}
                           </p>
                         </div>
                       </div>
 
-                      <p className="mt-3 text-xs leading-relaxed text-[#405651]">
+                      <p className="mt-3 text-xs leading-relaxed text-[#4A5951]">
                         {recView.tagline}.
                       </p>
                     </div>
 
-                    <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-[#D3C5AF] pt-4">
+                    <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-[#DCD6C8] pt-4">
                       <button
                         type="button"
                         onClick={() => onQuickViewProduct(recommendedProduct)}
-                        className="rounded-full border border-[#013230] px-3 py-2.5 text-xs font-medium text-[#013230] hover:bg-[#E9DEC9]"
+                        className="rounded-full border border-[#0C472D] px-3 py-2.5 text-xs font-medium text-[#0C472D] hover:bg-[#EDEAE0]"
                       >
                         {t.dosageCareBtn}
                       </button>
                       <button
                         type="button"
                         onClick={() => onAddToCart(recommendedProduct)}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#013230] px-3 py-2.5 text-xs font-medium text-[#F3EBDD] hover:bg-[#002220]"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0C472D] px-3 py-2.5 text-xs font-medium text-[#F7F5EE] hover:bg-[#083521]"
                       >
                         <ShoppingBag className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
                         <span>{t.addToBagBtn}</span>
@@ -274,10 +274,10 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
         {/* Indian Seasonal Care Calendar */}
         <section className="mt-12">
           <div className="mb-5">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D14918]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
               {t.calendarEyebrow}
             </span>
-            <h2 className="mt-1 font-serif text-2xl font-medium text-[#013230] sm:text-3xl">
+            <h2 className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
               {t.calendarTitle}
             </h2>
           </div>
@@ -285,11 +285,11 @@ export const ClinicPage: React.FC<ClinicPageProps> = ({
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {seasons.map((s, idx) => (
               <div key={s.season} className="courtyard-card rounded-3xl p-5">
-                <div className="flex items-center gap-2 font-serif text-xl font-semibold text-[#013230]">
+                <div className="flex items-center gap-2 font-serif text-xl font-semibold text-[#0C472D]">
                   {SEASON_ICONS[idx]}
                   <span>{s.season}</span>
                 </div>
-                <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[#405651]">
+                <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[#4A5951]">
                   {s.tips.map((tip) => (
                     <li key={tip} className="flex items-start gap-2">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DF9D26]" />

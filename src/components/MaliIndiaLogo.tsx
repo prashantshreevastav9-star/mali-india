@@ -15,7 +15,7 @@ export const MaliIndiaLogo: React.FC<MaliIndiaLogoProps> = ({
   hideTaglineOnXs = false,
   className = '',
 }) => {
-  const primaryColor = variant === 'inverted' ? '#F3EBDD' : '#013230';
+  const primaryColor = variant === 'inverted' ? '#F7F5EE' : '#0C472D';
   const markSrc =
     variant === 'inverted' ? '/images/mali-india-mark-light.png' : '/images/mali-india-mark.png';
 
@@ -75,7 +75,7 @@ export const MaliIndiaLogo: React.FC<MaliIndiaLogoProps> = ({
         </span>
         {showTagline && (
           <span
-            style={{ color: variant === 'inverted' ? '#E9DEC9' : '#405651' }}
+            style={{ color: variant === 'inverted' ? '#EDEAE0' : '#4A5951' }}
             className={`${
               hideTaglineOnXs ? 'hidden sm:block' : 'block'
             } mt-1 text-[7.5px] sm:text-[8.5px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.16em] leading-none whitespace-nowrap`}

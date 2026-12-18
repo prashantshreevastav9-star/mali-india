@@ -60,17 +60,17 @@ function statusPillClasses(status: string): string {
     case 'packed':
     case 'scheduled':
     case 'contacted':
-      return 'bg-[#DF9D26]/25 text-[#0D1B18] border-[#DF9D26]/50';
+      return 'bg-[#DF9D26]/25 text-[#1C2621] border-[#DF9D26]/50';
     case 'dispatched':
     case 'delivered':
     case 'completed':
     case 'active':
-      return 'bg-[#013230] text-[#F3EBDD] border-[#013230]';
+      return 'bg-[#0C472D] text-[#F7F5EE] border-[#0C472D]';
     case 'cancelled':
     case 'closed':
       return 'bg-[#8E1B24]/15 text-[#8E1B24] border-[#8E1B24]/30';
     default:
-      return 'bg-[#E9DEC9] text-[#D14918] border-[#D14918]/35';
+      return 'bg-[#EDEAE0] text-[#A84A2D] border-[#A84A2D]/35';
   }
 }
 
@@ -170,7 +170,7 @@ const RecordControls: React.FC<RecordControlsProps> = ({
       aria-label="Status"
       value={draft.status}
       onChange={(e) => onChangeDraft({ ...draft, status: e.target.value })}
-      className="sm:col-span-3 rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs font-semibold text-[#013230]"
+      className="sm:col-span-3 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-semibold text-[#0C472D]"
     >
       {statuses.map((st) => (
         <option key={st} value={st}>
@@ -183,7 +183,7 @@ const RecordControls: React.FC<RecordControlsProps> = ({
       value={draft.notes}
       onChange={(e) => onChangeDraft({ ...draft, notes: e.target.value })}
       placeholder={notesPlaceholder}
-      className="sm:col-span-5 rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs"
+      className="sm:col-span-5 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
     />
     <button
       type="button"
@@ -191,8 +191,8 @@ const RecordControls: React.FC<RecordControlsProps> = ({
       onClick={onSave}
       className={`sm:col-span-2 inline-flex items-center justify-center gap-1 rounded-full px-4 py-2 font-semibold transition-colors disabled:opacity-60 ${
         savedFlash
-          ? 'bg-[#DF9D26] text-[#0D1B18]'
-          : 'bg-[#013230] text-[#F3EBDD] hover:bg-[#002220]'
+          ? 'bg-[#DF9D26] text-[#1C2621]'
+          : 'bg-[#0C472D] text-[#F7F5EE] hover:bg-[#083521]'
       }`}
     >
       {savedFlash ? (
@@ -528,21 +528,21 @@ export const AdminPage: React.FC = () => {
       <div className="py-10 sm:py-16">
         <div className="mx-auto max-w-md px-4">
           <div className="courtyard-card rounded-3xl p-6 sm:p-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#013230]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#0C472D]">
               <Lock className="h-3.5 w-3.5 text-[#DF9D26]" />
               <span>Owner Console</span>
             </div>
-            <h1 className="mt-3 font-serif text-3xl font-medium text-[#013230]">
+            <h1 className="mt-3 font-serif text-3xl font-medium text-[#0C472D]">
               Mali India Admin
             </h1>
-            <p className="mt-1.5 text-xs text-[#405651]">
-              Sign in with your <code className="text-[#013230]">ADMIN_PASSWORD</code> configured in
+            <p className="mt-1.5 text-xs text-[#4A5951]">
+              Sign in with your <code className="text-[#0C472D]">ADMIN_PASSWORD</code> configured in
               Cloudflare Worker Settings.
             </p>
 
             <form onSubmit={handleLogin} className="mt-6 space-y-4">
               <div>
-                <label htmlFor="admin-pass" className="block text-xs font-medium text-[#0D1B18]">
+                <label htmlFor="admin-pass" className="block text-xs font-medium text-[#1C2621]">
                   Admin Password
                 </label>
                 <input
@@ -551,7 +551,7 @@ export const AdminPage: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter admin secret password"
-                  className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#013230] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
                 />
               </div>
 
@@ -565,7 +565,7 @@ export const AdminPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="w-full rounded-full bg-[#013230] px-6 py-3 text-sm font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60"
+                className="w-full rounded-full bg-[#0C472D] px-6 py-3 text-sm font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
               >
                 {loginLoading ? 'Verifying...' : 'Open Dashboard'}
               </button>
@@ -582,7 +582,7 @@ export const AdminPage: React.FC = () => {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#DF9D26]/60 bg-[#013230] px-5 py-2.5 text-xs font-semibold text-[#F3EBDD] shadow-lg whitespace-nowrap print:hidden"
+          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#DF9D26]/60 bg-[#0C472D] px-5 py-2.5 text-xs font-semibold text-[#F7F5EE] shadow-lg whitespace-nowrap print:hidden"
         >
           ✓ {toast}
         </div>
@@ -596,10 +596,10 @@ export const AdminPage: React.FC = () => {
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-serif text-3xl font-medium text-[#013230]">
+            <h1 className="font-serif text-3xl font-medium text-[#0C472D]">
               Mali India Owner Panel
             </h1>
-            <p className="text-xs text-[#405651]">
+            <p className="text-xs text-[#4A5951]">
               Manage Pan-India Orders, ₹99 Video Slots, Indore Visits & Customer Reviews
             </p>
           </div>
@@ -608,7 +608,7 @@ export const AdminPage: React.FC = () => {
               type="button"
               onClick={() => void loadOverview(token)}
               disabled={loadingData}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#D3C5AF] bg-[#FFFDF8] px-3.5 py-2 text-xs font-semibold text-[#013230]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2 text-xs font-semibold text-[#0C472D]"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loadingData ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -633,11 +633,11 @@ export const AdminPage: React.FC = () => {
         {data && (
           <>
             {/* Live Integration Status Strip */}
-            <div className="flex flex-wrap gap-2 rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-3.5 text-xs">
+            <div className="flex flex-wrap gap-2 rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-3.5 text-xs">
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold ${
                   data.integrations.databaseConnected
-                    ? 'bg-[#013230]/10 text-[#013230]'
+                    ? 'bg-[#0C472D]/10 text-[#0C472D]'
                     : 'bg-[#DF9D26]/20 text-[#8E1B24]'
                 }`}
               >
@@ -649,8 +649,8 @@ export const AdminPage: React.FC = () => {
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold ${
                   data.integrations.telegramConfigured
-                    ? 'bg-[#013230]/10 text-[#013230]'
-                    : 'bg-[#E9DEC9] text-[#405651]'
+                    ? 'bg-[#0C472D]/10 text-[#0C472D]'
+                    : 'bg-[#EDEAE0] text-[#4A5951]'
                 }`}
               >
                 <MessageCircle className="h-3.5 w-3.5" />
@@ -661,10 +661,10 @@ export const AdminPage: React.FC = () => {
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold ${
                   data.integrations.gmbConfigured
-                    ? 'bg-[#013230]/10 text-[#013230]'
+                    ? 'bg-[#0C472D]/10 text-[#0C472D]'
                     : data.integrations.gmbReviewUrl
-                      ? 'bg-[#DF9D26]/25 text-[#0D1B18]'
-                      : 'bg-[#E9DEC9] text-[#405651]'
+                      ? 'bg-[#DF9D26]/25 text-[#1C2621]'
+                      : 'bg-[#EDEAE0] text-[#4A5951]'
                 }`}
               >
                 <ShieldCheck className="h-3.5 w-3.5" />
@@ -677,8 +677,8 @@ export const AdminPage: React.FC = () => {
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-semibold ${
                   data.socialStats?.apiConfigured
-                    ? 'bg-[#013230]/10 text-[#013230]'
-                    : 'bg-[#E9DEC9] text-[#405651]'
+                    ? 'bg-[#0C472D]/10 text-[#0C472D]'
+                    : 'bg-[#EDEAE0] text-[#4A5951]'
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5" />
@@ -691,41 +691,41 @@ export const AdminPage: React.FC = () => {
             {/* KPI Cards */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="courtyard-card rounded-2xl p-4">
-                <p className="text-[11px] uppercase tracking-wider text-[#405651]">Orders</p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-[#013230]">
+                <p className="text-[11px] uppercase tracking-wider text-[#4A5951]">Orders</p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
                   {data.stats.totalOrders}{' '}
-                  <span className="text-xs font-sans font-normal text-[#D14918]">
+                  <span className="text-xs font-sans font-normal text-[#A84A2D]">
                     ({data.stats.pendingOrders} pending)
                   </span>
                 </p>
               </div>
               <div className="courtyard-card rounded-2xl p-4">
-                <p className="text-[11px] uppercase tracking-wider text-[#405651]">
+                <p className="text-[11px] uppercase tracking-wider text-[#4A5951]">
                   Confirmed Revenue
                 </p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-[#013230]">
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
                   {formatINR(data.stats.confirmedRevenueInr ?? data.stats.totalRevenueInr)}
                 </p>
                 {(data.stats.pendingValueInr ?? 0) > 0 && (
-                  <p className="mt-0.5 text-[11px] text-[#D14918]">
+                  <p className="mt-0.5 text-[11px] text-[#A84A2D]">
                     +{formatINR(data.stats.pendingValueInr ?? 0)} pending verification
                   </p>
                 )}
               </div>
               <div className="courtyard-card rounded-2xl p-4">
-                <p className="text-[11px] uppercase tracking-wider text-[#405651]">₹99 Consults</p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-[#013230]">
+                <p className="text-[11px] uppercase tracking-wider text-[#4A5951]">₹99 Consults</p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
                   {data.stats.totalBookings}{' '}
-                  <span className="text-xs font-sans font-normal text-[#D14918]">
+                  <span className="text-xs font-sans font-normal text-[#A84A2D]">
                     ({data.stats.pendingBookings} pending)
                   </span>
                 </p>
               </div>
               <div className="courtyard-card rounded-2xl p-4">
-                <p className="text-[11px] uppercase tracking-wider text-[#405651]">
+                <p className="text-[11px] uppercase tracking-wider text-[#4A5951]">
                   Indore & Reviews
                 </p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-[#013230]">
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
                   {data.stats.totalEnquiries} leads • {data.stats.pendingReviews} rev. pending
                 </p>
               </div>
@@ -749,8 +749,8 @@ export const AdminPage: React.FC = () => {
                     onClick={() => setActiveTab(tabKey)}
                     className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                       activeTab === tabKey
-                        ? 'bg-[#013230] text-[#F3EBDD]'
-                        : 'border border-[#D3C5AF] bg-[#FFFDF8] text-[#0D1B18]'
+                        ? 'bg-[#0C472D] text-[#F7F5EE]'
+                        : 'border border-[#DCD6C8] bg-[#FFFDF8] text-[#1C2621]'
                     }`}
                   >
                     {label}
@@ -760,13 +760,13 @@ export const AdminPage: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 <div className="relative flex-1 sm:w-56">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#405651]" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#4A5951]" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search ID, name, phone..."
-                    className="w-full rounded-full border border-[#D3C5AF] bg-[#FFFDF8] py-1.5 pl-8 pr-3 text-xs focus:border-[#013230] focus:outline-none"
+                    className="w-full rounded-full border border-[#DCD6C8] bg-[#FFFDF8] py-1.5 pl-8 pr-3 text-xs focus:border-[#0C472D] focus:outline-none"
                   />
                 </div>
                 <button
@@ -774,8 +774,8 @@ export const AdminPage: React.FC = () => {
                   onClick={() => setOnlyPending((v) => !v)}
                   className={`rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
                     onlyPending
-                      ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                      : 'border-[#D3C5AF] bg-[#FFFDF8] text-[#405651]'
+                      ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                      : 'border-[#DCD6C8] bg-[#FFFDF8] text-[#4A5951]'
                   }`}
                 >
                   {onlyPending ? 'Pending Only ✓' : 'All'}
@@ -788,7 +788,7 @@ export const AdminPage: React.FC = () => {
               data.stats.totalBookings > data.bookings.length ||
               data.stats.totalEnquiries > data.enquiries.length) && (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DF9D26]/50 bg-[#FFFDF8] px-4 py-2.5 text-xs">
-                <span className="text-[#405651]">
+                <span className="text-[#4A5951]">
                   Showing latest <strong>{data.stats.loadedLimit ?? 250}</strong> records per section
                   {' ('}
                   {data.orders.length}/{data.stats.totalOrders} orders •{' '}
@@ -802,7 +802,7 @@ export const AdminPage: React.FC = () => {
                     setLoadedLimit('all');
                     void loadOverview(token, 'all');
                   }}
-                  className="rounded-full bg-[#013230] px-3.5 py-1 font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60"
+                  className="rounded-full bg-[#0C472D] px-3.5 py-1 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
                 >
                   Load Full History (Up to 2,000)
                 </button>
@@ -813,7 +813,7 @@ export const AdminPage: React.FC = () => {
             {activeTab === 'orders' && (
               <div className="space-y-4">
                 {/* Order Dispatch Toolbar: Status Filter + CSV Export + Bulk Packing Slips */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-3 text-xs">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {(['all', ...ORDER_STATUSES] as const).map((st) => (
                       <button
@@ -822,8 +822,8 @@ export const AdminPage: React.FC = () => {
                         onClick={() => setOrderStatusFilter(st)}
                         className={`rounded-full px-3 py-1 text-[11px] font-semibold capitalize transition-colors ${
                           orderStatusFilter === st
-                            ? 'bg-[#013230] text-[#F3EBDD]'
-                            : 'border border-[#D3C5AF] bg-[#F3EBDD] text-[#405651] hover:border-[#013230]'
+                            ? 'bg-[#0C472D] text-[#F7F5EE]'
+                            : 'border border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
                         }`}
                       >
                         {st === 'all' ? 'All Statuses' : st}
@@ -839,7 +839,7 @@ export const AdminPage: React.FC = () => {
                         downloadOrdersCsv(filteredOrders);
                         showNotice(`Exported ${filteredOrders.length} orders CSV`);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#013230] bg-[#F3EBDD] px-3.5 py-1.5 font-semibold text-[#013230] hover:bg-[#E9DEC9] disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D] bg-[#F7F5EE] px-3.5 py-1.5 font-semibold text-[#0C472D] hover:bg-[#EDEAE0] disabled:opacity-50"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>CSV ({filteredOrders.length})</span>
@@ -848,7 +848,7 @@ export const AdminPage: React.FC = () => {
                       type="button"
                       disabled={filteredOrders.length === 0}
                       onClick={() => setSlipOrders(filteredOrders)}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#013230] px-3.5 py-1.5 font-semibold text-[#DF9D26] hover:bg-[#002220] disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-3.5 py-1.5 font-semibold text-[#DF9D26] hover:bg-[#083521] disabled:opacity-50"
                     >
                       <Printer className="h-3.5 w-3.5" />
                       <span>Print Slips ({filteredOrders.length})</span>
@@ -857,7 +857,7 @@ export const AdminPage: React.FC = () => {
                 </div>
 
                 {filteredOrders.length === 0 ? (
-                  <p className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-6 text-center text-xs text-[#405651]">
+                  <p className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-6 text-center text-xs text-[#4A5951]">
                     No matching orders found.
                   </p>
                 ) : (
@@ -869,12 +869,12 @@ export const AdminPage: React.FC = () => {
                     return (
                       <div
                         key={order.id}
-                        className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-4 sm:p-5 space-y-3 text-xs"
+                        className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-4 sm:p-5 space-y-3 text-xs"
                       >
-                        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#D3C5AF] pb-3">
+                        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#DCD6C8] pb-3">
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="font-serif text-lg font-semibold text-[#013230]">
+                              <p className="font-serif text-lg font-semibold text-[#0C472D]">
                                 {order.id} • {formatINR(order.total)}
                               </p>
                               <span
@@ -885,9 +885,9 @@ export const AdminPage: React.FC = () => {
                                 {order.status}
                               </span>
                             </div>
-                            <p className="text-[#405651]">
+                            <p className="text-[#4A5951]">
                               {order.customer_name} •{' '}
-                              <a href={`tel:+91${order.phone}`} className="underline text-[#013230]">
+                              <a href={`tel:+91${order.phone}`} className="underline text-[#0C472D]">
                                 {order.phone}
                               </a>{' '}
                               •{' '}
@@ -909,7 +909,7 @@ export const AdminPage: React.FC = () => {
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-semibold text-[#013230] underline"
+                                className="inline-flex items-center gap-1 font-semibold text-[#0C472D] underline"
                               >
                                 <MessageCircle className="h-3 w-3" /> WhatsApp
                               </a>{' '}
@@ -917,32 +917,32 @@ export const AdminPage: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => setSlipOrders([order])}
-                                className="inline-flex items-center gap-1 font-semibold text-[#013230] underline"
+                                className="inline-flex items-center gap-1 font-semibold text-[#0C472D] underline"
                               >
                                 <Printer className="h-3 w-3" /> Slip
                               </button>
                             </p>
-                            <p className="mt-1 text-[#0D1B18]">
+                            <p className="mt-1 text-[#1C2621]">
                               {order.address}, {order.city}, {order.state_name} — {order.pincode}
                             </p>
                           </div>
                           <div className="text-right">
-                            <span className="rounded-full bg-[#E9DEC9] px-2.5 py-0.5 font-semibold text-[#013230]">
+                            <span className="rounded-full bg-[#EDEAE0] px-2.5 py-0.5 font-semibold text-[#0C472D]">
                               {order.payment_mode}
                               {order.upi_app ? ` (${order.upi_app})` : ''}
                             </span>
                             {order.upi_utr && (
-                              <p className="mt-1 font-mono text-[11px] text-[#D14918]">
+                              <p className="mt-1 font-mono text-[11px] text-[#A84A2D]">
                                 UTR: {order.upi_utr}
                               </p>
                             )}
-                            <p className="mt-1 text-[11px] text-[#405651]">
+                            <p className="mt-1 text-[11px] text-[#4A5951]">
                               {new Date(order.created_at).toLocaleString('en-IN')}
                             </p>
                           </div>
                         </div>
 
-                        <ul className="space-y-1 text-[#405651]">
+                        <ul className="space-y-1 text-[#4A5951]">
                           {order.items.map((it) => (
                             <li key={it.productId} className="flex justify-between">
                               <span>
@@ -977,7 +977,7 @@ export const AdminPage: React.FC = () => {
             {activeTab === 'bookings' && (
               <div className="space-y-4">
                 {filteredBookings.length === 0 ? (
-                  <p className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-6 text-center text-xs text-[#405651]">
+                  <p className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-6 text-center text-xs text-[#4A5951]">
                     No matching ₹99 bookings found.
                   </p>
                 ) : (
@@ -989,12 +989,12 @@ export const AdminPage: React.FC = () => {
                     return (
                       <div
                         key={b.id}
-                        className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-4 sm:p-5 space-y-3 text-xs"
+                        className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-4 sm:p-5 space-y-3 text-xs"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="font-serif text-lg font-semibold text-[#013230]">
+                              <p className="font-serif text-lg font-semibold text-[#0C472D]">
                                 {b.id} • {b.date_label} ({b.time_slot})
                               </p>
                               <span
@@ -1005,9 +1005,9 @@ export const AdminPage: React.FC = () => {
                                 {b.status}
                               </span>
                             </div>
-                            <p className="text-[#405651]">
+                            <p className="text-[#4A5951]">
                               {b.name} ({b.city}) •{' '}
-                              <a href={`tel:+91${b.phone}`} className="underline text-[#013230]">
+                              <a href={`tel:+91${b.phone}`} className="underline text-[#0C472D]">
                                 <Phone className="mr-0.5 inline h-3 w-3" />
                                 {b.phone}
                               </a>{' '}
@@ -1028,24 +1028,24 @@ export const AdminPage: React.FC = () => {
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-semibold text-[#013230] underline"
+                                className="font-semibold text-[#0C472D] underline"
                               >
                                 WhatsApp
                               </a>
                             </p>
-                            <p className="mt-1 text-[#0D1B18]">
+                            <p className="mt-1 text-[#1C2621]">
                               Categories: {b.categories.join(', ')}
                             </p>
                             {b.issue_notes && (
-                              <p className="mt-1 text-[#405651]">Issue: {b.issue_notes}</p>
+                              <p className="mt-1 text-[#4A5951]">Issue: {b.issue_notes}</p>
                             )}
                           </div>
                           <div className="text-right">
-                            <span className="rounded-full bg-[#DF9D26]/20 px-2.5 py-0.5 font-semibold text-[#0D1B18]">
+                            <span className="rounded-full bg-[#DF9D26]/20 px-2.5 py-0.5 font-semibold text-[#1C2621]">
                               ₹{b.fee_inr} {b.upi_app ? `• ${b.upi_app}` : ''}
                             </span>
                             {b.upi_utr && (
-                              <p className="mt-1 font-mono text-[11px] text-[#D14918]">
+                              <p className="mt-1 font-mono text-[11px] text-[#A84A2D]">
                                 UTR: {b.upi_utr}
                               </p>
                             )}
@@ -1076,7 +1076,7 @@ export const AdminPage: React.FC = () => {
             {activeTab === 'enquiries' && (
               <div className="space-y-4">
                 {filteredEnquiries.length === 0 ? (
-                  <p className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-6 text-center text-xs text-[#405651]">
+                  <p className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-6 text-center text-xs text-[#4A5951]">
                     No matching Indore leads found.
                   </p>
                 ) : (
@@ -1088,12 +1088,12 @@ export const AdminPage: React.FC = () => {
                     return (
                       <div
                         key={eq.id}
-                        className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-4 sm:p-5 space-y-3 text-xs"
+                        className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-4 sm:p-5 space-y-3 text-xs"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="font-serif text-lg font-semibold text-[#013230]">
+                              <p className="font-serif text-lg font-semibold text-[#0C472D]">
                                 {eq.id} • {eq.area} ({eq.garden_size})
                               </p>
                               <span
@@ -1104,9 +1104,9 @@ export const AdminPage: React.FC = () => {
                                 {eq.status}
                               </span>
                             </div>
-                            <p className="text-[#405651]">
+                            <p className="text-[#4A5951]">
                               {eq.name} •{' '}
-                              <a href={`tel:+91${eq.phone}`} className="underline text-[#013230]">
+                              <a href={`tel:+91${eq.phone}`} className="underline text-[#0C472D]">
                                 {eq.phone}
                               </a>{' '}
                               •{' '}
@@ -1126,14 +1126,14 @@ export const AdminPage: React.FC = () => {
                                 )}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-semibold text-[#013230] underline"
+                                className="font-semibold text-[#0C472D] underline"
                               >
                                 WhatsApp
                               </a>
                             </p>
-                            {eq.notes && <p className="mt-1 text-[#0D1B18]">Notes: {eq.notes}</p>}
+                            {eq.notes && <p className="mt-1 text-[#1C2621]">Notes: {eq.notes}</p>}
                           </div>
-                          <span className="text-[11px] text-[#405651]">
+                          <span className="text-[11px] text-[#4A5951]">
                             {new Date(eq.created_at).toLocaleString('en-IN')}
                           </span>
                         </div>
@@ -1162,7 +1162,7 @@ export const AdminPage: React.FC = () => {
             {activeTab === 'reviews' && (
               <div className="space-y-4">
                 {filteredReviews.length === 0 ? (
-                  <p className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-6 text-center text-xs text-[#405651]">
+                  <p className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-6 text-center text-xs text-[#4A5951]">
                     No matching reviews found.
                   </p>
                 ) : (
@@ -1171,11 +1171,11 @@ export const AdminPage: React.FC = () => {
                     return (
                       <div
                         key={rev.id}
-                        className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-4 sm:p-5 space-y-2.5 text-xs"
+                        className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-4 sm:p-5 space-y-2.5 text-xs"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="font-serif text-lg font-semibold text-[#013230]">
+                            <span className="font-serif text-lg font-semibold text-[#0C472D]">
                               {rev.author_name} ({rev.city})
                             </span>
                             <span className="inline-flex items-center gap-0.5 text-[#DF9D26] font-semibold">
@@ -1186,15 +1186,15 @@ export const AdminPage: React.FC = () => {
                           <span
                             className={`rounded-full px-2.5 py-0.5 font-semibold ${
                               isPublished
-                                ? 'bg-[#013230] text-[#F3EBDD]'
-                                : 'bg-[#DF9D26]/25 text-[#0D1B18]'
+                                ? 'bg-[#0C472D] text-[#F7F5EE]'
+                                : 'bg-[#DF9D26]/25 text-[#1C2621]'
                             }`}
                           >
                             {isPublished ? 'LIVE ON SITE' : 'PENDING APPROVAL'}
                           </span>
                         </div>
-                        <p className="text-[#0D1B18]">“{rev.quote}”</p>
-                        <p className="text-[11px] text-[#405651]">
+                        <p className="text-[#1C2621]">“{rev.quote}”</p>
+                        <p className="text-[11px] text-[#4A5951]">
                           Service: {rev.service_used}
                           {rev.order_or_booking_ref ? ` • Ref: ${rev.order_or_booking_ref}` : ''}
                           {rev.phone ? ` • Phone: ${rev.phone}` : ''}
@@ -1205,7 +1205,7 @@ export const AdminPage: React.FC = () => {
                             type="button"
                             disabled={savingId === rev.id}
                             onClick={() => void handleReviewModerate(rev, !isPublished)}
-                            className="inline-flex items-center gap-1 rounded-full bg-[#013230] px-4 py-1.5 font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60"
+                            className="inline-flex items-center gap-1 rounded-full bg-[#0C472D] px-4 py-1.5 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
                           >
                             <Check className="h-3.5 w-3.5 text-[#DF9D26]" />
                             <span>{isPublished ? 'Hide' : 'Approve & Publish Live'}</span>
@@ -1234,43 +1234,43 @@ export const AdminPage: React.FC = () => {
             {activeTab === 'social' && (
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 {/* Instagram Live Stats & Meta API Card */}
-                <div className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-5 space-y-4 text-xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D3C5AF] pb-3">
+                <div className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 space-y-4 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCD6C8] pb-3">
                     <div>
-                      <h2 className="font-serif text-xl font-semibold text-[#013230]">
+                      <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
                         Instagram Live Sync (@{data.socialStats?.username ?? 'mali_india777'})
                       </h2>
-                      <p className="text-[#405651]">
+                      <p className="text-[#4A5951]">
                         Auto-syncs Followers & Last 90 Days Views via Meta Graph API (30m cache)
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#E9DEC9] px-2.5 py-0.5 font-semibold text-[#013230]">
+                    <span className="rounded-full bg-[#EDEAE0] px-2.5 py-0.5 font-semibold text-[#0C472D]">
                       Source: {data.socialStats?.source ?? 'fallback'}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] p-3">
-                      <p className="text-[10.5px] uppercase tracking-wider text-[#405651]">
+                    <div className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3">
+                      <p className="text-[10.5px] uppercase tracking-wider text-[#4A5951]">
                         Website Showing Followers
                       </p>
-                      <p className="mt-1 font-serif text-2xl font-semibold text-[#013230]">
+                      <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
                         {formatCompactCount(data.socialStats?.followersCount ?? 72700)}{' '}
-                        <span className="text-[11px] font-sans font-normal text-[#405651]">
+                        <span className="text-[11px] font-sans font-normal text-[#4A5951]">
                           ({(data.socialStats?.followersCount ?? 72700).toLocaleString('en-IN')})
                         </span>
                       </p>
                     </div>
-                    <div className="rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] p-3">
-                      <p className="text-[10.5px] uppercase tracking-wider text-[#405651]">
+                    <div className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3">
+                      <p className="text-[10.5px] uppercase tracking-wider text-[#4A5951]">
                         Last 90 Days Views
                       </p>
-                      <p className="mt-1 font-serif text-2xl font-semibold text-[#013230]">
+                      <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
                         {data.socialStats?.views90d
                           ? formatViewsCount(data.socialStats.views90d, 'en')
                           : 'Not Set'}{' '}
                         {data.socialStats?.views90d ? (
-                          <span className="text-[11px] font-sans font-normal text-[#405651]">
+                          <span className="text-[11px] font-sans font-normal text-[#4A5951]">
                             ({data.socialStats.views90d.toLocaleString('en-IN')})
                           </span>
                         ) : null}
@@ -1284,8 +1284,8 @@ export const AdminPage: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="space-y-3 border-t border-[#D3C5AF] pt-3">
-                    <p className="font-semibold text-[#013230]">
+                  <div className="space-y-3 border-t border-[#DCD6C8] pt-3">
+                    <p className="font-semibold text-[#0C472D]">
                       1. Meta Creator API Auto-Sync Token
                     </p>
                     <input
@@ -1297,14 +1297,14 @@ export const AdminPage: React.FC = () => {
                           ? 'Token already saved — paste new token only to replace'
                           : 'Paste Meta Access Token (EAA... or IGAA...)'
                       }
-                      className="w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs"
+                      className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                     />
                     <input
                       type="text"
                       value={igUserIdInput}
                       onChange={(e) => setIgUserIdInput(e.target.value)}
                       placeholder="Optional IG User ID (auto-detected automatically)"
-                      className="w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs"
+                      className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                     />
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -1339,7 +1339,7 @@ export const AdminPage: React.FC = () => {
                             })
                             .finally(() => setSocialSaving(false));
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#013230] px-4 py-2 font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
                       >
                         <RefreshCw className={`h-3.5 w-3.5 ${socialSaving ? 'animate-spin' : ''}`} />
                         <span>Save Token & Sync Live</span>
@@ -1367,7 +1367,7 @@ export const AdminPage: React.FC = () => {
                               })
                               .finally(() => setSocialSaving(false));
                           }}
-                          className="rounded-full border border-[#013230] px-4 py-2 font-semibold text-[#013230]"
+                          className="rounded-full border border-[#0C472D] px-4 py-2 font-semibold text-[#0C472D]"
                         >
                           Sync Now
                         </button>
@@ -1375,8 +1375,8 @@ export const AdminPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-3 border-t border-[#D3C5AF] pt-3">
-                    <p className="font-semibold text-[#013230]">
+                  <div className="space-y-3 border-t border-[#DCD6C8] pt-3">
+                    <p className="font-semibold text-[#0C472D]">
                       2. Manual Override (Optional Instant Numbers)
                     </p>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -1385,14 +1385,14 @@ export const AdminPage: React.FC = () => {
                         value={manualFollowersInput}
                         onChange={(e) => setManualFollowersInput(e.target.value)}
                         placeholder="Followers e.g. 72700"
-                        className="rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs"
+                        className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                       />
                       <input
                         type="number"
                         value={manualViewsInput}
                         onChange={(e) => setManualViewsInput(e.target.value)}
                         placeholder="90d Views e.g. 1800000"
-                        className="rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs"
+                        className="rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                       />
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -1422,7 +1422,7 @@ export const AdminPage: React.FC = () => {
                             })
                             .finally(() => setSocialSaving(false));
                         }}
-                        className="rounded-full border border-[#013230] bg-[#E9DEC9] px-4 py-2 font-semibold text-[#013230]"
+                        className="rounded-full border border-[#0C472D] bg-[#EDEAE0] px-4 py-2 font-semibold text-[#0C472D]"
                       >
                         Save Manual Numbers
                       </button>
@@ -1451,7 +1451,7 @@ export const AdminPage: React.FC = () => {
                             })
                             .finally(() => setSocialSaving(false));
                         }}
-                        className="rounded-full border border-[#D3C5AF] px-4 py-2 font-semibold text-[#405651]"
+                        className="rounded-full border border-[#DCD6C8] px-4 py-2 font-semibold text-[#4A5951]"
                       >
                         Use Auto Only
                       </button>
@@ -1460,21 +1460,21 @@ export const AdminPage: React.FC = () => {
                 </div>
 
                 {/* Verified Google Business Profile Card */}
-                <div className="rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-5 space-y-4 text-xs">
-                  <div className="flex items-start justify-between gap-2 border-b border-[#D3C5AF] pb-3">
+                <div className="rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 space-y-4 text-xs">
+                  <div className="flex items-start justify-between gap-2 border-b border-[#DCD6C8] pb-3">
                     <div>
-                      <h2 className="font-serif text-xl font-semibold text-[#013230]">
+                      <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
                         Google Business Profile (GMB)
                       </h2>
-                      <p className="text-[#405651]">
+                      <p className="text-[#4A5951]">
                         Auto-syncs MALI INDIA stars, photos & verified Google reviews every 2h
                       </p>
                     </div>
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
                         data.gmbStats?.fetchedAt && !data.gmbStats?.lastError
-                          ? 'bg-[#013230] text-[#F3EBDD]'
-                          : 'bg-[#E9DEC9] text-[#405651]'
+                          ? 'bg-[#0C472D] text-[#F7F5EE]'
+                          : 'bg-[#EDEAE0] text-[#4A5951]'
                       }`}
                     >
                       {data.gmbStats?.rating !== null && data.gmbStats?.rating !== undefined
@@ -1487,21 +1487,21 @@ export const AdminPage: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="space-y-2 rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] p-3.5">
+                  <div className="space-y-2 rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] p-3.5">
                     <p>
-                      <strong className="text-[#013230]">Place ID:</strong>{' '}
+                      <strong className="text-[#0C472D]">Place ID:</strong>{' '}
                       <code className="font-mono">
                         {data.gmbStats?.placeId || data.integrations.gmbPlaceId || 'Not Set'}
                       </code>
                     </p>
                     <p className="break-all">
-                      <strong className="text-[#013230]">Direct Review Link:</strong>{' '}
+                      <strong className="text-[#0C472D]">Direct Review Link:</strong>{' '}
                       {data.integrations.gmbReviewUrl ? (
                         <a
                           href={data.integrations.gmbReviewUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-semibold text-[#013230] underline"
+                          className="inline-flex items-center gap-1 font-semibold text-[#0C472D] underline"
                         >
                           <span>{data.integrations.gmbReviewUrl}</span>
                           <ExternalLink className="h-3 w-3" />
@@ -1511,17 +1511,17 @@ export const AdminPage: React.FC = () => {
                       )}
                     </p>
                     <p>
-                      <strong className="text-[#013230]">Places Auto-Sync Status:</strong>{' '}
+                      <strong className="text-[#0C472D]">Places Auto-Sync Status:</strong>{' '}
                       {data.gmbStats?.rating !== null && data.gmbStats?.rating !== undefined ? (
-                        <span className="font-semibold text-[#013230]">
+                        <span className="font-semibold text-[#0C472D]">
                           ✓ {data.gmbStats.reviews.length} review cards live (2h D1 cache)
                         </span>
                       ) : data.gmbStats?.placeName ? (
-                        <span className="font-semibold text-[#013230]">
+                        <span className="font-semibold text-[#0C472D]">
                           ✓ Connected to {data.gmbStats.placeName} — 0 public Google reviews yet (auto-syncs every 2h as reviews arrive)
                         </span>
                       ) : (
-                        <span className="text-[#D14918]">
+                        <span className="text-[#A84A2D]">
                           Google Places API Key paste karte hi Google ke reviews & stars live aa jayenge.
                         </span>
                       )}
@@ -1534,8 +1534,8 @@ export const AdminPage: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="space-y-3 border-t border-[#D3C5AF] pt-3">
-                    <p className="font-semibold text-[#013230]">
+                  <div className="space-y-3 border-t border-[#DCD6C8] pt-3">
+                    <p className="font-semibold text-[#0C472D]">
                       1. Google Places API Key (One-Time Setup)
                     </p>
                     <input
@@ -1547,14 +1547,14 @@ export const AdminPage: React.FC = () => {
                           ? 'Google API key saved — paste new key only to replace'
                           : 'Paste Google Places API Key (AIza...)'
                       }
-                      className="w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs"
+                      className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                     />
                     <input
                       type="text"
                       value={gmbPlaceIdInput}
                       onChange={(e) => setGmbPlaceIdInput(e.target.value)}
                       placeholder="GMB Place ID (ChIJ...)"
-                      className="w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs"
+                      className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                     />
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -1585,7 +1585,7 @@ export const AdminPage: React.FC = () => {
                             })
                             .finally(() => setGmbSaving(false));
                         }}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#013230] px-4 py-2 font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
                       >
                         <RefreshCw className={`h-3.5 w-3.5 ${gmbSaving ? 'animate-spin' : ''}`} />
                         <span>Save Key & Sync Google</span>
@@ -1615,7 +1615,7 @@ export const AdminPage: React.FC = () => {
                               })
                               .finally(() => setGmbSaving(false));
                           }}
-                          className="rounded-full border border-[#013230] px-4 py-2 font-semibold text-[#013230]"
+                          className="rounded-full border border-[#0C472D] px-4 py-2 font-semibold text-[#0C472D]"
                         >
                           Sync Google Now
                         </button>
@@ -1623,7 +1623,7 @@ export const AdminPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <p className="leading-relaxed text-[#405651] border-t border-[#D3C5AF] pt-3">
+                  <p className="leading-relaxed text-[#4A5951] border-t border-[#DCD6C8] pt-3">
                     Google Cloud Console (`My Maps Project`) me <strong>Billing ($300 free)</strong>{' '}
                     &amp; <strong>Places API (New)</strong> Enable karke{' '}
                     <strong>Keys &amp; Credentials → Create API key</strong> se key copy karein aur
@@ -1633,17 +1633,17 @@ export const AdminPage: React.FC = () => {
                 </div>
 
                 {/* Direct PhonePe / UPI Payment Settings Card */}
-                <div className="lg:col-span-2 rounded-2xl border border-[#D3C5AF] bg-[#FFFDF8] p-5 space-y-4 text-xs">
-                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#D3C5AF] pb-3">
+                <div className="lg:col-span-2 rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 space-y-4 text-xs">
+                  <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#DCD6C8] pb-3">
                     <div>
-                      <h2 className="font-serif text-xl font-semibold text-[#013230]">
+                      <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
                         Direct PhonePe / UPI Payment (0% Extra Fee)
                       </h2>
-                      <p className="text-[#405651]">
+                      <p className="text-[#4A5951]">
                         Checkout (Plants + Khaad) aur ₹99 Video Consultation dono me live dikhta hai
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#013230] px-3 py-0.5 text-[10.5px] font-semibold text-[#DF9D26]">
+                    <span className="rounded-full bg-[#0C472D] px-3 py-0.5 text-[10.5px] font-semibold text-[#DF9D26]">
                       Active: {data.paymentConfig?.upiId || upiIdInput}
                     </span>
                   </div>
@@ -1652,7 +1652,7 @@ export const AdminPage: React.FC = () => {
                     <div className="md:col-span-2 space-y-3">
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div>
-                          <label className="block font-semibold text-[#013230] mb-1">
+                          <label className="block font-semibold text-[#0C472D] mb-1">
                             UPI ID (PhonePe / GPay / Paytm)
                           </label>
                           <input
@@ -1660,11 +1660,11 @@ export const AdminPage: React.FC = () => {
                             value={upiIdInput}
                             onChange={(e) => setUpiIdInput(e.target.value)}
                             placeholder="e.g. 7610232411-4@ybl"
-                            className="w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs font-mono"
+                            className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-mono"
                           />
                         </div>
                         <div>
-                          <label className="block font-semibold text-[#013230] mb-1">
+                          <label className="block font-semibold text-[#0C472D] mb-1">
                             Bank / Account Display Name
                           </label>
                           <input
@@ -1672,13 +1672,13 @@ export const AdminPage: React.FC = () => {
                             value={payeeNameInput}
                             onChange={(e) => setPayeeNameInput(e.target.value)}
                             placeholder="e.g. PRASHANT SHRIVASTAVA"
-                            className="w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs"
+                            className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block font-semibold text-[#013230] mb-1">
+                        <label className="block font-semibold text-[#0C472D] mb-1">
                           QR Image Path / URL (Optional — change if switching UPI ID)
                         </label>
                         <input
@@ -1686,18 +1686,18 @@ export const AdminPage: React.FC = () => {
                           value={qrUrlInput}
                           onChange={(e) => setQrUrlInput(e.target.value)}
                           placeholder="/images/mali-india-upi-qr.jpg"
-                          className="w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs"
+                          className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs"
                         />
                       </div>
 
                       <div>
-                        <label className="block font-semibold text-[#013230] mb-1">
+                        <label className="block font-semibold text-[#0C472D] mb-1">
                           Payment Verification Mode (₹0 Extra Fee)
                         </label>
                         <select
                           value={payProvider}
                           onChange={(e) => setPayProvider(e.target.value as PaymentProvider)}
-                          className="w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3 py-2 text-xs font-medium text-[#0D1B18]"
+                          className="w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-2 text-xs font-medium text-[#1C2621]"
                         >
                           <option value="manual">Direct UPI + 15m Timer &amp; Locked UTR (Manual Confirm in App)</option>
                           <option value="paytm_business">Paytm for Business (Auto-Verify with Paytm MID)</option>
@@ -1706,8 +1706,8 @@ export const AdminPage: React.FC = () => {
                       </div>
 
                       {payProvider === 'paytm_business' && (
-                        <div className="rounded-xl border border-[#DF9D26]/50 bg-[#F3EBDD] p-3 space-y-2">
-                          <p className="text-[11px] font-semibold text-[#013230]">
+                        <div className="rounded-xl border border-[#DF9D26]/50 bg-[#F7F5EE] p-3 space-y-2">
+                          <p className="text-[11px] font-semibold text-[#0C472D]">
                             Paytm for Business Auto-Verify Config (Checks exact Order Ref + Paise)
                           </p>
                           <input
@@ -1715,14 +1715,14 @@ export const AdminPage: React.FC = () => {
                             value={paytmMidInput}
                             onChange={(e) => setPaytmMidInput(e.target.value)}
                             placeholder="Paytm Merchant ID (MID)"
-                            className="w-full rounded-xl border border-[#D3C5AF] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
+                            className="w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
                           />
                         </div>
                       )}
 
                       {payProvider === 'phonepe_pg' && (
-                        <div className="rounded-xl border border-[#DF9D26]/50 bg-[#F3EBDD] p-3 space-y-2">
-                          <p className="text-[11px] font-semibold text-[#013230]">
+                        <div className="rounded-xl border border-[#DF9D26]/50 bg-[#F7F5EE] p-3 space-y-2">
+                          <p className="text-[11px] font-semibold text-[#0C472D]">
                             PhonePe Standard Checkout v2 Credentials{' '}
                             {data.paymentConfig?.hasPhonepeSecret ? '(Secret Stored Safely)' : ''}
                           </p>
@@ -1732,7 +1732,7 @@ export const AdminPage: React.FC = () => {
                               value={phonepeClientIdInput}
                               onChange={(e) => setPhonepeClientIdInput(e.target.value)}
                               placeholder="Client ID"
-                              className="w-full rounded-xl border border-[#D3C5AF] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
+                              className="w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
                             />
                             <input
                               type="password"
@@ -1743,14 +1743,14 @@ export const AdminPage: React.FC = () => {
                                   ? 'Leave blank to keep saved Client Secret'
                                   : 'Client Secret'
                               }
-                              className="w-full rounded-xl border border-[#D3C5AF] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
+                              className="w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
                             />
                             <input
                               type="text"
                               value={phonepeVersionInput}
                               onChange={(e) => setPhonepeVersionInput(e.target.value)}
                               placeholder="Client Version (default: 1)"
-                              className="w-full rounded-xl border border-[#D3C5AF] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
+                              className="w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 text-xs font-mono"
                             />
                             <select
                               value={phonepeEnvInput}
@@ -1759,7 +1759,7 @@ export const AdminPage: React.FC = () => {
                                   e.target.value === 'sandbox' ? 'sandbox' : 'production'
                                 )
                               }
-                              className="w-full rounded-xl border border-[#D3C5AF] bg-[#FFFDF8] px-3 py-2 text-xs"
+                              className="w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 text-xs"
                             >
                               <option value="production">Production (Live)</option>
                               <option value="sandbox">Sandbox (Test)</option>
@@ -1768,12 +1768,12 @@ export const AdminPage: React.FC = () => {
                         </div>
                       )}
 
-                      <label className="inline-flex items-center gap-2 cursor-pointer text-[#0D1B18]">
+                      <label className="inline-flex items-center gap-2 cursor-pointer text-[#1C2621]">
                         <input
                           type="checkbox"
                           checked={showQrInput}
                           onChange={(e) => setShowQrInput(e.target.checked)}
-                          className="h-4 w-4 rounded accent-[#013230]"
+                          className="h-4 w-4 rounded accent-[#0C472D]"
                         />
                         <span>Show QR image along with 1-Tap Copy UPI ID</span>
                       </label>
@@ -1811,7 +1811,7 @@ export const AdminPage: React.FC = () => {
                               })
                               .finally(() => setPaymentSaving(false));
                           }}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-[#013230] px-4 py-2 font-semibold text-[#F3EBDD] hover:bg-[#002220] disabled:opacity-60"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 font-semibold text-[#F7F5EE] hover:bg-[#083521] disabled:opacity-60"
                         >
                           <Check className="h-3.5 w-3.5 text-[#DF9D26]" />
                           <span>{paymentSaving ? 'Saving...' : 'Save UPI Settings'}</span>
@@ -1820,14 +1820,14 @@ export const AdminPage: React.FC = () => {
                     </div>
 
                     {showQrInput && qrUrlInput.trim() && (
-                      <div className="flex flex-col items-center rounded-xl border border-[#D3C5AF] bg-[#0D1B18] p-3 text-center">
+                      <div className="flex flex-col items-center rounded-xl border border-[#DCD6C8] bg-[#1C2621] p-3 text-center">
                         <img
                           src={qrUrlInput.trim()}
                           alt="Live Mali India UPI QR"
                           className="w-36 rounded-lg object-contain"
                         />
                         <p className="mt-2 font-mono text-[11px] text-[#DF9D26]">{upiIdInput}</p>
-                        <p className="text-[10.5px] text-[#F3EBDD]">{payeeNameInput}</p>
+                        <p className="text-[10.5px] text-[#F7F5EE]">{payeeNameInput}</p>
                       </div>
                     )}
                   </div>
@@ -1842,12 +1842,12 @@ export const AdminPage: React.FC = () => {
       {slipOrders && slipOrders.length > 0 && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 p-4 print:static print:bg-white print:p-0">
           <div className="mx-auto max-w-2xl rounded-2xl bg-white p-5 shadow-2xl print:max-w-none print:rounded-none print:p-0 print:shadow-none">
-            <div className="mb-4 flex items-center justify-between border-b border-[#D3C5AF] pb-3 print:hidden">
+            <div className="mb-4 flex items-center justify-between border-b border-[#DCD6C8] pb-3 print:hidden">
               <div>
-                <h2 className="font-serif text-xl font-semibold text-[#013230]">
+                <h2 className="font-serif text-xl font-semibold text-[#0C472D]">
                   Mali India Packing Slips ({slipOrders.length})
                 </h2>
-                <p className="text-xs text-[#405651]">
+                <p className="text-xs text-[#4A5951]">
                   Use browser Print / Save PDF to print labels & packing checklists
                 </p>
               </div>
@@ -1855,7 +1855,7 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#013230] px-4 py-2 text-xs font-semibold text-[#DF9D26]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-4 py-2 text-xs font-semibold text-[#DF9D26]"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Print / Save PDF</span>
@@ -1864,7 +1864,7 @@ export const AdminPage: React.FC = () => {
                   type="button"
                   onClick={() => setSlipOrders(null)}
                   aria-label="Close packing slips"
-                  className="rounded-full border border-[#D3C5AF] p-2 text-[#405651] hover:text-[#0D1B18]"
+                  className="rounded-full border border-[#DCD6C8] p-2 text-[#4A5951] hover:text-[#1C2621]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1875,11 +1875,11 @@ export const AdminPage: React.FC = () => {
               {slipOrders.map((ord) => (
                 <div
                   key={ord.id}
-                  className="break-inside-avoid rounded-xl border-2 border-[#0D1B18] p-4 text-xs text-[#0D1B18]"
+                  className="break-inside-avoid rounded-xl border-2 border-[#1C2621] p-4 text-xs text-[#1C2621]"
                 >
-                  <div className="flex items-start justify-between border-b border-[#0D1B18] pb-2">
+                  <div className="flex items-start justify-between border-b border-[#1C2621] pb-2">
                     <div>
-                      <p className="font-serif text-lg font-bold text-[#013230]">MALI INDIA</p>
+                      <p className="font-serif text-lg font-bold text-[#0C472D]">MALI INDIA</p>
                       <p className="text-[11px]">
                         Vijay Nagar, Indore, MP 452010 • WhatsApp: +91 7610232411
                       </p>
@@ -1899,8 +1899,8 @@ export const AdminPage: React.FC = () => {
                   </div>
 
                   <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-lg border border-[#D3C5AF] p-2.5">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#405651]">
+                    <div className="rounded-lg border border-[#DCD6C8] p-2.5">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#4A5951]">
                         Deliver To:
                       </p>
                       <p className="mt-1 text-sm font-bold">{ord.customer_name}</p>
@@ -1911,8 +1911,8 @@ export const AdminPage: React.FC = () => {
                       <p className="mt-1 font-mono text-sm font-bold">PIN: {ord.pincode}</p>
                     </div>
 
-                    <div className="rounded-lg border border-[#D3C5AF] p-2.5">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#405651]">
+                    <div className="rounded-lg border border-[#DCD6C8] p-2.5">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#4A5951]">
                         Packing Checklist:
                       </p>
                       <ul className="mt-1 space-y-1">
@@ -1925,7 +1925,7 @@ export const AdminPage: React.FC = () => {
                           </li>
                         ))}
                       </ul>
-                      <div className="mt-2 flex justify-between border-t border-[#D3C5AF] pt-1 text-[11px] text-[#405651]">
+                      <div className="mt-2 flex justify-between border-t border-[#DCD6C8] pt-1 text-[11px] text-[#4A5951]">
                         <span>Shipping</span>
                         <span>{ord.shipping === 0 ? 'FREE' : formatINR(ord.shipping)}</span>
                       </div>
@@ -1934,14 +1934,14 @@ export const AdminPage: React.FC = () => {
                         <span>{formatINR(ord.total)}</span>
                       </div>
                       {ord.admin_notes && (
-                        <p className="mt-1.5 border-t border-dashed border-[#D3C5AF] pt-1 text-[10.5px]">
+                        <p className="mt-1.5 border-t border-dashed border-[#DCD6C8] pt-1 text-[10.5px]">
                           <strong>Dispatch Note:</strong> {ord.admin_notes}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-[#405651]">
+                  <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-[#4A5951]">
                     Organic Garden Care / Live Plant Parcel • Handle Upright • Keep Away From Direct Sun
                   </p>
                 </div>

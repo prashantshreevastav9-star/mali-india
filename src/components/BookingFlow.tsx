@@ -427,7 +427,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
           />
           {/* Step 1: Plant Categories Multi-Select */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#013230]">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
               {t.step1}
             </label>
             <div className="mt-2.5 flex flex-wrap gap-2">
@@ -440,8 +440,8 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                     onClick={() => toggleCategory(cat)}
                     className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       active
-                        ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                        : 'border-[#D3C5AF] bg-[#E9DEC9]/50 text-[#0D1B18] hover:border-[#013230]'
+                        ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                        : 'border-[#DCD6C8] bg-[#EDEAE0]/50 text-[#1C2621] hover:border-[#0C472D]'
                     }`}
                   >
                     {active && <Check className="h-3 w-3 text-[#DF9D26]" strokeWidth={2.5} />}
@@ -454,7 +454,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
 
           {/* Step 2: Preferred Date (Next 7 Days) */}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#013230]">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
               {t.step2}
             </label>
             <div className="mt-2.5 grid grid-cols-4 gap-2 sm:grid-cols-7">
@@ -467,13 +467,13 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                     onClick={() => setSelectedDayIso(day.iso)}
                     className={`flex flex-col items-center rounded-xl border px-2 py-2.5 text-center transition-colors ${
                       active
-                        ? 'border-[#013230] bg-[#013230] text-[#F3EBDD]'
-                        : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#0D1B18] hover:border-[#013230]'
+                        ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                        : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
                     }`}
                   >
                     <span
                       className={`text-[10px] font-medium uppercase ${
-                        active ? 'text-[#DF9D26]' : 'text-[#405651]'
+                        active ? 'text-[#DF9D26]' : 'text-[#4A5951]'
                       }`}
                     >
                       {day.shortDay}
@@ -491,10 +491,10 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
           {/* Step 3: Time Slot */}
           <div>
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#013230]">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
                 {t.step3}
               </label>
-              {loadingSlots && <Loader2 className="h-3.5 w-3.5 animate-spin text-[#405651]" />}
+              {loadingSlots && <Loader2 className="h-3.5 w-3.5 animate-spin text-[#4A5951]" />}
             </div>
             <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
               {TIME_SLOTS.map((slot) => {
@@ -510,10 +510,10 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                     onClick={() => setSelectedSlot(slot)}
                     className={`rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors ${
                       isUnavailable
-                        ? 'cursor-not-allowed border-[#D3C5AF] bg-[#E9DEC9]/40 text-[#405651]/55 line-through'
+                        ? 'cursor-not-allowed border-[#DCD6C8] bg-[#EDEAE0]/40 text-[#4A5951]/55 line-through'
                         : active
-                          ? 'border-[#013230] bg-[#E9DEC9] text-[#013230] ring-1 ring-[#013230]'
-                          : 'border-[#D3C5AF] bg-[#F3EBDD] text-[#405651] hover:border-[#013230]'
+                          ? 'border-[#0C472D] bg-[#EDEAE0] text-[#0C472D] ring-1 ring-[#0C472D]'
+                          : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
                     }`}
                   >
                     <span>{t.timeSlots[slot] ?? slot}</span>
@@ -523,7 +523,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                       </span>
                     )}
                     {isPassed && (
-                      <span className="ml-1.5 inline-block rounded-full bg-[#405651]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#405651] no-underline">
+                      <span className="ml-1.5 inline-block rounded-full bg-[#4A5951]/15 px-1.5 py-0.5 text-[10px] font-semibold text-[#4A5951] no-underline">
                         {copy.passed}
                       </span>
                     )}
@@ -538,7 +538,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
             <div>
               <label
                 htmlFor={`${idPrefix}-name`}
-                className="block text-xs font-medium text-[#0D1B18]"
+                className="block text-xs font-medium text-[#1C2621]"
               >
                 {t.nameLabel}
               </label>
@@ -548,14 +548,14 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t.namePlaceholder}
-                className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm text-[#0D1B18] placeholder:text-[#405651]/60 focus:border-[#013230] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] placeholder:text-[#4A5951]/60 focus:border-[#0C472D] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor={`${idPrefix}-city`}
-                className="block text-xs font-medium text-[#0D1B18]"
+                className="block text-xs font-medium text-[#1C2621]"
               >
                 {t.cityLabel}
               </label>
@@ -565,14 +565,14 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={t.cityPlaceholder}
-                className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm text-[#0D1B18] placeholder:text-[#405651]/60 focus:border-[#013230] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] placeholder:text-[#4A5951]/60 focus:border-[#0C472D] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor={`${idPrefix}-phone`}
-                className="block text-xs font-medium text-[#0D1B18]"
+                className="block text-xs font-medium text-[#1C2621]"
               >
                 {t.phoneLabel}
               </label>
@@ -582,7 +582,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder={t.phonePlaceholder}
-                className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm text-[#0D1B18] placeholder:text-[#405651]/60 focus:border-[#013230] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] placeholder:text-[#4A5951]/60 focus:border-[#0C472D] focus:outline-none"
               />
             </div>
           </div>
@@ -590,7 +590,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
           <div>
             <label
               htmlFor={`${idPrefix}-issue`}
-              className="block text-xs font-medium text-[#0D1B18]"
+              className="block text-xs font-medium text-[#1C2621]"
             >
               {t.issueLabel}
             </label>
@@ -600,7 +600,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               value={issueNotes}
               onChange={(e) => setIssueNotes(e.target.value)}
               placeholder={t.issuePlaceholder}
-              className="mt-1 w-full rounded-xl border border-[#D3C5AF] bg-[#F3EBDD] px-3.5 py-2.5 text-sm text-[#0D1B18] placeholder:text-[#405651]/60 focus:border-[#013230] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] placeholder:text-[#4A5951]/60 focus:border-[#0C472D] focus:outline-none"
             />
           </div>
 
@@ -621,15 +621,15 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
             </p>
           )}
 
-          <div className="flex flex-col gap-3 border-t border-[#D3C5AF] pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2 text-xs text-[#405651]">
-              <ShieldCheck className="h-4 w-4 text-[#013230]" strokeWidth={1.5} />
+          <div className="flex flex-col gap-3 border-t border-[#DCD6C8] pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2 text-xs text-[#4A5951]">
+              <ShieldCheck className="h-4 w-4 text-[#0C472D]" strokeWidth={1.5} />
               <span>{t.feeNote}</span>
             </div>
             <button
               type="submit"
               disabled={allDayBooked}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#013230] px-6 py-3 text-sm font-medium text-[#F3EBDD] transition-colors hover:bg-[#002220] disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3 text-sm font-medium text-[#F7F5EE] transition-colors hover:bg-[#083521] disabled:opacity-50"
             >
               <span>{t.reviewBtn}</span>
             </button>
@@ -639,44 +639,44 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
 
       {step === 'summary' && (
         <div className="space-y-5">
-          <div className="rounded-2xl border border-[#D3C5AF] bg-[#E9DEC9]/60 p-5">
-            <div className="flex items-center justify-between border-b border-[#D3C5AF] pb-3">
+          <div className="rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/60 p-5">
+            <div className="flex items-center justify-between border-b border-[#DCD6C8] pb-3">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#405651]">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4A5951]">
                   {t.summaryTag}
                 </span>
-                <p className="font-serif text-xl font-semibold text-[#013230]">{t.summaryTitle}</p>
+                <p className="font-serif text-xl font-semibold text-[#0C472D]">{t.summaryTitle}</p>
               </div>
-              <span className="font-serif text-3xl font-semibold text-[#013230]">₹99</span>
+              <span className="font-serif text-3xl font-semibold text-[#0C472D]">₹99</span>
             </div>
 
             <dl className="mt-4 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
               <div>
-                <dt className="text-[#405651]">{t.plantParentLabel}</dt>
-                <dd className="mt-0.5 font-semibold text-[#0D1B18]">
+                <dt className="text-[#4A5951]">{t.plantParentLabel}</dt>
+                <dd className="mt-0.5 font-semibold text-[#1C2621]">
                   {name} ({city})
                 </dd>
               </div>
               <div>
-                <dt className="text-[#405651]">{t.whatsappLabel}</dt>
-                <dd className="mt-0.5 font-semibold text-[#0D1B18]">{phone}</dd>
+                <dt className="text-[#4A5951]">{t.whatsappLabel}</dt>
+                <dd className="mt-0.5 font-semibold text-[#1C2621]">{phone}</dd>
               </div>
               <div>
-                <dt className="text-[#405651]">{t.selectedSlotLabel}</dt>
-                <dd className="mt-0.5 font-semibold text-[#013230]">
+                <dt className="text-[#4A5951]">{t.selectedSlotLabel}</dt>
+                <dd className="mt-0.5 font-semibold text-[#0C472D]">
                   {selectedDayObj?.fullLabel} • {t.timeSlots[selectedSlot] ?? selectedSlot}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#405651]">{t.categoriesLabel}</dt>
-                <dd className="mt-0.5 font-semibold text-[#0D1B18]">
+                <dt className="text-[#4A5951]">{t.categoriesLabel}</dt>
+                <dd className="mt-0.5 font-semibold text-[#1C2621]">
                   {selectedCategories.map((c) => t.categoryLabels[c] ?? c).join(', ')}
                 </dd>
               </div>
               {issueNotes.trim() && (
                 <div className="sm:col-span-2">
-                  <dt className="text-[#405651]">{t.focusLabel}</dt>
-                  <dd className="mt-0.5 font-medium text-[#0D1B18]">{issueNotes}</dd>
+                  <dt className="text-[#4A5951]">{t.focusLabel}</dt>
+                  <dd className="mt-0.5 font-medium text-[#1C2621]">{issueNotes}</dd>
                 </div>
               )}
             </dl>
@@ -714,7 +714,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               type="button"
               disabled={submitting}
               onClick={handleConfirmReserve}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#013230] px-5 py-3.5 text-xs font-semibold text-[#F3EBDD] transition-colors hover:bg-[#002220] disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-5 py-3.5 text-xs font-semibold text-[#F7F5EE] transition-colors hover:bg-[#083521] disabled:opacity-60"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin text-[#DF9D26]" />
@@ -729,7 +729,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleWhatsAppDirectClick}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#013230] bg-[#F3EBDD] px-5 py-3.5 text-xs font-semibold text-[#013230] transition-colors hover:bg-[#E9DEC9]"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-3.5 text-xs font-semibold text-[#0C472D] transition-colors hover:bg-[#EDEAE0]"
             >
               <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
               <span>{t.confirmWaBtn}</span>
@@ -739,7 +739,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
           <button
             type="button"
             onClick={() => setStep('form')}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#405651] hover:text-[#013230]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4A5951] hover:text-[#0C472D]"
           >
             <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>{t.editSlotBtn}</span>
@@ -749,41 +749,41 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
 
       {step === 'confirmed' && confirmedReceipt && (
         <div className="space-y-5 py-2 text-center">
-          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#013230]/20 bg-[#013230] text-[#DF9D26]">
+          <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#0C472D]/20 bg-[#0C472D] text-[#DF9D26]">
             <Stethoscope className="h-6 w-6" strokeWidth={1.5} />
           </div>
 
           <div>
-            <span className="rounded-full bg-[#DF9D26]/20 px-3 py-1 text-[11px] font-semibold text-[#0D1B18]">
+            <span className="rounded-full bg-[#DF9D26]/20 px-3 py-1 text-[11px] font-semibold text-[#1C2621]">
               {t.reservedPill}
             </span>
-            <h3 className="mt-3 font-serif text-2xl font-semibold text-[#013230]">
+            <h3 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
               {t.reservedTitle}
             </h3>
             {confirmedReceipt.serverSaved ? (
               <>
-                <p className="mt-1.5 text-sm text-[#405651]">
-                  {t.refLabel} <strong className="text-[#0D1B18]">{confirmedReceipt.bookingId}</strong>
+                <p className="mt-1.5 text-sm text-[#4A5951]">
+                  {t.refLabel} <strong className="text-[#1C2621]">{confirmedReceipt.bookingId}</strong>
                 </p>
-                <p className="mt-1 text-[11px] font-medium text-[#013230]">
+                <p className="mt-1 text-[11px] font-medium text-[#0C472D]">
                   ✓ {confirmedReceipt.alreadyBooked ? copy.alreadyBooked : copy.savedCloud}
                 </p>
               </>
             ) : (
-              <p className="mt-1.5 text-[11px] font-medium text-[#D14918]">
+              <p className="mt-1.5 text-[11px] font-medium text-[#A84A2D]">
                 {copy.whatsappPending}
               </p>
             )}
           </div>
 
-          <div className="mx-auto max-w-md rounded-2xl border border-[#D3C5AF] bg-[#E9DEC9]/60 p-4 text-left text-xs text-[#0D1B18]">
-            <div className="flex items-center gap-2 font-semibold text-[#013230]">
+          <div className="mx-auto max-w-md rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/60 p-4 text-left text-xs text-[#1C2621]">
+            <div className="flex items-center gap-2 font-semibold text-[#0C472D]">
               <Calendar className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
               <span>
                 {confirmedReceipt.dateLabel} • {confirmedReceipt.timeSlot}
               </span>
             </div>
-            <p className="mt-2 leading-relaxed text-[#405651]">{t.reservedBody}</p>
+            <p className="mt-2 leading-relaxed text-[#4A5951]">{t.reservedBody}</p>
           </div>
 
           <div className="mx-auto max-w-md space-y-3">
@@ -817,7 +817,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               href={confirmedReceipt.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#013230] px-5 py-3 text-xs font-medium text-[#F3EBDD] hover:bg-[#002220]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-5 py-3 text-xs font-medium text-[#F7F5EE] hover:bg-[#083521]"
             >
               <MessageCircle className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
               <span>{t.sendGetUpiBtn}</span>
@@ -826,7 +826,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
             <button
               type="button"
               onClick={handleBookAnother}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#013230] bg-[#F3EBDD] px-5 py-3 text-xs font-semibold text-[#013230] hover:bg-[#E9DEC9]"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0C472D] bg-[#F7F5EE] px-5 py-3 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>{copy.bookAnother}</span>
@@ -836,7 +836,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center justify-center rounded-full border border-[#D3C5AF] px-5 py-3 text-xs font-medium text-[#0D1B18] hover:border-[#013230]"
+                className="inline-flex items-center justify-center rounded-full border border-[#DCD6C8] px-5 py-3 text-xs font-medium text-[#1C2621] hover:border-[#0C472D]"
               >
                 {closeLabel}
               </button>

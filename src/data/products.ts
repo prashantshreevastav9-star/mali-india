@@ -17,9 +17,9 @@ export const APOTHECARY_INPUTS: Product[] = [
     price: 149,
     unit: '1 kg Sealed Pouch',
     badge: 'Clinic Bestseller',
-    tagline: 'Fine-sieved, odour-free pure cow-dung earthworm humus — zero black dye or city sludge',
+    tagline: 'Fine-sieved, odour-free pure cow-dung earthworm humus without black dye or sludge',
     description:
-      'Sun-cured, fine-sieved pure Eisenia fetida vermicompost rich in natural NPK, humic acids, and living soil microbes. Zero charcoal colour, zero sawdust, zero municipal sludge—ideal base nutrition for Tulsi, indoor plants, roses, and balcony vegetables.',
+      'Sun-cured, fine-sieved pure Eisenia fetida vermicompost rich in natural NPK, humic acids, and living soil microbes. Prepared without charcoal black dye, sawdust, or municipal sludge as base nutrition for Tulsi, indoor plants, roses, and balcony vegetables.',
     ingredients: [
       '100% Pure Sun-Cured Cow-Dung & Leaf-Litter Vermicompost (Eisenia fetida)',
       'Naturally rich in Humic Acid, Nitrogen, Phosphorus, Potash & beneficial microbes',

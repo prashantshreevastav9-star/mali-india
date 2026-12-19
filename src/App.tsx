@@ -279,9 +279,13 @@ export function App(): React.ReactElement {
   // Keep dynamic browser title, description & canonical synced when switching tabs or deep-linked items
   useEffect(() => {
     if (quickViewProduct) {
-      document.title = `${quickViewProduct.name} — ₹${quickViewProduct.price} | Mali India`;
+      document.title = `${quickViewProduct.name} | ₹${quickViewProduct.price} | Mali India`;
       const descEl = document.querySelector('meta[name="description"]');
-      if (descEl) descEl.setAttribute('content', quickViewProduct.description);
+      if (descEl) descEl.setAttribute('content', quickViewProduct.description.slice(0, 158));
+      const canonEl = document.querySelector('link[rel="canonical"]');
+      if (canonEl) {
+        canonEl.setAttribute('href', `${SITE_ORIGIN}/shop?item=${encodeURIComponent(quickViewProduct.id)}`);
+      }
       return;
     }
     const seo = ROUTE_SEO_META[route];

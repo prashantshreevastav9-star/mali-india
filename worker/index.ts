@@ -202,14 +202,12 @@ export default {
       return applySecurityHeaders(llmsRes, false);
     }
 
-    const accept = request.headers.get('Accept') || '';
     const candidateRoute = normalizeAppRoute(url.pathname);
-    const isKnownPageRoute =
+    const isExactAppRoute =
       url.pathname === '/' ||
-      (VALID_APP_ROUTES.has(candidateRoute) && candidateRoute === url.pathname) ||
-      (!url.pathname.includes('.') && accept.includes('text/html'));
+      (VALID_APP_ROUTES.has(candidateRoute) && candidateRoute === url.pathname);
 
-    if ((method === 'GET' || method === 'HEAD') && isKnownPageRoute) {
+    if ((method === 'GET' || method === 'HEAD') && isExactAppRoute) {
       const assetReq = new Request(new URL('/index.html', url).toString(), {
         method: 'GET',
         headers: request.headers,
@@ -230,6 +228,20 @@ export default {
     }
 
     const assetRes = await env.ASSETS.fetch(request);
+    if (assetRes.status === 404 && (method === 'GET' || method === 'HEAD')) {
+      const notFoundHtmlRes = await env.ASSETS.fetch(new Request(new URL('/404.html', url).toString(), { method: 'GET' }));
+      if (notFoundHtmlRes.ok) {
+        const nfBody = method === 'HEAD' ? null : await notFoundHtmlRes.text();
+        const nfRes = new Response(nfBody, {
+          status: 404,
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'no-store',
+          },
+        });
+        return applySecurityHeaders(nfRes, true);
+      }
+    }
     const isHtmlAsset = (assetRes.headers.get('content-type') ?? '').includes('text/html');
     return applySecurityHeaders(assetRes, isHtmlAsset);
   },

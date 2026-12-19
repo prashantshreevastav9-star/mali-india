@@ -2,12 +2,57 @@ import { ensureSchema } from './db';
 import type { Env, GmbAdminStats, GmbSummary, PublicReviewItem } from './types';
 
 const CACHE_TTL_MS = 2 * 60 * 60 * 1000;
-const CACHE_MIN_FETCH_MS = Date.parse('2026-12-13T15:18:00.000Z');
+const CACHE_MIN_FETCH_MS = Date.parse('2026-12-19T17:30:00.000Z');
 
 // Verified Google Business Profile reviews from MALI INDIA (Place ChIJ5aRUpVA14I4RlZ4YNBNQub0).
 // Used both to enrich live Places API reviews with Mali India's owner replies and to cover
 // newly posted or rating-only GMB reviews until Google Places API indexes them.
 const VERIFIED_GMB_SEED: PublicReviewItem[] = [
+  {
+    id: 'gmb-verified-shital',
+    authorName: 'Shital Shreevastav',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/105526512049135212901/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Organic Khaad & Live Plants',
+    rating: 5,
+    quote:
+      'Mene kuch time pehle hi inki services li thi bahut acchi khaad hai sabhi mujhe bahut accha result mila hai mere sabhi paudhe bahut healthy ho gaye hai or mene kuch plants bhi mangwaye hai. Thank you so much mali india.',
+    ownerReply:
+      'Thank you so much for your kind words, Shital ji! 🌱 We are so happy to hear that our pure organic khaad gave your plants such healthy results and that you loved ordering live plants from Mali India. Whether you need chemical-free vermicompost, neem khali, flowering & indoor plants delivered across India, or plant care guidance from our Indore Plant Clinic, we are always glad to help your garden thrive!',
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-18T12:00:00.000Z',
+  },
+  {
+    id: 'gmb-verified-shiaji',
+    authorName: 'Shiaji',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/112409223390796013664/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Indore Houseplants & Organic Khaad',
+    rating: 5,
+    quote:
+      'इंदौर में घर के पौधों और शुद्ध खाद के लिए बहुत सही जगह है। क्वालिटी अच्छी मिली और बात करने का तरीका भी काफी बढ़िया है।',
+    ownerReply:
+      'बहुत-बहुत धन्यवाद, शियाजी! 🌿 यह जानकर खुशी हुई कि आपको इंदौर में घर के पौधों (indoor & balcony plants) और हमारी शुद्ध जैविक खाद (pure organic khaad) की क्वालिटी और हमारी बातचीत दोनों पसंद आई। Mali India में हम हमेशा बिना मिलावट की खाद, स्वस्थ लाइव पौधे और सही प्लांट केयर गाइडेंस देने की पूरी कोशिश करते हैं!',
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-17T12:00:00.000Z',
+  },
+  {
+    id: 'gmb-verified-shivay',
+    authorName: 'Shivay Advertising',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/117672507076376117678/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Vijay Nagar Garden Setup',
+    rating: 5,
+    quote:
+      'Vijay Nagar me ghar ke paudhon aur garden ka kaam karwaya tha. Time par aaye aur saare gamla-mitti achhe se set kar diye. Paudhe ab kaafi fresh aur healthy dikh rahe hain.',
+    ownerReply:
+      'Thank you so much for the 5-star review! 🌱 We are really glad our team reached Vijay Nagar on time and got all your pots, soil mix (gamla-mitti), and garden setup done cleanly so your plants look fresh and healthy. Thank you for trusting Mali India for home gardening services, repotting, and monthly mali visits in Vijay Nagar, Indore!',
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-17T10:00:00.000Z',
+  },
   {
     id: 'gmb-verified-sarabjeet',
     authorName: 'Sarabjeet Malhotra',
@@ -35,21 +80,6 @@ const VERIFIED_GMB_SEED: PublicReviewItem[] = [
     source: 'google',
     verified: true,
     createdAt: '2026-12-10T12:00:00.000Z',
-  },
-  {
-    id: 'gmb-verified-nitin',
-    authorName: 'nitin ahirwar',
-    authorProfileUrl: 'https://www.google.com/maps/contrib/113086157394221925345/reviews',
-    city: 'Google Verified Review',
-    serviceUsed: 'Verified on Google Maps',
-    rating: 5,
-    quote: '',
-    ratingOnly: true,
-    ownerReply:
-      'Thank you so much for the 5-star rating, Nitin ji! 🌿 Your support means a lot to our team at Mali India. Whether you need healthy indoor or outdoor plants, pure organic khaad, or monthly home garden care in Indore, we are always happy to help your space grow greener!',
-    source: 'google',
-    verified: true,
-    createdAt: '2026-12-13T12:00:00.000Z',
   },
 ];
 

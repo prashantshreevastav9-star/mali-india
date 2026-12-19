@@ -14,8 +14,8 @@ import {
 
 const VIJAY_NAGAR_INDORE_GEO = {
   '@type': 'GeoCoordinates',
-  latitude: 22.7508,
-  longitude: 75.8953,
+  latitude: 22.750741,
+  longitude: 75.89564,
 };
 
 const GMB_PLACE_MAPS_URL =
@@ -692,6 +692,9 @@ export function buildStructuredJsonLd(
           '@type': 'Article',
           headline: guide.title,
           description: guide.summary,
+          image: [`${origin}/images/og-clinic.jpg`],
+          datePublished: '2026-12-01T09:00:00+05:30',
+          dateModified: '2026-12-19T09:00:00+05:30',
           articleSection: guide.categoryLabel,
           inLanguage: 'en-IN',
           articleBody: `${guide.summary} ${guide.steps.map((s, sIdx) => `Step ${sIdx + 1} (${s.heading}): ${s.detail}`).join(' ')} Pro Tip: ${guide.proTip}`,

@@ -11,6 +11,71 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://maliindia.com/shop?item=combo-money-plant-indoor</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=combo-gulab-gudhal-bloom</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=combo-pest-ant-shield</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=combo-terrace-potting-pro</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=vermicompost-neem-blend</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=cold-pressed-neem-oil</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=bone-meal-wood-ash</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=neem-khali-1kg</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=sarso-khali-1kg</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=epsom-salt-1kg</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=chiti-powder-1kg</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=coco-peat-1kg-brick</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://maliindia.com/shop?item=coco-peat-5kg-block</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
     <loc>https://maliindia.com/plants</loc>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>

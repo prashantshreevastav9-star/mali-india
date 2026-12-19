@@ -34,6 +34,7 @@ import {
 } from './routes/public';
 import {
   applyEdgeSeoToHtml,
+  buildLlmsTxt,
   buildMerchantCenterXmlFeed,
   normalizeAppRoute,
   VALID_APP_ROUTES,
@@ -186,6 +187,19 @@ export default {
         },
       });
       return applySecurityHeaders(feedRes, false);
+    }
+
+    if ((method === 'GET' || method === 'HEAD') && url.pathname === '/llms.txt') {
+      const llmsOrigin = isApexOrWww ? 'https://maliindia.com' : url.origin;
+      const llmsTxt = buildLlmsTxt(llmsOrigin);
+      const llmsRes = new Response(method === 'HEAD' ? null : llmsTxt, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'public, max-age=300',
+        },
+      });
+      return applySecurityHeaders(llmsRes, false);
     }
 
     const accept = request.headers.get('Accept') || '';

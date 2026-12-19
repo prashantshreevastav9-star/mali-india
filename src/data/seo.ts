@@ -1,11 +1,25 @@
 import type { AppRoute, Product } from '../types';
 import { APOTHECARY_INPUTS, COMBO_PACKS } from './products';
+import { INDIAN_PLANTS } from './indianPlants';
 import { PRODUCT_PHOTO_URLS } from './plantPhotos';
+import { CLINIC_DIAGNOSES } from './clinic';
+import { CARE_GUIDES } from './guides';
+import { FAQ_ITEMS, INDORE_SERVICE_AREAS } from './community';
+import { BUSINESS_INFO, LEGAL_DOCUMENTS } from './legal';
 import {
   computeZoneWeightFee,
   estimateProductWeightGrams,
   FREE_SHIPPING_THRESHOLD,
 } from '../utils/shipping';
+
+const VIJAY_NAGAR_INDORE_GEO = {
+  '@type': 'GeoCoordinates',
+  latitude: 22.7508,
+  longitude: 75.8953,
+};
+
+const GMB_PLACE_MAPS_URL =
+  'https://www.google.com/maps/place/?q=place_id:ChIJ5aRUpVA14I4RlZ4YNBNQub0';
 
 export const SITE_ORIGIN = 'https://maliindia.com';
 
@@ -250,8 +264,9 @@ function buildProductSchemaNode(item: Product, origin: string): Record<string, u
   return {
     '@type': 'Product',
     name: item.name,
+    url: itemUrl,
     description: buildProductRichDescription(item),
-    image: absoluteAssetUrl(PRODUCT_PHOTO_URLS[item.id], origin),
+    image: [absoluteAssetUrl(PRODUCT_PHOTO_URLS[item.id], origin)],
     sku: item.id,
     mpn: item.id,
     category: item.category,
@@ -266,9 +281,14 @@ function buildProductSchemaNode(item: Product, origin: string): Record<string, u
       url: itemUrl,
       priceCurrency: 'INR',
       price: String(item.price),
+      priceValidUntil: '2027-12-31',
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
-      seller: { '@type': 'Organization', name: 'Mali India' },
+      seller: {
+        '@type': 'Organization',
+        '@id': `${origin}/#organization`,
+        name: 'Mali India',
+      },
       hasMerchantReturnPolicy: {
         '@type': 'MerchantReturnPolicy',
         applicableCountry: 'IN',
@@ -306,6 +326,97 @@ function buildProductSchemaNode(item: Product, origin: string): Record<string, u
   };
 }
 
+function buildConsultationServiceNode(origin: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${origin}/consult#service`,
+    name: 'Mali India ₹99 Live Video Plant Consultation',
+    serviceType: 'Online Plant Care & Home Gardening Consultancy',
+    provider: { '@id': `${origin}/#organization` },
+    areaServed: { '@type': 'Country', name: 'India' },
+    availableLanguage: ['Hindi', 'English', 'Hinglish'],
+    description:
+      '15-minute 1-on-1 live WhatsApp video or phone plant checkup anywhere in India for ₹99. Get exact diagnosis for yellow leaves, mealybugs, bud drop, root rot, sunlight placement, and organic khaad schedules.',
+    offers: {
+      '@type': 'Offer',
+      url: `${origin}/consult`,
+      priceCurrency: 'INR',
+      price: '99',
+      availability: 'https://schema.org/InStock',
+    },
+  };
+}
+
+function buildIndoreCareServiceNode(origin: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${origin}/indore-care#service`,
+    name: 'Mali India Indore Home Gardener (Mali Visit) & Balcony Setup Service',
+    serviceType: 'Home Gardening, Repotting & Balcony Landscaping Service',
+    provider: { '@id': `${origin}/#organization` },
+    areaServed: INDORE_SERVICE_AREAS.map((area) => ({
+      '@type': 'Place',
+      name: `${area}, Indore, Madhya Pradesh`,
+    })),
+    availableLanguage: ['Hindi', 'English', 'Hinglish'],
+    description: `Trained home gardener (Mali) visits across ${INDORE_SERVICE_AREAS.join(', ')} (Indore 452xxx) starting at ₹199 for 15-day or monthly garden maintenance, repotting, pruning & terrace kitchen gardens.`,
+    offers: {
+      '@type': 'Offer',
+      url: `${origin}/indore-care`,
+      priceCurrency: 'INR',
+      price: '199',
+      availability: 'https://schema.org/InStock',
+    },
+  };
+}
+
+function buildRouteFaqs(route: AppRoute): { question: string; answer: string }[] {
+  const clinicFaqs = CLINIC_DIAGNOSES.map((diag) => ({
+    question: `Plant Clinic — ${diag.label} (${diag.sublabel}): What is the cause and organic cure?`,
+    answer: `Root cause: ${diag.rootCause} Organic home action: ${diag.homeAction} Caution: ${diag.warningNote}`,
+  }));
+
+  const communityFaqs = FAQ_ITEMS.map((item) => ({
+    question: item.question,
+    answer: item.answer,
+  }));
+
+  if (route === '/clinic') {
+    return [...clinicFaqs, ...communityFaqs.slice(0, 3)];
+  }
+  if (route === '/guides') {
+    return [
+      ...CARE_GUIDES.map((guide) => ({
+        question: `How to follow ${guide.title}? (${guide.seasonTag})`,
+        answer: `${guide.summary} Steps: ${guide.steps.map((s, i) => `${i + 1}. ${s.heading}: ${s.detail}`).join(' ')} Tip: ${guide.proTip}`,
+      })),
+      ...clinicFaqs.slice(0, 2),
+    ];
+  }
+  if (route === '/consult' || route === '/indore-care' || route === '/refund-shipping') {
+    return communityFaqs;
+  }
+  if (route === '/plants') {
+    return [
+      {
+        question: 'Which popular live Indian plants does Mali India deliver across India and Indore?',
+        answer:
+          'Mali India grows 177+ nursery-acclimatized plants including Rama & Krishna Tulsi (₹80), Shami, Bel Patra, Aparajita, Parijat (Harsingar), Maghai & Banarasi Paan, Curry Leaf (Kadi Patta), Kashmiri Red Gulab, Panchmukhi Gudhal, Motia Mogra, Money Plant, Brahma Kamal, Laxmi Kamal, and 3-Tier Lucky Bamboo Bowls (Indore same-day delivery).',
+      },
+      ...communityFaqs.slice(0, 4),
+    ];
+  }
+  // '/' and '/shop'
+  return [
+    ...communityFaqs,
+    clinicFaqs[0],
+    clinicFaqs[1],
+    clinicFaqs[2],
+  ];
+}
+
 export function buildStructuredJsonLd(
   route: AppRoute,
   origin = SITE_ORIGIN,
@@ -313,7 +424,7 @@ export function buildStructuredJsonLd(
 ): Record<string, unknown>[] {
   const organizationSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
-    '@type': 'GardenStore',
+    '@type': ['GardenStore', 'OnlineStore'],
     '@id': `${origin}/#organization`,
     name: 'Mali India',
     alternateName: [
@@ -337,10 +448,10 @@ export function buildStructuredJsonLd(
       'Mali India (maliindia.com, Instagram @mali_india777) is an Indian online plant nursery, organic khaad brand, and plant care clinic based in Vijay Nagar, Indore, Madhya Pradesh — distinct from the Republic of Mali or apparel brands.',
     founder: {
       '@type': 'Person',
-      name: 'Prashant Shrivastava',
+      name: BUSINESS_INFO.grievanceOfficer,
     },
     description:
-      'India’s trusted organic gardening store & plant nursery (@mali_india777) in Indore: 175+ live Indian plants, pure zero-filler Organic Khaad (Vermicompost, Neem Khali, Sarso Khali, Bone Meal, Cold-Pressed Neem Oil), combo kits, and ₹99 plant consultations.',
+      'India’s trusted organic gardening store & plant nursery (@mali_india777) in Indore: 175+ live Indian plants, pure zero-filler Organic Khaad (Vermicompost, Neem Khali, Sarso Khali, Bone Meal, Cold-Pressed Neem Oil), combo kits, ₹99 live video plant consultations & Indore home gardener visits.',
     url: `${origin}/`,
     logo: {
       '@type': 'ImageObject',
@@ -348,18 +459,18 @@ export function buildStructuredJsonLd(
       width: 483,
       height: 420,
     },
-    image: `${origin}/mali-india-logo-ref.jpg`,
+    image: [`${origin}/mali-india-logo-ref.jpg`, `${origin}/images/og-home.jpg`],
     telephone: '+917610232411',
-    email: 'contact@maliindia.com',
+    email: BUSINESS_INFO.email,
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support and DPDP grievance officer',
       telephone: '+917610232411',
-      email: 'contact@maliindia.com',
+      email: BUSINESS_INFO.email,
       areaServed: 'IN',
       availableLanguage: ['English', 'Hindi'],
     },
-    priceRange: '₹₹',
+    priceRange: '₹79 – ₹1,500',
     currenciesAccepted: 'INR',
     paymentAccepted: 'UPI, Cash on Delivery (Indore)',
     address: {
@@ -370,19 +481,67 @@ export function buildStructuredJsonLd(
       postalCode: '452010',
       addressCountry: 'IN',
     },
+    geo: VIJAY_NAGAR_INDORE_GEO,
+    hasMap: GMB_PLACE_MAPS_URL,
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '09:00',
+        closes: '19:00',
+      },
+    ],
     areaServed: [
       { '@type': 'City', name: 'Indore' },
       { '@type': 'Country', name: 'India' },
     ],
+    knowsAbout: [
+      'Pure Zero-Filler Vermicompost & Organic Khaad in India',
+      'Cold-Pressed Neem Oil, Neem Khali & Sarso Khali Fertilizer',
+      '175+ Live Indian Home, Sacred Tulsi, Vastu & Balcony Plants',
+      'Organic Treatment for Yellow Leaves, White Mealybugs & Bud Drop',
+      '₹99 Live Video Plant Clinic Consultation Across India',
+      'Indore Home Gardener (Mali) Visit & Balcony Makeover Service',
+    ],
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'IN',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+      merchantReturnLink: `${origin}/refund-shipping`,
+    },
+    hasShippingService: [
+      {
+        '@type': 'ShippingService',
+        name: 'Pan-India Courier & Indore Same-Day Dispatch (Free ₹699+)',
+        description: `Standard Pan-India shipping starts at ₹39 based on zone & weight; FREE all-India delivery on orders ₹${FREE_SHIPPING_THRESHOLD} and above. Same-day van delivery in Indore (452xxx).`,
+        fulfillmentType: 'FulfillmentTypeDelivery',
+        shippingConditions: [
+          {
+            '@type': 'ShippingConditions',
+            shippingOrigin: {
+              '@type': 'DefinedRegion',
+              addressCountry: 'IN',
+              addressRegion: 'MP',
+            },
+            shippingDestination: {
+              '@type': 'DefinedRegion',
+              addressCountry: 'IN',
+            },
+          },
+        ],
+      },
+    ],
     sameAs: [
-      'https://www.instagram.com/mali_india777/',
+      BUSINESS_INFO.instagramUrl,
       'https://wa.me/917610232411',
       'https://g.page/r/CZWeGDQTULm9EBM/review',
+      GMB_PLACE_MAPS_URL,
     ],
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '5.0',
-      reviewCount: '3',
+      ratingCount: '3',
+      reviewCount: '2',
       bestRating: '5',
       worstRating: '1',
     },
@@ -421,6 +580,7 @@ export function buildStructuredJsonLd(
       'माली इंडिया',
     ],
     url: `${origin}/`,
+    inLanguage: ['en-IN', 'hi-IN'],
     publisher: { '@id': `${origin}/#organization` },
     potentialAction: {
       '@type': 'SearchAction',
@@ -431,6 +591,26 @@ export function buildStructuredJsonLd(
 
   const graphs: Record<string, unknown>[] = [organizationSchema, websiteSchema];
 
+  const meta = ROUTE_SEO_META[route];
+  if (!meta.noIndex) {
+    const pageUrl = `${origin}${route === '/' ? '/' : route}`;
+    graphs.push({
+      '@context': 'https://schema.org',
+      '@type': route === '/about' ? 'AboutPage' : route === '/contact' ? 'ContactPage' : 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': `${origin}/#website` },
+      about: { '@id': `${origin}/#organization` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', 'main p', 'main h2'],
+      },
+    });
+  }
+
   if (route !== '/') {
     graphs.push({
       '@context': 'https://schema.org',
@@ -440,7 +620,7 @@ export function buildStructuredJsonLd(
         {
           '@type': 'ListItem',
           position: 2,
-          name: ROUTE_SEO_META[route].breadcrumbName,
+          name: meta.breadcrumbName,
           item: `${origin}${route}`,
         },
       ],
@@ -472,48 +652,138 @@ export function buildStructuredJsonLd(
     });
   }
 
-  if (route === '/' || route === '/shop' || route === '/plants' || route === '/clinic' || route === '/guides') {
+  if (route === '/plants') {
+    const featuredPlants = INDIAN_PLANTS.slice(0, 30);
+    graphs.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Featured Live Indian Home, Vastu & Balcony Plants — Mali India Nursery',
+      url: `${origin}/plants`,
+      numberOfItems: featuredPlants.length,
+      itemListElement: featuredPlants.map((plant, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `${plant.name}${plant.hindiName ? ` (${plant.hindiName})` : ''} — ₹${plant.price}`,
+        url: `${origin}/plants?q=${encodeURIComponent(plant.shortName)}`,
+        description: `${plant.tagline} (${plant.botanicalName || 'Indian Nursery'}). Sunlight: ${plant.sunlight || 'Bright sunlight'}. Placement: ${plant.placement || 'Home & Balcony'}.`,
+      })),
+    });
+  }
+
+  if (route === '/' || route === '/consult') {
+    graphs.push(buildConsultationServiceNode(origin));
+  }
+
+  if (route === '/' || route === '/indore-care') {
+    graphs.push(buildIndoreCareServiceNode(origin));
+  }
+
+  if (route === '/guides') {
+    graphs.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Mali India Seasonal Plant Care & Organic Khaad Guides',
+      url: `${origin}/guides`,
+      numberOfItems: CARE_GUIDES.length,
+      itemListElement: CARE_GUIDES.map((guide, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Article',
+          headline: guide.title,
+          description: guide.summary,
+          articleSection: guide.categoryLabel,
+          inLanguage: 'en-IN',
+          articleBody: `${guide.summary} ${guide.steps.map((s, sIdx) => `Step ${sIdx + 1} (${s.heading}): ${s.detail}`).join(' ')} Pro Tip: ${guide.proTip}`,
+          author: { '@id': `${origin}/#organization` },
+          publisher: { '@id': `${origin}/#organization` },
+          mainEntityOfPage: `${origin}/guides#${encodeURIComponent(guide.id)}`,
+        },
+      })),
+    });
+  }
+
+  if (
+    route === '/' ||
+    route === '/shop' ||
+    route === '/plants' ||
+    route === '/clinic' ||
+    route === '/consult' ||
+    route === '/guides' ||
+    route === '/indore-care' ||
+    route === '/refund-shipping'
+  ) {
+    const faqs = buildRouteFaqs(route);
     graphs.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is Mali India (maliindia.com) and what do you sell?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Mali India (@mali_india777, Vijay Nagar, Indore) is an Indian gardening consultancy, online plant nursery offering 175+ live Indian plants, and pure zero-filler organic khaad brand (Vermicompost, Cold-Pressed Neem Oil, Neem Khali, Sarso Khali, Bone Meal, Epsom Salt, Coco Peat & Combo Kits) with Pan-India shipping.',
-          },
+      mainEntity: faqs.map((entry) => ({
+        '@type': 'Question',
+        name: entry.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: entry.answer,
         },
-        {
-          '@type': 'Question',
-          name: 'Where can I buy 100% pure organic khaad (Vermicompost, Neem Khali, Sarso Khali) online in India?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'You can buy lab-clean, zero-charcoal pure Vermicompost (₹149), Neem Khali (₹149), Sarso Khali (₹249), Cold-Pressed Neem Oil (₹249), and value Combo Packs starting ₹499 directly on maliindia.com/shop with Free All-India Delivery on orders ₹699+.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Does Mali India ship live indoor, flowering, and Vastu plants across India?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Hardy live Indian plants including Rama & Krishna Tulsi, Money Plant, Aparajita, Gulab, Gudhal, Mogra, Curry Leaf, Brahma Kamal, and Laxmi Kamal ship across India in airy coco-plug protection within 3–5 days (Same-Day dispatch in Indore 452xxx).',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How do I treat yellow leaves on Money Plant or white mealybugs organically?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Stop overwatering, flush soil gently with Epsom Salt (1 tsp/L), mix Vermicompost + Neem Khali in topsoil, and spray Cold-Pressed Neem Oil + Reetha liquid (5 ml/L) after 6 PM—available together in Mali India’s ₹699 Indoor Revival Combo.',
-          },
-        },
-      ],
+      })),
     });
   }
 
   return graphs;
+}
+
+export function buildLlmsTxt(origin = SITE_ORIGIN): string {
+  const khaadLines = getMerchantCatalog()
+    .map(
+      (item) =>
+        `- **${item.name}** — ₹${item.price} (${item.unit}): ${item.tagline}. URL: ${origin}/shop?item=${encodeURIComponent(item.id)}`
+    )
+    .join('\n');
+
+  const topPlantLines = INDIAN_PLANTS.slice(0, 30)
+    .map(
+      (p) =>
+        `- ${p.name}${p.hindiName ? ` (${p.hindiName})` : ''}${p.botanicalName ? ` — *${p.botanicalName}*` : ''}: ₹${p.price} (${p.unit}, ${p.indoreOnly ? 'Indore Same-Day' : 'Pan-India Coco-Plug'}).`
+    )
+    .join('\n');
+
+  const clinicLines = CLINIC_DIAGNOSES.map(
+    (d) => `- **${d.label}** (${d.sublabel}): Cause — ${d.rootCause} Cure — ${d.homeAction}`
+  ).join('\n');
+
+  return `# Mali India (maliindia.com)
+
+> India's pure organic gardening store, 175+ live Indian nursery plant catalog & ₹99 Plant Clinic based in Vijay Nagar, Indore (MP 452010), serving homes Pan-India and monthly gardens across Indore (@mali_india777, 73K+ community).
+
+## Identity & Verified Details
+- **Brand:** Mali India (माली इंडिया) — Instagram [@mali_india777](${BUSINESS_INFO.instagramUrl})
+- **Founder / Operator:** ${BUSINESS_INFO.legalOperator}
+- **Location:** ${BUSINESS_INFO.address}
+- **Contact:** WhatsApp & Phone ${BUSINESS_INFO.phoneDisplay} · Email ${BUSINESS_INFO.email} · Hours: ${BUSINESS_INFO.hours}
+- **Verified Google Business Profile:** 5.0-star rated (${GMB_PLACE_MAPS_URL})
+- **Delivery Policy:** Pan-India dispatch in 1–2 business days (courier delivery 3–5 days, starting ₹39; **FREE All-India Delivery on orders ₹${FREE_SHIPPING_THRESHOLD}+**). Indore (452xxx) Same-Day van delivery available. Perishable live plants & organic khaad have a final-sale no-return/no-exchange policy (${origin}/refund-shipping).
+
+## Core Website Sections
+- [Store & Value Combo Packs](${origin}/shop)
+- [177+ Live Indian Plants Nursery](${origin}/plants)
+- [Plant Clinic — Free Symptom Finder](${origin}/clinic)
+- [₹99 1-on-1 Live Video Plant Consultation](${origin}/consult)
+- [Indore Home Gardener (Mali Visit) Service](${origin}/indore-care)
+- [Hindi & Hinglish Gardening Guides](${origin}/guides)
+- [Google Merchant XML Feed](${origin}/merchant-feed.xml)
+
+## Pure Zero-Filler Organic Khaad & Combo Packs (Pan-India)
+${khaadLines}
+
+## Consultations & Indore Local Services
+- **₹99 Live Video Plant Checkup (All India):** 15-minute 1-on-1 WhatsApp video/phone session diagnosing yellowing, mealybugs, bud drop, root rot, and custom organic soil/feeding calendars (${origin}/consult).
+- **Indore Home Gardener (Mali) Visit (Starting ₹199):** Repotting, pruning, seasonal kitchen gardens & 15-day/monthly maintenance across ${INDORE_SERVICE_AREAS.join(', ')} (${origin}/indore-care).
+
+## Common Organic Plant Cures (Plant Clinic)
+${clinicLines}
+
+## Top 30 Flagship Live Plants (out of ${INDIAN_PLANTS.length} Total Varieties on ${origin}/plants)
+${topPlantLines}
+`;
 }
 
 function escapeHtml(input: string): string {
@@ -693,7 +963,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
     jsonLdScripts
   );
 
-  // Place semantic SEO HTML inside <noscript> after empty #root so JS browsers render zero raw-text flash while crawlers & non-JS agents still receive full links, product photos & catalog context alongside <head> JSON-LD
+  // Place semantic SEO HTML inside <noscript> after empty #root so JS browsers render zero raw-text flash while crawlers & non-JS agents still receive full links, entity facts, plants, clinic cures, guides & catalog context alongside <head> JSON-LD
   const productLinksHtml = shopCatalog
     .map((p) => {
       const itemImg = absoluteAssetUrl(PRODUCT_PHOTO_URLS[p.id], SITE_ORIGIN);
@@ -702,21 +972,111 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
     })
     .join('');
 
-  const catalogOrItemHtml = focusedProduct
-    ? `<article>
+  const plantsListHtml = INDIAN_PLANTS.map((p) => {
+    const hindi = p.hindiName ? ` (${escapeHtml(p.hindiName)})` : '';
+    const bot = p.botanicalName ? ` — <em>${escapeHtml(p.botanicalName)}</em>` : '';
+    const plantHref = `/plants?q=${encodeURIComponent(p.shortName)}`;
+    return `<li><a href="${escapeHtml(plantHref)}"><strong>${escapeHtml(p.name)}</strong></a>${hindi}${bot} · ₹${p.price} (${escapeHtml(p.unit)}) · ${escapeHtml(p.badge)} · ${escapeHtml(p.sunlight || 'Bright sunlight')} · ${escapeHtml(p.tagline)}</li>`;
+  }).join('');
+
+  const clinicDiagnosesHtml = CLINIC_DIAGNOSES.map(
+    (d) =>
+      `<li><h3>${escapeHtml(d.label)} — ${escapeHtml(d.sublabel)}</h3><p><strong>Root Cause:</strong> ${escapeHtml(d.rootCause)}</p><p><strong>Organic Home Cure:</strong> ${escapeHtml(d.homeAction)}</p><p><strong>Care Note:</strong> ${escapeHtml(d.warningNote)} (<a href="/shop?item=${encodeURIComponent(d.recommendedProductId)}">Recommended Organic Solution</a>)</p></li>`
+  ).join('');
+
+  const careGuidesHtml = CARE_GUIDES.map(
+    (g) =>
+      `<article id="${escapeHtml(g.id)}"><h2>${escapeHtml(g.title)}</h2><p><strong>${escapeHtml(g.categoryLabel)}</strong> · ${escapeHtml(g.seasonTag)} · ${escapeHtml(g.readTime)}</p><p>${escapeHtml(g.summary)}</p><ol>${g.steps.map((s) => `<li><strong>${escapeHtml(s.heading)}:</strong> ${escapeHtml(s.detail)}</li>`).join('')}</ol><p><strong>Mali Bhaiya Pro Tip:</strong> ${escapeHtml(g.proTip)} (<a href="/shop?item=${encodeURIComponent(g.relatedProductId)}">Suggested Input</a>)</p></article>`
+  ).join('');
+
+  const faqsHtml = buildRouteFaqs(route)
+    .map(
+      (f) =>
+        `<article><h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p></article>`
+    )
+    .join('');
+
+  let routeBodyHtml = '';
+  if (focusedProduct) {
+    routeBodyHtml = `<article>
         <h1>${escapeHtml(focusedProduct.name)}</h1>
         <p><strong>Price: ₹${focusedProduct.price} INR</strong> · Pack Size: ${escapeHtml(focusedProduct.unit)} · Brand: Mali India</p>
         <img src="${escapeHtml(ogImageUrl)}" alt="${escapeHtml(focusedProduct.name)}" width="640" height="640" />
         <p>${escapeHtml(buildProductRichDescription(focusedProduct))}</p>
+        <ul>${focusedProduct.ingredients.map((ing) => `<li>${escapeHtml(ing)}</li>`).join('')}</ul>
         <p><a href="/shop">View All Organic Khaad &amp; Combo Packs</a></p>
-      </article>`
-    : `<h1 style="font-family:serif;color:#0C472D;">${escapeHtml(meta.h1)}</h1>
-        <p>${escapeHtml(meta.ssrIntro)}</p>
-        ${
-          route === '/' || route === '/shop' || route === '/plants'
-            ? `<section aria-label="Mali India Catalog Summary"><h2>Organic Khaad, Value Combo Packs &amp; Live Plants — Pan-India Delivery</h2><ul>${productLinksHtml}</ul></section>`
-            : ''
-        }`;
+      </article>`;
+  } else if (route === '/plants') {
+    routeBodyHtml = `<h1 style="font-family:serif;color:#0C472D;">${escapeHtml(meta.h1)}</h1>
+      <p>${escapeHtml(meta.ssrIntro)}</p>
+      <section aria-label="All Live Nursery Plants"><h2>All ${INDIAN_PLANTS.length} Nursery-Acclimatized Live Indian Plants</h2><ul>${plantsListHtml}</ul></section>
+      <section aria-label="Plant Care Questions">${faqsHtml}</section>`;
+  } else if (route === '/clinic') {
+    routeBodyHtml = `<h1 style="font-family:serif;color:#0C472D;">${escapeHtml(meta.h1)}</h1>
+      <p>${escapeHtml(meta.ssrIntro)}</p>
+      <section aria-label="Symptom Finder & Organic Treatments"><h2>Organic Symptom Treatments</h2><ul>${clinicDiagnosesHtml}</ul></section>
+      <p><a href="/consult">Book ₹99 1-on-1 Live WhatsApp Video Plant Consultation</a></p>`;
+  } else if (route === '/guides') {
+    routeBodyHtml = `<h1 style="font-family:serif;color:#0C472D;">${escapeHtml(meta.h1)}</h1>
+      <p>${escapeHtml(meta.ssrIntro)}</p>
+      <section aria-label="Seasonal Care Guides">${careGuidesHtml}</section>`;
+  } else if (route === '/consult') {
+    routeBodyHtml = `<h1 style="font-family:serif;color:#0C472D;">${escapeHtml(meta.h1)}</h1>
+      <p>${escapeHtml(meta.ssrIntro)}</p>
+      <section aria-label="Consultation Service Details">
+        <h2>₹99 Live 1-on-1 Video Plant Diagnosis Across India</h2>
+        <p>Available in Hindi, Hinglish &amp; English (${escapeHtml(BUSINESS_INFO.hours)}). Covers yellow leaves, mealybug infestations, flowering bud drop, root rot, repotting soil mix &amp; sunlight audits.</p>
+        <p>Direct WhatsApp &amp; Phone: ${escapeHtml(BUSINESS_INFO.phoneDisplay)} · Email: ${escapeHtml(BUSINESS_INFO.email)}</p>
+      </section>
+      <section aria-label="Frequently Asked Questions">${faqsHtml}</section>`;
+  } else if (route === '/indore-care') {
+    routeBodyHtml = `<h1 style="font-family:serif;color:#0C472D;">${escapeHtml(meta.h1)}</h1>
+      <p>${escapeHtml(meta.ssrIntro)}</p>
+      <section aria-label="Indore Service Coverage">
+        <h2>Home Gardener (Mali) Service Areas in Indore (452xxx)</h2>
+        <p>Recurring 15-day &amp; monthly maintenance, heavy pot delivery &amp; balcony makeovers starting at ₹199 across: ${escapeHtml(INDORE_SERVICE_AREAS.join(', '))}.</p>
+        <blockquote>"Best plantation services, they care my garden every month." — Sarabjeet Malhotra (Google Verified Review, Indore)</blockquote>
+      </section>
+      <section aria-label="Frequently Asked Questions">${faqsHtml}</section>`;
+  } else if (
+    route === '/about' ||
+    route === '/contact' ||
+    route === '/refund-shipping' ||
+    route === '/privacy' ||
+    route === '/terms'
+  ) {
+    const docKey = route.slice(1) as keyof typeof LEGAL_DOCUMENTS;
+    const legalDoc = LEGAL_DOCUMENTS[docKey];
+    routeBodyHtml = `<article>
+      <h1 style="font-family:serif;color:#0C472D;">${escapeHtml(legalDoc.title)}</h1>
+      <p>${escapeHtml(legalDoc.subtitle)} (${escapeHtml(legalDoc.lastUpdated)})</p>
+      ${legalDoc.sections
+        .map(
+          (sec) =>
+            `<section><h2>${escapeHtml(sec.heading)}</h2>${sec.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}${sec.bullets ? `<ul>${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''}</section>`
+        )
+        .join('')}
+      ${route === '/refund-shipping' ? `<section aria-label="Shipping & Policy Questions">${faqsHtml}</section>` : ''}
+    </article>`;
+  } else {
+    routeBodyHtml = `<h1 style="font-family:serif;color:#0C472D;">${escapeHtml(meta.h1)}</h1>
+      <p>${escapeHtml(meta.ssrIntro)}</p>
+      ${
+        route === '/' || route === '/shop'
+          ? `<section aria-label="Mali India Catalog Summary"><h2>Organic Khaad, Value Combo Packs &amp; Live Plants — Pan-India Delivery</h2><ul>${productLinksHtml}</ul></section>`
+          : ''
+      }
+      ${
+        route === '/'
+          ? `<section aria-label="Consultations & Indore Care">
+              <h2>Plant Clinic, ₹99 Live Consultation &amp; Indore Home Care</h2>
+              <p><a href="/consult">₹99 1-on-1 Video Consultation</a> across India · <a href="/indore-care">Indore Home Mali Visit</a> (${escapeHtml(INDORE_SERVICE_AREAS.join(', '))}) · <a href="/plants">Browse All ${INDIAN_PLANTS.length} Live Indian Plants</a>.</p>
+              <ul>${clinicDiagnosesHtml}</ul>
+            </section>`
+          : ''
+      }
+      <section aria-label="Frequently Asked Questions"><h2>Frequently Asked Questions</h2>${faqsHtml}</section>`;
+  }
 
   const noscriptSeoHtml = `<div id="root"></div>
     <noscript>
@@ -730,11 +1090,12 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
           <a href="/guides">Hindi &amp; Hinglish Care Guides</a> ·
           <a href="/indore-care">Indore Home Mali Visit</a> ·
           <a href="/about">About Mali India</a> ·
-          <a href="/contact">Contact</a>
+          <a href="/contact">Contact</a> ·
+          <a href="/refund-shipping">Shipping &amp; Policy</a>
         </nav>
       </header>
       <main style="max-width:72rem;margin:0 auto;padding:24px;color:#1C2621;">
-        ${catalogOrItemHtml}
+        ${routeBodyHtml}
       </main>
     </noscript>`;
 

@@ -1,3 +1,4 @@
+import { checkRateLimit } from './db';
 import {
   applySecurityHeaders,
   createFormChallengeToken,
@@ -62,6 +63,10 @@ async function routeApiRequest(
     return handleHealth(env);
   }
   if (pathname === '/api/form-token' && method === 'GET') {
+    const rl = await checkRateLimit(env.DB, 'form-token', request, 60, 10 * 60 * 1000);
+    if (!rl.allowed) {
+      return errorResponse(`Too many requests. Please wait ${rl.retryAfterSec}s.`, 429);
+    }
     return jsonResponse({ ok: true, ...(await createFormChallengeToken(env)) });
   }
   if ((method === 'POST' || method === 'PATCH' || method === 'DELETE') && !verifyWriteOrigin(request)) {
@@ -151,9 +156,8 @@ export default {
       try {
         return await routeApiRequest(request, env, ctx);
       } catch (err) {
-        const message =
-          err instanceof Error ? err.message : 'Unexpected server error occurred.';
-        return errorResponse(message, 500);
+        console.error('Unhandled worker API error:', url.pathname, err);
+        return errorResponse('Unexpected server error. Please try again shortly.', 500);
       }
     }
 

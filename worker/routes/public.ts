@@ -300,32 +300,43 @@ export async function handleCreateOrder(
       });
     }
 
-    await env.DB.prepare(
-      `INSERT INTO orders (
-        id, customer_name, phone, address, city, state_name, pincode,
-        payment_mode, upi_app, upi_utr, items_json, subtotal, shipping, total,
-        status, admin_notes, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', '', ?, ?)`
-    )
-      .bind(
-        orderId,
-        customerName,
-        phone,
-        address,
-        city,
-        stateName,
-        pincode,
-        paymentModeRaw || 'UPI',
-        upiApp,
-        upiUtr,
-        itemsJson,
-        subtotal,
-        shipping,
-        total,
-        now,
-        now
+    try {
+      await env.DB.prepare(
+        `INSERT INTO orders (
+          id, customer_name, phone, address, city, state_name, pincode,
+          payment_mode, upi_app, upi_utr, items_json, subtotal, shipping, total,
+          status, admin_notes, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', '', ?, ?)`
       )
-      .run();
+        .bind(
+          orderId,
+          customerName,
+          phone,
+          address,
+          city,
+          stateName,
+          pincode,
+          paymentModeRaw || 'UPI',
+          upiApp,
+          upiUtr,
+          itemsJson,
+          subtotal,
+          shipping,
+          total,
+          now,
+          now
+        )
+        .run();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (/UNIQUE constraint/i.test(msg)) {
+        return errorResponse(
+          'This UPI UTR reference number has already been used for another order or booking.',
+          409
+        );
+      }
+      throw err;
+    }
     serverSaved = true;
   }
 
@@ -630,37 +641,49 @@ export async function handleCreateBooking(
     }
 
     // Atomic conditional insert guarantees MAX_ACTIVE_BOOKINGS_PER_SLOT is never exceeded
-    const insertRes = await env.DB.prepare(
-      `INSERT INTO bookings (
-        id, name, city, phone, categories_json, booking_date, date_label,
-        time_slot, issue_notes, upi_app, upi_utr, fee_inr, status, admin_notes,
-        created_at, updated_at
+    let insertRes: D1Result;
+    try {
+      insertRes = await env.DB.prepare(
+        `INSERT INTO bookings (
+          id, name, city, phone, categories_json, booking_date, date_label,
+          time_slot, issue_notes, upi_app, upi_utr, fee_inr, status, admin_notes,
+          created_at, updated_at
+        )
+        SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 99, 'pending', '', ?, ?
+        WHERE (
+          SELECT COUNT(*) FROM bookings
+          WHERE booking_date = ? AND time_slot = ? AND status IN ('pending', 'confirmed')
+        ) < ?`
       )
-      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 99, 'pending', '', ?, ?
-      WHERE (
-        SELECT COUNT(*) FROM bookings
-        WHERE booking_date = ? AND time_slot = ? AND status IN ('pending', 'confirmed')
-      ) < ?`
-    )
-      .bind(
-        bookingId,
-        name,
-        city,
-        phone,
-        JSON.stringify(categories),
-        bookingDate,
-        dateLabel,
-        timeSlot,
-        issueNotes,
-        upiApp,
-        upiUtr,
-        now,
-        now,
-        bookingDate,
-        timeSlot,
-        MAX_ACTIVE_BOOKINGS_PER_SLOT
-      )
-      .run();
+        .bind(
+          bookingId,
+          name,
+          city,
+          phone,
+          JSON.stringify(categories),
+          bookingDate,
+          dateLabel,
+          timeSlot,
+          issueNotes,
+          upiApp,
+          upiUtr,
+          now,
+          now,
+          bookingDate,
+          timeSlot,
+          MAX_ACTIVE_BOOKINGS_PER_SLOT
+        )
+        .run();
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (/UNIQUE constraint/i.test(msg)) {
+        return errorResponse(
+          'This UPI UTR reference number has already been used for another order or booking.',
+          409
+        );
+      }
+      throw err;
+    }
 
     if (!insertRes.meta.changes) {
       return errorResponse(
@@ -775,6 +798,18 @@ export async function handleCreateIndoreEnquiry(
 
   if (env.DB) {
     await ensureSchema(env.DB);
+    const dayCutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const enqCount = await env.DB.prepare(
+      `SELECT COUNT(*) AS cnt FROM indore_enquiries WHERE phone = ? AND created_at >= ?`
+    )
+      .bind(phone, dayCutoff)
+      .first<{ cnt: number }>();
+    if (Number(enqCount?.cnt ?? 0) >= 3) {
+      return errorResponse(
+        'Multiple enquiries already received from this number today. Please WhatsApp (+91 76102 32411) for urgent updates.',
+        429
+      );
+    }
     const nonceAccepted = await consumeFormNonce(env.DB, nonceKey);
     if (!nonceAccepted) {
       return errorResponse('Security token already used. Please submit cleanly again.', 403, {
@@ -1296,11 +1331,30 @@ export async function handlePaymentSubmitUtr(
   }
 
   const now = new Date().toISOString();
-  await env.DB.prepare(
-    `UPDATE ${target.table} SET upi_utr = ?, updated_at = ? WHERE id = ?`
-  )
-    .bind(normalizedUtr, now, target.id)
-    .run();
+  try {
+    const updRes = await env.DB.prepare(
+      `UPDATE ${target.table}
+       SET upi_utr = ?, updated_at = ?
+       WHERE id = ? AND status != 'cancelled' AND (upi_utr IS NULL OR TRIM(upi_utr) = '' OR UPPER(REPLACE(upi_utr, ' ', '')) = ?)`
+    )
+      .bind(normalizedUtr, now, target.id, normalizedUtr)
+      .run();
+    if (!updRes.meta.changes) {
+      return errorResponse(
+        'A UPI UTR has already been locked for this reference. Message WhatsApp (+91 76102 32411) for manual assistance.',
+        409
+      );
+    }
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : '';
+    if (/UNIQUE constraint/i.test(msg)) {
+      return errorResponse(
+        'This UPI UTR reference number has already been used for another order or consultation.',
+        409
+      );
+    }
+    throw err;
+  }
 
   const paymentCfg = await getPaymentConfig(env);
   let finalStatus = target.status;

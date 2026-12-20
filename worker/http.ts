@@ -34,6 +34,7 @@ export function jsonResponse(
     status,
     headers: {
       ...BASE_SECURITY_HEADERS,
+      'x-robots-tag': 'noindex, nofollow',
       'content-type': 'application/json; charset=utf-8',
       'cache-control': cacheControl,
     },

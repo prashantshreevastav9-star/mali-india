@@ -93,7 +93,10 @@ function isAllowedOriginUrl(rawUrl: string): boolean {
 
 export function verifyWriteOrigin(request: Request): boolean {
   const origin = request.headers.get('origin');
-  if (origin && origin !== 'null') {
+  if (origin === 'null') {
+    return false;
+  }
+  if (origin) {
     return isAllowedOriginUrl(origin);
   }
   const referer = request.headers.get('referer');
@@ -164,6 +167,21 @@ export async function verifyFormSubmissionGuard(
 
   const secret = getFormSigningSecret(env);
   if (!secret) {
+    const reqHost = (() => {
+      try {
+        return new URL(request.url).hostname.toLowerCase();
+      } catch {
+        return '';
+      }
+    })();
+    if (reqHost === 'maliindia.com' || reqHost === 'www.maliindia.com') {
+      return {
+        ok: false,
+        status: 503,
+        error: 'Security verification is temporarily unavailable. Please retry shortly.',
+        code: 'FORM_TOKEN_INVALID',
+      };
+    }
     return { ok: true, nonceKey: null };
   }
 

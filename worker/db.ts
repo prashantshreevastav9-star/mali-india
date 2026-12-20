@@ -126,7 +126,25 @@ export async function ensureSchema(db: D1Database): Promise<void> {
   if (!schemaPromise) {
     schemaPromise = db
       .batch(SCHEMA_STATEMENTS.map((sql) => db.prepare(sql)))
-      .then(() => undefined)
+      .then(async () => {
+        // Atomic partial unique indexes close race conditions on duplicate UPI UTR submissions
+        await db
+          .prepare(
+            `CREATE UNIQUE INDEX IF NOT EXISTS idx_orders_unique_utr
+             ON orders(UPPER(REPLACE(upi_utr, ' ', '')))
+             WHERE upi_utr IS NOT NULL AND TRIM(upi_utr) != ''`
+          )
+          .run()
+          .catch(() => {});
+        await db
+          .prepare(
+            `CREATE UNIQUE INDEX IF NOT EXISTS idx_bookings_unique_utr
+             ON bookings(UPPER(REPLACE(upi_utr, ' ', '')))
+             WHERE upi_utr IS NOT NULL AND TRIM(upi_utr) != ''`
+          )
+          .run()
+          .catch(() => {});
+      })
       .catch((err) => {
         schemaPromise = null;
         throw err;

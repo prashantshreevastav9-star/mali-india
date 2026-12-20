@@ -46,6 +46,8 @@ export async function handleAdminLogin(request: Request, env: Env): Promise<Resp
   const body = await parseJsonBody<{ password?: unknown }>(request);
   const password = typeof body?.password === 'string' ? body.password.trim() : '';
   if (!password || !constantTimeEqual(password, secret)) {
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    console.warn('Failed admin login attempt');
     return errorResponse('Incorrect admin password.', 401);
   }
 

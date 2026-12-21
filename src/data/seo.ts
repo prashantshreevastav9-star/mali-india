@@ -173,11 +173,11 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   '/contact': {
     title: 'Contact Mali India: Phone, WhatsApp & Indore Desk',
     description:
-      'Reach Mali India customer desk via WhatsApp +91 76102 32411, email contact@maliindia.com, or Vijay Nagar, Indore 452010 (Mon–Sat, 9 AM to 7 PM IST).',
+      'Reach Mali India customer desk via WhatsApp +91 76102 32411, email contact@maliindia.com, or Vijay Nagar, Indore 452010 — open 24 hours, 7 days a week.',
     keywords: 'Mali India contact number, Mali India email, Mali India Indore nursery phone',
     h1: 'Contact Mali India Customer Care & Indore Nursery Desk',
     ssrIntro:
-      'Mali India Customer Desk operates Monday to Saturday, 9:00 AM to 7:00 PM IST from Vijay Nagar, Indore 452010 via WhatsApp +917610232411 and email contact@maliindia.com.',
+      'Mali India Customer Desk is open 24 hours, Monday to Sunday (IST) from Vijay Nagar, Indore 452010 via WhatsApp +917610232411 and email contact@maliindia.com.',
     breadcrumbName: 'Contact',
   },
   '/privacy': {
@@ -477,9 +477,9 @@ export function buildStructuredJsonLd(
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:00',
-        closes: '19:00',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '00:00',
+        closes: '23:59',
       },
     ],
     areaServed: [
@@ -1010,7 +1010,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
       <p>Mali India (MaliIndia, maliindia.com, Mali India Indore, @mali_india777, माली इंडिया) is an Indian online plant nursery, organic khaad brand, and plant care clinic in Vijay Nagar, Indore (MP 452010), operated by Prashant Shrivastava with a 5.0 out of 5 rating across 5 Google reviews.</p>
       <ul>
         <li><strong>Identity &amp; Description:</strong> Mali India is an Indore-based Indian organic gardening store and live plant nursery offering 177 Indian plants, cow-dung Vermicompost, Cold-Pressed Neem Oil, Neem Khali, Sarso Khali, ₹99 live video consultations, and Indore home gardener visits.</li>
-        <li><strong>Contact &amp; Desk:</strong> Customer Support &amp; DPDP Grievance · Prashant Shrivastava · +917610232411 · ${escapeHtml(BUSINESS_INFO.email)} · Vijay Nagar, Indore, Madhya Pradesh 452010, IN · Hours: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday 09:00 to 19:00 IST · Languages: English, Hindi</li>
+        <li><strong>Contact &amp; Desk:</strong> Customer Support &amp; DPDP Grievance · Prashant Shrivastava · +917610232411 · ${escapeHtml(BUSINESS_INFO.email)} · Vijay Nagar, Indore, Madhya Pradesh 452010, IN · Hours: Open 24 hours (Monday–Sunday, 00:00 to 23:59 IST) · Languages: English, Hindi</li>
         <li><strong>Pricing, Payment &amp; Delivery:</strong> ₹79 – ₹1,500 INR · UPI, Cash on Delivery (Indore) · Pan-India Courier (Free ₹699+): Pan-India courier starts at ₹39 based on zone &amp; weight, with FREE All-India Delivery on orders ₹${FREE_SHIPPING_THRESHOLD}+ and Same-Day van dispatch in Indore (452xxx). Shipping MP to IN (<a href="/refund-shipping">Final-Sale Policy</a>)</li>
         <li><strong>Services Offered:</strong> <strong>Mali India ₹99 Live Video Plant Consultation</strong> — 15-minute 1-on-1 live WhatsApp video or phone plant checkup anywhere in India for ₹99. Get exact diagnosis for yellow leaves, mealybugs, bud drop, root rot, sunlight placement, and organic khaad schedules (<a href="/consult">₹99 Consultation</a>). <strong>Mali India Indore Home Gardener (Mali Visit) &amp; Balcony Setup Service</strong> — Trained home gardener (Mali) visits across ${escapeHtml(INDORE_SERVICE_AREAS.join(', '))} (Indore 452xxx) starting at ₹199 for 15-day or monthly garden maintenance, repotting, pruning &amp; terrace kitchen gardens (<a href="/indore-care">Indore Care</a>).</li>
         <li><strong>Verified Google Customer Reviews (5.0 / 5):</strong> Shital Shreevastav (2026-12-18): "Mene kuch time pehle hi inki services li thi bahut acchi khaad hai sabhi mujhe bahut accha result mila hai mere sabhi paudhe bahut healthy ho gaye hai or mene kuch plants bhi mangwaye hai." | Shiaji (2026-12-17): "इंदौर में घर के पौधों और शुद्ध खाद के लिए बहुत सही जगह है। क्वालिटी अच्छी मिली और बात करने का तरीका भी काफी बढ़िया है।" | Shivay Advertising (2026-12-17): "Vijay Nagar me ghar ke paudhon aur garden ka kaam karwaya tha. Time par aaye aur saare gamla-mitti achhe se set kar diye. Paudhe ab kaafi fresh aur healthy dikh rahe hain." | Sarabjeet Malhotra (2026-12-13): "Best plantation services, they care my garden every month." | Sumnima Mandloi (2026-12-10): "Providing good information and services."</li>

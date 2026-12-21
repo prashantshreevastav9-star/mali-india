@@ -11,7 +11,7 @@ export const BUSINESS_INFO = {
   whatsappDigits: '917610232411',
   instagramHandle: '@mali_india777',
   instagramUrl: 'https://www.instagram.com/mali_india777/',
-  hours: 'Mon–Sat, 9:00 AM – 7:00 PM IST',
+  hours: 'Open 24 hours (Mon–Sun, IST)',
   grievanceSla: 'Acknowledgement within 24–72 business hours; resolution within 7–15 business days',
 };
 
@@ -54,7 +54,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
     route: '/contact',
     title: 'Contact Us',
     subtitle: 'Direct support for Video Consultations, Indore Home Visits & Pan-India Orders',
-    lastUpdated: 'Mon–Sat, 9:00 AM – 7:00 PM IST',
+    lastUpdated: 'Open 24 hours (Mon–Sun, IST)',
     sections: [
       {
         heading: 'Official Business Contact Details',

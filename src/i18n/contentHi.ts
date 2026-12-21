@@ -282,7 +282,7 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
     route: '/contact',
     title: 'संपर्क करें',
     subtitle: 'वीडियो परामर्श, इंदौर होम माली विजिट व पैन-इंडिया ऑर्डर सहायता',
-    lastUpdated: 'सोम–शनि, सुबह 9:00 – शाम 7:00 IST',
+    lastUpdated: '24 घंटे खुला (सोम–रवि, IST)',
     sections: [
       {
         heading: 'आधिकारिक संपर्क विवरण',
@@ -293,7 +293,7 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
           `व्हाट्सएप व फोन सहायता: ${BUSINESS_INFO.phoneDisplay}`,
           `आधिकारिक ईमेल: ${BUSINESS_INFO.email}`,
           `इंस्टाग्राम कम्युनिटी: ${BUSINESS_INFO.instagramHandle}`,
-          `कार्य समय: सोम–शनि, सुबह 9:00 बजे – शाम 7:00 बजे IST`,
+          `कार्य समय: 24 घंटे खुला (सोम–रवि, IST)`,
         ],
       },
       {

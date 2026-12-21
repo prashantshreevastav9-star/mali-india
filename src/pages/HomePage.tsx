@@ -216,7 +216,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <div className="relative aspect-[4/4.35] w-full overflow-hidden bg-[#EDEAE0]">
                     <img
                       src="/images/lucky-bamboo-hero.jpg"
-                      alt="Mali India Signature 3-Tier Lucky Bamboo Glass Bowl Specimen"
+                      alt="3-Tier Healthy Lucky Bamboo Plant in Glass Bowl — Mali India Indore"
+                      width={896}
+                      height={1200}
+                      fetchPriority="high"
+                      decoding="sync"
                       className="h-full w-full object-cover object-center"
                     />
                   </div>

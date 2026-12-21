@@ -914,7 +914,9 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
   );
   out = out.replace(
     /<link\s+rel="canonical"[\s\S]*?\/>/i,
-    `<link rel="canonical" href="${canonicalUrl}" />`
+    route === '/'
+      ? `<link rel="canonical" href="${canonicalUrl}" />\n    <link rel="preload" as="image" href="/images/lucky-bamboo-hero.jpg" fetchpriority="high" />`
+      : `<link rel="canonical" href="${canonicalUrl}" />`
   );
   out = out.replace(
     /<meta\s+property="og:url"[\s\S]*?\/>/i,

@@ -42,6 +42,7 @@ export const ProductPhoto: React.FC<ProductPhotoProps> = ({
         src={photoUrl}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
         referrerPolicy="no-referrer"
         onLoad={() => setLoaded(true)}

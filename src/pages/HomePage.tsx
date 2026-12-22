@@ -14,6 +14,7 @@ import {
   Sun,
 } from 'lucide-react';
 import { CustomerReviewsSection } from '../components/CustomerReviewsSection';
+import { HomeAeoSection } from '../components/HomeAeoSection';
 import {
   AmbassadorSpotlightBand,
   LivingCulturalHubSection,
@@ -149,11 +150,20 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
 
               {/* Mobile-First Instant Plant Search Bar */}
-              <form onSubmit={handleHeroSearchSubmit} className="mt-5 max-w-xl">
+              <form
+                onSubmit={handleHeroSearchSubmit}
+                role="search"
+                name="plant-search"
+                aria-label="Search live Indian plants"
+                className="mt-5 max-w-xl"
+              >
                 <div className="flex items-center rounded-full border border-[#0C472D]/35 bg-[#FFFDF8] p-1.5 shadow-xs focus-within:border-[#0C472D] focus-within:ring-2 focus-within:ring-[#0C472D]/15">
-                  <Search className="ml-3 h-4 w-4 shrink-0 text-[#4A5951]" strokeWidth={1.6} />
+                  <Search className="ml-3 h-4 w-4 shrink-0 text-[#4A5951]" strokeWidth={1.6} aria-hidden="true" />
                   <input
-                    type="text"
+                    id="hero-plant-search"
+                    name="q"
+                    type="search"
+                    aria-label={t.searchPlaceholder}
                     value={heroSearch}
                     onChange={(e) => setHeroSearch(e.target.value)}
                     placeholder={t.searchPlaceholder}
@@ -215,7 +225,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {/* Unobstructed full photo showing crown leaves, ribbon, crystal bowl & pebbles */}
                   <div className="relative aspect-[4/4.35] w-full overflow-hidden bg-[#EDEAE0]">
                     <img
-                      src="/images/lucky-bamboo-hero.jpg"
+                      src="/images/lucky-bamboo-hero.webp"
                       alt="3-Tier Healthy Lucky Bamboo Plant in Glass Bowl — Mali India Indore"
                       width={896}
                       height={1200}
@@ -327,7 +337,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.6} />
                 <span>{t.khaadBadge}</span>
               </div>
-              <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium">{t.khaadTitle}</h2>
+              <h2 id="organic-khaad-promise" className="mt-3 font-serif text-2xl sm:text-3xl font-medium">{t.khaadTitle}</h2>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#EDEAE0]/85">
                 {t.khaadDesc}
               </p>
@@ -356,7 +366,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <Stethoscope className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
                   <span>{t.consultBadge}</span>
                 </div>
-                <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-[#0C472D]">
+                <h2 id="video-plant-consultation" className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-[#0C472D]">
                   {t.consultTitle}
                 </h2>
                 <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
@@ -415,7 +425,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
                 {t.collectionEyebrow}
               </span>
-              <h2 className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
+              <h2 id="plant-collections" className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
                 {t.collectionTitle}
               </h2>
             </div>
@@ -470,7 +480,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
                 {t.favoritesEyebrow}
               </span>
-              <h2 className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-4xl">
+              <h2 id="popular-bestsellers" className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-4xl">
                 {t.favoritesTitle}
               </h2>
             </div>
@@ -574,6 +584,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Answer-Ready Comparison Table, Organic Glossary & Visible FAQs */}
+      <HomeAeoSection />
 
       {/* Verified Customer & Google Reviews / Quality Guarantees */}
       <CustomerReviewsSection onNavigate={onNavigate} />

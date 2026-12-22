@@ -262,7 +262,10 @@ const ReviewAuthorAvatar: React.FC<{ name: string; photoUrl?: string }> = ({ nam
       <img
         src={photoUrl}
         alt={name}
+        width={36}
+        height={36}
         loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
         className="h-9 w-9 shrink-0 rounded-full border border-[#DCD6C8] object-cover"
@@ -395,9 +398,12 @@ const ReviewCard: React.FC<{
             href={item.authorProfileUrl}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`Read ${item.authorName}'s review on Google Maps`}
+            title={`Read ${item.authorName}'s review on Google Maps`}
             className="shrink-0 inline-flex items-center gap-0.5 font-semibold text-[#0C472D] hover:underline"
           >
-            <ExternalLink className="h-3 w-3" />
+            <span className="sr-only">Google Maps</span>
+            <ExternalLink className="h-3 w-3" aria-hidden="true" />
           </a>
         )}
       </footer>
@@ -531,7 +537,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <HeartHandshake className="h-5 w-5 text-[#A84A2D]" strokeWidth={1.5} />
-              <h2 className="font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
+              <h2 id="customer-reviews" className="font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
                 {t.testimonialsTitle}
               </h2>
               {gmbRating !== null && gmbCount > 0 && (

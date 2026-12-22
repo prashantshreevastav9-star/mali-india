@@ -104,9 +104,12 @@ export const AmbassadorSpotlightBand: React.FC<{
             {/* Left Courtyard Photo of Both Brand Ambassadors */}
             <div className="relative min-h-[320px] h-72 sm:h-96 lg:col-span-5 lg:h-full bg-[#EDEAE0]">
               <img
-                src="/ambassadors/duo-courtyard.jpg"
+                src="/ambassadors/duo-courtyard.webp"
                 alt="Mali India Brand Ambassadors in Sunny Indian Courtyard"
+                width={937}
+                height={1678}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-top"
               />
               <div
@@ -136,7 +139,7 @@ export const AmbassadorSpotlightBand: React.FC<{
                 <span>{ui.ambassadorEyebrow}</span>
               </div>
 
-              <h2 className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-[#0C472D]">
+              <h2 id="mali-india-guides" className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-[#0C472D]">
                 {ambassadorHeading}
               </h2>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
@@ -148,9 +151,12 @@ export const AmbassadorSpotlightBand: React.FC<{
                 <div className="rounded-2xl border border-[#DF9D26]/45 bg-[#FFFDF8] p-4 shadow-xs">
                   <div className="flex items-center gap-2.5">
                     <img
-                      src="/ambassadors/duo-courtyard.jpg"
+                      src="/ambassadors/duo-courtyard.webp"
                       alt={ui.didiRole}
+                      width={937}
+                      height={1678}
                       loading="lazy"
+                      decoding="async"
                       className="h-10 w-10 shrink-0 rounded-full border-2 border-[#DF9D26] object-cover object-[28%_10%]"
                     />
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A84A2D]">
@@ -165,9 +171,12 @@ export const AmbassadorSpotlightBand: React.FC<{
                 <div className="rounded-2xl border border-[#DF9D26]/35 bg-[#0C472D] p-4 text-[#F7F5EE] shadow-xs">
                   <div className="flex items-center gap-2.5">
                     <img
-                      src="/ambassadors/duo-courtyard.jpg"
+                      src="/ambassadors/duo-courtyard.webp"
                       alt={ui.bhaiyaRole}
+                      width={937}
+                      height={1678}
                       loading="lazy"
+                      decoding="async"
                       className="h-10 w-10 shrink-0 rounded-full border-2 border-[#DF9D26] object-cover object-[72%_5%]"
                     />
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-[#DF9D26]">
@@ -247,7 +256,7 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
               {hubCopy.eyebrow}
             </span>
-            <h2 className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
+            <h2 id="indian-garden-hub" className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
               {hubCopy.heading}
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-[#4A5951]">{hubCopy.sub}</p>
@@ -320,9 +329,12 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
               </div>
               <div className="flex items-center gap-2.5 self-start rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1.5 sm:self-center">
                 <img
-                  src="/ambassadors/duo-courtyard.jpg"
+                  src="/ambassadors/duo-courtyard.webp"
                   alt={ui.bhaiyaRole}
+                  width={937}
+                  height={1678}
                   loading="lazy"
+                  decoding="async"
                   className="h-8 w-8 shrink-0 rounded-full border-2 border-[#0C472D] object-cover object-[72%_5%]"
                 />
                 <span className="text-[11px] font-semibold text-[#0C472D]">{ui.bhaiyaRole}</span>
@@ -423,9 +435,12 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
               </div>
               <div className="flex items-center gap-2.5 self-start rounded-full border border-[#DF9D26]/40 bg-[#F7F5EE] px-3 py-1.5 sm:self-center">
                 <img
-                  src="/ambassadors/duo-courtyard.jpg"
+                  src="/ambassadors/duo-courtyard.webp"
                   alt={ui.didiRole}
+                  width={937}
+                  height={1678}
                   loading="lazy"
+                  decoding="async"
                   className="h-8 w-8 shrink-0 rounded-full border-2 border-[#DF9D26] object-cover object-[28%_10%]"
                 />
                 <span className="text-[11px] font-semibold text-[#A84A2D]">{ui.didiRole}</span>
@@ -561,9 +576,12 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
 
             <div className="lg:col-span-2 hidden lg:flex flex-col items-center justify-end overflow-hidden rounded-3xl border border-[#DCD6C8] bg-[#EDEAE0]/80 pt-4 px-2">
               <img
-                src="/ambassadors/duo-cutout.png"
+                src="/ambassadors/duo-cutout.webp"
                 alt="Mali India Brand Ambassadors Studio Cutout"
+                width={937}
+                height={1678}
                 loading="lazy"
+                decoding="async"
                 className="h-full max-h-[370px] w-auto object-contain object-bottom drop-shadow-sm"
               />
             </div>

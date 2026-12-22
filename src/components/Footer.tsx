@@ -73,9 +73,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Dedicated Site Pages */}
           <div className="lg:col-span-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
               {f.exploreHeading}
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-xs text-[#EDEAE0]/90">
               {SITE_ROUTES.map((route) => (
                 <li key={route}>
@@ -93,9 +93,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Mandatory Compliance Pages */}
           <div className="lg:col-span-2">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
               {f.complianceHeading}
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-xs text-[#EDEAE0]/90">
               {POLICY_ROUTES.map((route) => (
                 <li key={route}>
@@ -113,9 +113,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Exact Indore Business & Contact Details */}
           <div className="lg:col-span-3">
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#DF9D26]">
               {f.deskHeading}
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-3 text-xs text-[#EDEAE0]/90">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#DF9D26]" strokeWidth={1.5} />

@@ -50,9 +50,12 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({
               {/* Conversational Ambassadors Preview Card */}
               <div className="mt-5 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE]">
                 <img
-                  src="/ambassadors/duo-consult.jpg"
+                  src="/ambassadors/duo-consult.webp"
                   alt="Mali India Consultation Guides"
+                  width={937}
+                  height={1678}
                   loading="lazy"
+                  decoding="async"
                   className="h-56 w-full object-cover object-top"
                 />
               </div>

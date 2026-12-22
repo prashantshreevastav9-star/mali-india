@@ -18,7 +18,13 @@ export const ProductPhoto: React.FC<ProductPhotoProps> = ({
   className = '',
   priority = false,
 }) => {
-  const photoUrl = PRODUCT_PHOTO_URLS[productId];
+  const rawPhotoUrl = PRODUCT_PHOTO_URLS[productId];
+  const photoUrl =
+    rawPhotoUrl && rawPhotoUrl.startsWith('/images/')
+      ? rawPhotoUrl.replace(/\.(jpe?g|png)$/i, '.webp')
+      : rawPhotoUrl;
+  const imgWidth = photoUrl?.includes('combo-') ? 800 : photoUrl?.includes('lucky-bamboo-hero') ? 896 : 1024;
+  const imgHeight = photoUrl?.includes('combo-') ? 860 : photoUrl?.includes('lucky-bamboo-hero') ? 1200 : 1024;
   const [loaded, setLoaded] = useState(false);
   const [errored, setErrored] = useState(false);
 
@@ -41,6 +47,8 @@ export const ProductPhoto: React.FC<ProductPhotoProps> = ({
       <img
         src={photoUrl}
         alt={alt}
+        width={imgWidth}
+        height={imgHeight}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"

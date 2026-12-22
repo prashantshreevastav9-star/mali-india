@@ -440,6 +440,9 @@ export function buildStructuredJsonLd(
     founder: {
       '@type': 'Person',
       name: BUSINESS_INFO.grievanceOfficer,
+      jobTitle: 'Founder & Gardening Specialist',
+      url: `${origin}/about`,
+      sameAs: [BUSINESS_INFO.instagramUrl],
     },
     description:
       'Mali India is an Indore-based Indian organic gardening store and live plant nursery offering 177 Indian plants, cow-dung Vermicompost, Cold-Pressed Neem Oil, Neem Khali, Sarso Khali, ₹99 live video consultations, and Indore home gardener visits.',
@@ -531,7 +534,11 @@ export function buildStructuredJsonLd(
     review: [
       {
         '@type': 'Review',
-        author: { '@type': 'Person', name: 'Shital Shreevastav' },
+        author: {
+          '@type': 'Person',
+          name: 'Shital Shreevastav',
+          url: 'https://www.google.com/maps/contrib/105526512049135212901/reviews',
+        },
         datePublished: '2026-12-18',
         reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5', worstRating: '1' },
         reviewBody:
@@ -539,7 +546,11 @@ export function buildStructuredJsonLd(
       },
       {
         '@type': 'Review',
-        author: { '@type': 'Person', name: 'Shiaji' },
+        author: {
+          '@type': 'Person',
+          name: 'Shiaji',
+          url: 'https://www.google.com/maps/contrib/112409223390796013664/reviews',
+        },
         datePublished: '2026-12-17',
         reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5', worstRating: '1' },
         reviewBody:
@@ -547,7 +558,11 @@ export function buildStructuredJsonLd(
       },
       {
         '@type': 'Review',
-        author: { '@type': 'Person', name: 'Shivay Advertising' },
+        author: {
+          '@type': 'Person',
+          name: 'Shivay Advertising',
+          url: 'https://www.google.com/maps/contrib/117672507076376117678/reviews',
+        },
         datePublished: '2026-12-17',
         reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5', worstRating: '1' },
         reviewBody:
@@ -555,14 +570,22 @@ export function buildStructuredJsonLd(
       },
       {
         '@type': 'Review',
-        author: { '@type': 'Person', name: 'Sarabjeet Malhotra' },
+        author: {
+          '@type': 'Person',
+          name: 'Sarabjeet Malhotra',
+          url: 'https://www.google.com/maps/contrib/105467746908485914400/reviews',
+        },
         datePublished: '2026-12-13',
         reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5', worstRating: '1' },
         reviewBody: 'Best plantation services, they care my garden every month.',
       },
       {
         '@type': 'Review',
-        author: { '@type': 'Person', name: 'Sumnima Mandloi' },
+        author: {
+          '@type': 'Person',
+          name: 'Sumnima Mandloi',
+          url: 'https://www.google.com/maps/contrib/116101820178444428692/reviews',
+        },
         datePublished: '2026-12-10',
         reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5', worstRating: '1' },
         reviewBody: 'Providing good information and services.',
@@ -575,9 +598,19 @@ export function buildStructuredJsonLd(
     '@type': 'WebSite',
     '@id': `${origin}/#website`,
     name: 'Mali India',
+    description:
+      'Indian online plant nursery, 100% organic khaad store, and ₹99 live video plant clinic rooted in Vijay Nagar, Indore.',
     url: `${origin}/`,
     inLanguage: ['en-IN', 'hi-IN'],
     publisher: { '@id': `${origin}/#organization` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${origin}/plants?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
   };
 
   const graphs: Record<string, unknown>[] = [organizationSchema, websiteSchema];
@@ -593,6 +626,8 @@ export function buildStructuredJsonLd(
       name: meta.title,
       description: meta.description,
       inLanguage: 'en-IN',
+      datePublished: '2026-12-01T09:00:00+05:30',
+      dateModified: '2026-12-22T12:00:00+05:30',
       isPartOf: { '@id': `${origin}/#website` },
       about: { '@id': `${origin}/#organization` },
       speakable: {
@@ -915,7 +950,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
   out = out.replace(
     /<link\s+rel="canonical"[\s\S]*?\/>/i,
     route === '/'
-      ? `<link rel="canonical" href="${canonicalUrl}" />\n    <link rel="preload" as="image" href="/images/lucky-bamboo-hero.jpg" fetchpriority="high" />`
+      ? `<link rel="canonical" href="${canonicalUrl}" />\n    <link rel="preload" as="image" href="/images/lucky-bamboo-hero.webp" type="image/webp" fetchpriority="high" />`
       : `<link rel="canonical" href="${canonicalUrl}" />`
   );
   out = out.replace(

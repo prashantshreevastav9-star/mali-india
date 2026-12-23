@@ -84,7 +84,7 @@ export const AmbassadorSpotlightBand: React.FC<{
   const { lang } = useLanguage();
   const { ui } = getCulturalData(lang);
   const liveFollowers = formatCompactCount(socialStats?.followersCount ?? 72700);
-  const liveFollowersBadge = ui.ambassadorFollowersBadge.replace('72.7K+', liveFollowers);
+  const liveFollowersBadge = ui.ambassadorFollowersBadge.replace('74K+', liveFollowers);
   const liveViews90d = socialStats?.views90d ?? 0;
   const liveViewsLabel = formatViewsCount(liveViews90d, lang);
   const ambassadorHeading =

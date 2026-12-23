@@ -75,7 +75,7 @@ const CULTURAL_DATA: Record<Language, CulturalBundle> = {
       ambassadorTitle: 'The Trusted Faces Behind 2.2M+ Monthly Views',
       ambassadorDesc:
         'Millions across India and abroad recognize our practical conversations online. Every question raised in your home balcony meets clear, chemical-free horticultural answers.',
-      ambassadorFollowersBadge: '72.7K+ Instagram Family • 200+ Indore Homes',
+      ambassadorFollowersBadge: '74K+ Instagram Family • 200+ Indore Homes',
       didiRole: 'Home Gardener Voice',
       didiLine:
         '“Why do Holy Basil leaves droop in winter or flower buds fall before blooming?”',
@@ -205,7 +205,7 @@ const CULTURAL_DATA: Record<Language, CulturalBundle> = {
       ambassadorTitle: '22 लाख+ मासिक व्यूज़ के पीछे आपका अपना माली इंडिया परिवार',
       ambassadorDesc:
         'देश-विदेश के लाखों पौधा-प्रेमी हमें हमारे रील्स और इन दोनों चेहरों से पहचानते हैं। अब वही सच्चा, रसायन-मुक्त मार्गदर्शन सीधे आपकी बालकनी और बगीचे के लिए वेबसाइट पर उपलब्ध है।',
-      ambassadorFollowersBadge: '72.7K+ इंस्टाग्राम परिवार • इंदौर के 200+ घर',
+      ambassadorFollowersBadge: '74K+ इंस्टाग्राम परिवार • इंदौर के 200+ घर',
       didiRole: 'गृहिणी व पौधा-प्रेमी आवाज़',
       didiLine:
         '“भैया, मेरी तुलसी सर्दी में क्यों मुरझा रही है और गुलाब की कलियां खिलने से पहले क्यों गिर जाती हैं?”',
@@ -335,7 +335,7 @@ const CULTURAL_DATA: Record<Language, CulturalBundle> = {
       ambassadorTitle: '2.2M+ Monthly Views Ke Peeche Aapke Apne Mali India Guides',
       ambassadorDesc:
         'Aapne hum dono ko Instagram reels me paudhon ke asli nuskhe batate hue dekha hoga. Ab wahi bharosemand organic guidance, asli gobar khaad aur ₹99 live clinic sidha is website par hai!',
-      ambassadorFollowersBadge: '72.7K+ Insta Parivaar • 200+ Indore Ghar',
+      ambassadorFollowersBadge: '74K+ Insta Parivaar • 200+ Indore Ghar',
       didiRole: 'Aapki Balcony Saathi',
       didiLine:
         '“Bhaiya, meri Tulsi sardi me kyu sookh rahi hai aur Gudhal ki kaliyan khilne se pehle kyu gir jaati hain?”',

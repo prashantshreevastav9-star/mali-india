@@ -27,7 +27,7 @@ export const LEGAL_DOCUMENTS: Record<LegalDocKey, LegalDocument> = {
         heading: 'Our Story & Botanical Apothecary Mission',
         paragraphs: [
           'Mali India was born in Indore, Madhya Pradesh with a straightforward conviction: healthy Indian home gardens do not need harsh synthetic fertilizers, pungent chemical pesticides, or guesswork advice.',
-          'What began as hands-on balcony and terrace maintenance across Vijay Nagar, Palasia, and Saket Nagar has grown into a trusted digital Plant Clinic serving over 72.7K+ plant enthusiasts across India and 200+ homes directly in Indore.',
+          'What began as hands-on balcony and terrace maintenance across Vijay Nagar, Palasia, and Saket Nagar has grown into a trusted digital Plant Clinic serving over 74K+ plant enthusiasts across India and 200+ homes directly in Indore.',
         ],
       },
       {

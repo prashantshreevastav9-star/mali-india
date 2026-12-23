@@ -255,7 +255,7 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
         heading: 'हमारी कहानी व शुद्ध जैविक मिशन',
         paragraphs: [
           'माली इंडिया की शुरुआत इंदौर, मध्य प्रदेश से एक स्पष्ट विश्वास के साथ हुई: भारतीय घरों के पौधों को स्वस्थ रखने के लिए रासायनिक खाद, जहरीले कीटनाशक या नकली कचरे वाली खाद की जरूरत नहीं है।',
-          'विजय नगर, पलासिया और साकेत नगर की बालकनियों से शुरू होकर आज हम पूरे भारत में 72.7K+ पौधा-प्रेमियों को डिजिटल प्लांट क्लिनिक और इंदौर में 200+ घरों को सीधी सेवा दे रहे हैं।',
+          'विजय नगर, पलासिया और साकेत नगर की बालकनियों से शुरू होकर आज हम पूरे भारत में 74K+ पौधा-प्रेमियों को डिजिटल प्लांट क्लिनिक और इंदौर में 200+ घरों को सीधी सेवा दे रहे हैं।',
         ],
       },
       {
@@ -265,7 +265,7 @@ export const LEGAL_DOCUMENTS_HI: Record<LegalDocKey, LegalDocument> = {
         ],
         bullets: [
           'पैन-इंडिया ₹99 लाइव वीडियो जांच: 15 मिनट की 1-ऑन-1 कॉल में क्या करें, क्या न करें, क्यों और कैसे का पूरा समाधान।',
-          '100% असली जैविक खाद व 175+ पौधे: बिना म्युनिसिपल कचरा व बिना यूरिया मिलावट वाली शुद्ध खाद, धुला कोकोपीट और कोको-प्लग पौधे।',
+          '100% असली जैविक खाद व 177+ पौधे: बिना म्युनिसिपल कचरा व बिना यूरिया मिलावट वाली शुद्ध खाद, धुला कोकोपीट और कोको-प्लग पौधे।',
           'इंदौर 15-दिवसीय होम माली सेवा: महीने में दो बार प्रशिक्षित माली द्वारा छंटाई, गुड़ाई व जैविक पोषण।',
         ],
       },
@@ -681,7 +681,7 @@ export const LEGAL_DOCUMENTS_HINGLISH: Record<LegalDocKey, LegalDocument> = {
         heading: 'Hamari Kahani & Asli Organic Mission',
         paragraphs: [
           'Mali India ki shuruat Indore, MP se ek pakke bharose ke saath hui: ghar ke paudhon ko hara rakhne ke liye mehenge chemicals, fake charcoal compost ya municipal kachra khaad ki zaroorat nahi hoti.',
-          'Vijay Nagar, Palasia aur Saket Nagar ke 200+ gharon me direct garden care dete hue aaj @mali_india777 family 72.7K+ se zyada plant lovers tak pure India aur bahar pahunch chuki hai.',
+          'Vijay Nagar, Palasia aur Saket Nagar ke 200+ gharon me direct garden care dete hue aaj @mali_india777 family 74K+ se zyada plant lovers tak pure India aur bahar pahunch chuki hai.',
         ],
       },
       {
@@ -691,7 +691,7 @@ export const LEGAL_DOCUMENTS_HINGLISH: Record<LegalDocKey, LegalDocument> = {
         ],
         bullets: [
           'Pan-India ₹99 Live Video Checkup: 15-min live video par Kya Karein, Kya Na Karein, Kyu & Kaise — pura samadhan WhatsApp chart ke saath.',
-          '100% Asli Zero-Kachra Khaad & 175+ Paudhe: Pure gobar vermicompost, cold-pressed neem oil, washed coco peat & breathable coco-plug plants.',
+          '100% Asli Zero-Kachra Khaad & 177+ Paudhe: Pure gobar vermicompost, cold-pressed neem oil, washed coco peat & breathable coco-plug plants.',
           'Indore 15-Day Home Mali Visits: Har 15 din me trained gardener dwara pruning, gudai aur organic poshan.',
         ],
       },

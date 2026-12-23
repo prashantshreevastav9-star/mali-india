@@ -72,7 +72,7 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
       'Mali India, maliindia, @mali_india777, organic khaad, vermicompost online, neem khali, sarso khali, cold pressed neem oil, online plant nursery India, buy live plants online India, Indore plant nursery, paudhe online, money plant fertilizer, plant clinic India',
     h1: 'Mali India: Pure Organic Khaad, 177+ Live Plants & ₹99 Clinic',
     ssrIntro:
-      'Mali India is an organic gardening store, 177-variety live plant nursery, and ₹99 online plant clinic in Vijay Nagar, Indore (MP 452010), serving homes Pan-India and 72.7K+ followers (@mali_india777).',
+      'Mali India is an organic gardening store, 177-variety live plant nursery, and ₹99 online plant clinic in Vijay Nagar, Indore (MP 452010), serving homes Pan-India and 74K+ followers (@mali_india777).',
     breadcrumbName: 'Home',
   },
   '/shop': {
@@ -167,7 +167,7 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
       'about Mali India, Mali India Indore address, @mali_india777 owner, Prashant Shrivastava Mali India, pure organic gardening brand India',
     h1: 'About Mali India: Indore Organic Nursery & Garden Consultancy',
     ssrIntro:
-      'Mali India is an Indore-based botanical nursery and organic gardening consultancy founded by Prashant Shrivastava in Vijay Nagar (452010), serving 200+ local homes and 72.7K+ Instagram community members.',
+      'Mali India is an Indore-based botanical nursery and organic gardening consultancy founded by Prashant Shrivastava in Vijay Nagar (452010), serving 200+ local homes and 74K+ Instagram community members.',
     breadcrumbName: 'About Mali India',
   },
   '/contact': {
@@ -783,7 +783,7 @@ export function buildLlmsTxt(origin = SITE_ORIGIN): string {
 
   return `# Mali India (maliindia.com)
 
-> Mali India is an organic gardening store, 177-variety live Indian plant nursery, and ₹99 plant clinic based in Vijay Nagar, Indore (MP 452010), serving homes Pan-India and monthly gardens across Indore (@mali_india777, 72.7K+ community).
+> Mali India is an organic gardening store, 177-variety live Indian plant nursery, and ₹99 plant clinic based in Vijay Nagar, Indore (MP 452010), serving homes Pan-India and monthly gardens across Indore (@mali_india777, 74K+ community).
 
 ## Identity & Verified Details
 - **Brand:** Mali India (माली इंडिया, @mali_india777) — [Instagram](${BUSINESS_INFO.instagramUrl})
@@ -880,7 +880,7 @@ function resolveRouteOpenGraphMedia(route: AppRoute): { imageUrl: string; imageA
   if (route === '/plants') {
     return {
       imageUrl: `${SITE_ORIGIN}/images/og-plants.jpg`,
-      imageAlt: 'Mali India 175+ Live Indian Nursery Plants — Lucky Bamboo, Tulsi & Money Plant',
+      imageAlt: 'Mali India 177+ Live Indian Nursery Plants — Lucky Bamboo, Tulsi & Money Plant',
     };
   }
   if (route === '/clinic' || route === '/consult' || route === '/guides' || route === '/indore-care') {
@@ -891,7 +891,7 @@ function resolveRouteOpenGraphMedia(route: AppRoute): { imageUrl: string; imageA
   }
   return {
     imageUrl: `${SITE_ORIGIN}/images/og-home.jpg`,
-    imageAlt: 'Mali India — Shuddh Organic Khaad, Cold-Pressed Neem Oil & 175+ Live Nursery Plants',
+    imageAlt: 'Mali India — Shuddh Organic Khaad, Cold-Pressed Neem Oil & 177+ Live Nursery Plants',
   };
 }
 

@@ -39,5 +39,8 @@
       "database_name": "mali-india-db",
       "database_id": "ec7363ec-e5dc-400e-9f79-7f0f2333d1f7"
     }
-  ]
+  ],
+  "triggers": {
+    "crons": ["0 */6 * * *"]
+  }
 }

@@ -1,13 +1,29 @@
 import { ensureSchema } from './db';
+import { sendStructuredTelegramAlert } from './notify';
 import type { Env, GmbAdminStats, GmbSummary, PublicReviewItem } from './types';
 
-const CACHE_TTL_MS = 2 * 60 * 60 * 1000;
-const CACHE_MIN_FETCH_MS = Date.parse('2026-12-19T17:30:00.000Z');
+const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+const CACHE_MIN_FETCH_MS = Date.parse('2026-12-23T19:00:00.000Z');
 
 // Verified Google Business Profile reviews from MALI INDIA (Place ChIJ5aRUpVA14I4RlZ4YNBNQub0).
 // Used both to enrich live Places API reviews with Mali India's owner replies and to cover
 // newly posted or rating-only GMB reviews until Google Places API indexes them.
 const VERIFIED_GMB_SEED: PublicReviewItem[] = [
+  {
+    id: 'gmb-verified-shivani',
+    authorName: 'Shivani Patwa',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/108330499504617778975/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Indore Home Gardening Service',
+    rating: 5,
+    quote:
+      'Excellent gardening service! Very professional, hardworking and punctual. The work was done with great care and attention to detail. Really happy with the service and would definitely recommend them to anyone looking for reliable gardening assistance. Keep up the great work!',
+    ownerReply:
+      "Thank you so much for this wonderful 5-star review, Shivani ji! 🌱 We're really glad you loved our punctual and careful home gardening service in Indore. At Mali India, keeping your garden healthy with honest plant care, pure organic khaad (vermicompost, neem khali & sarso khali), and fresh indoor & balcony plants is what we care most about. Always happy to help your plants thrive!",
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-23T18:00:00.000Z',
+  },
   {
     id: 'gmb-verified-shital',
     authorName: 'Shital Shreevastav',
@@ -475,6 +491,64 @@ export async function getGmbDetails(
 export async function getGmbSummary(env: Env): Promise<GmbSummary> {
   const { publicSummary } = await getGmbDetails(env, false);
   return publicSummary;
+}
+
+export async function syncGmbAndNotify(env: Env): Promise<void> {
+  const knownAuthors = new Set(
+    VERIFIED_GMB_SEED.map((item) => item.authorName.trim().toLowerCase())
+  );
+  let prevTotalRatings = knownAuthors.size;
+
+  if (env.DB) {
+    try {
+      await ensureSchema(env.DB);
+      const prevCache = await readGmbCacheRow(env.DB);
+      if (prevCache) {
+        prevTotalRatings = Math.max(prevTotalRatings, prevCache.total_ratings ?? 0);
+        for (const r of parseCachedReviews(prevCache.reviews_json)) {
+          if (r.authorName?.trim()) knownAuthors.add(r.authorName.trim().toLowerCase());
+        }
+      }
+    } catch (err) {
+      console.error('GMB pre-sync cache read failed:', err);
+    }
+  }
+
+  const { adminSummary } = await getGmbDetails(env, true);
+  if (adminSummary.lastError) {
+    console.warn('Scheduled GMB sync error:', adminSummary.lastError);
+    return;
+  }
+
+  const newReviews = adminSummary.reviews.filter(
+    (r) => r.authorName?.trim() && !knownAuthors.has(r.authorName.trim().toLowerCase())
+  );
+
+  if (newReviews.length > 0 || adminSummary.totalRatings > prevTotalRatings) {
+    const newest = newReviews[0];
+    await sendStructuredTelegramAlert(env, {
+      title: '⭐ New Google Review Synced on Mali India',
+      sections: [
+        {
+          heading: 'Google Business Profile Update',
+          fields: [
+            { label: 'Total Reviews', value: String(adminSummary.totalRatings) },
+            { label: 'Rating', value: `${adminSummary.rating ?? 5} / 5` },
+            ...(newest
+              ? [
+                  { label: 'Reviewer', value: `${newest.authorName} (${newest.rating}★)` },
+                  {
+                    label: 'Review',
+                    value: newest.quote ? newest.quote.slice(0, 300) : 'Rating-only review',
+                  },
+                ]
+              : []),
+          ],
+        },
+      ],
+      footer: 'Synced live to maliindia.com. Reply on business.google.com/reviews',
+    });
+  }
 }
 
 export async function updateGmbConfig(

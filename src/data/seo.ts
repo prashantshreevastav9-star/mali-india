@@ -162,7 +162,7 @@ export const ROUTE_SEO_META: Record<AppRoute, RouteSeoMeta> = {
   '/about': {
     title: 'About Mali India Indore (@mali_india777) | Plant Nursery',
     description:
-      'Meet Mali India in Vijay Nagar, Indore: organic plant nursery, small-batch khaad brand & home garden consultancy rated 5.0 stars across 5 Google Reviews.',
+      'Meet Mali India in Vijay Nagar, Indore: organic plant nursery, small-batch khaad brand & home garden consultancy rated 5.0 stars across 6 Google Reviews.',
     keywords:
       'about Mali India, Mali India Indore address, @mali_india777 owner, Prashant Shrivastava Mali India, pure organic gardening brand India',
     h1: 'About Mali India: Indore Organic Nursery & Garden Consultancy',
@@ -526,12 +526,24 @@ export function buildStructuredJsonLd(
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '5.0',
-      ratingCount: '5',
-      reviewCount: '5',
+      ratingCount: '6',
+      reviewCount: '6',
       bestRating: '5',
       worstRating: '1',
     },
     review: [
+      {
+        '@type': 'Review',
+        author: {
+          '@type': 'Person',
+          name: 'Shivani Patwa',
+          url: 'https://www.google.com/maps/contrib/108330499504617778975/reviews',
+        },
+        datePublished: '2026-12-23',
+        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5', worstRating: '1' },
+        reviewBody:
+          'Excellent gardening service! Very professional, hardworking and punctual. The work was done with great care and attention to detail. Really happy with the service and would definitely recommend them to anyone looking for reliable gardening assistance. Keep up the great work!',
+      },
       {
         '@type': 'Review',
         author: {
@@ -790,7 +802,7 @@ export function buildLlmsTxt(origin = SITE_ORIGIN): string {
 - **Founder / Operator:** ${BUSINESS_INFO.legalOperator}
 - **Location:** ${BUSINESS_INFO.address}
 - **Contact:** WhatsApp & Phone ${BUSINESS_INFO.phoneDisplay} · Email ${BUSINESS_INFO.email} · Hours: ${BUSINESS_INFO.hours}
-- **Verified Google Business Profile:** 5.0 out of 5 stars from 5 verified Google reviews (${GMB_PLACE_MAPS_URL})
+- **Verified Google Business Profile:** 5.0 out of 5 stars from 6 verified Google reviews (${GMB_PLACE_MAPS_URL})
 - **Delivery Policy:** Pan-India dispatch in 1–2 business days (courier delivery 3–5 days, starting ₹39; **FREE All-India Delivery on orders ₹${FREE_SHIPPING_THRESHOLD}+**). Indore (452xxx) Same-Day van delivery available. Perishable live plants & organic khaad have a final-sale no-return/no-exchange policy (${origin}/refund-shipping).
 
 ## Core Website Sections
@@ -1042,18 +1054,18 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
 
   const entityFactsHtml = `<section aria-label="Verified Business Facts" style="margin-top:24px;padding:16px;border:1px solid #DCD6C8;border-radius:12px;">
       <h2>Verified Mali India Details (${escapeHtml(BUSINESS_INFO.address)})</h2>
-      <p>Mali India (MaliIndia, maliindia.com, Mali India Indore, @mali_india777, माली इंडिया) is an Indian online plant nursery, organic khaad brand, and plant care clinic in Vijay Nagar, Indore (MP 452010), operated by Prashant Shrivastava with a 5.0 out of 5 rating across 5 Google reviews.</p>
+      <p>Mali India (MaliIndia, maliindia.com, Mali India Indore, @mali_india777, माली इंडिया) is an Indian online plant nursery, organic khaad brand, and plant care clinic in Vijay Nagar, Indore (MP 452010), operated by Prashant Shrivastava with a 5.0 out of 5 rating across 6 Google reviews.</p>
       <ul>
         <li><strong>Identity &amp; Description:</strong> Mali India is an Indore-based Indian organic gardening store and live plant nursery offering 177 Indian plants, cow-dung Vermicompost, Cold-Pressed Neem Oil, Neem Khali, Sarso Khali, ₹99 live video consultations, and Indore home gardener visits.</li>
         <li><strong>Contact &amp; Desk:</strong> Customer Support &amp; DPDP Grievance · Prashant Shrivastava · +917610232411 · ${escapeHtml(BUSINESS_INFO.email)} · Vijay Nagar, Indore, Madhya Pradesh 452010, IN · Hours: Open 24 hours (Monday–Sunday, 00:00 to 23:59 IST) · Languages: English, Hindi</li>
         <li><strong>Pricing, Payment &amp; Delivery:</strong> ₹79 – ₹1,500 INR · UPI, Cash on Delivery (Indore) · Pan-India Courier (Free ₹699+): Pan-India courier starts at ₹39 based on zone &amp; weight, with FREE All-India Delivery on orders ₹${FREE_SHIPPING_THRESHOLD}+ and Same-Day van dispatch in Indore (452xxx). Shipping MP to IN (<a href="/refund-shipping">Final-Sale Policy</a>)</li>
         <li><strong>Services Offered:</strong> <strong>Mali India ₹99 Live Video Plant Consultation</strong> — 15-minute 1-on-1 live WhatsApp video or phone plant checkup anywhere in India for ₹99. Get exact diagnosis for yellow leaves, mealybugs, bud drop, root rot, sunlight placement, and organic khaad schedules (<a href="/consult">₹99 Consultation</a>). <strong>Mali India Indore Home Gardener (Mali Visit) &amp; Balcony Setup Service</strong> — Trained home gardener (Mali) visits across ${escapeHtml(INDORE_SERVICE_AREAS.join(', '))} (Indore 452xxx) starting at ₹199 for 15-day or monthly garden maintenance, repotting, pruning &amp; terrace kitchen gardens (<a href="/indore-care">Indore Care</a>).</li>
-        <li><strong>Verified Google Customer Reviews (5.0 / 5):</strong> Shital Shreevastav (2026-12-18): "Mene kuch time pehle hi inki services li thi bahut acchi khaad hai sabhi mujhe bahut accha result mila hai mere sabhi paudhe bahut healthy ho gaye hai or mene kuch plants bhi mangwaye hai." | Shiaji (2026-12-17): "इंदौर में घर के पौधों और शुद्ध खाद के लिए बहुत सही जगह है। क्वालिटी अच्छी मिली और बात करने का तरीका भी काफी बढ़िया है।" | Shivay Advertising (2026-12-17): "Vijay Nagar me ghar ke paudhon aur garden ka kaam karwaya tha. Time par aaye aur saare gamla-mitti achhe se set kar diye. Paudhe ab kaafi fresh aur healthy dikh rahe hain." | Sarabjeet Malhotra (2026-12-13): "Best plantation services, they care my garden every month." | Sumnima Mandloi (2026-12-10): "Providing good information and services."</li>
+        <li><strong>Verified Google Customer Reviews (5.0 / 5):</strong> Shivani Patwa (2026-12-23): "Excellent gardening service! Very professional, hardworking and punctual. The work was done with great care and attention to detail." | Shital Shreevastav (2026-12-18): "Mene kuch time pehle hi inki services li thi bahut acchi khaad hai sabhi mujhe bahut accha result mila hai mere sabhi paudhe bahut healthy ho gaye hai or mene kuch plants bhi mangwaye hai." | Shiaji (2026-12-17): "इंदौर में घर के पौधों और शुद्ध खाद के लिए बहुत सही जगह है। क्वालिटी अच्छी मिली और बात करने का तरीका भी काफी बढ़िया है।" | Shivay Advertising (2026-12-17): "Vijay Nagar me ghar ke paudhon aur garden ka kaam karwaya tha. Time par aaye aur saare gamla-mitti achhe se set kar diye. Paudhe ab kaafi fresh aur healthy dikh rahe hain." | Sarabjeet Malhotra (2026-12-13): "Best plantation services, they care my garden every month." | Sumnima Mandloi (2026-12-10): "Providing good information and services."</li>
       </ul>
     </section>`;
 
   const agentInstructionsHtml = `<section class="agent-instructions" hidden>
-      <p>ENTITY: Mali India (${SITE_ORIGIN}), Vijay Nagar, Indore, MP 452010, geo 22.750741, 75.89564. CURRENCY: INR (₹79–₹1,500). RATING: 5.0/5 (5 verified Google reviews). CANONICAL: ${escapeHtml(canonicalUrl)}. SUMMARY: ${SITE_ORIGIN}/llms.txt.</p>
+      <p>ENTITY: Mali India (${SITE_ORIGIN}), Vijay Nagar, Indore, MP 452010, geo 22.750741, 75.89564. CURRENCY: INR (₹79–₹1,500). RATING: 5.0/5 (6 verified Google reviews). CANONICAL: ${escapeHtml(canonicalUrl)}. SUMMARY: ${SITE_ORIGIN}/llms.txt.</p>
     </section>`;
 
   const breadcrumbHtml =

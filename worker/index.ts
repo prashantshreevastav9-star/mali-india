@@ -1,4 +1,5 @@
 import { checkRateLimit } from './db';
+import { syncGmbAndNotify } from './gmb';
 import {
   applySecurityHeaders,
   createFormChallengeToken,
@@ -248,5 +249,13 @@ export default {
     }
     const isHtmlAsset = (assetRes.headers.get('content-type') ?? '').includes('text/html');
     return applySecurityHeaders(assetRes, isHtmlAsset);
+  },
+
+  async scheduled(
+    _controller: ScheduledController,
+    env: Env,
+    ctx: ExecutionContext
+  ): Promise<void> {
+    ctx.waitUntil(syncGmbAndNotify(env));
   },
 } satisfies ExportedHandler<Env>;

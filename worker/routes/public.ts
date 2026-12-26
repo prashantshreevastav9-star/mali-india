@@ -869,6 +869,38 @@ export async function handleCreateIndoreEnquiry(
   );
 }
 
+// Verified Mali India customer reviews preserved directly on maliindia.com alongside live GMB sync.
+const VERIFIED_WEBSITE_SEED: PublicReviewItem[] = [
+  {
+    id: 'site-verified-shital',
+    authorName: 'Shital Shreevastav',
+    city: 'Indore',
+    serviceUsed: 'Organic Khaad & Live Plants',
+    rating: 5,
+    quote:
+      'Mene kuch time pehle hi inki services li thi bahut acchi khaad hai sabhi mujhe bahut accha result mila hai mere sabhi paudhe bahut healthy ho gaye hai or mene kuch plants bhi mangwaye hai. Thank you so much mali india.',
+    ownerReply:
+      'Thank you so much for your kind words, Shital ji! 🌱 We are so happy to hear that our pure organic khaad gave your plants such healthy results and that you loved ordering live plants from Mali India. Whether you need chemical-free vermicompost, neem khali, flowering & indoor plants delivered across India, or plant care guidance from our Indore Plant Clinic, we are always glad to help your garden thrive!',
+    source: 'website',
+    verified: true,
+    createdAt: '2026-12-18T12:00:00.000Z',
+  },
+  {
+    id: 'site-verified-shivay',
+    authorName: 'Shivay Advertising',
+    city: 'Vijay Nagar, Indore',
+    serviceUsed: 'Vijay Nagar Garden Setup',
+    rating: 5,
+    quote:
+      'Vijay Nagar me ghar ke paudhon aur garden ka kaam karwaya tha. Time par aaye aur saare gamla-mitti achhe se set kar diye. Paudhe ab kaafi fresh aur healthy dikh rahe hain.',
+    ownerReply:
+      'Thank you so much for the 5-star review! 🌱 We are really glad our team reached Vijay Nagar on time and got all your pots, soil mix (gamla-mitti), and garden setup done cleanly so your plants look fresh and healthy. Thank you for trusting Mali India for home gardening services, repotting, and monthly mali visits in Vijay Nagar, Indore!',
+    source: 'website',
+    verified: true,
+    createdAt: '2026-12-17T10:00:00.000Z',
+  },
+];
+
 export async function handleGetReviews(env: Env): Promise<Response> {
   const gmb = await getGmbSummary(env);
   let dbReviews: PublicReviewItem[] = [];
@@ -900,8 +932,22 @@ export async function handleGetReviews(env: Env): Promise<Response> {
     }
   }
 
-  // Merge GMB reviews first, then approved customer website reviews
-  const reviews = [...gmb.reviews, ...dbReviews].slice(0, 12);
+  // Merge GMB + DB + preserved verified customer reviews (written newest-first, rating-only last)
+  const seenAuthors = new Set<string>();
+  const combined: PublicReviewItem[] = [];
+  for (const item of [...gmb.reviews, ...dbReviews, ...VERIFIED_WEBSITE_SEED]) {
+    const key = item.authorName.trim().toLowerCase();
+    if (!key || seenAuthors.has(key)) continue;
+    seenAuthors.add(key);
+    combined.push(item);
+  }
+  const reviews = combined
+    .sort((a, b) => {
+      const ratingDiff = Number(Boolean(a.ratingOnly)) - Number(Boolean(b.ratingOnly));
+      if (ratingDiff !== 0) return ratingDiff;
+      return Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '');
+    })
+    .slice(0, 12);
 
   return jsonResponse(
     {

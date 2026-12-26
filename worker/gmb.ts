@@ -3,12 +3,27 @@ import { sendStructuredTelegramAlert } from './notify';
 import type { Env, GmbAdminStats, GmbSummary, PublicReviewItem } from './types';
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-const CACHE_MIN_FETCH_MS = Date.parse('2026-12-23T19:00:00.000Z');
+const CACHE_MIN_FETCH_MS = Date.parse('2026-12-26T04:00:00.000Z');
 
 // Verified Google Business Profile reviews from MALI INDIA (Place ChIJ5aRUpVA14I4RlZ4YNBNQub0).
 // Used both to enrich live Places API reviews with Mali India's owner replies and to cover
 // newly posted or rating-only GMB reviews until Google Places API indexes them.
 const VERIFIED_GMB_SEED: PublicReviewItem[] = [
+  {
+    id: 'gmb-verified-ankita',
+    authorName: 'Ankita Kacholia',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/102725166529327321349/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Plant Care & Gardening Consultancy',
+    rating: 5,
+    quote:
+      'very nice work and a pratik is very knowledgeable person about plants and their behaviour.. I will surely recommend his work',
+    ownerReply:
+      "Thank you so much, Ankita ji, for trusting Pratik and Mali India! 😊 Knowing you appreciated our plant-care knowledge and gardening work truly makes our day. Helping Indore homes understand their indoor & balcony plants and thrive with pure organic khaad (vermicompost, neem khali & sarso khali) is what we love most. Always happy to help your garden grow! 🌱",
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-25T11:30:00.000Z',
+  },
   {
     id: 'gmb-verified-shivani',
     authorName: 'Shivani Patwa',
@@ -25,21 +40,6 @@ const VERIFIED_GMB_SEED: PublicReviewItem[] = [
     createdAt: '2026-12-23T18:00:00.000Z',
   },
   {
-    id: 'gmb-verified-shital',
-    authorName: 'Shital Shreevastav',
-    authorProfileUrl: 'https://www.google.com/maps/contrib/105526512049135212901/reviews',
-    city: 'Google Verified Review',
-    serviceUsed: 'Organic Khaad & Live Plants',
-    rating: 5,
-    quote:
-      'Mene kuch time pehle hi inki services li thi bahut acchi khaad hai sabhi mujhe bahut accha result mila hai mere sabhi paudhe bahut healthy ho gaye hai or mene kuch plants bhi mangwaye hai. Thank you so much mali india.',
-    ownerReply:
-      'Thank you so much for your kind words, Shital ji! 🌱 We are so happy to hear that our pure organic khaad gave your plants such healthy results and that you loved ordering live plants from Mali India. Whether you need chemical-free vermicompost, neem khali, flowering & indoor plants delivered across India, or plant care guidance from our Indore Plant Clinic, we are always glad to help your garden thrive!',
-    source: 'google',
-    verified: true,
-    createdAt: '2026-12-18T12:00:00.000Z',
-  },
-  {
     id: 'gmb-verified-shiaji',
     authorName: 'Shiaji',
     authorProfileUrl: 'https://www.google.com/maps/contrib/112409223390796013664/reviews',
@@ -53,21 +53,6 @@ const VERIFIED_GMB_SEED: PublicReviewItem[] = [
     source: 'google',
     verified: true,
     createdAt: '2026-12-17T12:00:00.000Z',
-  },
-  {
-    id: 'gmb-verified-shivay',
-    authorName: 'Shivay Advertising',
-    authorProfileUrl: 'https://www.google.com/maps/contrib/117672507076376117678/reviews',
-    city: 'Google Verified Review',
-    serviceUsed: 'Vijay Nagar Garden Setup',
-    rating: 5,
-    quote:
-      'Vijay Nagar me ghar ke paudhon aur garden ka kaam karwaya tha. Time par aaye aur saare gamla-mitti achhe se set kar diye. Paudhe ab kaafi fresh aur healthy dikh rahe hain.',
-    ownerReply:
-      'Thank you so much for the 5-star review! 🌱 We are really glad our team reached Vijay Nagar on time and got all your pots, soil mix (gamla-mitti), and garden setup done cleanly so your plants look fresh and healthy. Thank you for trusting Mali India for home gardening services, repotting, and monthly mali visits in Vijay Nagar, Indore!',
-    source: 'google',
-    verified: true,
-    createdAt: '2026-12-17T10:00:00.000Z',
   },
   {
     id: 'gmb-verified-sarabjeet',
@@ -97,6 +82,21 @@ const VERIFIED_GMB_SEED: PublicReviewItem[] = [
     verified: true,
     createdAt: '2026-12-10T12:00:00.000Z',
   },
+  {
+    id: 'gmb-verified-himanshu',
+    authorName: 'Himanshu Wadhwa',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/115190903680844266828/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Verified Google Rating',
+    rating: 5,
+    quote: '',
+    ratingOnly: true,
+    ownerReply:
+      "Thank you so much for the 5-star rating, Himanshu sir ji! 🌱 Truly appreciate your trust in Mali India. Whether you need reliable home gardening service in Indore, healthy indoor & outdoor live plants, 100% pure organic khaad (vermicompost, neem khali & sarso khali), or a ₹99 Live Video Plant Clinic checkup, we're always happy to help your garden thrive!",
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-25T09:00:00.000Z',
+  },
 ];
 
 function mergeVerifiedGmbReviews(apiReviews: PublicReviewItem[]): PublicReviewItem[] {
@@ -124,8 +124,12 @@ function mergeVerifiedGmbReviews(apiReviews: PublicReviewItem[]): PublicReviewIt
     }
   }
 
-  // Keep written reviews before rating-only items so mobile visitors read feedback first
-  return merged.sort((a, b) => Number(Boolean(a.ratingOnly)) - Number(Boolean(b.ratingOnly)));
+  // Keep written reviews before rating-only items (newest first) so visitors read detailed feedback first
+  return merged.sort((a, b) => {
+    const ratingDiff = Number(Boolean(a.ratingOnly)) - Number(Boolean(b.ratingOnly));
+    if (ratingDiff !== 0) return ratingDiff;
+    return Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '');
+  });
 }
 
 interface GooglePlacesResponse {

@@ -110,41 +110,63 @@ function readInitialPlantQuery(): string {
 
 const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
 
-function readInitialItemProduct(): Product | null {
-  if (typeof window === 'undefined') return null;
-  const search =
+function readSearchString(): string {
+  if (typeof window === 'undefined') return '';
+  return (
     window.location.search ||
-    (window.location.hash.includes('?') ? `?${window.location.hash.split('?')[1]}` : '');
+    (window.location.hash.includes('?') ? `?${window.location.hash.split('?')[1]}` : '')
+  );
+}
+
+function readInitialItemProduct(): Product | null {
+  const search = readSearchString();
+  if (!search) return null;
   const itemId = new URLSearchParams(search).get('item')?.trim() ?? '';
   return itemId ? PRODUCT_BY_ID.get(itemId) ?? null : null;
 }
 
-function loadSavedCart(): CartItem[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    // Reconcile persisted items against active catalog so removed SKUs drop and updated prices sync immediately.
-    return parsed.reduce<CartItem[]>((acc, entry) => {
-      const id = entry?.product?.id;
-      const qty = Number(entry?.quantity);
-      const liveProduct = typeof id === 'string' ? PRODUCT_BY_ID.get(id) : undefined;
-      if (liveProduct && Number.isFinite(qty) && qty >= 1) {
-        acc.push({ product: liveProduct, quantity: Math.floor(qty) });
+function readInitialCheckoutProduct(): Product | null {
+  const search = readSearchString();
+  if (!search) return null;
+  const checkoutId = new URLSearchParams(search).get('checkout')?.trim() ?? '';
+  return checkoutId ? PRODUCT_BY_ID.get(checkoutId) ?? null : null;
+}
+
+function loadSavedCartWithCheckout(): CartItem[] {
+  let saved: CartItem[] = [];
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          // Reconcile persisted items against active catalog so removed SKUs drop and updated prices sync immediately.
+          saved = parsed.reduce<CartItem[]>((acc, entry) => {
+            const id = entry?.product?.id;
+            const qty = Number(entry?.quantity);
+            const liveProduct = typeof id === 'string' ? PRODUCT_BY_ID.get(id) : undefined;
+            if (liveProduct && Number.isFinite(qty) && qty >= 1) {
+              acc.push({ product: liveProduct, quantity: Math.floor(qty) });
+            }
+            return acc;
+          }, []);
+        }
       }
-      return acc;
-    }, []);
-  } catch {
-    return [];
+    } catch {
+      saved = [];
+    }
   }
+  const checkoutProduct = readInitialCheckoutProduct();
+  if (checkoutProduct && !saved.some((entry) => entry.product.id === checkoutProduct.id)) {
+    return [{ product: checkoutProduct, quantity: 1 }, ...saved];
+  }
+  return saved;
 }
 
 export function App(): React.ReactElement {
   const { lang } = useLanguage();
   const [route, setRoute] = useState<AppRoute>(readRouteFromLocation);
-  const [cartItems, setCartItems] = useState<CartItem[]>(loadSavedCart);
+  const [cartItems, setCartItems] = useState<CartItem[]>(loadSavedCartWithCheckout);
 
   // Cross-page navigation state
   const [plantSearchPrefill, setPlantSearchPrefill] = useState(readInitialPlantQuery);
@@ -156,7 +178,7 @@ export function App(): React.ReactElement {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(() => Boolean(readInitialCheckoutProduct()));
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(readInitialItemProduct);
 
   // Toast feedback
@@ -266,6 +288,15 @@ export function App(): React.ReactElement {
     const syncRoute = () => {
       setRoute(readRouteFromLocation());
       setQuickViewProduct(readInitialItemProduct());
+      const nextCheckoutProduct = readInitialCheckoutProduct();
+      if (nextCheckoutProduct) {
+        setCartItems((prev) =>
+          prev.some((entry) => entry.product.id === nextCheckoutProduct.id)
+            ? prev
+            : [{ product: nextCheckoutProduct, quantity: 1 }, ...prev]
+        );
+        setCheckoutOpen(true);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('popstate', syncRoute);
@@ -438,6 +469,18 @@ export function App(): React.ReactElement {
     setCheckoutOpen(true);
   };
 
+  const handleCloseCheckout = useCallback(() => {
+    setCheckoutOpen(false);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('checkout')) {
+        url.searchParams.delete('checkout');
+        const searchStr = url.searchParams.toString();
+        window.history.replaceState({}, '', `${url.pathname}${searchStr ? `?${searchStr}` : ''}`);
+      }
+    }
+  }, []);
+
   const handleOrderConfirmed = () => {
     setCartItems([]);
   };
@@ -603,7 +646,7 @@ export function App(): React.ReactElement {
         open={checkoutOpen}
         items={cartItems}
         paymentConfig={paymentConfig}
-        onClose={() => setCheckoutOpen(false)}
+        onClose={handleCloseCheckout}
         onOrderConfirmed={handleOrderConfirmed}
       />
     </div>

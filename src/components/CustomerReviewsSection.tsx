@@ -797,12 +797,12 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                 ? 'max-w-md'
                 : reviews.length === 2
                   ? 'sm:grid-cols-2'
-                  : reviews.length === 3
+                  : reviews.length === 3 || (reviews.length >= 9 && reviews.length % 3 === 0)
                     ? 'sm:grid-cols-2 lg:grid-cols-3'
                     : 'sm:grid-cols-2 lg:grid-cols-4'
             }`}
           >
-            {reviews.slice(0, 8).map((item) => (
+            {reviews.slice(0, 12).map((item) => (
               <ReviewCard
                 key={item.id}
                 item={item}

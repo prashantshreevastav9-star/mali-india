@@ -126,6 +126,30 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style id="mali-boot-style">
+      #mali-boot-shell {
+        display: none;
+      }
+      .mali-js #mali-ssr-content {
+        display: none !important;
+      }
+      .mali-js #mali-boot-shell {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        background: #F7F5EE;
+        color: #1C2621;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('mali-js');
+      setTimeout(function () {
+        if (!window.__MALI_MOUNTED__) {
+          document.documentElement.classList.remove('mali-js');
+        }
+      }, 4500);
+    </script>
   </head>
   <body class="bg-[#F7F5EE] text-[#1C2621] antialiased selection:bg-[#0C472D] selection:text-[#F7F5EE]">
     <div id="root"></div>

@@ -1212,26 +1212,46 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
       </section>${entityFactsHtml}`;
   }
 
+  const bootHeadline = focusedProduct
+    ? focusedProduct.shortName
+    : route === '/'
+      ? 'Pure Indian Plants, Organic Care.'
+      : meta.breadcrumbName;
+
   const ssrRootHtml = `<div id="root">
-      <header style="padding:14px 24px;border-bottom:1px solid #DCD6C8;background:#F7F5EE;color:#0C472D;font-family:system-ui,sans-serif;">
-        <nav aria-label="Mali India Site Links" style="max-width:72rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;">
-          <a href="/" style="font-family:Georgia,serif;font-weight:700;font-size:18px;color:#0C472D;text-decoration:none;">Mali India</a>
-          <a href="/shop" style="color:#1C2621;">Organic Khaad Store</a>
-          <a href="/plants" style="color:#1C2621;">177+ Live Plants</a>
-          <a href="/clinic" style="color:#1C2621;">Plant Clinic</a>
-          <a href="/consult" style="color:#1C2621;">₹99 Video Checkup</a>
-          <a href="/guides" style="color:#1C2621;">Care Guides</a>
-          <a href="/indore-care" style="color:#1C2621;">Indore Home Mali</a>
-          <a href="/about" style="color:#1C2621;">About</a>
-          <a href="/contact" style="color:#1C2621;">Contact</a>
-          <a href="/refund-shipping" style="color:#1C2621;">Shipping Policy</a>
-        </nav>
-      </header>
-      <main style="max-width:72rem;margin:0 auto;padding:24px;color:#1C2621;font-family:system-ui,sans-serif;line-height:1.6;">
-        ${breadcrumbHtml}
-        ${routeBodyHtml}
-        ${meta.noIndex ? '' : agentInstructionsHtml}
-      </main>
+      <div id="mali-boot-shell" aria-hidden="true">
+        <div style="border-bottom:1px solid #DCD6C8;background:#F7F5EE;padding:14px 20px;">
+          <div style="max-width:72rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:22px;color:#0C472D;letter-spacing:-0.01em;">Mali India</span>
+            <span style="font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#47544D;">Indore &bull; Pan-India</span>
+          </div>
+        </div>
+        <div style="max-width:72rem;width:100%;margin:0 auto;padding:36px 20px;">
+          <div style="display:inline-flex;align-items:center;border:1px solid #DCD6C8;border-radius:9999px;padding:6px 14px;background:#FFFDF8;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#0C472D;">Indore Courtyard Nursery &bull; 177+ Indian Plants</div>
+          <p style="margin:18px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;font-weight:600;color:#0C472D;">${escapeHtml(bootHeadline)}</p>
+        </div>
+      </div>
+      <div id="mali-ssr-content">
+        <header style="padding:14px 24px;border-bottom:1px solid #DCD6C8;background:#F7F5EE;color:#0C472D;font-family:system-ui,sans-serif;">
+          <nav aria-label="Mali India Site Links" style="max-width:72rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;">
+            <a href="/" style="font-family:Georgia,serif;font-weight:700;font-size:18px;color:#0C472D;text-decoration:none;">Mali India</a>
+            <a href="/shop" style="color:#1C2621;">Organic Khaad Store</a>
+            <a href="/plants" style="color:#1C2621;">177+ Live Plants</a>
+            <a href="/clinic" style="color:#1C2621;">Plant Clinic</a>
+            <a href="/consult" style="color:#1C2621;">₹99 Video Checkup</a>
+            <a href="/guides" style="color:#1C2621;">Care Guides</a>
+            <a href="/indore-care" style="color:#1C2621;">Indore Home Mali</a>
+            <a href="/about" style="color:#1C2621;">About</a>
+            <a href="/contact" style="color:#1C2621;">Contact</a>
+            <a href="/refund-shipping" style="color:#1C2621;">Shipping Policy</a>
+          </nav>
+        </header>
+        <main style="max-width:72rem;margin:0 auto;padding:24px;color:#1C2621;font-family:system-ui,sans-serif;line-height:1.6;">
+          ${breadcrumbHtml}
+          ${routeBodyHtml}
+          ${meta.noIndex ? '' : agentInstructionsHtml}
+        </main>
+      </div>
     </div>`;
 
   out = out.replace(/<div id="root"><\/div>/i, ssrRootHtml);

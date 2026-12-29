@@ -943,6 +943,8 @@ export async function handleGetReviews(env: Env): Promise<Response> {
   }
   const reviews = combined
     .sort((a, b) => {
+      const pinnedDiff = Number(Boolean(b.pinnedTop)) - Number(Boolean(a.pinnedTop));
+      if (pinnedDiff !== 0) return pinnedDiff;
       const ratingDiff = Number(Boolean(a.ratingOnly)) - Number(Boolean(b.ratingOnly));
       if (ratingDiff !== 0) return ratingDiff;
       return Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '');

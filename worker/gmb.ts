@@ -3,12 +3,28 @@ import { sendStructuredTelegramAlert } from './notify';
 import type { Env, GmbAdminStats, GmbSummary, PublicReviewItem } from './types';
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-const CACHE_MIN_FETCH_MS = Date.parse('2026-12-27T17:00:00.000Z');
+const CACHE_MIN_FETCH_MS = Date.parse('2026-12-29T07:45:00.000Z');
 
 // Verified Google Business Profile reviews from MALI INDIA (Place ChIJ5aRUpVA14I4RlZ4YNBNQub0).
 // Used both to enrich live Places API reviews with Mali India's owner replies and to cover
 // newly posted or rating-only GMB reviews until Google Places API indexes them.
 const VERIFIED_GMB_SEED: PublicReviewItem[] = [
+  {
+    id: 'gmb-verified-ravindra',
+    authorName: 'Ravindra vanshkar 9098',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/113517582150369171617/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Indore Home Gardening, Organic Khaad & Live Plants',
+    rating: 5,
+    quote:
+      'Good experience with Mali India in Indore. I booked their home gardening service and also ordered organic khaad and a few healthy live plants. Everything arrived in good condition, the team did neat garden maintenance, and the plant care guidance was very practical. Reliable option if you are looking for pure organic khaad, indoor or balcony plants, or a mali service in Indore.',
+    ownerReply:
+      "Thank you so much for this wonderful 5-star review, Ravindra ji! 🌱 We're delighted you had a great experience with our home gardening service and garden maintenance in Indore, along with your organic khaad and healthy live plants order. At Mali India, delivering healthy indoor & balcony plants safely alongside 100% pure organic khaad (vermicompost, neem khali & sarso khali) and practical, honest plant-care guidance is what we strive for every day. Always happy to keep your garden lush and thriving!",
+    source: 'google',
+    verified: true,
+    pinnedTop: true,
+    createdAt: '2026-12-29T07:12:00.000Z',
+  },
   {
     id: 'gmb-verified-aaryansh',
     authorName: 'Aaryansh the champ',
@@ -127,6 +143,7 @@ function mergeVerifiedGmbReviews(apiReviews: PublicReviewItem[]): PublicReviewIt
     merged.push({
       ...item,
       ratingOnly: item.ratingOnly ?? !item.quote.trim(),
+      pinnedTop: item.pinnedTop || seedMatch?.pinnedTop,
       ownerReply: item.ownerReply || seedMatch?.ownerReply,
     });
   }
@@ -138,8 +155,10 @@ function mergeVerifiedGmbReviews(apiReviews: PublicReviewItem[]): PublicReviewIt
     }
   }
 
-  // Keep written reviews before rating-only items (newest first) so visitors read detailed feedback first
+  // Keep featured/pinned reviews first, then written reviews before rating-only items (newest first)
   return merged.sort((a, b) => {
+    const pinnedDiff = Number(Boolean(b.pinnedTop)) - Number(Boolean(a.pinnedTop));
+    if (pinnedDiff !== 0) return pinnedDiff;
     const ratingDiff = Number(Boolean(a.ratingOnly)) - Number(Boolean(b.ratingOnly));
     if (ratingDiff !== 0) return ratingDiff;
     return Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '');

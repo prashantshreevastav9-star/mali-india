@@ -114,6 +114,7 @@ export interface PublicReviewItem {
   ownerReply?: string;
   source: 'website' | 'google';
   verified: boolean;
+  pinnedTop?: boolean;
   createdAt: string;
 }
 

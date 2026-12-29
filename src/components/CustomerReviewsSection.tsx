@@ -802,7 +802,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                     : 'sm:grid-cols-2 lg:grid-cols-4'
             }`}
           >
-            {reviews.slice(0, 12).map((item) => (
+            {reviews.slice(0, 24).map((item) => (
               <ReviewCard
                 key={item.id}
                 item={item}

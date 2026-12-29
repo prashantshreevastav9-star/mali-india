@@ -3,7 +3,7 @@ import { sendStructuredTelegramAlert } from './notify';
 import type { Env, GmbAdminStats, GmbSummary, PublicReviewItem } from './types';
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-const CACHE_MIN_FETCH_MS = Date.parse('2026-12-29T09:50:00.000Z');
+const CACHE_MIN_FETCH_MS = Date.parse('2026-12-29T12:25:00.000Z');
 
 // Verified Google Business Profile reviews from MALI INDIA (Place ChIJ5aRUpVA14I4RlZ4YNBNQub0).
 // Used both to enrich live Places API reviews with Mali India's owner replies and to cover
@@ -140,6 +140,21 @@ const VERIFIED_GMB_SEED: PublicReviewItem[] = [
     source: 'google',
     verified: true,
     createdAt: '2026-12-10T12:00:00.000Z',
+  },
+  {
+    id: 'gmb-verified-shubham',
+    authorName: 'shubham singh',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/101224144956612686081/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Verified Google Rating',
+    rating: 5,
+    quote: '',
+    ratingOnly: true,
+    ownerReply:
+      "Thank you so much for the 5-star rating, Shubham ji! 🌱 We truly appreciate your support and trust in Mali India (Indore). Whether you need reliable home gardening service, indoor & balcony live plants, 100% pure organic khaad (vermicompost, neem khali & sarso khali), or quick plant-care guidance through our ₹99 Live Video Plant Clinic, we're always happy to help your garden stay lush and healthy!",
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-29T10:15:00.000Z',
   },
   {
     id: 'gmb-verified-himanshu',

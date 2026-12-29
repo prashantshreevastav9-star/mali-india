@@ -913,7 +913,7 @@ export async function handleGetReviews(env: Env): Promise<Response> {
          FROM reviews
          WHERE approved = 1
          ORDER BY created_at DESC
-         LIMIT 12`
+         LIMIT 24`
       ).all<Omit<ReviewRecord, 'phone' | 'approved'>>();
 
       dbReviews = (rows.results ?? []).map((r) => ({
@@ -949,7 +949,7 @@ export async function handleGetReviews(env: Env): Promise<Response> {
       if (ratingDiff !== 0) return ratingDiff;
       return Date.parse(b.createdAt || '') - Date.parse(a.createdAt || '');
     })
-    .slice(0, 12);
+    .slice(0, 24);
 
   return jsonResponse(
     {

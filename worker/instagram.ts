@@ -1,10 +1,12 @@
 import { ensureSchema } from './db';
+import { fetchWithTimeout } from './http';
 import type { Env, SocialStatsAdmin, SocialStatsPublic } from './types';
 
 const DEFAULT_USERNAME = 'mali_india777';
 const DEFAULT_FOLLOWERS = 72700;
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const REFRESH_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
+let inFlightIgLiveSync: Promise<void> | null = null;
 
 interface SocialStatsRow {
   id: string;
@@ -109,10 +111,12 @@ async function resolveFacebookGraphTarget(
 
   // 1. Unified Login Business Integration System User tokens expose assigned_instagram_accounts
   try {
-    const assignedRes = await fetch(
+    const assignedRes = await fetchWithTimeout(
       `https://graph.facebook.com/v21.0/me/assigned_instagram_accounts?fields=id,username,followers_count&access_token=${encodeURIComponent(
         token
-      )}`
+      )}`,
+      {},
+      8000
     );
     if (assignedRes.ok) {
       const assignedJson = (await assignedRes.json()) as {
@@ -139,10 +143,12 @@ async function resolveFacebookGraphTarget(
 
   // 2. Classic Page-linked EAA tokens expose IG accounts via /me/accounts
   try {
-    const accountsRes = await fetch(
+    const accountsRes = await fetchWithTimeout(
       `https://graph.facebook.com/v21.0/me/accounts?fields=id,name,instagram_business_account%7Bid,username,followers_count%7D&access_token=${encodeURIComponent(
         token
-      )}`
+      )}`,
+      {},
+      8000
     );
     if (accountsRes.ok) {
       const accountsJson = (await accountsRes.json()) as {
@@ -215,7 +221,7 @@ async function fetchLiveFromMeta(
       const profileUrl = `${host}/${encodeURIComponent(
         resolvedId
       )}?fields=id,username,followers_count&access_token=${encodeURIComponent(token)}`;
-      const profileRes = await fetch(profileUrl);
+      const profileRes = await fetchWithTimeout(profileUrl, {}, 8000);
       const profileJson = (await profileRes.json()) as {
         id?: string;
         username?: string;
@@ -257,7 +263,7 @@ async function fetchLiveFromMeta(
       )}/insights?metric=views&metric_type=total_value&period=day&since=${since}&until=${until}&access_token=${encodeURIComponent(
         token
       )}`;
-      const r = await fetch(insightsUrl);
+      const r = await fetchWithTimeout(insightsUrl, {}, 8000);
       if (!r.ok) return null;
       const j = (await r.json()) as InsightsApiResponse;
       return extractViewsValue(j);
@@ -308,10 +314,12 @@ async function maybeRefreshIgToken(
   }
 
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(
         token
-      )}`
+      )}`,
+      {},
+      8000
     );
     if (!res.ok) return null;
     const json = (await res.json()) as { access_token?: string; expires_in?: number };
@@ -458,43 +466,57 @@ export async function getSocialStats(
   const cacheFresh = Number.isFinite(cacheAgeMs) && cacheAgeMs >= 0 && cacheAgeMs < CACHE_TTL_MS;
 
   if (apiConfigured && (forceRefresh || !cacheFresh)) {
-    const refreshed = await maybeRefreshIgToken(activeToken, row.token_refreshed_at);
-    if (refreshed) {
-      activeToken = refreshed.token;
-      await env.DB.prepare(
-        `UPDATE social_stats SET ig_access_token = ?, token_refreshed_at = ?, token_expires_at = ? WHERE id = 'instagram'`
-      )
-        .bind(refreshed.token, refreshed.refreshedAt, refreshed.expiresAt)
-        .run();
+    const d1 = env.DB;
+    const tokenSnapshot = activeToken;
+    const refreshedAtSnapshot = row.token_refreshed_at;
+    const fallbackFollowers = row.followers_count;
+    const fallbackViews = row.views_90d;
+
+    if (!inFlightIgLiveSync || forceRefresh) {
+      inFlightIgLiveSync = (async () => {
+        let syncToken = tokenSnapshot;
+        const refreshed = await maybeRefreshIgToken(syncToken, refreshedAtSnapshot);
+        if (refreshed) {
+          syncToken = refreshed.token;
+          await d1.prepare(
+            `UPDATE social_stats SET ig_access_token = ?, token_refreshed_at = ?, token_expires_at = ? WHERE id = 'instagram'`
+          )
+            .bind(refreshed.token, refreshed.refreshedAt, refreshed.expiresAt)
+            .run();
+        }
+
+        const live = await fetchLiveFromMeta(syncToken, activeUserId);
+        const nowIso = new Date().toISOString();
+
+        if (live.ok) {
+          await d1.prepare(
+            `UPDATE social_stats
+             SET username = ?, ig_user_id = ?, followers_count = ?, views_90d = ?,
+                 source = 'instagram_api', last_error = '', fetched_at = ?
+             WHERE id = 'instagram'`
+          )
+            .bind(
+              live.username,
+              live.igUserId,
+              live.followersCount || fallbackFollowers || DEFAULT_FOLLOWERS,
+              live.views90d ?? fallbackViews ?? 0,
+              nowIso
+            )
+            .run();
+        } else {
+          await d1.prepare(
+            `UPDATE social_stats SET last_error = ?, fetched_at = ? WHERE id = 'instagram'`
+          )
+            .bind(live.error, nowIso)
+            .run();
+        }
+      })().finally(() => {
+        inFlightIgLiveSync = null;
+      });
     }
 
-    const live = await fetchLiveFromMeta(activeToken, activeUserId);
-    const nowIso = new Date().toISOString();
-
-    if (live.ok) {
-      await env.DB.prepare(
-        `UPDATE social_stats
-         SET username = ?, ig_user_id = ?, followers_count = ?, views_90d = ?,
-             source = 'instagram_api', last_error = '', fetched_at = ?
-         WHERE id = 'instagram'`
-      )
-        .bind(
-          live.username,
-          live.igUserId,
-          live.followersCount || row.followers_count || DEFAULT_FOLLOWERS,
-          live.views90d ?? row.views_90d ?? 0,
-          nowIso
-        )
-        .run();
-      row = await ensureSocialRow(env.DB);
-    } else {
-      await env.DB.prepare(
-        `UPDATE social_stats SET last_error = ?, fetched_at = ? WHERE id = 'instagram'`
-      )
-        .bind(live.error, nowIso)
-        .run();
-      row = await ensureSocialRow(env.DB);
-    }
+    await inFlightIgLiveSync;
+    row = await ensureSocialRow(d1);
   }
 
   const publicStats = formatPublic(row, apiConfigured);

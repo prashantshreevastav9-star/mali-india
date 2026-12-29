@@ -26,6 +26,12 @@ import {
   validateUpiUtrInput,
 } from '../utils/validation';
 import { buildConsultationWhatsApp } from '../utils/whatsapp';
+import {
+  BOOKING_DRAFT_KEY,
+  clearFormDraft,
+  readFormDraft,
+  writeFormDraft,
+} from '../utils/shippingPrefs';
 import { UpiGatewayLiveCard } from './UpiGatewayLiveCard';
 import { DpdpConsentCheckbox, DPDP_CONSENT_ERROR } from './DpdpConsentCheckbox';
 import { UpiPreferenceBox, type UpiAppOption } from './UpiPreferenceBox';
@@ -138,10 +144,20 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const copy = SLOT_STATUS_COPY[lang];
   const days = useMemo(() => getNextSevenDays(lang), [lang]);
 
+interface BookingDraft {
+  selectedCategories: string[];
+  name: string;
+  city: string;
+  phone: string;
+  issueNotes: string;
+  upiApp: UpiAppOption;
+}
+
   const initialReceipt = useMemo(() => {
     if (initialIssue.trim()) return null;
     return loadSavedBookingReceipt();
   }, [initialIssue]);
+  const initialDraft = useMemo(() => readFormDraft<BookingDraft>(BOOKING_DRAFT_KEY), []);
 
   const initialDayObj = useMemo(
     () =>
@@ -150,7 +166,11 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     [days]
   );
 
-  const [selectedCategories, setSelectedCategories] = useState<string[]>(['Indoor']);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(
+    Array.isArray(initialDraft.selectedCategories) && initialDraft.selectedCategories.length > 0
+      ? initialDraft.selectedCategories
+      : ['Indoor']
+  );
   const [selectedDayIso, setSelectedDayIso] = useState<string>(initialDayObj?.iso ?? '');
   const [selectedSlot, setSelectedSlot] = useState<string>(() => {
     const dayIso = initialDayObj?.iso ?? '';
@@ -159,11 +179,11 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
 
-  const [name, setName] = useState('');
-  const [city, setCity] = useState('');
-  const [phone, setPhone] = useState('');
-  const [issueNotes, setIssueNotes] = useState(initialIssue);
-  const [upiApp, setUpiApp] = useState<UpiAppOption>('PhonePe');
+  const [name, setName] = useState(initialDraft.name ?? '');
+  const [city, setCity] = useState(initialDraft.city ?? '');
+  const [phone, setPhone] = useState(initialDraft.phone ?? '');
+  const [issueNotes, setIssueNotes] = useState(initialIssue || initialDraft.issueNotes || '');
+  const [upiApp, setUpiApp] = useState<UpiAppOption>(initialDraft.upiApp ?? 'PhonePe');
   const [upiUtr, setUpiUtr] = useState('');
   const [botTrap, setBotTrap] = useState('');
   const [dpdpConsent, setDpdpConsent] = useState(false);
@@ -228,6 +248,18 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
       cancelled = true;
     };
   }, [selectedDayIso, step]);
+
+  useEffect(() => {
+    if (step === 'confirmed' || confirmedReceipt) return;
+    writeFormDraft(BOOKING_DRAFT_KEY, {
+      selectedCategories,
+      name,
+      city,
+      phone,
+      issueNotes,
+      upiApp,
+    });
+  }, [step, confirmedReceipt, selectedCategories, name, city, phone, issueNotes, upiApp]);
 
   const toggleCategory = (cat: string) => {
     setSelectedCategories((prev) =>
@@ -328,6 +360,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
     };
     if (serverSaved) {
       persistBookingReceipt(receipt);
+      clearFormDraft(BOOKING_DRAFT_KEY);
     }
     setConfirmedReceipt(receipt);
     setStep('confirmed');
@@ -400,6 +433,7 @@ export const BookingFlow: React.FC<BookingFlowProps> = ({
 
   const handleBookAnother = () => {
     persistBookingReceipt(null);
+    clearFormDraft(BOOKING_DRAFT_KEY);
     submittedOnceRef.current = false;
     setConfirmedReceipt(null);
     setName('');

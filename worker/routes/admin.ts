@@ -3,7 +3,12 @@ import {
   createAdminToken,
   verifyAdminRequest,
 } from '../auth';
-import { checkRateLimit, clearRateLimit, ensureSchema } from '../db';
+import {
+  checkRateLimit,
+  clearRateLimit,
+  ensureSchema,
+  recordAdminAuditLog,
+} from '../db';
 import { getGmbDetails, updateGmbConfig } from '../gmb';
 import { getSocialStats, updateSocialConfig } from '../instagram';
 import { getAdminPaymentConfig, updatePaymentConfig } from '../payment';
@@ -18,6 +23,7 @@ import {
   parseJsonBody,
 } from '../http';
 import type {
+  AdminAuditLogRecord,
   BookingRecord,
   Env,
   IndoreEnquiryRecord,
@@ -48,11 +54,21 @@ export async function handleAdminLogin(request: Request, env: Env): Promise<Resp
   if (!password || !constantTimeEqual(password, secret)) {
     await new Promise((resolve) => setTimeout(resolve, 350));
     console.warn('Failed admin login attempt');
+    await recordAdminAuditLog(env.DB, request, {
+      action: 'admin_login_failed',
+      targetType: 'auth',
+      summary: 'Failed admin login attempt blocked.',
+    });
     return errorResponse('Incorrect admin password.', 401);
   }
 
   await clearRateLimit(env.DB, 'admin-login', request);
   const session = await createAdminToken(secret);
+  await recordAdminAuditLog(env.DB, request, {
+    action: 'admin_login_success',
+    targetType: 'auth',
+    summary: 'Admin session issued cleanly.',
+  });
   return jsonResponse({ ok: true, ...session });
 }
 
@@ -100,6 +116,7 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
       bookings: [],
       enquiries: [],
       reviews: [],
+      auditLogs: [],
     });
   }
 
@@ -122,6 +139,7 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
     bookingsRes,
     enquiriesRes,
     reviewsRes,
+    auditRes,
   ] = await Promise.all([
     env.DB.prepare(
       `SELECT
@@ -162,6 +180,8 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
     env.DB.prepare(`SELECT * FROM reviews ORDER BY created_at DESC LIMIT ?`)
       .bind(rowLimit)
       .all<ReviewRecord>(),
+    env.DB.prepare(`SELECT * FROM admin_audit_logs ORDER BY created_at DESC LIMIT 50`)
+      .all<AdminAuditLogRecord>(),
   ]);
 
   const orders = (ordersRes.results ?? []).map((row) => ({
@@ -188,6 +208,7 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
 
   const enquiries = enquiriesRes.results ?? [];
   const reviews = reviewsRes.results ?? [];
+  const auditLogs = auditRes.results ?? [];
 
   const confirmedRevenueInr = Number(orderAgg?.confirmedRevenueInr ?? 0);
   const stats = {
@@ -215,6 +236,7 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
     bookings,
     enquiries,
     reviews,
+    auditLogs,
   });
 }
 
@@ -265,6 +287,12 @@ export async function handleAdminUpdatePaymentSettings(
       phonepeEnvironment: rawEnv === 'sandbox' ? 'sandbox' : rawEnv === 'production' ? 'production' : undefined,
       clearProviderSecrets: body.clearProviderSecrets === true,
     });
+    await recordAdminAuditLog(env.DB, request, {
+      action: 'payment_settings_updated',
+      targetType: 'settings',
+      targetId: 'payment',
+      summary: `Payment provider=${paymentConfig.provider}, UPI=${paymentConfig.upiId}`,
+    });
     return jsonResponse({ ok: true, paymentConfig });
   } catch (err) {
     return errorResponse(err instanceof Error ? err.message : 'Invalid payment settings.');
@@ -296,6 +324,13 @@ export async function handleAdminUpdateGmbSettings(
     placeId: typeof body.placeId === 'string' ? cleanText(body.placeId, 120) : undefined,
     clearKey: body.clearKey === true,
     syncNow: body.syncNow === true,
+  });
+
+  await recordAdminAuditLog(env.DB, request, {
+    action: 'gmb_settings_updated',
+    targetType: 'settings',
+    targetId: 'gmb',
+    summary: `Updated GMB settings (place=${gmbStats.placeId || 'default'}, sync=${body.syncNow === true})`,
   });
 
   return jsonResponse({ ok: true, gmbStats });
@@ -338,6 +373,13 @@ export async function handleAdminUpdateSocialStats(
     syncNow: body.syncNow === true,
   });
 
+  await recordAdminAuditLog(env.DB, request, {
+    action: 'social_settings_updated',
+    targetType: 'settings',
+    targetId: 'social',
+    summary: `Updated social stats config (sync=${body.syncNow === true})`,
+  });
+
   return jsonResponse({ ok: true, socialStats });
 }
 
@@ -378,6 +420,12 @@ async function handleStatusUpdate(
           .run();
 
   if (!result.meta.changes) return errorResponse('Record not found.', 404);
+  await recordAdminAuditLog(env.DB, request, {
+    action: `${table}_status_updated`,
+    targetType: table,
+    targetId: id,
+    summary: `Status -> ${status}${adminNotes !== undefined ? ' (notes updated)' : ''}`,
+  });
   return jsonResponse({ ok: true, id, status, updatedAt: now });
 }
 
@@ -418,6 +466,12 @@ async function handleDeleteRow(
   await ensureSchema(env.DB);
   const res = await env.DB.prepare(`DELETE FROM ${table} WHERE id = ?`).bind(id).run();
   if (!res.meta.changes) return errorResponse('Record not found.', 404);
+  await recordAdminAuditLog(env.DB, request, {
+    action: `${table}_deleted`,
+    targetType: table,
+    targetId: id,
+    summary: `Deleted ${table} record ${id}`,
+  });
   return jsonResponse({ ok: true, id, deleted: true });
 }
 
@@ -470,5 +524,11 @@ export async function handleAdminReviewAction(
     .run();
 
   if (!res.meta.changes) return errorResponse('Review not found.', 404);
+  await recordAdminAuditLog(env.DB, request, {
+    action: 'review_moderated',
+    targetType: 'reviews',
+    targetId: id,
+    summary: `Review approved=${body.approved}`,
+  });
   return jsonResponse({ ok: true, id, approved: body.approved });
 }

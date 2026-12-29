@@ -1,3 +1,4 @@
+import { fetchWithTimeout } from './http';
 import type { Env } from './types';
 
 function escapeHtml(text: string): string {
@@ -51,7 +52,7 @@ async function postTelegramHtml(env: Env, htmlText: string): Promise<void> {
   if (!token || !chatId) return;
 
   try {
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    const res = await fetchWithTimeout(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
@@ -60,7 +61,7 @@ async function postTelegramHtml(env: Env, htmlText: string): Promise<void> {
         parse_mode: 'HTML',
         disable_web_page_preview: true,
       }),
-    });
+    }, 6000);
     if (!res.ok) {
       await res.text().catch(() => '');
     }

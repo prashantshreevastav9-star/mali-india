@@ -46,6 +46,9 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
       [
         'mali_india_cart_v1',
         'mali_india_ship_loc_v1',
+        'mali_india_checkout_draft_v1',
+        'mali_india_booking_draft_v1',
+        'mali_india_indore_draft_v1',
         'mali_india_latest_booking_v1',
         'mali_india_lang_v1',
       ].forEach((k) => window.localStorage.removeItem(k));

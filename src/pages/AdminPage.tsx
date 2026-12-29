@@ -44,7 +44,7 @@ const ORDER_STATUSES = ['pending', 'confirmed', 'packed', 'dispatched', 'deliver
 const BOOKING_STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'];
 const ENQUIRY_STATUSES = ['new', 'contacted', 'scheduled', 'active', 'closed'];
 
-type AdminTab = 'orders' | 'bookings' | 'enquiries' | 'reviews' | 'social';
+type AdminTab = 'orders' | 'bookings' | 'enquiries' | 'reviews' | 'social' | 'audit';
 
 function loadSavedToken(): string {
   try {
@@ -741,6 +741,7 @@ export const AdminPage: React.FC = () => {
                     ['enquiries', `Indore Leads (${data.enquiries.length})`],
                     ['reviews', `Reviews (${data.reviews.length})`],
                     ['social', 'Instagram, GMB & UPI'],
+                    ['audit', `Audit Log (${data.auditLogs?.length ?? 0})`],
                   ] as const
                 ).map(([tabKey, label]) => (
                   <button
@@ -1832,6 +1833,66 @@ export const AdminPage: React.FC = () => {
                     )}
                   </div>
                 </div>
+              </div>
+            )}
+
+            {/* Audit Trail Tab */}
+            {activeTab === 'audit' && (
+              <div className="courtyard-card rounded-2xl p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 className="font-serif text-xl font-medium text-[#0C472D]">
+                      Admin Security &amp; Activity Audit Trail
+                    </h2>
+                    <p className="text-xs text-[#4A5951]">
+                      Immutable log of logins, failed password attempts, status changes, deletions &amp;
+                      integration updates (auto-retained for 90 days in D1).
+                    </p>
+                  </div>
+                </div>
+
+                {!data.auditLogs || data.auditLogs.length === 0 ? (
+                  <p className="rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] p-4 text-xs text-[#4A5951]">
+                    No audit events recorded yet. Actions taken from this panel appear here live.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-[#DCD6C8] rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] text-xs">
+                    {data.auditLogs.map((log) => (
+                      <div
+                        key={log.id}
+                        className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <div className="space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                                log.action.includes('failed') || log.action.includes('deleted')
+                                  ? 'bg-[#8E1B24]/15 text-[#8E1B24]'
+                                  : 'bg-[#0C472D]/10 text-[#0C472D]'
+                              }`}
+                            >
+                              {log.action}
+                            </span>
+                            {log.target_id && (
+                              <span className="font-mono text-[11px] font-semibold text-[#1C2621]">
+                                {log.target_type}:{log.target_id}
+                              </span>
+                            )}
+                            <span className="text-[11px] text-[#4A5951]">IP: {log.client_ip}</span>
+                          </div>
+                          <p className="text-[#1C2621]">{log.summary}</p>
+                        </div>
+                        <span className="shrink-0 font-mono text-[10.5px] text-[#4A5951]">
+                          {new Date(log.created_at).toLocaleString('en-IN', {
+                            timeZone: 'Asia/Kolkata',
+                            dateStyle: 'medium',
+                            timeStyle: 'short',
+                          })}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </>

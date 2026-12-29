@@ -1,25 +1,44 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Check, Home, Loader2, MapPin, MessageCircle, Sprout } from 'lucide-react';
 import { DpdpConsentCheckbox, DPDP_CONSENT_ERROR } from '../components/DpdpConsentCheckbox';
 import { getIndoreServiceAreas } from '../i18n/contentHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import { createIndoreEnquiryApi, prefetchFormToken } from '../utils/api';
+import {
+  clearFormDraft,
+  INDORE_DRAFT_KEY,
+  readFormDraft,
+  writeFormDraft,
+} from '../utils/shippingPrefs';
 import { isValidIndianMobile, isValidPersonName } from '../utils/validation';
 import { buildIndoreVisitWhatsApp } from '../utils/whatsapp';
 
 const GARDEN_SIZES = ['Balcony', 'Terrace', 'Lawn'] as const;
 
+interface IndoreDraft {
+  areaIndex: number;
+  gardenSize: string;
+  name: string;
+  phone: string;
+  notes: string;
+}
+
 export const IndoreCarePage: React.FC = () => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].indore;
   const areas = getIndoreServiceAreas(lang);
+  const initialDraft = useMemo(() => readFormDraft<IndoreDraft>(INDORE_DRAFT_KEY), []);
 
-  const [areaIndex, setAreaIndex] = useState(0);
-  const [gardenSize, setGardenSize] = useState<string>('Balcony');
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [notes, setNotes] = useState('');
+  const [areaIndex, setAreaIndex] = useState(
+    typeof initialDraft.areaIndex === 'number' && initialDraft.areaIndex >= 0
+      ? initialDraft.areaIndex
+      : 0
+  );
+  const [gardenSize, setGardenSize] = useState<string>(initialDraft.gardenSize ?? 'Balcony');
+  const [name, setName] = useState(initialDraft.name ?? '');
+  const [phone, setPhone] = useState(initialDraft.phone ?? '');
+  const [notes, setNotes] = useState(initialDraft.notes ?? '');
   const [botTrap, setBotTrap] = useState('');
   const [dpdpConsent, setDpdpConsent] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -31,6 +50,17 @@ export const IndoreCarePage: React.FC = () => {
   useEffect(() => {
     void prefetchFormToken();
   }, []);
+
+  useEffect(() => {
+    if (submittedRef) return;
+    writeFormDraft<IndoreDraft>(INDORE_DRAFT_KEY, {
+      areaIndex,
+      gardenSize,
+      name,
+      phone,
+      notes,
+    });
+  }, [submittedRef, areaIndex, gardenSize, name, phone, notes]);
 
   const selectedArea = areas[areaIndex] ?? areas[0];
 
@@ -60,6 +90,7 @@ export const IndoreCarePage: React.FC = () => {
     setSubmitting(false);
 
     if (res.ok && res.data) {
+      clearFormDraft(INDORE_DRAFT_KEY);
       setSubmittedRef(res.data.enquiry.enquiryId);
       setServerSaved(res.data.serverSaved);
       return;

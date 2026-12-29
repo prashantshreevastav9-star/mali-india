@@ -174,3 +174,13 @@ export interface SocialStatsAdmin extends SocialStatsPublic {
   tokenExpiresAt: string | null;
   lastError: string;
 }
+
+export interface AdminAuditLogRecord {
+  id: string;
+  action: string;
+  target_type: string;
+  target_id: string;
+  summary: string;
+  client_ip: string;
+  created_at: string;
+}

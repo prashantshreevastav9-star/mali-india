@@ -1,4 +1,4 @@
-import { checkRateLimit } from './db';
+import { checkRateLimit, cleanupExpiredD1State } from './db';
 import { syncGmbAndNotify } from './gmb';
 import {
   applySecurityHeaders,
@@ -256,6 +256,6 @@ export default {
     env: Env,
     ctx: ExecutionContext
   ): Promise<void> {
-    ctx.waitUntil(syncGmbAndNotify(env));
+    ctx.waitUntil(Promise.all([syncGmbAndNotify(env), cleanupExpiredD1State(env.DB)]));
   },
 } satisfies ExportedHandler<Env>;

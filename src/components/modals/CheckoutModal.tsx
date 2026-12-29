@@ -38,8 +38,12 @@ import {
   FREE_SHIPPING_THRESHOLD,
 } from '../../utils/shipping';
 import {
+  CHECKOUT_DRAFT_KEY,
+  clearFormDraft,
+  readFormDraft,
   readSavedShippingLocation,
   saveShippingLocation,
+  writeFormDraft,
 } from '../../utils/shippingPrefs';
 import { buildOrderWhatsApp } from '../../utils/whatsapp';
 import { DpdpConsentCheckbox, DPDP_CONSENT_ERROR } from '../DpdpConsentCheckbox';
@@ -86,6 +90,17 @@ interface ConfirmedOrderSnapshot {
   createdAt?: string;
 }
 
+interface CheckoutDraft extends Record<string, unknown> {
+  customerName: string;
+  phone: string;
+  address: string;
+  city: string;
+  stateName: string;
+  pincode: string;
+  paymentModeIndex: 0 | 1;
+  upiApp: UpiAppOption;
+}
+
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   open,
   items,
@@ -95,15 +110,19 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 }) => {
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].checkout;
+  const initialDraft = useMemo(() => readFormDraft<CheckoutDraft>(CHECKOUT_DRAFT_KEY), []);
+  const initialShipLoc = useMemo(() => readSavedShippingLocation(), []);
 
-  const [customerName, setCustomerName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [address, setAddress] = useState('');
-  const [city, setCity] = useState('');
-  const [stateName, setStateName] = useState('');
-  const [pincode, setPincode] = useState('');
-  const [paymentModeIndex, setPaymentModeIndex] = useState<0 | 1>(0);
-  const [upiApp, setUpiApp] = useState<UpiAppOption>('PhonePe');
+  const [customerName, setCustomerName] = useState(initialDraft.customerName ?? '');
+  const [phone, setPhone] = useState(initialDraft.phone ?? '');
+  const [address, setAddress] = useState(initialDraft.address ?? '');
+  const [city, setCity] = useState(initialDraft.city ?? initialShipLoc.city ?? '');
+  const [stateName, setStateName] = useState(initialDraft.stateName ?? initialShipLoc.stateName ?? '');
+  const [pincode, setPincode] = useState(initialDraft.pincode ?? initialShipLoc.pincode ?? '');
+  const [paymentModeIndex, setPaymentModeIndex] = useState<0 | 1>(
+    initialDraft.paymentModeIndex === 1 ? 1 : 0
+  );
+  const [upiApp, setUpiApp] = useState<UpiAppOption>(initialDraft.upiApp ?? 'PhonePe');
   const [upiUtr, setUpiUtr] = useState('');
   const [botTrap, setBotTrap] = useState('');
   const [dpdpConsent, setDpdpConsent] = useState(false);
@@ -213,6 +232,31 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   useEffect(() => {
     if (open) void prefetchFormToken();
   }, [open]);
+
+  useEffect(() => {
+    if (!open || confirmedOrder) return;
+    writeFormDraft<CheckoutDraft>(CHECKOUT_DRAFT_KEY, {
+      customerName,
+      phone,
+      address,
+      city,
+      stateName,
+      pincode,
+      paymentModeIndex,
+      upiApp,
+    });
+  }, [
+    open,
+    confirmedOrder,
+    customerName,
+    phone,
+    address,
+    city,
+    stateName,
+    pincode,
+    paymentModeIndex,
+    upiApp,
+  ]);
 
   const handleSubmitOrder = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -352,6 +396,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       stateName: resolvedState,
       address: address.trim(),
     });
+    clearFormDraft(CHECKOUT_DRAFT_KEY);
     setErrorMsg(null);
     setNetworkFallbackUrl(null);
     setConfirmedOrder(snapshot);

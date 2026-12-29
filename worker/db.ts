@@ -114,6 +114,16 @@ const SCHEMA_STATEMENTS = [
     count INTEGER NOT NULL DEFAULT 1,
     window_start INTEGER NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS admin_audit_logs (
+    id TEXT PRIMARY KEY,
+    action TEXT NOT NULL,
+    target_type TEXT NOT NULL DEFAULT '',
+    target_id TEXT NOT NULL DEFAULT '',
+    summary TEXT NOT NULL DEFAULT '',
+    client_ip TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_admin_audit_created_at ON admin_audit_logs(created_at DESC)`,
 ];
 
 let schemaPromise: Promise<void> | null = null;
@@ -235,5 +245,71 @@ export async function clearRateLimit(
       .run();
   } catch {
     // ignore cleanup failures
+  }
+}
+
+function maskIpForAudit(rawIp: string): string {
+  if (!rawIp || rawIp === 'unknown') return 'unknown';
+  if (rawIp.includes('.')) {
+    const parts = rawIp.split('.');
+    return parts.length === 4 ? `${parts[0]}.${parts[1]}.${parts[2]}.x` : rawIp.slice(0, 24);
+  }
+  if (rawIp.includes(':')) {
+    return `${rawIp.split(':').slice(0, 3).join(':')}:…`;
+  }
+  return rawIp.slice(0, 24);
+}
+
+/**
+ * Appends an immutable admin audit trail record in D1 without exposing secrets or breaking ops.
+ */
+export async function recordAdminAuditLog(
+  db: D1Database | undefined,
+  request: Request,
+  entry: {
+    action: string;
+    targetType?: string;
+    targetId?: string;
+    summary: string;
+  }
+): Promise<void> {
+  if (!db) return;
+  try {
+    await ensureSchema(db);
+    await db
+      .prepare(
+        `INSERT INTO admin_audit_logs (id, action, target_type, target_id, summary, client_ip, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`
+      )
+      .bind(
+        generateServerRef('MI-AUD'),
+        entry.action.slice(0, 60),
+        (entry.targetType ?? '').slice(0, 40),
+        (entry.targetId ?? '').slice(0, 80),
+        entry.summary.slice(0, 240),
+        maskIpForAudit(getClientIp(request)),
+        new Date().toISOString()
+      )
+      .run();
+  } catch {
+    // Fail open so telemetry never blocks business actions
+  }
+}
+
+/**
+ * Scheduled D1 housekeeping: prunes expired rate-limit/nonce rows (>24h) and aged audit entries (>90d).
+ */
+export async function cleanupExpiredD1State(db: D1Database | undefined): Promise<void> {
+  if (!db) return;
+  try {
+    await ensureSchema(db);
+    const rateCutoff = Date.now() - 24 * 60 * 60 * 1000;
+    const auditCutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+    await db.batch([
+      db.prepare(`DELETE FROM rate_limits WHERE window_start < ?`).bind(rateCutoff),
+      db.prepare(`DELETE FROM admin_audit_logs WHERE created_at < ?`).bind(auditCutoff),
+    ]);
+  } catch {
+    // Ignore transient cleanup failures
   }
 }

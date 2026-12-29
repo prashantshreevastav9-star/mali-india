@@ -1,9 +1,11 @@
 import { ensureSchema } from './db';
+import { fetchWithTimeout } from './http';
 import { sendStructuredTelegramAlert } from './notify';
 import type { Env, GmbAdminStats, GmbSummary, PublicReviewItem } from './types';
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const CACHE_MIN_FETCH_MS = Date.parse('2026-12-29T12:25:00.000Z');
+let inFlightGmbLiveSync: Promise<void> | null = null;
 
 // Verified Google Business Profile reviews from MALI INDIA (Place ChIJ5aRUpVA14I4RlZ4YNBNQub0).
 // Used both to enrich live Places API reviews with Mali India's owner replies and to cover
@@ -325,14 +327,15 @@ async function fetchLiveFromPlacesApi(
   | { ok: false; error: string }
 > {
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`,
       {
         headers: {
           'X-Goog-Api-Key': apiKey,
           'X-Goog-FieldMask': 'displayName,rating,userRatingCount,googleMapsUri,reviews',
         },
-      }
+      },
+      8000
     );
 
     const payload = (await res.json().catch(() => ({}))) as GooglePlacesResponse;
@@ -500,47 +503,55 @@ export async function getGmbDetails(
     cacheAgeMs < CACHE_TTL_MS;
 
   if (configured && (forceRefresh || !cacheFresh)) {
-    const live = await fetchLiveFromPlacesApi(activeApiKey, activePlaceId);
-    const nowIso = new Date().toISOString();
+    // Coalesce concurrent cold-cache refreshes so traffic spikes never stampede Places API
+    const d1 = env.DB;
+    if (!inFlightGmbLiveSync || forceRefresh) {
+      inFlightGmbLiveSync = (async () => {
+        const live = await fetchLiveFromPlacesApi(activeApiKey, activePlaceId);
+        const nowIso = new Date().toISOString();
 
-    if (live.ok) {
-      await env.DB.prepare(
-        `INSERT INTO gmb_cache (id, place_name, rating, total_ratings, reviews_json, google_maps_uri, fetched_at)
-         VALUES ('singleton', ?, ?, ?, ?, ?, ?)
-         ON CONFLICT(id) DO UPDATE SET
-           place_name = excluded.place_name,
-           rating = excluded.rating,
-           total_ratings = excluded.total_ratings,
-           reviews_json = excluded.reviews_json,
-           google_maps_uri = excluded.google_maps_uri,
-           fetched_at = excluded.fetched_at`
-      )
-        .bind(
-          live.placeName,
-          live.rating,
-          live.totalRatings,
-          JSON.stringify(live.reviews),
-          live.mapsUri,
-          nowIso
-        )
-        .run();
+        if (live.ok) {
+          await d1.prepare(
+            `INSERT INTO gmb_cache (id, place_name, rating, total_ratings, reviews_json, google_maps_uri, fetched_at)
+             VALUES ('singleton', ?, ?, ?, ?, ?, ?)
+             ON CONFLICT(id) DO UPDATE SET
+               place_name = excluded.place_name,
+               rating = excluded.rating,
+               total_ratings = excluded.total_ratings,
+               reviews_json = excluded.reviews_json,
+               google_maps_uri = excluded.google_maps_uri,
+               fetched_at = excluded.fetched_at`
+          )
+            .bind(
+              live.placeName,
+              live.rating,
+              live.totalRatings,
+              JSON.stringify(live.reviews),
+              live.mapsUri,
+              nowIso
+            )
+            .run();
 
-      await env.DB.prepare(
-        `UPDATE gmb_settings SET last_error = '', updated_at = ? WHERE id = 'singleton'`
-      )
-        .bind(nowIso)
-        .run();
-
-      cached = await readGmbCacheRow(env.DB);
-      settings = await ensureGmbSettingsRow(env.DB);
-    } else {
-      await env.DB.prepare(
-        `UPDATE gmb_settings SET last_error = ?, updated_at = ? WHERE id = 'singleton'`
-      )
-        .bind(live.error, nowIso)
-        .run();
-      settings = await ensureGmbSettingsRow(env.DB);
+          await d1.prepare(
+            `UPDATE gmb_settings SET last_error = '', updated_at = ? WHERE id = 'singleton'`
+          )
+            .bind(nowIso)
+            .run();
+        } else {
+          await d1.prepare(
+            `UPDATE gmb_settings SET last_error = ?, updated_at = ? WHERE id = 'singleton'`
+          )
+            .bind(live.error, nowIso)
+            .run();
+        }
+      })().finally(() => {
+        inFlightGmbLiveSync = null;
+      });
     }
+
+    await inFlightGmbLiveSync;
+    cached = await readGmbCacheRow(d1);
+    settings = await ensureGmbSettingsRow(d1);
   }
 
   const cachedReviews = cached ? parseCachedReviews(cached.reviews_json) : [];

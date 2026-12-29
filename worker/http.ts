@@ -84,3 +84,16 @@ export function normalizePhoneLast10(
   }
   return last10;
 }
+
+/**
+ * Wraps outbound third-party API requests with a strict timeout so stalled upstreams
+ * (Meta, Google Places, Paytm, PhonePe, Telegram) never hang Worker requests.
+ */
+export function fetchWithTimeout(
+  url: string,
+  init: RequestInit = {},
+  timeoutMs = 8000
+): Promise<Response> {
+  const signal = init.signal ?? AbortSignal.timeout(timeoutMs);
+  return fetch(url, { ...init, signal });
+}

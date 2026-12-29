@@ -1,5 +1,6 @@
 import { validateUpiUtrInput } from '../src/utils/validation';
 import { isUpiUtrAlreadyUsed } from './guard';
+import { fetchWithTimeout } from './http';
 import { getInternalPaymentProviderState } from './payment';
 import type { Env, PaymentProvider } from './types';
 
@@ -33,7 +34,7 @@ async function checkPaytmBusinessStatus(
   )}`;
 
   try {
-    const res = await fetch(url, { headers: { accept: 'application/json' } });
+    const res = await fetchWithTimeout(url, { headers: { accept: 'application/json' } }, 8000);
     if (!res.ok) {
       return { verified: false, provider: 'paytm_business', reason: `HTTP ${res.status}` };
     }
@@ -99,7 +100,7 @@ async function checkPhonePePgStatus(
       : 'https://api-preprod.phonepe.com/apis/pg-sandbox';
 
   try {
-    const authRes = await fetch(tokenUrl, {
+    const authRes = await fetchWithTimeout(tokenUrl, {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded', accept: 'application/json' },
       body: new URLSearchParams({
@@ -108,7 +109,7 @@ async function checkPhonePePgStatus(
         client_secret: opts.clientSecret.trim(),
         grant_type: 'client_credentials',
       }).toString(),
-    });
+    }, 8000);
     if (!authRes.ok) {
       return { verified: false, provider: 'phonepe_pg', reason: 'PhonePe OAuth failed.' };
     }
@@ -118,14 +119,15 @@ async function checkPhonePePgStatus(
       return { verified: false, provider: 'phonepe_pg', reason: 'PhonePe access token missing.' };
     }
 
-    const statusRes = await fetch(
+    const statusRes = await fetchWithTimeout(
       `${baseUrl}/checkout/v2/order/${encodeURIComponent(orderRef)}/status?details=false`,
       {
         headers: {
           accept: 'application/json',
           authorization: `O-Bearer ${accessToken}`,
         },
-      }
+      },
+      8000
     );
     if (!statusRes.ok) {
       return { verified: false, provider: 'phonepe_pg', reason: `HTTP ${statusRes.status}` };

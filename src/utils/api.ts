@@ -546,6 +546,17 @@ export interface AdminOverviewResponse {
   bookings: AdminBookingRow[];
   enquiries: AdminEnquiryRow[];
   reviews: AdminReviewRow[];
+  auditLogs?: AdminAuditLogRow[];
+}
+
+export interface AdminAuditLogRow {
+  id: string;
+  action: string;
+  target_type: string;
+  target_id: string;
+  summary: string;
+  client_ip: string;
+  created_at: string;
 }
 
 export function adminLoginApi(

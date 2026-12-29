@@ -3,7 +3,7 @@ import { sendStructuredTelegramAlert } from './notify';
 import type { Env, GmbAdminStats, GmbSummary, PublicReviewItem } from './types';
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-const CACHE_MIN_FETCH_MS = Date.parse('2026-12-29T08:30:00.000Z');
+const CACHE_MIN_FETCH_MS = Date.parse('2026-12-29T09:50:00.000Z');
 
 // Verified Google Business Profile reviews from MALI INDIA (Place ChIJ5aRUpVA14I4RlZ4YNBNQub0).
 // Used both to enrich live Places API reviews with Mali India's owner replies and to cover
@@ -24,6 +24,21 @@ const VERIFIED_GMB_SEED: PublicReviewItem[] = [
     verified: true,
     pinnedTop: true,
     createdAt: '2026-12-29T07:12:00.000Z',
+  },
+  {
+    id: 'gmb-verified-jitu',
+    authorName: 'Jitu Jawar',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/108485645649599109082/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Indore Home Garden Setup, Organic Khaad & Live Plants',
+    rating: 5,
+    quote:
+      'Indore me maine Mali India se ghar ki gardening service karwayi thi aur saath me organic khaad aur kuch live plants bhi mangwaye the. Team time par aayi, gamla-mitti aur paudhon ki setting bahut safai se ki. Khaad ki quality bilkul shuddh lagi aur naye paudhe bhi kaafi healthy mile. Kaam ke baad care kaise karni hai ye bhi achhe se samjha diya. Home garden setup aur organic khaad ke liye kaafi achha experience raha.',
+    ownerReply:
+      'Bahut-bahut dhanyavaad, Jitu ji! 🌱 Yeh jaankar bahut khushi hui ki aapko Indore me hamari home gardening service, garden setup (gamla-mitti setting), aur 100% pure organic khaad (vermicompost, neem khali & sarso khali) ke saath healthy live plants sabhi pasand aaye. Mali India me hamari hamesha koshish rehti hai ki indoor & balcony plants sahi halat me pahunche aur kaam ke baad asaan plant-care guidance bhi mile. Aage kabhi bhi garden maintenance ya ₹99 Live Video Plant Clinic ki zaroorat ho, ham hamesha seva me haazir hain!',
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-29T09:17:00.000Z',
   },
   {
     id: 'gmb-verified-ar',

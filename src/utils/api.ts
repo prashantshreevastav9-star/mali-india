@@ -534,6 +534,8 @@ export interface AdminOverviewResponse {
     pendingOrders: number;
     confirmedOrdersCount?: number;
     confirmedRevenueInr?: number;
+    confirmedConsultRevenueInr?: number;
+    totalLoggedExpensesInr?: number;
     pendingValueInr?: number;
     totalRevenueInr: number;
     totalBookings: number;
@@ -547,6 +549,57 @@ export interface AdminOverviewResponse {
   enquiries: AdminEnquiryRow[];
   reviews: AdminReviewRow[];
   auditLogs?: AdminAuditLogRow[];
+  expenses?: FounderExpenseRow[];
+  tasks?: FounderTaskRow[];
+  growthLogs?: GrowthLogRow[];
+  catalogNotes?: CatalogNoteRow[];
+}
+
+export interface FounderExpenseRow {
+  id: string;
+  category: string;
+  title: string;
+  amount_inr: number;
+  expense_date: string;
+  vendor: string;
+  notes: string;
+  created_at: string;
+}
+
+export interface FounderTaskRow {
+  id: string;
+  title: string;
+  area: string;
+  priority: 'high' | 'medium' | 'low';
+  status: 'todo' | 'doing' | 'done';
+  due_date: string;
+  notes: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface GrowthLogRow {
+  id: string;
+  kind: 'reel' | 'google';
+  log_date: string;
+  title: string;
+  channel: string;
+  views: number;
+  clicks_or_shares: number;
+  saves: number;
+  follows: number;
+  skip_rate: number;
+  avg_watch_sec: number;
+  notes: string;
+  created_at: string;
+}
+
+export interface CatalogNoteRow {
+  sku_id: string;
+  stock_qty: number | null;
+  wholesale_cost_inr: number | null;
+  notes: string;
+  updated_at: string;
 }
 
 export interface AdminAuditLogRow {
@@ -693,6 +746,122 @@ export function updateAdminPaymentSettingsApi(
       'content-type': 'application/json',
       authorization: `Bearer ${token}`,
     },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function createAdminExpenseApi(
+  token: string,
+  payload: {
+    category: string;
+    title: string;
+    amountInr: number;
+    expenseDate: string;
+    vendor?: string;
+    notes?: string;
+  }
+): Promise<ApiResult<{ ok: true; expense: FounderExpenseRow }>> {
+  return requestApi('/api/admin/expenses', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteAdminExpenseApi(
+  token: string,
+  id: string
+): Promise<ApiResult<{ ok: true; id: string }>> {
+  return requestApi(`/api/admin/expenses/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${token}` },
+  });
+}
+
+export function createAdminTaskApi(
+  token: string,
+  payload: {
+    title: string;
+    area: string;
+    priority: 'high' | 'medium' | 'low';
+    dueDate?: string;
+    notes?: string;
+  }
+): Promise<ApiResult<{ ok: true; task: FounderTaskRow }>> {
+  return requestApi('/api/admin/tasks', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function updateAdminTaskApi(
+  token: string,
+  id: string,
+  payload: { status?: 'todo' | 'doing' | 'done'; priority?: 'high' | 'medium' | 'low'; notes?: string }
+): Promise<ApiResult<{ ok: true; id: string }>> {
+  return requestApi(`/api/admin/tasks/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteAdminTaskApi(
+  token: string,
+  id: string
+): Promise<ApiResult<{ ok: true; id: string }>> {
+  return requestApi(`/api/admin/tasks/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${token}` },
+  });
+}
+
+export function createAdminGrowthLogApi(
+  token: string,
+  payload: {
+    kind: 'reel' | 'google';
+    logDate: string;
+    title: string;
+    channel?: string;
+    views: number;
+    clicksOrShares: number;
+    saves: number;
+    follows: number;
+    skipRate: number;
+    avgWatchSec: number;
+    notes?: string;
+  }
+): Promise<ApiResult<{ ok: true; log: GrowthLogRow }>> {
+  return requestApi('/api/admin/growth-logs', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function deleteAdminGrowthLogApi(
+  token: string,
+  id: string
+): Promise<ApiResult<{ ok: true; id: string }>> {
+  return requestApi(`/api/admin/growth-logs/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: { authorization: `Bearer ${token}` },
+  });
+}
+
+export function upsertAdminCatalogNoteApi(
+  token: string,
+  payload: {
+    skuId: string;
+    stockQty: number | null;
+    wholesaleCostInr: number | null;
+    notes: string;
+  }
+): Promise<ApiResult<{ ok: true; note: CatalogNoteRow }>> {
+  return requestApi('/api/admin/catalog-notes', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
     body: JSON.stringify(payload),
   });
 }

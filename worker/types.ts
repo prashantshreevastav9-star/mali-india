@@ -184,3 +184,50 @@ export interface AdminAuditLogRecord {
   client_ip: string;
   created_at: string;
 }
+
+export interface FounderExpenseRecord {
+  id: string;
+  category: string;
+  title: string;
+  amount_inr: number;
+  expense_date: string;
+  vendor: string;
+  notes: string;
+  created_at: string;
+}
+
+export interface FounderTaskRecord {
+  id: string;
+  title: string;
+  area: string;
+  priority: 'high' | 'medium' | 'low';
+  status: 'todo' | 'doing' | 'done';
+  due_date: string;
+  notes: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface GrowthLogRecord {
+  id: string;
+  kind: 'reel' | 'google';
+  log_date: string;
+  title: string;
+  channel: string;
+  views: number;
+  clicks_or_shares: number;
+  saves: number;
+  follows: number;
+  skip_rate: number;
+  avg_watch_sec: number;
+  notes: string;
+  created_at: string;
+}
+
+export interface CatalogNoteRecord {
+  sku_id: string;
+  stock_qty: number | null;
+  wholesale_cost_inr: number | null;
+  notes: string;
+  updated_at: string;
+}

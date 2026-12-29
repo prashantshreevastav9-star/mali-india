@@ -18,6 +18,15 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { AdminCatalogPanel } from '../components/admin/AdminCatalogPanel';
+import {
+  AdminCommandOverview,
+  type DashboardJumpTab,
+} from '../components/admin/AdminCommandOverview';
+import { AdminCrmPanel } from '../components/admin/AdminCrmPanel';
+import { AdminGrowthPanel, AdminTasksPanel } from '../components/admin/AdminGrowthTasksPanel';
+import { AdminProfitPanel } from '../components/admin/AdminProfitPanel';
+import { PRODUCTS } from '../data/products';
 import { getIstDateIso } from '../utils/dates';
 import { formatCompactCount, formatINR, formatViewsCount } from '../utils/format';
 import {
@@ -44,7 +53,7 @@ const ORDER_STATUSES = ['pending', 'confirmed', 'packed', 'dispatched', 'deliver
 const BOOKING_STATUSES = ['pending', 'confirmed', 'completed', 'cancelled'];
 const ENQUIRY_STATUSES = ['new', 'contacted', 'scheduled', 'active', 'closed'];
 
-type AdminTab = 'orders' | 'bookings' | 'enquiries' | 'reviews' | 'social' | 'audit';
+type AdminTab = DashboardJumpTab;
 
 function loadSavedToken(): string {
   try {
@@ -231,7 +240,7 @@ export const AdminPage: React.FC = () => {
   const [data, setData] = useState<AdminOverviewResponse | null>(null);
   const [loadingData, setLoadingData] = useState(false);
   const [dataError, setDataError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<AdminTab>('orders');
+  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [searchQuery, setSearchQuery] = useState('');
   const [onlyPending, setOnlyPending] = useState(false);
   const [orderStatusFilter, setOrderStatusFilter] = useState<string>('all');
@@ -597,10 +606,10 @@ export const AdminPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="font-serif text-3xl font-medium text-[#0C472D]">
-              Mali India Owner Panel
+              Mali India Founder Command Center
             </h1>
             <p className="text-xs text-[#4A5951]">
-              Manage Pan-India Orders, ₹99 Video Slots, Indore Visits & Customer Reviews
+              Sab kuch ek jagah: Live Sales, P&amp;L Profit, CRM, 190 SKUs, Reels, Google SEO &amp; Daily Tasks
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -732,23 +741,29 @@ export const AdminPage: React.FC = () => {
             </div>
 
             {/* Tabs + Search / Pending Filter */}
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-wrap gap-2">
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-wrap gap-1.5">
                 {(
                   [
+                    ['overview', 'Command Hub'],
                     ['orders', `Orders (${data.orders.length})`],
-                    ['bookings', `₹99 Video Calls (${data.bookings.length})`],
-                    ['enquiries', `Indore Leads (${data.enquiries.length})`],
+                    ['bookings', `₹99 Calls (${data.bookings.length})`],
+                    ['enquiries', `Indore (${data.enquiries.length})`],
+                    ['profit', 'Profit & P&L'],
+                    ['crm', 'Customers CRM'],
+                    ['catalog', `Catalog (${PRODUCTS.length})`],
+                    ['growth', 'Reels & Google'],
+                    ['tasks', `Tasks (${(data.tasks ?? []).filter((t) => t.status !== 'done').length})`],
                     ['reviews', `Reviews (${data.reviews.length})`],
-                    ['social', 'Instagram, GMB & UPI'],
-                    ['audit', `Audit Log (${data.auditLogs?.length ?? 0})`],
+                    ['social', 'IG, GMB & UPI'],
+                    ['audit', `Audit (${data.auditLogs?.length ?? 0})`],
                   ] as const
                 ).map(([tabKey, label]) => (
                   <button
                     key={tabKey}
                     type="button"
                     onClick={() => setActiveTab(tabKey)}
-                    className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                    className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                       activeTab === tabKey
                         ? 'bg-[#0C472D] text-[#F7F5EE]'
                         : 'border border-[#DCD6C8] bg-[#FFFDF8] text-[#1C2621]'
@@ -759,29 +774,34 @@ export const AdminPage: React.FC = () => {
                 ))}
               </div>
 
-              <div className="flex items-center gap-2">
-                <div className="relative flex-1 sm:w-56">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#4A5951]" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search ID, name, phone..."
-                    className="w-full rounded-full border border-[#DCD6C8] bg-[#FFFDF8] py-1.5 pl-8 pr-3 text-xs focus:border-[#0C472D] focus:outline-none"
-                  />
+              {(activeTab === 'orders' ||
+                activeTab === 'bookings' ||
+                activeTab === 'enquiries' ||
+                activeTab === 'reviews') && (
+                <div className="flex items-center gap-2">
+                  <div className="relative flex-1 sm:max-w-xs">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#4A5951]" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search ID, name, phone..."
+                      className="w-full rounded-full border border-[#DCD6C8] bg-[#FFFDF8] py-1.5 pl-8 pr-3 text-xs focus:border-[#0C472D] focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setOnlyPending((v) => !v)}
+                    className={`rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
+                      onlyPending
+                        ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
+                        : 'border-[#DCD6C8] bg-[#FFFDF8] text-[#4A5951]'
+                    }`}
+                  >
+                    {onlyPending ? 'Pending Only ✓' : 'All'}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setOnlyPending((v) => !v)}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
-                    onlyPending
-                      ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                      : 'border-[#DCD6C8] bg-[#FFFDF8] text-[#4A5951]'
-                  }`}
-                >
-                  {onlyPending ? 'Pending Only ✓' : 'All'}
-                </button>
-              </div>
+              )}
             </div>
 
             {/* Cap Warning / Load All Records Banner across Orders, Consults & Leads */}
@@ -921,7 +941,18 @@ export const AdminPage: React.FC = () => {
                                 className="inline-flex items-center gap-1 font-semibold text-[#0C472D] underline"
                               >
                                 <Printer className="h-3 w-3" /> Slip
-                              </button>
+                              </button>{' '}
+                              •{' '}
+                              <a
+                                href={`https://wa.me/91${order.phone}?text=${encodeURIComponent(
+                                  `Namaste *${order.customer_name}* ji 🙏🌿\n\nAasha hai aapko *Mali India* ke paudhe / khaad pasand aaye honge! Agar aapko hamari service achhi lagi ho, toh kripya 30 second me Google par 5-star review zaroor dein:\n👉 https://g.page/r/CZWeGDQTULm9EBM/review`
+                                )}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 font-semibold text-[#A84A2D] underline"
+                              >
+                                <Star className="h-3 w-3" /> Ask Review
+                              </a>
                             </p>
                             <p className="mt-1 text-[#1C2621]">
                               {order.address}, {order.city}, {order.state_name} — {order.pincode}
@@ -1894,6 +1925,71 @@ export const AdminPage: React.FC = () => {
                   </div>
                 )}
               </div>
+            )}
+
+            {/* Executive Command Overview Tab */}
+            {activeTab === 'overview' && (
+              <AdminCommandOverview
+                data={data}
+                onJumpTab={(nextTab, filterPending) => {
+                  setActiveTab(nextTab);
+                  if (filterPending !== undefined) {
+                    setOnlyPending(filterPending);
+                  }
+                }}
+              />
+            )}
+
+            {/* Finances & Net Profit Tab */}
+            {activeTab === 'profit' && (
+              <AdminProfitPanel
+                token={token}
+                data={data}
+                onRefresh={() => void loadOverview(token)}
+                showNotice={showNotice}
+              />
+            )}
+
+            {/* Unified Customer CRM Tab */}
+            {activeTab === 'crm' && (
+              <AdminCrmPanel
+                data={data}
+                onSearchOrdersForPhone={(phone) => {
+                  setSearchQuery(phone);
+                  setOnlyPending(false);
+                  setActiveTab('orders');
+                }}
+              />
+            )}
+
+            {/* 190-SKU Catalog Desk Tab */}
+            {activeTab === 'catalog' && (
+              <AdminCatalogPanel
+                token={token}
+                data={data}
+                onRefresh={() => void loadOverview(token)}
+                showNotice={showNotice}
+              />
+            )}
+
+            {/* Instagram Reels & Google Hub Tab */}
+            {activeTab === 'growth' && (
+              <AdminGrowthPanel
+                token={token}
+                data={data}
+                onRefresh={() => void loadOverview(token)}
+                showNotice={showNotice}
+              />
+            )}
+
+            {/* Operations Tasks Board Tab */}
+            {activeTab === 'tasks' && (
+              <AdminTasksPanel
+                token={token}
+                data={data}
+                onRefresh={() => void loadOverview(token)}
+                showNotice={showNotice}
+              />
             )}
           </>
         )}

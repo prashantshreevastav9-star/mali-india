@@ -124,6 +124,52 @@ const SCHEMA_STATEMENTS = [
     created_at TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS idx_admin_audit_created_at ON admin_audit_logs(created_at DESC)`,
+  `CREATE TABLE IF NOT EXISTS founder_expenses (
+    id TEXT PRIMARY KEY,
+    category TEXT NOT NULL,
+    title TEXT NOT NULL,
+    amount_inr INTEGER NOT NULL,
+    expense_date TEXT NOT NULL,
+    vendor TEXT NOT NULL DEFAULT '',
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_founder_expenses_date ON founder_expenses(expense_date DESC, created_at DESC)`,
+  `CREATE TABLE IF NOT EXISTS founder_tasks (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    area TEXT NOT NULL,
+    priority TEXT NOT NULL DEFAULT 'medium',
+    status TEXT NOT NULL DEFAULT 'todo',
+    due_date TEXT NOT NULL DEFAULT '',
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_founder_tasks_status ON founder_tasks(status, created_at DESC)`,
+  `CREATE TABLE IF NOT EXISTS growth_logs (
+    id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL,
+    log_date TEXT NOT NULL,
+    title TEXT NOT NULL,
+    channel TEXT NOT NULL DEFAULT '',
+    views INTEGER NOT NULL DEFAULT 0,
+    clicks_or_shares INTEGER NOT NULL DEFAULT 0,
+    saves INTEGER NOT NULL DEFAULT 0,
+    follows INTEGER NOT NULL DEFAULT 0,
+    skip_rate REAL NOT NULL DEFAULT 0,
+    avg_watch_sec REAL NOT NULL DEFAULT 0,
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_growth_logs_date ON growth_logs(log_date DESC, created_at DESC)`,
+  `CREATE TABLE IF NOT EXISTS catalog_notes (
+    sku_id TEXT PRIMARY KEY,
+    stock_qty INTEGER,
+    wholesale_cost_inr INTEGER,
+    notes TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL
+  )`,
 ];
 
 let schemaPromise: Promise<void> | null = null;

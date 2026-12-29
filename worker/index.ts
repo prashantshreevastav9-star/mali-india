@@ -21,6 +21,16 @@ import {
   handleAdminUpdateSocialStats,
 } from './routes/admin';
 import {
+  handleAdminCreateExpense,
+  handleAdminCreateGrowthLog,
+  handleAdminCreateTask,
+  handleAdminDeleteExpense,
+  handleAdminDeleteGrowthLog,
+  handleAdminDeleteTask,
+  handleAdminUpdateTask,
+  handleAdminUpsertCatalogNote,
+} from './routes/dashboard';
+import {
   handleBookedSlots,
   handleCreateBooking,
   handleCreateIndoreEnquiry,
@@ -145,6 +155,36 @@ async function routeApiRequest(
   const reviewId = matchPrefixId(pathname, '/api/admin/reviews/');
   if (reviewId && (method === 'PATCH' || method === 'DELETE')) {
     return handleAdminReviewAction(reviewId, request, env);
+  }
+
+  // Personal Founder Command Center APIs (all ADMIN_PASSWORD protected)
+  if (pathname === '/api/admin/expenses' && method === 'POST') {
+    return handleAdminCreateExpense(request, env);
+  }
+  const expenseId = matchPrefixId(pathname, '/api/admin/expenses/');
+  if (expenseId && method === 'DELETE') {
+    return handleAdminDeleteExpense(expenseId, request, env);
+  }
+
+  if (pathname === '/api/admin/tasks' && method === 'POST') {
+    return handleAdminCreateTask(request, env);
+  }
+  const taskId = matchPrefixId(pathname, '/api/admin/tasks/');
+  if (taskId) {
+    if (method === 'PATCH') return handleAdminUpdateTask(taskId, request, env);
+    if (method === 'DELETE') return handleAdminDeleteTask(taskId, request, env);
+  }
+
+  if (pathname === '/api/admin/growth-logs' && method === 'POST') {
+    return handleAdminCreateGrowthLog(request, env);
+  }
+  const growthLogId = matchPrefixId(pathname, '/api/admin/growth-logs/');
+  if (growthLogId && method === 'DELETE') {
+    return handleAdminDeleteGrowthLog(growthLogId, request, env);
+  }
+
+  if (pathname === '/api/admin/catalog-notes' && method === 'POST') {
+    return handleAdminUpsertCatalogNote(request, env);
   }
 
   return errorResponse('API endpoint not found.', 404);

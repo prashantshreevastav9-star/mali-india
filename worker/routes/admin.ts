@@ -25,7 +25,11 @@ import {
 import type {
   AdminAuditLogRecord,
   BookingRecord,
+  CatalogNoteRecord,
   Env,
+  FounderExpenseRecord,
+  FounderTaskRecord,
+  GrowthLogRecord,
   IndoreEnquiryRecord,
   OrderRecord,
   PaymentProvider,
@@ -117,6 +121,10 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
       enquiries: [],
       reviews: [],
       auditLogs: [],
+      expenses: [],
+      tasks: [],
+      growthLogs: [],
+      catalogNotes: [],
     });
   }
 
@@ -140,6 +148,10 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
     enquiriesRes,
     reviewsRes,
     auditRes,
+    expensesRes,
+    tasksRes,
+    growthRes,
+    catalogRes,
   ] = await Promise.all([
     env.DB.prepare(
       `SELECT
@@ -159,9 +171,14 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
     env.DB.prepare(
       `SELECT
          COUNT(*) as totalBookings,
-         COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0) as pendingBookings
+         COALESCE(SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END), 0) as pendingBookings,
+         COALESCE(SUM(CASE WHEN status IN ('confirmed', 'completed') THEN fee_inr ELSE 0 END), 0) as confirmedConsultRevenueInr
        FROM bookings`
-    ).first<{ totalBookings: number; pendingBookings: number }>(),
+    ).first<{
+      totalBookings: number;
+      pendingBookings: number;
+      confirmedConsultRevenueInr: number;
+    }>(),
     env.DB.prepare(`SELECT COUNT(*) as totalEnquiries FROM indore_enquiries`).first<{
       totalEnquiries: number;
     }>(),
@@ -182,6 +199,13 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
       .all<ReviewRecord>(),
     env.DB.prepare(`SELECT * FROM admin_audit_logs ORDER BY created_at DESC LIMIT 50`)
       .all<AdminAuditLogRecord>(),
+    env.DB.prepare(`SELECT * FROM founder_expenses ORDER BY expense_date DESC, created_at DESC LIMIT 200`)
+      .all<FounderExpenseRecord>(),
+    env.DB.prepare(`SELECT * FROM founder_tasks ORDER BY created_at DESC LIMIT 150`)
+      .all<FounderTaskRecord>(),
+    env.DB.prepare(`SELECT * FROM growth_logs ORDER BY log_date DESC, created_at DESC LIMIT 120`)
+      .all<GrowthLogRecord>(),
+    env.DB.prepare(`SELECT * FROM catalog_notes`).all<CatalogNoteRecord>(),
   ]);
 
   const orders = (ordersRes.results ?? []).map((row) => ({
@@ -209,15 +233,23 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
   const enquiries = enquiriesRes.results ?? [];
   const reviews = reviewsRes.results ?? [];
   const auditLogs = auditRes.results ?? [];
+  const expenses = expensesRes.results ?? [];
+  const tasks = tasksRes.results ?? [];
+  const growthLogs = growthRes.results ?? [];
+  const catalogNotes = catalogRes.results ?? [];
 
-  const confirmedRevenueInr = Number(orderAgg?.confirmedRevenueInr ?? 0);
+  const confirmedOrdersRevenueInr = Number(orderAgg?.confirmedRevenueInr ?? 0);
+  const confirmedConsultRevenueInr = Number(bookingAgg?.confirmedConsultRevenueInr ?? 0);
+  const totalLoggedExpensesInr = expenses.reduce((sum, e) => sum + Number(e.amount_inr || 0), 0);
   const stats = {
     totalOrders: Number(orderAgg?.totalOrders ?? orders.length),
     pendingOrders: Number(orderAgg?.pendingOrders ?? 0),
     confirmedOrdersCount: Number(orderAgg?.confirmedOrdersCount ?? 0),
-    confirmedRevenueInr,
+    confirmedRevenueInr: confirmedOrdersRevenueInr,
+    confirmedConsultRevenueInr,
+    totalLoggedExpensesInr,
     pendingValueInr: Number(orderAgg?.pendingValueInr ?? 0),
-    totalRevenueInr: confirmedRevenueInr,
+    totalRevenueInr: confirmedOrdersRevenueInr + confirmedConsultRevenueInr,
     totalBookings: Number(bookingAgg?.totalBookings ?? bookings.length),
     pendingBookings: Number(bookingAgg?.pendingBookings ?? 0),
     totalEnquiries: Number(enquiryAgg?.totalEnquiries ?? enquiries.length),
@@ -237,6 +269,10 @@ export async function handleAdminOverview(request: Request, env: Env): Promise<R
     enquiries,
     reviews,
     auditLogs,
+    expenses,
+    tasks,
+    growthLogs,
+    catalogNotes,
   });
 }
 

@@ -3,7 +3,7 @@ import { sendStructuredTelegramAlert } from './notify';
 import type { Env, GmbAdminStats, GmbSummary, PublicReviewItem } from './types';
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-const CACHE_MIN_FETCH_MS = Date.parse('2026-12-29T07:45:00.000Z');
+const CACHE_MIN_FETCH_MS = Date.parse('2026-12-29T08:30:00.000Z');
 
 // Verified Google Business Profile reviews from MALI INDIA (Place ChIJ5aRUpVA14I4RlZ4YNBNQub0).
 // Used both to enrich live Places API reviews with Mali India's owner replies and to cover
@@ -24,6 +24,20 @@ const VERIFIED_GMB_SEED: PublicReviewItem[] = [
     verified: true,
     pinnedTop: true,
     createdAt: '2026-12-29T07:12:00.000Z',
+  },
+  {
+    id: 'gmb-verified-ar',
+    authorName: 'A R',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/116525260209743531039/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Indore Weekly & Monthly Home Gardening',
+    rating: 5,
+    quote: 'great experience from mali india - you should have him every week',
+    ownerReply:
+      "Thank you so much for the wonderful 5-star review! 🌱 We're truly glad you had a great experience with Mali India's home gardening service in Indore. Keeping indoor, balcony & terrace gardens healthy with regular weekly or fortnightly mali visits, timely pruning, healthy live plants, and 100% pure organic khaad (vermicompost, neem khali & sarso khali) is what our team loves doing. Always happy to care for your garden!",
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-29T08:05:00.000Z',
   },
   {
     id: 'gmb-verified-aaryansh',

@@ -4,7 +4,7 @@ import { sendStructuredTelegramAlert } from './notify';
 import type { Env, GmbAdminStats, GmbSummary, PublicReviewItem } from './types';
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
-const CACHE_MIN_FETCH_MS = Date.parse('2026-12-29T12:25:00.000Z');
+const CACHE_MIN_FETCH_MS = Date.parse('2026-12-31T19:10:00.000Z');
 let inFlightGmbLiveSync: Promise<void> | null = null;
 
 // Verified Google Business Profile reviews from MALI INDIA (Place ChIJ5aRUpVA14I4RlZ4YNBNQub0).
@@ -26,6 +26,103 @@ const VERIFIED_GMB_SEED: PublicReviewItem[] = [
     verified: true,
     pinnedTop: true,
     createdAt: '2026-12-29T07:12:00.000Z',
+  },
+  {
+    id: 'gmb-verified-aman-khan',
+    authorName: 'Aman Khan',
+    authorPhotoUrl:
+      'https://lh3.googleusercontent.com/a-/ALV-UjUtPcIsgf8Dn4Xey3QQv_C_q_fiLJwdGoqGfX3SZ4ILex4V-F_S=s50-c',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/113595788528727982773/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Organic Khaad, Live Plants & Home Gardening',
+    rating: 5,
+    quote: 'Best good nice osm jakhas',
+    ownerReply:
+      'Thank you so much, Aman bhai! 🙌 Reading "jakhas" made our whole team\'s day! We\'re super happy you loved our quality at Mali India (Indore). Whether you need healthy indoor & balcony live plants, 100% pure organic khaad (vermicompost, neem khali & sarso khali), or reliable home gardening service in Indore, we\'re always here to keep your garden thriving! 🌱',
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-31T02:20:00.000Z',
+  },
+  {
+    id: 'gmb-verified-sumit-badode',
+    authorName: 'Sumit Badode',
+    authorPhotoUrl:
+      'https://lh3.googleusercontent.com/a-/ALV-UjWwxPBD4MTfyKG4v3CP22E3JceMe-u_IL9jmrCAV9bLIMqqm5E=s50-c',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/101315498157260404955/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Pure Organic Khaad & Live Plants',
+    rating: 5,
+    quote: 'Best product',
+    ownerReply:
+      "Thank you so much for the 5-star review, Sumit ji! 🌱 Glad you loved our product quality at Mali India. Every batch of our 100% pure, zero-filler organic khaad (cow-dung vermicompost, cold-pressed neem khali & sarso khali) and live plants is carefully checked and packed in Indore for Pan-India home gardens. Always happy to help your plants grow stronger!",
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-30T20:10:00.000Z',
+  },
+  {
+    id: 'gmb-verified-gaurav-sahu',
+    authorName: 'Gaurav sahu Gaurav sahu',
+    authorPhotoUrl:
+      'https://lh3.googleusercontent.com/a-/ALV-UjWMQowZ4_CRK3rqtn2Cqzb6P259jKgroN30DP6rgfJfR3w4_ngU=s50-c',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/106577884464281567542/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Indore Home Gardening & Organic Khaad',
+    rating: 5,
+    quote: 'Best 👍',
+    ownerReply:
+      "Many thanks for the 5-star love and thumbs up, Gaurav ji! 👍🌿 Truly appreciate your trust in Mali India (Indore). From doorstep home gardening and monthly mali care in Indore to pure organic fertilizers and healthy indoor & balcony plants across India, we're always delighted to keep your green corner flourishing!",
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-30T19:50:00.000Z',
+  },
+  {
+    id: 'gmb-verified-sohni-vyas',
+    authorName: 'Dr. Sohni Vyas Roy',
+    authorPhotoUrl:
+      'https://lh3.googleusercontent.com/a-/ALV-UjVznb15F6ZfQ7KFB_V-yVH4Q3nUt15nPB3GVpyKCjHPN3UMbB6k=s50-c',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/108259623121484491125/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Indore Home Gardening Services & Live Plants',
+    rating: 5,
+    quote: 'Very good services and plants 👍🙂',
+    ownerReply:
+      'Thank you so much, Dr. Sohni ji, for your generous 5-star review! 🙏🌿 We are delighted that both our home gardening services and live plants met your expectations. At Mali India (Indore), helping your indoor, balcony & terrace garden thrive with healthy plants, 100% pure organic khaad (vermicompost, neem oil & neem khali), and attentive plant care is always our priority. Grateful for your trust!',
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-29T16:00:00.000Z',
+  },
+  {
+    id: 'gmb-verified-tanya-saini',
+    authorName: 'Tanya Saini',
+    authorPhotoUrl:
+      'https://lh3.googleusercontent.com/a-/ALV-UjVvjjWqtzR772rLA-1pUELofNpo9XfziXh4zU7M9VoxGdvwJVcB=s50-c',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/103668643414291816299/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Indore Home Gardening & Plant Care',
+    rating: 5,
+    quote: 'Good experience',
+    ownerReply:
+      "Thank you so much for sharing your 5-star review, Tanya ji! 😊 We're really happy you had a good experience with Mali India. From honest plant-care guidance and ₹99 Live Video Plant Clinic sessions to pure organic khaad and healthy live plants delivered from Indore across India, we're always here whenever your home garden needs care! 🌱",
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-29T09:50:00.000Z',
+  },
+  {
+    id: 'gmb-verified-shivam-dhangar',
+    authorName: 'Shivam Dhangar',
+    authorPhotoUrl:
+      'https://lh3.googleusercontent.com/a/ACg8ocLvm151qQ9UhlhdfehF4E7pBszl4S_aQpOfta2yfkl5apmWPwE=s50-c',
+    authorProfileUrl: 'https://www.google.com/maps/contrib/100554020797959787715/reviews',
+    city: 'Google Verified Review',
+    serviceUsed: 'Verified Google Rating',
+    rating: 5,
+    quote: '',
+    ratingOnly: true,
+    ownerReply:
+      'Thank you so much for the 5-star rating, Shivam ji! 🌱 Your support truly encourages our entire team at Mali India (Indore). Whenever you need home gardener (mali) visits in Indore, healthy indoor or outdoor live plants, 100% pure organic khaad, or quick advice via our ₹99 Live Video Plant Clinic, we are always glad to help!',
+    source: 'google',
+    verified: true,
+    createdAt: '2026-12-29T12:45:00.000Z',
   },
   {
     id: 'gmb-verified-jitu',

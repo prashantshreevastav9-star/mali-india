@@ -1,4 +1,10 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import {
   ArrowRight,
   BookOpen,
@@ -20,6 +26,7 @@ import {
   LivingCulturalHubSection,
 } from '../components/CulturalHeritageSections';
 import { KhaadProofAndCalculator } from '../components/KhaadProofAndCalculator';
+import { OrganicKhaadExplodedShowcase } from '../components/OrganicKhaadExplodedShowcase';
 import { PlantFinderQuiz } from '../components/PlantFinderQuiz';
 import { ProductCard } from '../components/ProductCard';
 import { INDIAN_PLANTS, PLANT_CATEGORIES } from '../data/indianPlants';
@@ -104,6 +111,17 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].home;
   const [heroSearch, setHeroSearch] = useState('');
+  const prefersReducedMotion = useReducedMotion();
+  const heroSectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress: heroScrollProgress } = useScroll({
+    target: heroSectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroSpecimenScale = useTransform(heroScrollProgress, [0, 1], [1, 1.1]);
+  const heroSpecimenY = useTransform(heroScrollProgress, [0, 1], [0, -18]);
+  const heroLeafDriftLeft = useTransform(heroScrollProgress, [0, 1], [0, -24]);
+  const heroLeafDriftRight = useTransform(heroScrollProgress, [0, 1], [0, 26]);
 
   const handleHeroSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,29 +145,46 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div>
-      {/* Heritage Courtyard Hero */}
-      <section className="relative pt-5 pb-10 sm:pt-10 lg:pt-12 lg:pb-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            {/* Left Editorial & Mobile-First Search Column */}
+      {/* Full-Bleed Low-Key Botanical Studio Hero (Edges-free specimen stage + Scroll Camera) */}
+      <section
+        ref={heroSectionRef}
+        className="relative w-full overflow-hidden bg-[#04140D] pt-7 pb-10 text-[#F7F5EE] sm:pt-11 sm:pb-14 lg:pt-14 lg:pb-16"
+      >
+        {/* Warm Radial Studio Spotlight + Rim Glow behind right Specimen */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 73% 48%, rgba(223, 157, 38, 0.22) 0%, rgba(15, 86, 54, 0.45) 36%, rgba(4, 20, 13, 0.98) 74%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#DF9D26]/40 to-transparent"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left Editorial & High-Contrast Instant Search Column */}
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#A84A2D]/30 bg-[#EDEAE0]/80 px-3.5 py-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#A84A2D]" />
-                <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#0C472D]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/60 px-3.5 py-1.5 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
+                <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F3C25A]">
                   {t.heroPill}
                 </span>
               </div>
 
-              <h1 className="mt-4 font-serif text-[2.35rem] font-medium leading-[1.06] tracking-tight text-[#0C472D] sm:text-5xl lg:text-[3.65rem]">
+              <h1 className="mt-4 font-serif text-[2.35rem] font-medium leading-[1.06] tracking-tight text-[#F7F5EE] sm:text-5xl lg:text-[3.65rem]">
                 {t.heroTitleStart}{' '}
-                <span className="italic font-normal text-[#A84A2D]">{t.heroTitleHighlight}</span>
+                <span className="italic font-normal text-[#F3C25A]">{t.heroTitleHighlight}</span>
               </h1>
 
-              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-[#4A5951] sm:text-base">
+              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-[#DDE6E0]/88 sm:text-base">
                 {t.heroSub}
               </p>
 
-              {/* Mobile-First Instant Plant Search Bar */}
+              {/* High-Contrast Instant Plant Search Bar */}
               <form
                 onSubmit={handleHeroSearchSubmit}
                 role="search"
@@ -157,7 +192,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 aria-label="Search live Indian plants"
                 className="mt-5 max-w-xl"
               >
-                <div className="flex items-center rounded-full border border-[#0C472D]/35 bg-[#FFFDF8] p-1.5 shadow-xs focus-within:border-[#0C472D] focus-within:ring-2 focus-within:ring-[#0C472D]/15">
+                <div className="flex items-center rounded-full border border-[#DF9D26]/45 bg-[#FFFDF8] p-1.5 shadow-[0_14px_34px_-16px_rgba(0,0,0,0.75)] focus-within:border-[#DF9D26] focus-within:ring-2 focus-within:ring-[#DF9D26]/35">
                   <Search className="ml-3 h-4 w-4 shrink-0 text-[#4A5951]" strokeWidth={1.6} aria-hidden="true" />
                   <input
                     id="hero-plant-search"
@@ -178,8 +213,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
 
                 {/* Quick Tap Multilingual Search Chips */}
-                <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar pb-1">
-                  <span className="shrink-0 text-[10.5px] font-medium text-[#4A5951]">
+                <div className="mt-3 flex items-center gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar pb-1">
+                  <span className="shrink-0 text-[10.5px] font-medium text-[#B7C9BE]">
                     {t.popularLabel}
                   </span>
                   {TRENDING_SEARCHES[lang].map((term) => (
@@ -187,7 +222,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       key={term.query}
                       type="button"
                       onClick={() => onNavigate('/plants', { searchQuery: term.query })}
-                      className="shrink-0 rounded-full border border-[#DCD6C8] bg-[#EDEAE0]/70 px-2.5 py-1 text-[11px] font-medium text-[#1C2621] hover:border-[#0C472D] hover:text-[#0C472D]"
+                      className="shrink-0 rounded-full border border-[#F7F5EE]/15 bg-[#0C472D]/50 px-2.5 py-1 text-[11px] font-medium text-[#EDEAE0] backdrop-blur-sm transition-colors hover:border-[#DF9D26] hover:text-[#F3C25A]"
                     >
                       {term.label}
                     </button>
@@ -200,126 +235,178 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('/plants')}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0C472D] px-6 py-3.5 text-sm font-medium text-[#F7F5EE] transition-colors hover:bg-[#083521]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#DF9D26] px-6 py-3.5 text-sm font-semibold text-[#04140D] shadow-[0_12px_28px_-12px_rgba(223,157,38,0.6)] transition-colors hover:bg-[#F3C25A]"
                 >
-                  <Sprout className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
+                  <Sprout className="h-4 w-4" strokeWidth={1.8} />
                   <span>{t.explorePlantsBtn}</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigate('/consult')}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0C472D] bg-[#F7F5EE] px-6 py-3.5 text-sm font-medium text-[#0C472D] transition-colors hover:bg-[#EDEAE0]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F7F5EE]/25 bg-[#0C472D]/45 px-6 py-3.5 text-sm font-medium text-[#F7F5EE] backdrop-blur-sm transition-colors hover:border-[#DF9D26]"
                 >
-                  <Stethoscope className="h-4 w-4 text-[#A84A2D]" strokeWidth={1.5} />
+                  <Stethoscope className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.6} />
                   <span>{t.bookVideoBtn}</span>
                 </button>
               </div>
             </div>
 
-            {/* Right Column: Editorial Sunlit Lucky Bamboo Specimen Photograph */}
+            {/* Right Full-Bleed Specimen Studio Stage: Oversized Behind-Subject Type + DOF Leaves + Scroll Camera */}
             <div className="lg:col-span-6">
-              <div className="relative mx-auto max-w-[460px]">
-                <div className="overflow-hidden rounded-t-[230px] rounded-b-3xl border border-[#DCD6C8] bg-[#FFFDF8] shadow-sm">
-                  {/* Unobstructed full photo showing crown leaves, ribbon, crystal bowl & pebbles */}
-                  <div className="relative aspect-[4/4.35] w-full overflow-hidden bg-[#EDEAE0]">
-                    <img
-                      src="/images/lucky-bamboo-hero.webp"
-                      alt="3-Tier Healthy Lucky Bamboo Plant in Glass Bowl — Mali India Indore"
-                      width={896}
-                      height={1200}
-                      fetchPriority="high"
-                      decoding="sync"
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </div>
+              <div className="relative mx-auto flex min-h-[380px] sm:min-h-[470px] lg:min-h-[530px] max-w-[540px] flex-col items-center justify-center">
+                {/* Warm Halo Spotlight directly behind Glass Bowl */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-1/2 h-[300px] w-[300px] sm:h-[390px] sm:w-[390px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  style={{
+                    background:
+                      'radial-gradient(circle, rgba(223,157,38,0.28) 0%, rgba(28,118,75,0.26) 44%, transparent 72%)',
+                  }}
+                />
 
-                  {/* Attached Botanical Specimen Placard cleanly below bowl */}
-                  <div className="border-t border-[#DCD6C8] bg-[#F7F5EE] p-4 sm:p-5">
-                    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                      <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#0C472D] uppercase">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
-                          {t.heroShowcase.specimenBadge}
-                        </span>
-                        <p className="mt-1.5 font-serif text-lg font-semibold leading-snug text-[#0C472D]">
-                          {t.heroShowcase.captionTitle}
-                        </p>
-                        <p className="text-[11px] text-[#4A5951]">{t.heroShowcase.captionSub}</p>
-                      </div>
+                {/* Type in the Scene: Oversized serif display words BEHIND the transparent plant cutout */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-6 sm:top-8 z-0 flex flex-col items-center justify-center text-center leading-[0.82] select-none"
+                >
+                  <span className="font-serif text-[4.4rem] sm:text-[6.2rem] lg:text-[6.8rem] font-semibold uppercase tracking-tight text-[#F7F5EE]/[0.11]">
+                    {lang === 'hi' ? 'शुभ' : 'VASTU'}
+                  </span>
+                  <span className="font-serif text-[4.1rem] sm:text-[5.7rem] lg:text-[6.4rem] font-semibold uppercase tracking-tight text-[#DF9D26]/[0.13]">
+                    {lang === 'hi' ? 'हरियाली' : 'BOTANIC'}
+                  </span>
+                </div>
 
-                      <div className="flex shrink-0 items-center gap-1.5">
-                        {luckyBambooProduct && (
-                          <button
-                            type="button"
-                            onClick={() => onQuickView(luckyBambooProduct)}
-                            className="rounded-full bg-[#0C472D] px-3.5 py-2 text-[11px] font-semibold text-[#F7F5EE] hover:bg-[#083521] whitespace-nowrap"
-                          >
-                            {t.heroShowcase.inspectBtn}
-                          </button>
-                        )}
+                {/* Blurred Foreground Leaf Bokeh (Shallow Depth-of-Field) */}
+                <motion.img
+                  src="/images/neem-leaf-1.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={365}
+                  height={334}
+                  decoding="async"
+                  style={prefersReducedMotion ? undefined : { y: heroLeafDriftLeft }}
+                  className="pointer-events-none absolute top-2 -left-2 sm:left-0 z-30 w-20 sm:w-28 opacity-75 blur-[2.5px] -rotate-12"
+                />
+                <motion.img
+                  src="/images/neem-leaf-2.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={398}
+                  height={364}
+                  decoding="async"
+                  style={prefersReducedMotion ? undefined : { y: heroLeafDriftRight }}
+                  className="pointer-events-none absolute bottom-20 -right-2 sm:right-0 z-30 w-24 sm:w-32 opacity-70 blur-[3px] rotate-12"
+                />
+
+                {/* Hero Cutout with Scroll-Linked Camera Dolly */}
+                <motion.div
+                  style={
+                    prefersReducedMotion
+                      ? undefined
+                      : { scale: heroSpecimenScale, y: heroSpecimenY }
+                  }
+                  className="relative z-20 flex items-center justify-center pb-14 sm:pb-16"
+                >
+                  <img
+                    src="/images/lucky-bamboo-cutout.webp"
+                    alt="3-Tier Healthy Lucky Bamboo Plant in Glass Bowl — Mali India Indore"
+                    width={556}
+                    height={957}
+                    fetchPriority="high"
+                    decoding="sync"
+                    className="h-[290px] sm:h-[365px] lg:h-[410px] w-auto object-contain drop-shadow-[0_26px_44px_rgba(0,0,0,0.8)]"
+                  />
+                </motion.div>
+
+                {/* Frameless Floating Frosted Studio HUD at bottom of stage */}
+                <div className="relative sm:absolute sm:bottom-0 sm:inset-x-2 z-30 w-full rounded-2xl border border-[#DF9D26]/30 bg-[#04140D]/80 p-3.5 sm:p-4 backdrop-blur-md shadow-[0_14px_32px_-12px_rgba(0,0,0,0.7)]">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0">
+                      <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#DF9D26] uppercase">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
+                        {t.heroShowcase.specimenBadge}
+                      </span>
+                      <p className="mt-0.5 font-serif text-base sm:text-lg font-semibold leading-snug text-[#F7F5EE] truncate">
+                        {t.heroShowcase.captionTitle}
+                      </p>
+                      <p className="text-[11px] text-[#B7C9BE]">{t.heroShowcase.captionSub}</p>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {luckyBambooProduct && (
                         <button
                           type="button"
-                          onClick={() => onBookCheckup('Lucky Bamboo water / yellowing care')}
-                          className="rounded-full border border-[#0C472D]/30 bg-[#FFFDF8] px-3.5 py-2 text-[11px] font-semibold text-[#0C472D] hover:border-[#0C472D] whitespace-nowrap"
+                          onClick={() => onQuickView(luckyBambooProduct)}
+                          className="rounded-full bg-[#DF9D26] px-3.5 py-2 text-[11px] font-bold text-[#04140D] hover:bg-[#F3C25A] whitespace-nowrap"
                         >
-                          {t.heroShowcase.bookBtn}
+                          {t.heroShowcase.inspectBtn}
                         </button>
-                      </div>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => onBookCheckup('Lucky Bamboo water / yellowing care')}
+                        className="rounded-full border border-[#F7F5EE]/25 bg-[#0C472D]/60 px-3.5 py-2 text-[11px] font-semibold text-[#F7F5EE] hover:border-[#DF9D26] whitespace-nowrap"
+                      >
+                        {t.heroShowcase.bookBtn}
+                      </button>
                     </div>
+                  </div>
 
-                    <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[#DCD6C8] pt-2.5">
-                      {t.heroShowcase.pills.map((pill) => (
-                        <span
-                          key={pill}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8]/70 bg-[#FFFDF8] px-2.5 py-0.5 text-[10px] font-medium text-[#1C2621]"
-                        >
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
-                          {pill}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#F7F5EE]/10 pt-2">
+                    {t.heroShowcase.pills.map((pill) => (
+                      <span
+                        key={pill}
+                        className="inline-flex items-center gap-1 rounded-full border border-[#F7F5EE]/15 bg-[#0C472D]/40 px-2.5 py-0.5 text-[10px] font-medium text-[#DDE6E0]"
+                      >
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
+                        {pill}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Trust Strip */}
-          <div className="mt-10 border-y border-[#DCD6C8] py-4 sm:py-5">
-            <div className="grid grid-cols-2 gap-y-4 gap-x-6 sm:grid-cols-4">
-              {t.trustMetrics.map((stat, idx) => {
-                const isInstaStat = idx === 3;
-                const displayVal = isInstaStat
-                  ? formatCompactCount(socialStats.followersCount)
-                  : stat.value;
-                return (
-                  <div
-                    key={stat.label}
-                    className={`flex items-center gap-2.5 ${
-                      idx > 0 ? 'sm:border-l sm:border-[#DCD6C8] sm:pl-6' : ''
-                    }`}
-                  >
-                    <span className="h-2 w-2 shrink-0 rounded-full bg-[#DF9D26]" />
-                    <div>
-                      <p className="font-serif text-xl sm:text-2xl font-semibold leading-none text-[#0C472D]">
-                        {displayVal}
+      {/* Warm Courtyard Trust Strip cleanly grounding the Dark Studio Hero */}
+      <section className="border-b border-[#DCD6C8] bg-[#F7F5EE] py-5 sm:py-6">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-y-4 gap-x-6 sm:grid-cols-4">
+            {t.trustMetrics.map((stat, idx) => {
+              const isInstaStat = idx === 3;
+              const displayVal = isInstaStat
+                ? formatCompactCount(socialStats.followersCount)
+                : stat.value;
+              return (
+                <div
+                  key={stat.label}
+                  className={`flex items-center gap-2.5 ${
+                    idx > 0 ? 'sm:border-l sm:border-[#DCD6C8] sm:pl-6' : ''
+                  }`}
+                >
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#DF9D26]" />
+                  <div>
+                    <p className="font-serif text-xl sm:text-2xl font-semibold leading-none text-[#0C472D]">
+                      {displayVal}
+                    </p>
+                    <p className="mt-1 text-[10.5px] sm:text-xs font-medium uppercase tracking-wider text-[#4A5951]">
+                      {stat.label}
+                    </p>
+                    {isInstaStat && socialStats.views90d > 0 && (
+                      <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#DF9D26]/20 px-2 py-0.5 text-[10px] font-semibold text-[#0C472D]">
+                        {formatViewsCount(socialStats.views90d, lang)}{' '}
+                        {lang === 'hi' ? 'व्यूज़ (90 दिन)' : 'views (90 days)'}
                       </p>
-                      <p className="mt-1 text-[10.5px] sm:text-xs font-medium uppercase tracking-wider text-[#4A5951]">
-                        {stat.label}
-                      </p>
-                      {isInstaStat && socialStats.views90d > 0 && (
-                        <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#DF9D26]/20 px-2 py-0.5 text-[10px] font-semibold text-[#0C472D]">
-                          {formatViewsCount(socialStats.views90d, lang)}{' '}
-                          {lang === 'hi' ? 'व्यूज़ (90 दिन)' : 'views (90 days)'}
-                        </p>
-                      )}
-                    </div>
+                    )}
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -398,6 +485,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* Interactive 6-Layer Exploded Vermicompost Anatomy Studio */}
+      <OrganicKhaadExplodedShowcase onAddToCart={onAddToCart} onQuickView={onQuickView} />
 
       {/* 60-Second Asli vs Nakli Khaad Test + Smart Gamla Dose Calculator */}
       <KhaadProofAndCalculator onAddToCart={onAddToCart} onNavigate={onNavigate} />

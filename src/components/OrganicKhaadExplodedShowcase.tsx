@@ -57,8 +57,8 @@ const SHOWCASE_COPY: Record<
     headingStart: 'Inside Every Pouch of',
     headingHighlight: 'Pure Vermicompost',
     sub: 'No charcoal dye, no sawdust, no municipal sludge. Explore the four aerated layers inside every ₹149 Mali India pack that revive root oxygen naturally.',
-    bgWordTop: 'SHUDDH',
-    bgWordBottom: 'KHAAD',
+    bgWordTop: 'PURE',
+    bgWordBottom: 'VERMICOMPOST',
     explodeBtn: 'Exploded View',
     assembleBtn: 'Assembled Pack',
     scrollHint: 'Scroll zooms macro camera • Tap any layer',
@@ -107,7 +107,7 @@ const SHOWCASE_COPY: Record<
     headingHighlight: 'असली केचुआ खाद',
     sub: 'कोई काला रंग नहीं, कोई लकड़ी बुरादा या नाली कीचड़ नहीं। देखें ₹149 के हर माली इंडिया पैक की 4 जीवित परतें जो जड़ों में तुरंत जान डालती हैं।',
     bgWordTop: 'शुद्ध',
-    bgWordBottom: 'खाद',
+    bgWordBottom: 'वर्मीकम्पोस्ट',
     explodeBtn: 'लेयर्स खोलें',
     assembleBtn: 'बंद पैक देखें',
     scrollHint: 'स्क्रॉल पर मैक्रो ज़ूम • किसी भी लेयर पर टैप करें',
@@ -155,8 +155,8 @@ const SHOWCASE_COPY: Record<
     headingStart: 'Har Pouch Ke Andar Ka',
     headingHighlight: 'Shuddh Vermicompost',
     sub: 'Na kaala rang, na lakdi ka burada aur na kachre ki milawat. Dekhein sirf ₹149 wale har Mali India pack ke andar ki 4 asli layers.',
-    bgWordTop: 'ASLI',
-    bgWordBottom: 'KHAAD',
+    bgWordTop: 'PURE',
+    bgWordBottom: 'VERMICOMPOST',
     explodeBtn: 'Exploded View',
     assembleBtn: 'Band Pack',
     scrollHint: 'Scroll par macro camera zoom • Layer par tap karein',
@@ -379,33 +379,39 @@ export const OrganicKhaadExplodedShowcase: React.FC<
             )}
           </div>
 
-          {/* Right Stage: Full-Bleed Exploded Layers + Type in the Scene + DOF + Scroll Zoom */}
+          {/* Right Stage: Crisp Upper Type-in-Scene + Exploded Layers + DOF + Scroll Zoom */}
           <div className="relative lg:col-span-7">
-            <div className="relative mx-auto flex min-h-[430px] sm:min-h-[540px] max-w-2xl items-center justify-center select-none">
+            <div className="relative mx-auto flex min-h-[480px] sm:min-h-[600px] max-w-2xl flex-col items-center justify-start select-none">
               {/* Warm studio spotlight halo behind subject */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-[340px] w-[340px] sm:h-[440px] sm:w-[440px] rounded-full opacity-90"
+                className="pointer-events-none absolute top-[55%] left-1/2 h-[330px] w-[330px] sm:h-[430px] sm:w-[430px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-90"
                 style={{
                   background:
                     'radial-gradient(circle, rgba(223,157,38,0.26) 0%, rgba(25,114,74,0.34) 42%, transparent 72%)',
                 }}
               />
 
-              {/* Skill 3: Type in the Scene layered BEHIND the cutouts */}
+              {/* Skill 3: High-contrast PURE VERMICOMPOST placed cleanly in upper zone so top layers overlap only its lower edge */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center overflow-hidden leading-[0.82]"
+                className="pointer-events-none absolute inset-x-0 top-0 sm:top-2 z-10 flex flex-col items-center text-center leading-[0.88] overflow-hidden"
               >
-                <span className="font-serif text-[4.6rem] sm:text-[7.2rem] lg:text-[8.2rem] font-semibold uppercase tracking-tight text-[#F7F5EE]/[0.09]">
+                <span
+                  className="font-serif text-[3.1rem] sm:text-[4.4rem] lg:text-[5rem] font-semibold uppercase tracking-tight text-[#F7F5EE]/95"
+                  style={{ textShadow: '0 8px 28px rgba(4, 21, 13, 0.92)' }}
+                >
                   {c.bgWordTop}
                 </span>
-                <span className="font-serif text-[4.9rem] sm:text-[7.6rem] lg:text-[8.6rem] font-semibold uppercase tracking-tight text-[#DF9D26]/[0.11]">
+                <span
+                  className="font-serif text-[2.05rem] sm:text-[3.05rem] lg:text-[3.5rem] font-semibold uppercase tracking-[0.04em] text-[#F3C25A]/92"
+                  style={{ textShadow: '0 8px 28px rgba(4, 21, 13, 0.92)' }}
+                >
                   {c.bgWordBottom}
                 </span>
               </div>
 
-              {/* Skill 4: Shallow Depth-of-Field blurred foreground leaves */}
+              {/* Skill 4: Shallow Depth-of-Field blurred foreground leaves kept cleanly at outer edges */}
               <motion.img
                 src="/images/neem-leaf-1.webp"
                 alt=""
@@ -415,7 +421,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                 loading="eager"
                 decoding="async"
                 style={prefersReducedMotion ? undefined : { y: leafDriftTop }}
-                className="pointer-events-none absolute -top-2 -left-4 sm:-left-6 z-30 w-24 sm:w-32 opacity-75 blur-[2.5px] -rotate-12"
+                className="pointer-events-none absolute top-28 -left-5 sm:-left-6 z-30 w-20 sm:w-28 opacity-65 blur-[2.5px] -rotate-12"
               />
               <motion.img
                 src="/images/neem-leaf-2.webp"
@@ -426,13 +432,13 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                 loading="eager"
                 decoding="async"
                 style={prefersReducedMotion ? undefined : { y: leafDriftBottom }}
-                className="pointer-events-none absolute bottom-4 -right-3 sm:-right-6 z-30 w-28 sm:w-36 opacity-70 blur-[3px] rotate-12"
+                className="pointer-events-none absolute bottom-10 -right-4 sm:-right-6 z-30 w-24 sm:w-32 opacity-60 blur-[3px] rotate-12"
               />
 
-              {/* Skill 5 & 6: Scroll-Zoom Macro Camera + Exploded Botanical Stack */}
+              {/* Skill 5 & 6: Scroll-Zoom Macro Camera + Exploded Botanical Stack framed below upper title */}
               <motion.div
                 style={prefersReducedMotion ? undefined : { scale: cameraScale }}
-                className="relative z-20 flex w-full flex-col items-center justify-center py-6"
+                className="relative z-20 flex w-full flex-col items-center justify-center pt-28 sm:pt-36 pb-14"
               >
                 {/* Layer 1: Microbes / Fresh Neem Leaves Crown */}
                 <motion.button
@@ -443,7 +449,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                     prefersReducedMotion
                       ? undefined
                       : exploded
-                        ? { y: -92, scale: activeLayer === 'microbes' ? 1.08 : 1, opacity: 1 }
+                        ? { y: -20, scale: activeLayer === 'microbes' ? 1.08 : 1, opacity: 1 }
                         : { y: 36, scale: 0.72, opacity: 0 }
                   }
                   transition={{ type: 'spring', stiffness: 170, damping: 22 }}
@@ -456,7 +462,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                     height={334}
                     loading="eager"
                     decoding="async"
-                    className={`w-28 sm:w-36 drop-shadow-[0_14px_24px_rgba(0,0,0,0.65)] transition-all ${
+                    className={`w-24 sm:w-32 drop-shadow-[0_14px_24px_rgba(0,0,0,0.65)] transition-all ${
                       activeLayer === 'microbes'
                         ? 'brightness-110'
                         : 'opacity-90'
@@ -473,11 +479,11 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                     prefersReducedMotion
                       ? undefined
                       : exploded
-                        ? { y: -56, scale: activeLayer === 'humus' ? 1.06 : 1, opacity: 1 }
+                        ? { y: -8, scale: activeLayer === 'humus' ? 1.06 : 1, opacity: 1 }
                         : { y: 18, scale: 0.78, opacity: 0 }
                   }
                   transition={{ type: 'spring', stiffness: 170, damping: 22, delay: 0.03 }}
-                  className="relative z-20 -mt-6 focus:outline-none"
+                  className="relative z-20 -mt-5 focus:outline-none"
                 >
                   <img
                     src="/images/layer-vermicompost-granules.webp"
@@ -486,7 +492,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                     height={489}
                     loading="eager"
                     decoding="async"
-                    className={`w-52 sm:w-72 drop-shadow-[0_18px_28px_rgba(0,0,0,0.75)] transition-all ${
+                    className={`w-48 sm:w-64 drop-shadow-[0_18px_28px_rgba(0,0,0,0.75)] transition-all ${
                       activeLayer === 'humus' ? 'brightness-110' : 'opacity-95'
                     }`}
                   />
@@ -502,13 +508,13 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                       ? undefined
                       : exploded
                         ? {
-                            y: -12,
+                            y: 8,
                             scale: activeLayer === 'pouch' ? 1.03 : 0.96,
                           }
-                        : { y: 0, scale: 1.08 }
+                        : { y: -12, scale: 1.08 }
                   }
                   transition={{ type: 'spring', stiffness: 170, damping: 22, delay: 0.05 }}
-                  className="relative z-20 -mt-10 focus:outline-none"
+                  className="relative z-20 -mt-8 focus:outline-none"
                 >
                   <img
                     src="/images/vermicompost-pouch-cutout.webp"
@@ -517,7 +523,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                     height={686}
                     loading="eager"
                     decoding="async"
-                    className="w-40 sm:w-52 lg:w-56 drop-shadow-[0_24px_40px_rgba(0,0,0,0.85)]"
+                    className="w-36 sm:w-48 lg:w-52 drop-shadow-[0_24px_40px_rgba(0,0,0,0.85)]"
                   />
                 </motion.button>
 
@@ -530,11 +536,11 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                     prefersReducedMotion
                       ? undefined
                       : exploded
-                        ? { y: 12, scale: activeLayer === 'roots' ? 1.06 : 1, opacity: 1 }
+                        ? { y: 22, scale: activeLayer === 'roots' ? 1.06 : 1, opacity: 1 }
                         : { y: -38, scale: 0.72, opacity: 0 }
                   }
                   transition={{ type: 'spring', stiffness: 170, damping: 22, delay: 0.07 }}
-                  className="relative z-10 -mt-8 focus:outline-none"
+                  className="relative z-10 -mt-7 focus:outline-none"
                 >
                   <img
                     src="/images/layer-humic-roots.webp"
@@ -543,21 +549,21 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                     height={455}
                     loading="eager"
                     decoding="async"
-                    className={`w-56 sm:w-80 drop-shadow-[0_18px_30px_rgba(0,0,0,0.8)] transition-all ${
+                    className={`w-52 sm:w-72 drop-shadow-[0_18px_30px_rgba(0,0,0,0.8)] transition-all ${
                       activeLayer === 'roots' ? 'brightness-110' : 'opacity-95'
                     }`}
                   />
                 </motion.button>
 
-                {/* Desktop Architectural Leader Callouts (hidden on < sm so mobile stays clean) */}
+                {/* Desktop Architectural Leader Callouts (aligned to clean lower stack zone) */}
                 {exploded && (
                   <div className="pointer-events-none hidden sm:block">
                     {(
                       [
-                        { idx: 0, pos: 'top-10 right-0 lg:-right-2', rightSide: true, animX: 12 },
-                        { idx: 1, pos: 'top-[34%] -left-2 lg:-left-4', rightSide: false, animX: -12 },
-                        { idx: 2, pos: 'top-[57%] right-0 lg:-right-2', rightSide: true, animX: 12 },
-                        { idx: 3, pos: 'bottom-16 -left-2 lg:-left-4', rightSide: false, animX: -12 },
+                        { idx: 0, pos: 'top-32 right-0 lg:-right-2', rightSide: true, animX: 12 },
+                        { idx: 1, pos: 'top-[39%] -left-2 lg:-left-4', rightSide: false, animX: -12 },
+                        { idx: 2, pos: 'top-[62%] right-0 lg:-right-2', rightSide: true, animX: 12 },
+                        { idx: 3, pos: 'bottom-12 -left-2 lg:-left-4', rightSide: false, animX: -12 },
                       ] as const
                     ).map(({ idx, pos, rightSide, animX }) => {
                       const layer = c.layers[idx];

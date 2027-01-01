@@ -253,33 +253,39 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            {/* Right Full-Bleed Specimen Studio Stage: Oversized Behind-Subject Type + DOF Leaves + Scroll Camera */}
+            {/* Right Full-Bleed Specimen Studio Stage: Crisp Upper Type-in-Scene + DOF Leaves + Scroll Camera */}
             <div className="lg:col-span-6">
-              <div className="relative mx-auto flex min-h-[380px] sm:min-h-[470px] lg:min-h-[530px] max-w-[540px] flex-col items-center justify-center">
+              <div className="relative mx-auto flex min-h-[450px] sm:min-h-[530px] lg:min-h-[575px] max-w-[540px] flex-col items-center justify-start">
                 {/* Warm Halo Spotlight directly behind Glass Bowl */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-1/2 h-[300px] w-[300px] sm:h-[390px] sm:w-[390px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+                  className="pointer-events-none absolute top-[54%] left-1/2 h-[310px] w-[310px] sm:h-[400px] sm:w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full"
                   style={{
                     background:
-                      'radial-gradient(circle, rgba(223,157,38,0.28) 0%, rgba(28,118,75,0.26) 44%, transparent 72%)',
+                      'radial-gradient(circle, rgba(223,157,38,0.28) 0%, rgba(28,118,75,0.28) 44%, transparent 72%)',
                   }}
                 />
 
-                {/* Type in the Scene: Oversized serif display words BEHIND the transparent plant cutout */}
+                {/* Type in the Scene: Bright crisp display name placed cleanly in upper zone so Bamboo tips only kiss the bottom edge */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-6 sm:top-8 z-0 flex flex-col items-center justify-center text-center leading-[0.82] select-none"
+                  className="pointer-events-none absolute inset-x-0 top-1 sm:top-2 z-10 flex flex-col items-center text-center leading-[0.86] select-none"
                 >
-                  <span className="font-serif text-[4.4rem] sm:text-[6.2rem] lg:text-[6.8rem] font-semibold uppercase tracking-tight text-[#F7F5EE]/[0.11]">
-                    {lang === 'hi' ? 'शुभ' : 'VASTU'}
+                  <span
+                    className="font-serif text-[3.5rem] sm:text-[4.8rem] lg:text-[5.2rem] font-semibold uppercase tracking-tight text-[#F7F5EE]/95"
+                    style={{ textShadow: '0 8px 28px rgba(4, 20, 13, 0.92)' }}
+                  >
+                    {lang === 'hi' ? 'लकी' : 'LUCKY'}
                   </span>
-                  <span className="font-serif text-[4.1rem] sm:text-[5.7rem] lg:text-[6.4rem] font-semibold uppercase tracking-tight text-[#DF9D26]/[0.13]">
-                    {lang === 'hi' ? 'हरियाली' : 'BOTANIC'}
+                  <span
+                    className="font-serif text-[3.3rem] sm:text-[4.5rem] lg:text-[4.9rem] font-semibold uppercase tracking-tight text-[#F3C25A]/92"
+                    style={{ textShadow: '0 8px 28px rgba(4, 20, 13, 0.92)' }}
+                  >
+                    {lang === 'hi' ? 'बैंबू' : 'BAMBOO'}
                   </span>
                 </div>
 
-                {/* Blurred Foreground Leaf Bokeh (Shallow Depth-of-Field) */}
+                {/* Blurred Foreground Leaf Bokeh (Shallow Depth-of-Field at outer corners) */}
                 <motion.img
                   src="/images/neem-leaf-1.webp"
                   alt=""
@@ -288,7 +294,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   height={334}
                   decoding="async"
                   style={prefersReducedMotion ? undefined : { y: heroLeafDriftLeft }}
-                  className="pointer-events-none absolute top-2 -left-2 sm:left-0 z-30 w-20 sm:w-28 opacity-75 blur-[2.5px] -rotate-12"
+                  className="pointer-events-none absolute top-24 -left-3 sm:left-0 z-30 w-20 sm:w-24 opacity-65 blur-[2.5px] -rotate-12"
                 />
                 <motion.img
                   src="/images/neem-leaf-2.webp"
@@ -298,17 +304,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                   height={364}
                   decoding="async"
                   style={prefersReducedMotion ? undefined : { y: heroLeafDriftRight }}
-                  className="pointer-events-none absolute bottom-20 -right-2 sm:right-0 z-30 w-24 sm:w-32 opacity-70 blur-[3px] rotate-12"
+                  className="pointer-events-none absolute bottom-28 -right-3 sm:right-0 z-30 w-24 sm:w-28 opacity-60 blur-[3px] rotate-12"
                 />
 
-                {/* Hero Cutout with Scroll-Linked Camera Dolly */}
+                {/* Hero Cutout with Scroll-Linked Camera Dolly — framed below top line so LUCKY BAMBOO reads crisply */}
                 <motion.div
                   style={
                     prefersReducedMotion
                       ? undefined
                       : { scale: heroSpecimenScale, y: heroSpecimenY }
                   }
-                  className="relative z-20 flex items-center justify-center pb-14 sm:pb-16"
+                  className="relative z-20 flex items-center justify-center pt-24 sm:pt-32 lg:pt-36 pb-4"
                 >
                   <img
                     src="/images/lucky-bamboo-cutout.webp"
@@ -317,12 +323,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                     height={957}
                     fetchPriority="high"
                     decoding="sync"
-                    className="h-[290px] sm:h-[365px] lg:h-[410px] w-auto object-contain drop-shadow-[0_26px_44px_rgba(0,0,0,0.8)]"
+                    className="h-[295px] sm:h-[360px] lg:h-[400px] w-auto object-contain drop-shadow-[0_26px_44px_rgba(0,0,0,0.85)]"
                   />
                 </motion.div>
 
-                {/* Frameless Floating Frosted Studio HUD at bottom of stage */}
-                <div className="relative sm:absolute sm:bottom-0 sm:inset-x-2 z-30 w-full rounded-2xl border border-[#DF9D26]/30 bg-[#04140D]/80 p-3.5 sm:p-4 backdrop-blur-md shadow-[0_14px_32px_-12px_rgba(0,0,0,0.7)]">
+                {/* Frameless Floating Frosted Studio HUD cleanly below Glass Bowl on all viewports */}
+                <div className="relative z-30 mt-3 sm:mt-4 w-full rounded-2xl border border-[#DF9D26]/30 bg-[#04140D]/82 p-3.5 sm:p-4 backdrop-blur-md shadow-[0_14px_32px_-12px_rgba(0,0,0,0.75)]">
                   <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
                       <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-[#DF9D26] uppercase">

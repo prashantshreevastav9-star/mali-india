@@ -94,8 +94,30 @@
   background: #4A5951;
 }
 
+@keyframes mali-marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-mali-marquee {
+  animation: mali-marquee-x 42s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .animate-mali-marquee,
+.animate-mali-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-mali-marquee {
+    animation: none;
   }
 }

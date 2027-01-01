@@ -18,6 +18,7 @@ import type { AdminOverviewResponse } from '../../utils/api';
 import { getIstDateIso } from '../../utils/dates';
 import { formatINR } from '../../utils/format';
 import { InstagramIcon } from '../InstagramIcon';
+import { ADMIN_PANEL, ADMIN_SUBPANEL } from './adminTheme';
 
 export type DashboardJumpTab =
   | 'overview'
@@ -160,20 +161,20 @@ export const AdminCommandOverview: React.FC<AdminCommandOverviewProps> = ({ data
         <button
           type="button"
           onClick={() => onJumpTab('profit')}
-          className="courtyard-card rounded-2xl p-4 text-left transition hover:border-[#0C472D]/50"
+          className={`${ADMIN_PANEL} p-4 text-left transition hover:border-[#DF9D26]/55`}
         >
-          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#4A5951]">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#B7C9BE]">
             <span>Net Profit (Live)</span>
-            <Wallet className="h-3.5 w-3.5 text-[#0C472D]" />
+            <Wallet className="h-3.5 w-3.5 text-[#DF9D26]" />
           </div>
           <p
             className={`mt-1 font-serif text-2xl font-semibold ${
-              analytics.netProfit >= 0 ? 'text-[#0C472D]' : 'text-[#8E1B24]'
+              analytics.netProfit >= 0 ? 'text-[#86EFAC]' : 'text-[#FDA4AF]'
             }`}
           >
             {formatINR(analytics.netProfit)}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#4A5951]">
+          <p className="mt-0.5 text-[11px] text-[#B7C9BE]">
             Sales {formatINR(analytics.grossConfirmed)} − Exp {formatINR(analytics.totalExpenses)}
           </p>
         </button>
@@ -181,19 +182,19 @@ export const AdminCommandOverview: React.FC<AdminCommandOverviewProps> = ({ data
         <button
           type="button"
           onClick={() => onJumpTab('orders')}
-          className="courtyard-card rounded-2xl p-4 text-left transition hover:border-[#0C472D]/50"
+          className={`${ADMIN_PANEL} p-4 text-left transition hover:border-[#DF9D26]/55`}
         >
-          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#4A5951]">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#B7C9BE]">
             <span>Today Orders</span>
-            <TrendingUp className="h-3.5 w-3.5 text-[#0C472D]" />
+            <TrendingUp className="h-3.5 w-3.5 text-[#DF9D26]" />
           </div>
-          <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
+          <p className="mt-1 font-serif text-2xl font-semibold text-[#F7F5EE]">
             {analytics.todayOrderCount}{' '}
-            <span className="text-sm font-sans font-normal text-[#4A5951]">
+            <span className="text-sm font-sans font-normal text-[#F3C25A]">
               ({formatINR(analytics.todaySalesInr)})
             </span>
           </p>
-          <p className="mt-0.5 text-[11px] text-[#4A5951]">
+          <p className="mt-0.5 text-[11px] text-[#B7C9BE]">
             Avg Order Value: {analytics.avgOrderValue ? formatINR(analytics.avgOrderValue) : '—'}
           </p>
         </button>
@@ -201,16 +202,16 @@ export const AdminCommandOverview: React.FC<AdminCommandOverviewProps> = ({ data
         <button
           type="button"
           onClick={() => onJumpTab('crm')}
-          className="courtyard-card rounded-2xl p-4 text-left transition hover:border-[#0C472D]/50"
+          className={`${ADMIN_PANEL} p-4 text-left transition hover:border-[#DF9D26]/55`}
         >
-          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#4A5951]">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#B7C9BE]">
             <span>Unique Buyers/Leads</span>
-            <Users className="h-3.5 w-3.5 text-[#0C472D]" />
+            <Users className="h-3.5 w-3.5 text-[#DF9D26]" />
           </div>
-          <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
+          <p className="mt-1 font-serif text-2xl font-semibold text-[#F7F5EE]">
             {analytics.uniqueContacts}
           </p>
-          <p className="mt-0.5 text-[11px] text-[#4A5951]">
+          <p className="mt-0.5 text-[11px] text-[#B7C9BE]">
             UPI: {analytics.upiOrders} • COD: {analytics.codOrders}
           </p>
         </button>
@@ -218,17 +219,17 @@ export const AdminCommandOverview: React.FC<AdminCommandOverviewProps> = ({ data
         <button
           type="button"
           onClick={() => onJumpTab('growth')}
-          className="courtyard-card rounded-2xl p-4 text-left transition hover:border-[#0C472D]/50"
+          className={`${ADMIN_PANEL} p-4 text-left transition hover:border-[#DF9D26]/55`}
         >
-          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#4A5951]">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[#B7C9BE]">
             <span>IG &amp; Google Trust</span>
-            <InstagramIcon className="h-3.5 w-3.5 text-[#0C472D]" />
+            <InstagramIcon className="h-3.5 w-3.5 text-[#DF9D26]" />
           </div>
-          <p className="mt-1 font-serif text-2xl font-semibold text-[#0C472D]">
+          <p className="mt-1 font-serif text-2xl font-semibold text-[#F7F5EE]">
             {gmbRating.toFixed(1)}★{' '}
-            <span className="text-xs font-sans font-normal text-[#4A5951]">({gmbCount} GMB)</span>
+            <span className="text-xs font-sans font-normal text-[#B7C9BE]">({gmbCount} GMB)</span>
           </p>
-          <p className="mt-0.5 text-[11px] text-[#4A5951]">
+          <p className="mt-0.5 text-[11px] text-[#B7C9BE]">
             IG: {((data.socialStats?.followersCount ?? 74000) / 1000).toFixed(1)}K followers
           </p>
         </button>
@@ -236,12 +237,12 @@ export const AdminCommandOverview: React.FC<AdminCommandOverviewProps> = ({ data
 
       {/* Daily Action Queue + External Console Deck */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="courtyard-card rounded-2xl p-5 lg:col-span-7 space-y-3">
+        <div className={`${ADMIN_PANEL} p-5 lg:col-span-7 space-y-3`}>
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-lg font-medium text-[#0C472D]">
+            <h2 className="font-serif text-lg font-medium text-[#F7F5EE]">
               आज के ज़रूरी काम (Action Queue)
             </h2>
-            <span className="rounded-full bg-[#EDEAE0] px-2.5 py-0.5 text-[11px] font-semibold text-[#0C472D]">
+            <span className="rounded-full border border-[#4ADE80]/30 bg-[#14532D]/60 px-2.5 py-0.5 text-[11px] font-semibold text-[#86EFAC]">
               Live Synced
             </span>
           </div>
@@ -250,81 +251,81 @@ export const AdminCommandOverview: React.FC<AdminCommandOverviewProps> = ({ data
             <button
               type="button"
               onClick={() => onJumpTab('orders', true)}
-              className="flex items-center justify-between rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 hover:border-[#0C472D]"
+              className={`flex items-center justify-between ${ADMIN_SUBPANEL} px-3.5 py-2.5 transition-colors hover:border-[#DF9D26]/60`}
             >
-              <span className="flex items-center gap-2 font-medium text-[#1C2621]">
-                <Package className="h-4 w-4 text-[#A84A2D]" />
+              <span className="flex items-center gap-2 font-medium text-[#F7F5EE]">
+                <Package className="h-4 w-4 text-[#F3C25A]" />
                 Pending Orders ({data.stats.pendingOrders})
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#0C472D]" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DF9D26]" />
             </button>
 
             <button
               type="button"
               onClick={() => onJumpTab('bookings', true)}
-              className="flex items-center justify-between rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 hover:border-[#0C472D]"
+              className={`flex items-center justify-between ${ADMIN_SUBPANEL} px-3.5 py-2.5 transition-colors hover:border-[#DF9D26]/60`}
             >
-              <span className="flex items-center gap-2 font-medium text-[#1C2621]">
-                <Phone className="h-4 w-4 text-[#A84A2D]" />
+              <span className="flex items-center gap-2 font-medium text-[#F7F5EE]">
+                <Phone className="h-4 w-4 text-[#F3C25A]" />
                 Pending ₹99 Video Calls ({data.stats.pendingBookings})
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#0C472D]" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DF9D26]" />
             </button>
 
             <button
               type="button"
               onClick={() => onJumpTab('enquiries', true)}
-              className="flex items-center justify-between rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 hover:border-[#0C472D]"
+              className={`flex items-center justify-between ${ADMIN_SUBPANEL} px-3.5 py-2.5 transition-colors hover:border-[#DF9D26]/60`}
             >
-              <span className="flex items-center gap-2 font-medium text-[#1C2621]">
-                <MapPin className="h-4 w-4 text-[#0C472D]" />
+              <span className="flex items-center gap-2 font-medium text-[#F7F5EE]">
+                <MapPin className="h-4 w-4 text-[#86EFAC]" />
                 Indore Mali Leads ({data.enquiries.filter((e) => e.status === 'new').length} new)
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#0C472D]" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DF9D26]" />
             </button>
 
             <button
               type="button"
               onClick={() => onJumpTab('tasks')}
-              className="flex items-center justify-between rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 hover:border-[#0C472D]"
+              className={`flex items-center justify-between ${ADMIN_SUBPANEL} px-3.5 py-2.5 transition-colors hover:border-[#DF9D26]/60`}
             >
-              <span className="flex items-center gap-2 font-medium text-[#1C2621]">
-                <ClipboardList className="h-4 w-4 text-[#0C472D]" />
+              <span className="flex items-center gap-2 font-medium text-[#F7F5EE]">
+                <ClipboardList className="h-4 w-4 text-[#86EFAC]" />
                 Open Tasks ({analytics.openTasksCount}
                 {analytics.highTasksCount > 0 ? `, ${analytics.highTasksCount} urgent` : ''})
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#0C472D]" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DF9D26]" />
             </button>
 
             <button
               type="button"
               onClick={() => onJumpTab('reviews', true)}
-              className="flex items-center justify-between rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 hover:border-[#0C472D]"
+              className={`flex items-center justify-between ${ADMIN_SUBPANEL} px-3.5 py-2.5 transition-colors hover:border-[#DF9D26]/60`}
             >
-              <span className="flex items-center gap-2 font-medium text-[#1C2621]">
-                <CheckCircle2 className="h-4 w-4 text-[#0C472D]" />
+              <span className="flex items-center gap-2 font-medium text-[#F7F5EE]">
+                <CheckCircle2 className="h-4 w-4 text-[#86EFAC]" />
                 Pending Site Reviews ({data.stats.pendingReviews})
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#0C472D]" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DF9D26]" />
             </button>
 
             <button
               type="button"
               onClick={() => onJumpTab('orders', true)}
-              className="flex items-center justify-between rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 hover:border-[#0C472D]"
+              className={`flex items-center justify-between ${ADMIN_SUBPANEL} px-3.5 py-2.5 transition-colors hover:border-[#DF9D26]/60`}
             >
-              <span className="flex items-center gap-2 font-medium text-[#1C2621]">
+              <span className="flex items-center gap-2 font-medium text-[#F7F5EE]">
                 <AlertCircle className="h-4 w-4 text-[#DF9D26]" />
                 UTR Slip Verification ({analytics.pendingUtrCount})
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[#0C472D]" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#DF9D26]" />
             </button>
           </div>
         </div>
 
         {/* All Tools 1-Click Launcher */}
-        <div className="courtyard-card rounded-2xl p-5 lg:col-span-5 space-y-3">
-          <h2 className="font-serif text-lg font-medium text-[#0C472D]">
+        <div className={`${ADMIN_PANEL} p-5 lg:col-span-5 space-y-3`}>
+          <h2 className="font-serif text-lg font-medium text-[#F7F5EE]">
             Direct Control Links (Sab Kuch Ek Jagah)
           </h2>
           <div className="grid grid-cols-2 gap-2 text-xs">
@@ -343,10 +344,10 @@ export const AdminCommandOverview: React.FC<AdminCommandOverviewProps> = ({ data
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-between rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-2 font-semibold text-[#0C472D] hover:bg-[#F7F5EE]"
+                className={`inline-flex items-center justify-between ${ADMIN_SUBPANEL} px-3 py-2 font-semibold text-[#F3C25A] transition-colors hover:border-[#DF9D26]/65 hover:bg-[#0C472D]/70`}
               >
                 <span className="truncate">{item.label}</span>
-                <ExternalLink className="h-3 w-3 shrink-0" />
+                <ExternalLink className="h-3 w-3 shrink-0 text-[#DF9D26]" />
               </a>
             ))}
           </div>
@@ -355,18 +356,18 @@ export const AdminCommandOverview: React.FC<AdminCommandOverviewProps> = ({ data
 
       {/* 14-Day Revenue Trend + Top Products & Cities */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="courtyard-card rounded-2xl p-5 lg:col-span-6 space-y-3">
+        <div className={`${ADMIN_PANEL} p-5 lg:col-span-6 space-y-3`}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <BarChart3 className="h-4 w-4 text-[#0C472D]" />
-              <h2 className="font-serif text-lg font-medium text-[#0C472D]">
+              <BarChart3 className="h-4 w-4 text-[#DF9D26]" />
+              <h2 className="font-serif text-lg font-medium text-[#F7F5EE]">
                 Last 14 Days Orders Trend (IST)
               </h2>
             </div>
-            <span className="text-[11px] text-[#4A5951]">Excludes cancelled</span>
+            <span className="text-[11px] text-[#B7C9BE]">Excludes cancelled</span>
           </div>
 
-          <div className="flex h-36 items-end gap-1.5 rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] p-3 pt-6">
+          <div className={`flex h-36 items-end gap-1.5 ${ADMIN_SUBPANEL} p-3 pt-6`}>
             {analytics.dailySeries.map((day) => {
               const pct = Math.max(4, Math.round((day.revenue / analytics.maxDayRev) * 100));
               return (
@@ -379,42 +380,44 @@ export const AdminCommandOverview: React.FC<AdminCommandOverviewProps> = ({ data
                     <div
                       style={{ height: `${pct}%` }}
                       className={`w-full rounded-t transition-all ${
-                        day.revenue > 0 ? 'bg-[#0C472D]' : 'bg-[#DCD6C8]/60'
+                        day.revenue > 0
+                          ? 'bg-gradient-to-t from-[#0C472D] via-[#DF9D26] to-[#F3C25A]'
+                          : 'bg-[#164631]/45'
                       }`}
                     />
                   </div>
-                  <span className="text-[9px] font-mono text-[#4A5951]">{day.label.slice(3)}</span>
+                  <span className="text-[9px] font-mono text-[#B7C9BE]">{day.label.slice(3)}</span>
                 </div>
               );
             })}
           </div>
         </div>
 
-        <div className="courtyard-card rounded-2xl p-5 lg:col-span-3 space-y-3">
+        <div className={`${ADMIN_PANEL} p-5 lg:col-span-3 space-y-3`}>
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-lg font-medium text-[#0C472D]">Top Sellers</h2>
+            <h2 className="font-serif text-lg font-medium text-[#F7F5EE]">Top Sellers</h2>
             <button
               type="button"
               onClick={() => onJumpTab('catalog')}
-              className="text-[11px] font-semibold text-[#0C472D] underline"
+              className="text-[11px] font-semibold text-[#F3C25A] hover:underline"
             >
               All 190 SKUs
             </button>
           </div>
           {analytics.topProducts.length === 0 ? (
-            <p className="text-xs text-[#4A5951]">No order items logged yet.</p>
+            <p className="text-xs text-[#B7C9BE]">No order items logged yet.</p>
           ) : (
             <ul className="space-y-2 text-xs">
               {analytics.topProducts.map((p) => (
                 <li
                   key={p.name}
-                  className="flex items-center justify-between rounded-lg border border-[#DCD6C8]/70 bg-[#FFFDF8] px-3 py-2"
+                  className="flex items-center justify-between rounded-lg border border-[#DF9D26]/18 bg-[#04150D]/75 px-3 py-2"
                 >
-                  <span className="flex items-center gap-1.5 truncate font-medium text-[#1C2621]">
-                    <Sprout className="h-3.5 w-3.5 shrink-0 text-[#0C472D]" />
+                  <span className="flex items-center gap-1.5 truncate font-medium text-[#F7F5EE]">
+                    <Sprout className="h-3.5 w-3.5 shrink-0 text-[#DF9D26]" />
                     <span className="truncate">{p.name}</span>
                   </span>
-                  <span className="ml-2 shrink-0 font-mono font-semibold text-[#0C472D]">
+                  <span className="ml-2 shrink-0 font-mono font-semibold text-[#F3C25A]">
                     ×{p.qty}
                   </span>
                 </li>
@@ -423,19 +426,19 @@ export const AdminCommandOverview: React.FC<AdminCommandOverviewProps> = ({ data
           )}
         </div>
 
-        <div className="courtyard-card rounded-2xl p-5 lg:col-span-3 space-y-3">
-          <h2 className="font-serif text-lg font-medium text-[#0C472D]">Top Demand Cities</h2>
+        <div className={`${ADMIN_PANEL} p-5 lg:col-span-3 space-y-3`}>
+          <h2 className="font-serif text-lg font-medium text-[#F7F5EE]">Top Demand Cities</h2>
           {analytics.topCities.length === 0 ? (
-            <p className="text-xs text-[#4A5951]">No city demand recorded yet.</p>
+            <p className="text-xs text-[#B7C9BE]">No city demand recorded yet.</p>
           ) : (
             <ul className="space-y-2 text-xs">
               {analytics.topCities.map((c) => (
                 <li
                   key={c.city}
-                  className="flex items-center justify-between rounded-lg border border-[#DCD6C8]/70 bg-[#FFFDF8] px-3 py-2"
+                  className="flex items-center justify-between rounded-lg border border-[#DF9D26]/18 bg-[#04150D]/75 px-3 py-2"
                 >
-                  <span className="truncate font-medium text-[#1C2621]">{c.city}</span>
-                  <span className="shrink-0 font-mono text-[11px] font-semibold text-[#0C472D]">
+                  <span className="truncate font-medium text-[#F7F5EE]">{c.city}</span>
+                  <span className="shrink-0 font-mono text-[11px] font-semibold text-[#F3C25A]">
                     {c.orders} • {formatINR(c.rev)}
                   </span>
                 </li>

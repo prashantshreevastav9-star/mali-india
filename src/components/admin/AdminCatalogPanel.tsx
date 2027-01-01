@@ -8,6 +8,16 @@ import {
   type CatalogNoteRow,
 } from '../../utils/api';
 import { formatINR } from '../../utils/format';
+import {
+  ADMIN_BTN_EMERALD,
+  ADMIN_BTN_GOLD,
+  ADMIN_BTN_GHOST,
+  ADMIN_INPUT,
+  ADMIN_PANEL,
+  ADMIN_SEARCH_INPUT,
+  ADMIN_SUBPANEL,
+  adminFilterPill,
+} from './adminTheme';
 
 interface AdminCatalogPanelProps {
   token: string;
@@ -107,10 +117,10 @@ export const AdminCatalogPanel: React.FC<AdminCatalogPanelProps> = ({
 
   return (
     <div className="space-y-4 text-xs">
-      <div className="courtyard-card rounded-2xl p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className={`${ADMIN_PANEL} p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`}>
         <div className="flex flex-wrap items-center gap-1.5">
-          <Sprout className="h-4 w-4 text-[#0C472D]" />
-          <span className="mr-1 font-serif text-lg font-medium text-[#0C472D]">
+          <Sprout className="h-4 w-4 text-[#DF9D26]" />
+          <span className="mr-1 font-serif text-lg font-medium text-[#F7F5EE]">
             Catalog Desk ({PRODUCTS.length})
           </span>
           {(
@@ -127,11 +137,7 @@ export const AdminCatalogPanel: React.FC<AdminCatalogPanelProps> = ({
               key={key}
               type="button"
               onClick={() => setGroup(key)}
-              className={`rounded-full px-3 py-1 font-semibold ${
-                group === key
-                  ? 'bg-[#0C472D] text-[#F7F5EE]'
-                  : 'border border-[#DCD6C8] bg-[#FFFDF8] text-[#4A5951]'
-              }`}
+              className={`rounded-full px-3 py-1 transition-colors ${adminFilterPill(group === key)}`}
             >
               {label}
             </button>
@@ -145,7 +151,7 @@ export const AdminCatalogPanel: React.FC<AdminCatalogPanelProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search Krishna Kamal, Sarso..."
-            className="w-full rounded-full border border-[#DCD6C8] bg-[#FFFDF8] py-1.5 pl-8 pr-3"
+            className={ADMIN_SEARCH_INPUT}
           />
         </div>
       </div>
@@ -160,32 +166,32 @@ export const AdminCatalogPanel: React.FC<AdminCatalogPanelProps> = ({
           const isEditing = editingSku === p.id;
 
           return (
-            <div key={p.id} className="courtyard-card rounded-2xl p-4 space-y-2.5">
+            <div key={p.id} className={`${ADMIN_PANEL} p-4 space-y-2.5`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="truncate font-serif text-base font-semibold text-[#0C472D]">
+                  <p className="truncate font-serif text-base font-semibold text-[#F7F5EE]">
                     {p.shortName}
                   </p>
-                  {p.hindiName && <p className="truncate text-[11px] text-[#4A5951]">{p.hindiName}</p>}
-                  <p className="text-[10.5px] text-[#4A5951]">
+                  {p.hindiName && <p className="truncate text-[11px] text-[#DDE6E0]">{p.hindiName}</p>}
+                  <p className="text-[10.5px] text-[#B7C9BE]">
                     {p.category} • {p.unit} {p.indoreOnly ? '• Indore Only' : '• Pan-India'}
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full bg-[#0C472D] px-2.5 py-0.5 font-serif text-sm font-semibold text-[#F7F5EE]">
+                <span className="shrink-0 rounded-full border border-[#DF9D26]/40 bg-[#0C472D] px-2.5 py-0.5 font-serif text-sm font-semibold text-[#F3C25A]">
                   {formatINR(p.price)}
                 </span>
               </div>
 
               {saved && (
-                <div className="flex flex-wrap gap-2 rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-2.5 py-1.5 text-[11px]">
+                <div className={`flex flex-wrap gap-2 ${ADMIN_SUBPANEL} px-2.5 py-1.5 text-[11px] text-[#DDE6E0]`}>
                   <span>
-                    Stock: <strong>{saved.stock_qty ?? '—'}</strong>
+                    Stock: <strong className="text-[#F7F5EE]">{saved.stock_qty ?? '—'}</strong>
                   </span>
                   <span>
-                    Cost: <strong>{saved.wholesale_cost_inr !== null ? formatINR(saved.wholesale_cost_inr) : '—'}</strong>
+                    Cost: <strong className="text-[#F7F5EE]">{saved.wholesale_cost_inr !== null ? formatINR(saved.wholesale_cost_inr) : '—'}</strong>
                   </span>
                   {margin !== null && (
-                    <span className={margin >= 0 ? 'font-semibold text-[#0C472D]' : 'text-[#8E1B24]'}>
+                    <span className={margin >= 0 ? 'font-semibold text-[#86EFAC]' : 'font-semibold text-[#FDA4AF]'}>
                       Margin: {formatINR(margin)} ({p.price > 0 ? Math.round((margin / p.price) * 100) : 0}%)
                     </span>
                   )}
@@ -193,7 +199,7 @@ export const AdminCatalogPanel: React.FC<AdminCatalogPanelProps> = ({
               )}
 
               {isEditing ? (
-                <div className="space-y-2 rounded-xl border border-[#0C472D]/30 bg-[#FFFDF8] p-2.5">
+                <div className={`space-y-2 ${ADMIN_SUBPANEL} p-2.5`}>
                   <div className="grid grid-cols-2 gap-2">
                     <input
                       type="number"
@@ -201,7 +207,7 @@ export const AdminCatalogPanel: React.FC<AdminCatalogPanelProps> = ({
                       value={stockDraft}
                       onChange={(e) => setStockDraft(e.target.value)}
                       placeholder="Stock Qty"
-                      className="rounded-lg border border-[#DCD6C8] px-2 py-1"
+                      className={`${ADMIN_INPUT} px-2 py-1`}
                     />
                     <input
                       type="number"
@@ -209,7 +215,7 @@ export const AdminCatalogPanel: React.FC<AdminCatalogPanelProps> = ({
                       value={costDraft}
                       onChange={(e) => setCostDraft(e.target.value)}
                       placeholder="Wholesale ₹"
-                      className="rounded-lg border border-[#DCD6C8] px-2 py-1"
+                      className={`${ADMIN_INPUT} px-2 py-1`}
                     />
                   </div>
                   <input
@@ -217,42 +223,42 @@ export const AdminCatalogPanel: React.FC<AdminCatalogPanelProps> = ({
                     value={noteDraft}
                     onChange={(e) => setNoteDraft(e.target.value)}
                     placeholder="Supplier / Shelf note"
-                    className="w-full rounded-lg border border-[#DCD6C8] px-2 py-1"
+                    className={`w-full ${ADMIN_INPUT} px-2 py-1`}
                   />
                   <div className="flex gap-2">
                     <button
                       type="button"
                       disabled={saving}
                       onClick={() => void saveEditor(p.id)}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#0C472D] px-3 py-1 font-semibold text-[#F7F5EE]"
+                      className={`inline-flex items-center gap-1 px-3 py-1 ${ADMIN_BTN_GOLD}`}
                     >
                       <Check className="h-3 w-3" /> Save
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditingSku(null)}
-                      className="rounded-full border border-[#DCD6C8] px-3 py-1 font-semibold text-[#4A5951]"
+                      className={`px-3 py-1 ${ADMIN_BTN_GHOST}`}
                     >
                       Cancel
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="flex flex-wrap gap-1.5 border-t border-[#DCD6C8] pt-2 text-[11px]">
+                <div className="flex flex-wrap gap-1.5 border-t border-[#DF9D26]/15 pt-2 text-[11px]">
                   <button
                     type="button"
                     onClick={() => copyText(getProductUrl(p, false), `Copied link for ${p.shortName}`)}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-2.5 py-1 font-semibold text-[#0C472D]"
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 ${ADMIN_BTN_GHOST}`}
                   >
-                    <Copy className="h-3 w-3" /> Link
+                    <Copy className="h-3 w-3 text-[#DF9D26]" /> Link
                   </button>
                   {!p.isLivePlant && (
                     <button
                       type="button"
                       onClick={() => copyText(getProductUrl(p, true), `Copied instant checkout link!`)}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-2.5 py-1 font-semibold text-[#0C472D]"
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 ${ADMIN_BTN_GHOST}`}
                     >
-                      <Copy className="h-3 w-3" /> Checkout
+                      <Copy className="h-3 w-3 text-[#DF9D26]" /> Checkout
                     </button>
                   )}
                   <button
@@ -263,14 +269,14 @@ export const AdminCatalogPanel: React.FC<AdminCatalogPanelProps> = ({
                         'Copied WhatsApp pitch!'
                       )
                     }
-                    className="rounded-full bg-[#0C472D] px-2.5 py-1 font-semibold text-[#DF9D26]"
+                    className={`px-2.5 py-1 ${ADMIN_BTN_EMERALD}`}
                   >
                     WA Pitch
                   </button>
                   <button
                     type="button"
                     onClick={() => openEditor(p)}
-                    className="rounded-full px-2 py-1 font-semibold text-[#4A5951] underline"
+                    className="rounded-full px-2 py-1 font-semibold text-[#F3C25A] hover:underline"
                   >
                     Stock/Cost
                   </button>
@@ -282,7 +288,7 @@ export const AdminCatalogPanel: React.FC<AdminCatalogPanelProps> = ({
       </div>
 
       {filtered.length > 60 && (
-        <p className="text-center text-[11px] text-[#4A5951]">
+        <p className="text-center text-[11px] text-[#B7C9BE]">
           Showing first 60 of {filtered.length} items — search box se exact naam type karke turant dhoondhein.
         </p>
       )}

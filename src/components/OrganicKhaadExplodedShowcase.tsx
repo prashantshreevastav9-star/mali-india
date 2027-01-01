@@ -8,13 +8,9 @@ import {
   type PanInfo,
 } from 'framer-motion';
 import {
-  ChevronLeft,
-  ChevronRight,
   Eye,
   Layers,
   PackageCheck,
-  Pause,
-  Play,
   Plus,
   ShieldCheck,
   ShoppingBag,
@@ -36,9 +32,6 @@ interface OrganicKhaadExplodedShowcaseProps {
 const STAGE_UI_COPY: Record<
   Language,
   {
-    lineupPill: string;
-    autoPlaying: string;
-    paused: string;
     explodeBtn: string;
     assembleBtn: string;
     scrollHint: string;
@@ -48,9 +41,6 @@ const STAGE_UI_COPY: Record<
   }
 > = {
   en: {
-    lineupPill: '9-Khaad Auto-Gallery',
-    autoPlaying: 'Auto-Scrolling',
-    paused: 'Paused',
     explodeBtn: 'Exploded View',
     assembleBtn: 'Assembled Pack',
     scrollHint: 'Auto-glides through all 9 khaad • Swipe or tap any layer',
@@ -59,9 +49,6 @@ const STAGE_UI_COPY: Record<
     conveyorHint: 'Gliding continuously side-by-side • Tap any pack to inspect layers',
   },
   hi: {
-    lineupPill: 'सभी 9 जैविक खाद गैलरी',
-    autoPlaying: 'ऑटो-स्क्रॉल चालू',
-    paused: 'रुका हुआ',
     explodeBtn: 'लेयर्स खोलें',
     assembleBtn: 'बंद पैक देखें',
     scrollHint: 'सभी 9 खाद अपने-आप दिखेंगी • स्वाइप या लेयर पर टैप करें',
@@ -70,9 +57,6 @@ const STAGE_UI_COPY: Record<
     conveyorHint: 'साइड-बाई-साइड लगातार चलती रेंज • किसी भी पैक पर टैप करें',
   },
   hinglish: {
-    lineupPill: '9-Khaad Auto-Showcase',
-    autoPlaying: 'Auto-Scroll On',
-    paused: 'Paused',
     explodeBtn: 'Exploded View',
     assembleBtn: 'Band Pack',
     scrollHint: 'Sabhi 9 khaad apne aap side me aayengi • Swipe ya tap karein',
@@ -118,8 +102,6 @@ export const OrganicKhaadExplodedShowcase: React.FC<
   const [direction, setDirection] = useState(1);
   const [exploded, setExploded] = useState(true);
   const [activeLayer, setActiveLayer] = useState<KhaadLayerKey>('active');
-  const [autoPlay, setAutoPlay] = useState(true);
-  const [isHovered, setIsHovered] = useState(false);
   const [isTouching, setIsTouching] = useState(false);
 
   const { scrollYProgress } = useScroll({
@@ -153,8 +135,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
     [activeIdx]
   );
 
-  const isTimerActive =
-    autoPlay && !isHovered && !isTouching && !prefersReducedMotion;
+  const isTimerActive = !isTouching && !prefersReducedMotion;
 
   useEffect(() => {
     if (!isTimerActive) return;
@@ -214,79 +195,6 @@ export const OrganicKhaadExplodedShowcase: React.FC<
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Side-by-Side Lineup Controls & Auto-Scroll Countdown Bar */}
-        <div className="mb-7 rounded-2xl border border-[#DF9D26]/25 bg-[#072115]/85 px-4 py-3 backdrop-blur-md">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/40 bg-[#0C472D]/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#F3C25A]">
-                <Sparkles className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.8} />
-                <span>{ui.lineupPill}</span>
-              </span>
-              <span className="font-serif text-sm font-semibold tracking-wider text-[#F7F5EE]">
-                {String(activeIdx + 1).padStart(2, '0')} / {String(totalItems).padStart(2, '0')}
-              </span>
-              <span className="hidden sm:inline-block text-xs text-[#B7C9BE]">
-                · {c.shortName} ({activeItem.unitLabel} · ₹{activeItem.priceInr})
-              </span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setAutoPlay((v) => !v)}
-                aria-pressed={autoPlay}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all active:scale-95 ${
-                  autoPlay
-                    ? 'border-[#DF9D26]/70 bg-[#0C472D]/80 text-[#F3C25A]'
-                    : 'border-[#F7F5EE]/20 bg-[#04150D]/80 text-[#DDE6E0]'
-                }`}
-              >
-                {autoPlay ? (
-                  <Pause className="h-3 w-3 text-[#DF9D26]" />
-                ) : (
-                  <Play className="h-3 w-3 text-[#DF9D26]" />
-                )}
-                <span>{autoPlay ? ui.autoPlaying : ui.paused}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => stepSlide(-1)}
-                aria-label="Previous khaad"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F7F5EE]/20 bg-[#04150D]/80 text-[#F7F5EE] transition-transform active:scale-90 hover:border-[#DF9D26] hover:text-[#DF9D26]"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => stepSlide(1)}
-                aria-label="Next khaad"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DF9D26] bg-[#DF9D26] text-[#04150D] transition-transform active:scale-90 hover:bg-[#F3C25A]"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Smooth Linear Timer Progress Track */}
-          <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-[#F7F5EE]/10">
-            {isTimerActive ? (
-              <motion.div
-                key={`timer-${activeIdx}`}
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: AUTO_ADVANCE_MS / 1000, ease: 'linear' }}
-                className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#DF9D26] to-[#F3C25A]"
-              />
-            ) : (
-              <div
-                className="h-full rounded-full bg-[#DF9D26]/45 transition-all duration-300"
-                style={{ width: `${((activeIdx + 1) / totalItems) * 100}%` }}
-              />
-            )}
-          </div>
-        </div>
-
         {/* Main Asymmetric Interactive Theater */}
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Column (syncs smoothly as each khaad glides in) */}
@@ -425,11 +333,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
 
           {/* Right Side-by-Side Exploded Stage */}
           <div className="relative lg:col-span-7">
-            <div
-              onMouseEnter={() => setIsHovered(true)}
-              onMouseLeave={() => setIsHovered(false)}
-              className="relative mx-auto flex min-h-[500px] sm:min-h-[600px] max-w-2xl flex-col items-center justify-start select-none overflow-hidden rounded-3xl"
-            >
+            <div className="relative mx-auto flex min-h-[500px] sm:min-h-[600px] max-w-2xl flex-col items-center justify-start select-none overflow-hidden rounded-3xl">
               {/* Animated Per-Khaad Studio Aura Behind Center Subject */}
               <div
                 aria-hidden="true"
@@ -739,11 +643,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
             </div>
           </div>
 
-          <div
-            className={`mali-marquee-group relative overflow-hidden py-1.5 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] ${
-              !autoPlay || prefersReducedMotion ? 'mali-marquee-paused' : ''
-            }`}
-          >
+          <div className="relative overflow-hidden py-1.5 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
             <div className="flex w-max gap-3 animate-mali-marquee-slow">
               {[...KHAAD_SHOWCASE_ITEMS, ...KHAAD_SHOWCASE_ITEMS].map(
                 (item, dupIdx) => {

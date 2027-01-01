@@ -368,24 +368,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <p className="text-[11px] text-[#B7C9BE]">{t.heroShowcase.captionSub}</p>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-1.5">
-                      {luckyBambooProduct && (
-                        <button
-                          type="button"
-                          onClick={() => onQuickView(luckyBambooProduct)}
-                          className="rounded-full bg-[#DF9D26] px-3.5 py-2 text-[11px] font-bold text-[#04140D] hover:bg-[#F3C25A] whitespace-nowrap"
-                        >
-                          {t.heroShowcase.inspectBtn}
-                        </button>
-                      )}
+                    {luckyBambooProduct && (
                       <button
                         type="button"
-                        onClick={() => onBookCheckup('Lucky Bamboo water / yellowing care')}
-                        className="rounded-full border border-[#F7F5EE]/25 bg-[#0C472D]/60 px-3.5 py-2 text-[11px] font-semibold text-[#F7F5EE] hover:border-[#DF9D26] whitespace-nowrap"
+                        onClick={() => onQuickView(luckyBambooProduct)}
+                        className="shrink-0 rounded-full bg-[#DF9D26] px-3.5 py-2 text-[11px] font-bold text-[#04140D] hover:bg-[#F3C25A] whitespace-nowrap"
                       >
-                        {t.heroShowcase.bookBtn}
+                        {t.heroShowcase.inspectBtn}
                       </button>
-                    </div>
+                    )}
                   </div>
 
                   <div className="mt-2.5 flex flex-wrap gap-1.5 border-t border-[#F7F5EE]/10 pt-2">

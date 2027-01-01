@@ -92,6 +92,30 @@ export const OrganicKhaadExplodedShowcase: React.FC<
   const [direction, setDirection] = useState(1);
   const [activeLayer, setActiveLayer] = useState<KhaadLayerKey>('active');
   const [isTouching, setIsTouching] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [isTabVisible, setIsTabVisible] = useState(
+    () => typeof document === 'undefined' || document.visibilityState === 'visible'
+  );
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsInView(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.08 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onVis = () => setIsTabVisible(document.visibilityState === 'visible');
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -124,7 +148,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
     [activeIdx]
   );
 
-  const isTimerActive = !isTouching && !prefersReducedMotion;
+  const isTimerActive = isInView && isTabVisible && !isTouching && !prefersReducedMotion;
 
   useEffect(() => {
     if (!isTimerActive) return;
@@ -368,7 +392,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
               </button>
 
               {/* Horizontally Auto-Sliding & Swipeable Exploded Center Stage */}
-              <AnimatePresence custom={direction} mode="popLayout" initial={false}>
+              <AnimatePresence custom={direction} mode="wait" initial={false}>
                 <motion.div
                   key={activeItem.productId}
                   custom={direction}
@@ -376,7 +400,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                   initial={prefersReducedMotion ? false : 'enter'}
                   animate="center"
                   exit={prefersReducedMotion ? undefined : 'exit'}
-                  transition={{ duration: 0.56, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
                   drag={prefersReducedMotion ? false : 'x'}
                   dragConstraints={{ left: 0, right: 0 }}
                   dragElastic={0.22}
@@ -569,28 +593,11 @@ export const OrganicKhaadExplodedShowcase: React.FC<
 
         {/* Continuous Side-by-Side Auto-Scrolling Conveyor of All 9 Organic Khaad */}
         <div className="mt-8 border-t border-[#DF9D26]/20 pt-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="font-serif text-base sm:text-lg font-medium text-[#F7F5EE]">
-                {ui.conveyorTitle}
-              </h3>
-              <p className="text-[11px] text-[#B7C9BE]">{ui.conveyorHint}</p>
-            </div>
-            <div className="flex items-center gap-1.5">
-              {KHAAD_SHOWCASE_ITEMS.map((item, idx) => (
-                <button
-                  key={item.productId}
-                  type="button"
-                  onClick={() => jumpToSlide(idx)}
-                  aria-label={`Inspect ${item.copy[lang].shortName}`}
-                  className={`h-2 rounded-full transition-all ${
-                    idx === activeIdx
-                      ? 'w-6 bg-[#DF9D26]'
-                      : 'w-2 bg-[#F7F5EE]/25 hover:bg-[#DF9D26]/60'
-                  }`}
-                />
-              ))}
-            </div>
+          <div className="mb-3">
+            <h3 className="font-serif text-base sm:text-lg font-medium text-[#F7F5EE]">
+              {ui.conveyorTitle}
+            </h3>
+            <p className="text-[11px] text-[#B7C9BE]">{ui.conveyorHint}</p>
           </div>
 
           <div className="relative overflow-hidden py-1.5 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">

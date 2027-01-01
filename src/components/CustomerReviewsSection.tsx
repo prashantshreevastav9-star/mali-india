@@ -5,7 +5,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Heart,
   HeartHandshake,
   Home,
   Loader2,
@@ -218,30 +217,22 @@ const MARQUEE_UI: Record<
   Language,
   {
     streamHint: string;
-    heartBtn: string;
-    heartedBtn: string;
     readFull: string;
     ownerReplyTag: string;
   }
 > = {
   en: {
-    streamHint: 'Verified 5-star reviews gliding continuously • Tap any card to read in full',
-    heartBtn: 'Loved this',
-    heartedBtn: 'Thanked!',
+    streamHint: 'Verified 5-star reviews gliding continuously • Tap long reviews to read in full',
     readFull: 'Read full →',
     ownerReplyTag: 'Response from Mali India',
   },
   hi: {
-    streamHint: 'लगातार चल रहे असली 5-स्टार रिव्यू • पूरा पढ़ने के लिए किसी भी कार्ड पर टैप करें',
-    heartBtn: 'बहुत पसंद',
-    heartedBtn: 'धन्यवाद!',
+    streamHint: 'लगातार चल रहे असली 5-स्टार रिव्यू • लंबे रिव्यू पूरा पढ़ने के लिए टैप करें',
     readFull: 'पूरा पढ़ें →',
     ownerReplyTag: 'Mali India का जवाब',
   },
   hinglish: {
-    streamHint: 'Lagatar chal rahe asli 5-star reviews • Poora padhne ke liye card par tap karein',
-    heartBtn: 'Mast Laga',
-    heartedBtn: 'Shukriya!',
+    streamHint: 'Lagatar chal rahe asli 5-star reviews • Lambe reviews poora padhne ke liye tap karein',
     readFull: 'Poora Padhein →',
     ownerReplyTag: 'Mali India Ka Jawab',
   },
@@ -336,25 +327,17 @@ const ReviewAuthorAvatar: React.FC<{
 /* Studio-Grade Obsidian-Gold Gliding Review Card inside Side-by-Side Auto-Scroll Marquee */
 const StudioMarqueeCard: React.FC<{
   item: PublicReview;
-  celebrated: boolean;
-  onCelebrate: (id: string) => void;
   onOpenModal: (item: PublicReview) => void;
   verifiedBadge: string;
   readFullLabel: string;
-  heartBtn: string;
-  heartedBtn: string;
   ownerReplyTag: string;
   lang: Language;
   reverseSheenDelay?: boolean;
 }> = ({
   item,
-  celebrated,
-  onCelebrate,
   onOpenModal,
   verifiedBadge,
   readFullLabel,
-  heartBtn,
-  heartedBtn,
   ownerReplyTag,
   lang,
   reverseSheenDelay = false,
@@ -417,36 +400,16 @@ const StudioMarqueeCard: React.FC<{
           </span>
         </div>
 
-        {/* 5-Star Rating + Celebrated Heart Button */}
-        <div className="mt-3.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1" aria-label={`${item.rating} out of 5 stars`}>
-            {Array.from({ length: 5 }).map((_, idx) => (
-              <Star
-                key={idx}
-                className={`h-4 w-4 ${
-                  idx < item.rating ? 'fill-[#DF9D26] text-[#DF9D26]' : 'text-[#4A5951]'
-                }`}
-              />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onCelebrate(item.id)}
-            aria-pressed={celebrated}
-            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold transition-all active:scale-90 ${
-              celebrated
-                ? 'border-[#DF9D26] bg-[#DF9D26] text-[#04150D] shadow-[0_0_16px_rgba(223,157,38,0.45)]'
-                : 'border-[#F7F5EE]/15 bg-[#04150D]/70 text-[#DDE6E0] hover:border-[#DF9D26]/70'
-            }`}
-          >
-            <Heart
-              className={`h-3 w-3 ${
-                celebrated ? 'fill-[#04150D] text-[#04150D]' : 'text-[#DF9D26]'
+        {/* 5-Star Rating */}
+        <div className="mt-3.5 flex items-center gap-1" aria-label={`${item.rating} out of 5 stars`}>
+          {Array.from({ length: 5 }).map((_, idx) => (
+            <Star
+              key={idx}
+              className={`h-4 w-4 ${
+                idx < item.rating ? 'fill-[#DF9D26] text-[#DF9D26]' : 'text-[#4A5951]'
               }`}
             />
-            <span>{celebrated ? heartedBtn : heartBtn}</span>
-          </button>
+          ))}
         </div>
 
         {/* Quote or Verified 5-Star Rating Pill */}
@@ -533,7 +496,6 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   const [gmbMapsUri, setGmbMapsUri] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const [celebratedIds, setCelebratedIds] = useState<Record<string, boolean>>({});
   const [inspectedIdx, setInspectedIdx] = useState<number | null>(null);
 
   const [formOpen, setFormOpen] = useState(false);
@@ -610,10 +572,6 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [inspectedIdx, reviews.length]);
-
-  const handleCelebrate = (id: string) => {
-    setCelebratedIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   const handleOpenModal = (item: PublicReview) => {
     const found = reviews.findIndex((r) => r.id === item.id);
@@ -949,13 +907,9 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                     <StudioMarqueeCard
                       key={`r1-${item.id}-${dupIdx}`}
                       item={item}
-                      celebrated={!!celebratedIds[item.id]}
-                      onCelebrate={handleCelebrate}
                       onOpenModal={handleOpenModal}
                       verifiedBadge={copy.verifiedBadge}
                       readFullLabel={mCopy.readFull}
-                      heartBtn={mCopy.heartBtn}
-                      heartedBtn={mCopy.heartedBtn}
                       ownerReplyTag={mCopy.ownerReplyTag}
                       lang={lang}
                     />
@@ -971,13 +925,9 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                       <StudioMarqueeCard
                         key={`r2-${item.id}-${dupIdx}`}
                         item={item}
-                        celebrated={!!celebratedIds[item.id]}
-                        onCelebrate={handleCelebrate}
                         onOpenModal={handleOpenModal}
                         verifiedBadge={copy.verifiedBadge}
                         readFullLabel={mCopy.readFull}
-                        heartBtn={mCopy.heartBtn}
-                        heartedBtn={mCopy.heartedBtn}
                         ownerReplyTag={mCopy.ownerReplyTag}
                         lang={lang}
                         reverseSheenDelay

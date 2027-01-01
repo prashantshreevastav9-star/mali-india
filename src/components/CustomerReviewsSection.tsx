@@ -364,7 +364,7 @@ const StudioMarqueeCard: React.FC<{
     item.quote.length > 155 || (item.ownerReply ? item.ownerReply.length > 105 : false);
 
   return (
-    <article className="relative flex w-[288px] sm:w-[355px] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#DF9D26]/40 bg-gradient-to-br from-[#0B3221]/95 via-[#072115]/95 to-[#04140D] p-5 shadow-[0_18px_42px_-16px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#DF9D26] hover:shadow-[0_24px_48px_-14px_rgba(223,157,38,0.34)]">
+    <article className="relative flex w-[288px] sm:w-[355px] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#DF9D26]/40 bg-gradient-to-br from-[#0B3221] via-[#072115] to-[#04140D] p-5 shadow-[0_18px_42px_-16px_rgba(0,0,0,0.9)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#DF9D26] hover:shadow-[0_24px_48px_-14px_rgba(223,157,38,0.34)]">
       {/* Liquid Gold Metallic Diagonal Light Sheen Sweep */}
       <span
         aria-hidden="true"

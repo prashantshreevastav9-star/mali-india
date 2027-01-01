@@ -229,7 +229,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     value={heroSearch}
                     onChange={(e) => setHeroSearch(e.target.value)}
                     placeholder={t.searchPlaceholder}
-                    className="w-full bg-transparent px-3 py-2 text-xs sm:text-sm text-[#1C2621] placeholder:text-[#4A5951]/70 focus:outline-none"
+                    className="min-w-0 w-full bg-transparent px-3 py-2 text-xs sm:text-sm leading-normal text-[#1C2621] placeholder:text-[#4A5951]/70 focus:outline-none"
                   />
                   <button
                     type="submit"

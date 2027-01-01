@@ -1158,7 +1158,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
           </div>
         </div>
       </div>
-      <div id="mali-ssr-content">
+      <div id="mali-ssr-content" style="background:#F7F5EE;color:#1C2621;min-height:100vh;">
         <header style="padding:14px 24px;border-bottom:1px solid #DCD6C8;background:#F7F5EE;color:#0C472D;font-family:system-ui,sans-serif;">
           <nav aria-label="Mali India Site Links" style="max-width:72rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;">
             <a href="/" style="font-family:Georgia,serif;font-weight:700;font-size:18px;color:#0C472D;text-decoration:none;">Mali India</a>

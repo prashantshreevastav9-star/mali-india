@@ -385,7 +385,7 @@ export const MaliAssistantWidget: React.FC<MaliAssistantWidgetProps> = ({
           type="button"
           onClick={() => setOpen(true)}
           aria-label={c.title}
-          className="fixed right-3 bottom-[76px] z-40 inline-flex items-center gap-2 rounded-full border border-[#DF9D26]/80 bg-[#0C472D] px-3.5 py-2.5 text-xs font-semibold text-[#F7F5EE] shadow-[0_10px_28px_rgba(12,71,45,0.34)] transition-transform hover:scale-[1.03] hover:bg-[#083521] sm:right-5 md:bottom-5"
+          className="fixed right-2.5 bottom-[70px] z-40 inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/80 bg-[#0C472D]/95 px-2.5 py-1.5 text-[11px] font-semibold text-[#F7F5EE] shadow-[0_10px_28px_rgba(4,20,13,0.65)] backdrop-blur-sm transition-transform hover:scale-[1.03] hover:bg-[#083521] sm:right-5 sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-xs md:bottom-5"
         >
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#DF9D26] opacity-75" />

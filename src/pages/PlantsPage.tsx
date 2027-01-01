@@ -181,7 +181,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
 
           {/* Search Bar + Filter Drawer Toggle */}
           <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
+            <div className="relative min-w-0 flex-1">
               <Search
                 className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4A5951]"
                 strokeWidth={1.6}
@@ -208,11 +208,11 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setQuizOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-semibold transition-colors ${
                   quizOpen
                     ? 'border-[#DF9D26] bg-[#DF9D26] text-[#04140D]'
                     : 'border-[#DF9D26]/45 bg-[#04140D]/75 text-[#F3C25A] hover:border-[#DF9D26]'
@@ -227,7 +227,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
               <button
                 type="button"
                 onClick={() => setFiltersOpen((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors ${
                   filtersOpen || sunlightFilter !== 'All' || tagFilter !== 'All' || deliveryFilter !== 'all'
                     ? 'border-[#DF9D26] bg-[#0C472D] text-[#F7F5EE]'
                     : 'border-[#F7F5EE]/15 bg-[#04140D]/70 text-[#DDE6E0] hover:border-[#DF9D26]/60'
@@ -243,7 +243,7 @@ export const PlantsPage: React.FC<PlantsPageProps> = ({
                 onChange={(e) =>
                   setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')
                 }
-                className="rounded-full border border-[#DF9D26]/45 bg-[#FFFDF8] px-3.5 py-2.5 text-xs font-medium text-[#1C2621] focus:border-[#DF9D26] focus:outline-none"
+                className="min-w-0 max-w-full rounded-full border border-[#DF9D26]/45 bg-[#FFFDF8] px-3.5 py-2.5 text-xs font-medium text-[#1C2621] focus:border-[#DF9D26] focus:outline-none"
               >
                 <option value="featured">{t.sortPopular}</option>
                 <option value="price-asc">{t.sortPriceAsc}</option>

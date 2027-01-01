@@ -127,7 +127,7 @@ export const PRODUCT_PHOTO_URLS: Record<string, string> = {
   'krishna-kamal-passionfruit': 'https://upload.wikimedia.org/wikipedia/commons/9/91/Passiflora_edulis_forma_flavicarpa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled',
   'dwarf-anjeer-fig': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Fig_Tree_leaves_%28Ficus_carica%29.jpg/960px-Fig_Tree_leaves_%28Ficus_carica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
   // 32 Newly Added Popular Indoor, Crassula, Lucky Bamboo, Roses & Outdoor Plants
-  'lucky-bamboo-2-layer-spiral': 'https://upload.wikimedia.org/wikipedia/commons/1/17/LuckyBamboo_2005_SeanMcClean.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled',
+  'lucky-bamboo-2-layer-spiral': '/images/lucky-bamboo-2-layer-spiral.jpg',
   'crassula-ovata-money-tree': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/%28MHNT%29_Crassula_ovata_-_Serres_du_Museum_de_Toulouse.jpg/960px-%28MHNT%29_Crassula_ovata_-_Serres_du_Museum_de_Toulouse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
   'crassula-gollum-jade': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/%28MHNT%29_-_Crassula_ovata_%27Gollum%27_%28Mill.%29_Druce%2C_1917.jpg/960px-%28MHNT%29_-_Crassula_ovata_%27Gollum%27_%28Mill.%29_Druce%2C_1917.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
   'thuja-morpankhi-vastu': 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Platycladus_orientalis_Simatai.jpg/960px-Platycladus_orientalis_Simatai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail',

@@ -53,8 +53,8 @@ export const KHAAD_SHOWCASE_ITEMS: KhaadStageItem[] = [
     unitLabel: '1 kg',
     pouchCutout: {
       src: '/images/vermicompost-pouch-cutout.webp',
-      width: 506,
-      height: 686,
+      width: 509,
+      height: 680,
       alt: 'Mali India Pure Vermicompost 1 kg Pouch',
     },
     topCrown: {
@@ -210,8 +210,8 @@ export const KHAAD_SHOWCASE_ITEMS: KhaadStageItem[] = [
     unitLabel: '1 kg',
     pouchCutout: {
       src: '/images/neem-khali-pouch-cutout.webp',
-      width: 453,
-      height: 627,
+      width: 465,
+      height: 632,
       alt: 'Mali India Cold-Pressed Pure Neem Khali 1 kg Pouch',
     },
     topCrown: {
@@ -367,8 +367,8 @@ export const KHAAD_SHOWCASE_ITEMS: KhaadStageItem[] = [
     unitLabel: '1 kg',
     pouchCutout: {
       src: '/images/sarso-khali-pouch-cutout.webp',
-      width: 410,
-      height: 646,
+      width: 419,
+      height: 651,
       alt: 'Mali India Pure Sarso Khali 1 kg Pouch',
     },
     topCrown: {
@@ -524,8 +524,8 @@ export const KHAAD_SHOWCASE_ITEMS: KhaadStageItem[] = [
     unitLabel: '1 kg',
     pouchCutout: {
       src: '/images/bone-meal-pouch-cutout.webp',
-      width: 399,
-      height: 646,
+      width: 398,
+      height: 650,
       alt: 'Mali India Steamed Organic Bone Meal 1 kg Pouch',
     },
     topCrown: {
@@ -681,8 +681,8 @@ export const KHAAD_SHOWCASE_ITEMS: KhaadStageItem[] = [
     unitLabel: '1 kg',
     pouchCutout: {
       src: '/images/epsom-salt-pouch-cutout.webp',
-      width: 465,
-      height: 651,
+      width: 480,
+      height: 655,
       alt: 'Mali India Horticultural Garden Epsom Salt 1 kg Pouch',
     },
     topCrown: {
@@ -838,8 +838,8 @@ export const KHAAD_SHOWCASE_ITEMS: KhaadStageItem[] = [
     unitLabel: '1 kg',
     pouchCutout: {
       src: '/images/chiti-powder-pouch-cutout.webp',
-      width: 469,
-      height: 631,
+      width: 481,
+      height: 635,
       alt: 'Mali India Garden Chiti Powder 1 kg Ant Barrier Pouch',
     },
     topCrown: {
@@ -995,8 +995,8 @@ export const KHAAD_SHOWCASE_ITEMS: KhaadStageItem[] = [
     unitLabel: '250 ml',
     pouchCutout: {
       src: '/images/neem-oil-bottle-cutout.webp',
-      width: 233,
-      height: 491,
+      width: 253,
+      height: 551,
       alt: 'Mali India Cold-Pressed Neem Oil 250 ml Amber Glass Bottle',
     },
     topCrown: {
@@ -1152,8 +1152,8 @@ export const KHAAD_SHOWCASE_ITEMS: KhaadStageItem[] = [
     unitLabel: '1 kg -> 15 L',
     pouchCutout: {
       src: '/images/coco-peat-1kg-cutout.webp',
-      width: 367,
-      height: 562,
+      width: 382,
+      height: 568,
       alt: 'Mali India Triple-Washed Low-EC Coco Peat 1 kg Brick',
     },
     topCrown: {
@@ -1309,8 +1309,8 @@ export const KHAAD_SHOWCASE_ITEMS: KhaadStageItem[] = [
     unitLabel: '5 kg -> 75 L',
     pouchCutout: {
       src: '/images/coco-peat-5kg-cutout.webp',
-      width: 454,
-      height: 542,
+      width: 464,
+      height: 564,
       alt: 'Mali India Terrace Bulk Coco Peat 5 kg Block',
     },
     topCrown: {

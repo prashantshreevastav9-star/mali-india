@@ -9,8 +9,6 @@ import {
 } from 'framer-motion';
 import {
   Eye,
-  Layers,
-  PackageCheck,
   Plus,
   ShieldCheck,
   ShoppingBag,
@@ -32,8 +30,6 @@ interface OrganicKhaadExplodedShowcaseProps {
 const STAGE_UI_COPY: Record<
   Language,
   {
-    explodeBtn: string;
-    assembleBtn: string;
     scrollHint: string;
     inspectBtn: string;
     conveyorTitle: string;
@@ -41,24 +37,18 @@ const STAGE_UI_COPY: Record<
   }
 > = {
   en: {
-    explodeBtn: 'Exploded View',
-    assembleBtn: 'Assembled Pack',
     scrollHint: 'Auto-glides through all 9 khaad • Swipe or tap any layer',
     inspectBtn: 'Dosage & Lab Details',
     conveyorTitle: 'All 9 Organic Khaad Lineup',
     conveyorHint: 'Gliding continuously side-by-side • Tap any pack to inspect layers',
   },
   hi: {
-    explodeBtn: 'लेयर्स खोलें',
-    assembleBtn: 'बंद पैक देखें',
     scrollHint: 'सभी 9 खाद अपने-आप दिखेंगी • स्वाइप या लेयर पर टैप करें',
     inspectBtn: 'खुराक व जांच विवरण',
     conveyorTitle: 'सभी 9 शुद्ध जैविक खाद रेंज',
     conveyorHint: 'साइड-बाई-साइड लगातार चलती रेंज • किसी भी पैक पर टैप करें',
   },
   hinglish: {
-    explodeBtn: 'Exploded View',
-    assembleBtn: 'Band Pack',
     scrollHint: 'Sabhi 9 khaad apne aap side me aayengi • Swipe ya tap karein',
     inspectBtn: 'Dosage & Purity Details',
     conveyorTitle: 'Sabhi 9 Organic Khaad Lineup',
@@ -100,7 +90,6 @@ export const OrganicKhaadExplodedShowcase: React.FC<
   const totalItems = KHAAD_SHOWCASE_ITEMS.length;
   const [activeIdx, setActiveIdx] = useState(0); // Starts at 01 / 09 Pure Vermicompost
   const [direction, setDirection] = useState(1);
-  const [exploded, setExploded] = useState(true);
   const [activeLayer, setActiveLayer] = useState<KhaadLayerKey>('active');
   const [isTouching, setIsTouching] = useState(false);
 
@@ -228,35 +217,9 @@ export const OrganicKhaadExplodedShowcase: React.FC<
               </p>
             </motion.div>
 
-            {/* View Toggle */}
+            {/* Purity Badge Pill (permanently Exploded View — zero redundant toggle buttons) */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setExploded(true)}
-                aria-pressed={exploded}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                  exploded
-                    ? 'border-[#DF9D26] bg-[#DF9D26] text-[#04150D]'
-                    : 'border-[#F7F5EE]/20 bg-[#0C472D]/50 text-[#EDEAE0] hover:border-[#DF9D26]/60'
-                }`}
-              >
-                <Layers className="h-3.5 w-3.5" strokeWidth={1.8} />
-                <span>{ui.explodeBtn}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setExploded(false)}
-                aria-pressed={!exploded}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                  !exploded
-                    ? 'border-[#DF9D26] bg-[#DF9D26] text-[#04150D]'
-                    : 'border-[#F7F5EE]/20 bg-[#0C472D]/50 text-[#EDEAE0] hover:border-[#DF9D26]/60'
-                }`}
-              >
-                <PackageCheck className="h-3.5 w-3.5" strokeWidth={1.8} />
-                <span>{ui.assembleBtn}</span>
-              </button>
-              <span className="rounded-full border border-[#F7F5EE]/15 bg-[#072115]/90 px-3 py-1 text-[11px] font-medium text-[#DDE6E0]">
+              <span className="rounded-full border border-[#DF9D26]/35 bg-[#072115]/90 px-3.5 py-1 text-[11px] font-medium text-[#F3C25A]">
                 {c.purityPill}
               </span>
             </div>
@@ -269,10 +232,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                   <button
                     key={layer.id}
                     type="button"
-                    onClick={() => {
-                      setActiveLayer(layer.id);
-                      if (!exploded) setExploded(true);
-                    }}
+                    onClick={() => setActiveLayer(layer.id)}
                     className={`rounded-2xl border p-3 text-left transition-all ${
                       isSelected
                         ? 'border-[#DF9D26]/85 bg-[#0C472D]/90 shadow-[0_8px_24px_-12px_rgba(223,157,38,0.45)]'
@@ -333,7 +293,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
 
           {/* Right Side-by-Side Exploded Stage */}
           <div className="relative lg:col-span-7">
-            <div className="relative mx-auto flex min-h-[500px] sm:min-h-[600px] max-w-2xl flex-col items-center justify-start select-none overflow-hidden rounded-3xl">
+            <div className="relative mx-auto flex min-h-[500px] sm:min-h-[600px] max-w-2xl flex-col items-center justify-start select-none overflow-visible">
               {/* Animated Per-Khaad Studio Aura Behind Center Subject */}
               <div
                 aria-hidden="true"
@@ -341,7 +301,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                 style={{ background: activeItem.auraGradient }}
               />
 
-              {/* Shallow DOF Blurred Edge Botanical Leaves */}
+              {/* Shallow DOF Blurred Botanical Leaves safely framed inside stage (no edge clipping) */}
               <motion.img
                 src="/images/neem-leaf-1.webp"
                 alt=""
@@ -351,7 +311,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                 loading="eager"
                 decoding="async"
                 style={prefersReducedMotion ? undefined : { y: leafDriftTop }}
-                className="pointer-events-none absolute top-28 -left-5 sm:-left-4 z-10 w-20 sm:w-24 opacity-50 blur-[2.5px] -rotate-12"
+                className="pointer-events-none absolute top-24 left-1 sm:left-3 z-10 w-16 sm:w-22 opacity-45 blur-[2.5px] -rotate-12"
               />
               <motion.img
                 src="/images/neem-leaf-2.webp"
@@ -362,7 +322,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                 loading="eager"
                 decoding="async"
                 style={prefersReducedMotion ? undefined : { y: leafDriftBottom }}
-                className="pointer-events-none absolute bottom-12 -right-4 sm:-right-4 z-10 w-24 sm:w-28 opacity-50 blur-[2.5px] rotate-12"
+                className="pointer-events-none absolute bottom-16 right-1 sm:right-3 z-10 w-20 sm:w-24 opacity-45 blur-[2.5px] rotate-12"
               />
 
               {/* Side-by-Side Peeking Previous Pouch (Left Edge) */}
@@ -450,9 +410,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                       animate={
                         prefersReducedMotion
                           ? undefined
-                          : exploded
-                            ? { y: -10, scale: activeLayer === 'crown' ? 1.08 : 1, opacity: 1 }
-                            : { y: 40, scale: 0.72, opacity: 0 }
+                          : { y: -10, scale: activeLayer === 'crown' ? 1.08 : 1, opacity: 1 }
                       }
                       transition={{ type: 'spring', stiffness: 170, damping: 22 }}
                       className="relative z-20 focus:outline-none"
@@ -478,9 +436,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                       animate={
                         prefersReducedMotion
                           ? undefined
-                          : exploded
-                            ? { y: -4, scale: activeLayer === 'active' ? 1.06 : 1, opacity: 1 }
-                            : { y: 20, scale: 0.76, opacity: 0 }
+                          : { y: -4, scale: activeLayer === 'active' ? 1.06 : 1, opacity: 1 }
                       }
                       transition={{ type: 'spring', stiffness: 170, damping: 22, delay: 0.03 }}
                       className="relative z-20 -mt-3 focus:outline-none"
@@ -506,9 +462,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                       animate={
                         prefersReducedMotion
                           ? undefined
-                          : exploded
-                            ? { y: 4, scale: activeLayer === 'pack' ? 1.04 : 0.97 }
-                            : { y: -14, scale: 1.08 }
+                          : { y: 4, scale: activeLayer === 'pack' ? 1.04 : 0.97 }
                       }
                       transition={{ type: 'spring', stiffness: 170, damping: 22, delay: 0.05 }}
                       className="animate-mali-float relative z-20 -mt-5 focus:outline-none"
@@ -532,9 +486,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                       animate={
                         prefersReducedMotion
                           ? undefined
-                          : exploded
-                            ? { y: 12, scale: activeLayer === 'base' ? 1.06 : 1, opacity: 1 }
-                            : { y: -36, scale: 0.72, opacity: 0 }
+                          : { y: 12, scale: activeLayer === 'base' ? 1.06 : 1, opacity: 1 }
                       }
                       transition={{ type: 'spring', stiffness: 170, damping: 22, delay: 0.07 }}
                       className="relative z-10 -mt-5 focus:outline-none"
@@ -553,56 +505,54 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                     </motion.button>
 
                     {/* Clean Architectural Leader Callouts (Desktop only, inset safely inside peeking pouches) */}
-                    {exploded && (
-                      <div className="pointer-events-none hidden lg:block">
-                        {(
-                          [
-                            { idx: 0, pos: 'top-2 right-14', rightSide: true },
-                            { idx: 1, pos: 'top-[24%] left-14', rightSide: false },
-                            { idx: 2, pos: 'top-[54%] right-14', rightSide: true },
-                            { idx: 3, pos: 'bottom-2 left-14', rightSide: false },
-                          ] as const
-                        ).map(({ idx, pos, rightSide }) => {
-                          const layer = c.layers[idx];
-                          const active = activeLayer === layer.id;
-                          const dotEl = (
-                            <span className="h-2 w-2 rounded-full bg-[#DF9D26] shadow-[0_0_8px_#DF9D26]" />
-                          );
-                          const lineEl = (
-                            <span className="h-px w-6 bg-[#DF9D26]/65" />
-                          );
-                          return (
-                            <button
-                              key={layer.id}
-                              type="button"
-                              onClick={() => setActiveLayer(layer.id)}
-                              className={`pointer-events-auto absolute ${pos} flex items-center gap-1.5 focus:outline-none`}
+                    <div className="pointer-events-none hidden lg:block">
+                      {(
+                        [
+                          { idx: 0, pos: 'top-2 right-14', rightSide: true },
+                          { idx: 1, pos: 'top-[24%] left-14', rightSide: false },
+                          { idx: 2, pos: 'top-[54%] right-14', rightSide: true },
+                          { idx: 3, pos: 'bottom-2 left-14', rightSide: false },
+                        ] as const
+                      ).map(({ idx, pos, rightSide }) => {
+                        const layer = c.layers[idx];
+                        const active = activeLayer === layer.id;
+                        const dotEl = (
+                          <span className="h-2 w-2 rounded-full bg-[#DF9D26] shadow-[0_0_8px_#DF9D26]" />
+                        );
+                        const lineEl = (
+                          <span className="h-px w-6 bg-[#DF9D26]/65" />
+                        );
+                        return (
+                          <button
+                            key={layer.id}
+                            type="button"
+                            onClick={() => setActiveLayer(layer.id)}
+                            className={`pointer-events-auto absolute ${pos} flex items-center gap-1.5 focus:outline-none`}
+                          >
+                            {rightSide && dotEl}
+                            {rightSide && lineEl}
+                            <span
+                              className={`rounded-xl border px-2.5 py-1 backdrop-blur-md transition-colors ${
+                                rightSide ? 'text-left' : 'text-right'
+                              } ${
+                                active
+                                  ? 'border-[#DF9D26] bg-[#0C472D]/95'
+                                  : 'border-[#F7F5EE]/15 bg-[#04150D]/80 hover:border-[#DF9D26]/50'
+                              }`}
                             >
-                              {rightSide && dotEl}
-                              {rightSide && lineEl}
-                              <span
-                                className={`rounded-xl border px-2.5 py-1 backdrop-blur-md transition-colors ${
-                                  rightSide ? 'text-left' : 'text-right'
-                                } ${
-                                  active
-                                    ? 'border-[#DF9D26] bg-[#0C472D]/95'
-                                    : 'border-[#F7F5EE]/15 bg-[#04150D]/80 hover:border-[#DF9D26]/50'
-                                }`}
-                              >
-                                <span className="block text-[10.5px] font-semibold text-[#F7F5EE]">
-                                  {layer.title}
-                                </span>
-                                <span className="block text-[9.5px] text-[#DF9D26]">
-                                  {layer.metric}
-                                </span>
+                              <span className="block text-[10.5px] font-semibold text-[#F7F5EE]">
+                                {layer.title}
                               </span>
-                              {!rightSide && lineEl}
-                              {!rightSide && dotEl}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
+                              <span className="block text-[9.5px] text-[#DF9D26]">
+                                {layer.metric}
+                              </span>
+                            </span>
+                            {!rightSide && lineEl}
+                            {!rightSide && dotEl}
+                          </button>
+                        );
+                      })}
+                    </div>
                   </motion.div>
                 </motion.div>
               </AnimatePresence>

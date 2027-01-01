@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -12,12 +12,15 @@ import {
   Layers,
   Loader2,
   MessageSquarePlus,
+  Pause,
+  Play,
   ShieldCheck,
   Sparkles,
   Sprout,
   Star,
   Truck,
   Video,
+  X,
 } from 'lucide-react';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
@@ -215,6 +218,55 @@ const REVIEWS_COPY: Record<
   },
 };
 
+const MARQUEE_UI: Record<
+  Language,
+  {
+    autoLabel: string;
+    pausedLabel: string;
+    streamHint: string;
+    heartBtn: string;
+    heartedBtn: string;
+    showGridBtn: string;
+    hideGridBtn: string;
+    readFull: string;
+    ownerReplyTag: string;
+  }
+> = {
+  en: {
+    autoLabel: 'Auto-Scrolling',
+    pausedLabel: 'Paused',
+    streamHint: 'Hover or tap any card to pause & read in full',
+    heartBtn: 'Loved this',
+    heartedBtn: 'Thanked!',
+    showGridBtn: 'View All',
+    hideGridBtn: 'Close Grid',
+    readFull: 'Read full →',
+    ownerReplyTag: 'Response from Mali India',
+  },
+  hi: {
+    autoLabel: 'ऑटो-स्क्रॉल चालू',
+    pausedLabel: 'रुका हुआ',
+    streamHint: 'रुकने या पूरा पढ़ने के लिए किसी भी कार्ड पर टैप करें',
+    heartBtn: 'बहुत पसंद',
+    heartedBtn: 'धन्यवाद!',
+    showGridBtn: 'सभी देखें',
+    hideGridBtn: 'ग्रिड बंद करें',
+    readFull: 'पूरा पढ़ें →',
+    ownerReplyTag: 'Mali India का जवाब',
+  },
+  hinglish: {
+    autoLabel: 'Auto-Scroll On',
+    pausedLabel: 'Paused',
+    streamHint: 'Pause karne ya poora padhne ke liye card par hover/tap karein',
+    heartBtn: 'Mast Laga',
+    heartedBtn: 'Shukriya!',
+    showGridBtn: 'Sabhi Dekhein',
+    hideGridBtn: 'Grid Band Karein',
+    readFull: 'Poora Padhein →',
+    ownerReplyTag: 'Mali India Ka Jawab',
+  },
+};
+
 function renderPillarIcon(type: 'sprout' | 'truck' | 'video' | 'shield') {
   const cls = 'h-4 w-4 text-[#0C472D]';
   switch (type) {
@@ -260,7 +312,11 @@ function formatReviewDate(isoDate: string): string {
   });
 }
 
-const ReviewAuthorAvatar: React.FC<{ name: string; photoUrl?: string }> = ({ name, photoUrl }) => {
+const ReviewAuthorAvatar: React.FC<{
+  name: string;
+  photoUrl?: string;
+  glowRing?: boolean;
+}> = ({ name, photoUrl, glowRing = false }) => {
   const [imgFailed, setImgFailed] = useState(false);
   const initial = (name.trim()[0] || 'G').toUpperCase();
 
@@ -269,25 +325,36 @@ const ReviewAuthorAvatar: React.FC<{ name: string; photoUrl?: string }> = ({ nam
       <img
         src={photoUrl}
         alt={name}
-        width={36}
-        height={36}
+        width={40}
+        height={40}
         loading="lazy"
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
-        className="h-9 w-9 shrink-0 rounded-full border border-[#DCD6C8] object-cover"
+        className={`h-10 w-10 shrink-0 rounded-full object-cover ${
+          glowRing
+            ? 'border border-[#DF9D26]/60 ring-2 ring-[#DF9D26]/30 shadow-[0_0_16px_rgba(223,157,38,0.28)]'
+            : 'border border-[#DCD6C8]'
+        }`}
       />
     );
   }
 
   return (
-    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0C472D] font-serif text-sm font-semibold text-[#F7F5EE]">
+    <span
+      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-serif text-sm font-bold ${
+        glowRing
+          ? 'bg-gradient-to-br from-[#F3C25A] to-[#DF9D26] text-[#04150D] ring-2 ring-[#DF9D26]/35 shadow-[0_0_16px_rgba(223,157,38,0.3)]'
+          : 'bg-[#0C472D] text-[#F7F5EE]'
+      }`}
+    >
       {initial}
     </span>
   );
 };
 
-const ReviewCard: React.FC<{
+/* Static Cream Courtyard Card used when the user opens "View All (N)" full grid */
+const CourtyardReviewCard: React.FC<{
   item: PublicReview;
   googleBadge: string;
   verifiedBadge: string;
@@ -301,7 +368,6 @@ const ReviewCard: React.FC<{
   return (
     <blockquote className="courtyard-card flex flex-col justify-between rounded-2xl p-4 sm:p-5">
       <div>
-        {/* Reviewer Profile Row + Google / Verified Pill */}
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <ReviewAuthorAvatar name={item.authorName} photoUrl={item.authorPhotoUrl} />
@@ -344,7 +410,6 @@ const ReviewCard: React.FC<{
           </span>
         </div>
 
-        {/* Exact Star Rating Row */}
         <div className="mt-3 flex items-center gap-0.5" aria-label={`${item.rating} out of 5 stars`}>
           {Array.from({ length: 5 }).map((_, idx) => (
             <Star
@@ -356,7 +421,6 @@ const ReviewCard: React.FC<{
           ))}
         </div>
 
-        {/* Exact Verbatim Review Text (or clean badge for rating-only Google reviews) */}
         {item.ratingOnly || !item.quote.trim() ? (
           <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-[#DF9D26]/40 bg-[#FFFDF8] px-2.5 py-1.5 text-[11.5px] font-medium text-[#0C472D]">
             <span>
@@ -406,7 +470,6 @@ const ReviewCard: React.FC<{
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Read ${item.authorName}'s review on Google Maps`}
-            title={`Read ${item.authorName}'s review on Google Maps`}
             className="shrink-0 inline-flex items-center gap-0.5 font-semibold text-[#0C472D] hover:underline"
           >
             <span className="sr-only">Google Maps</span>
@@ -418,74 +481,186 @@ const ReviewCard: React.FC<{
   );
 };
 
-const SPOTLIGHT_UI: Record<
-  Language,
-  {
-    bgWordTop: string;
-    bgWordBottom: string;
-    swipeHint: string;
-    spotlightPill: string;
-    heartBtn: string;
-    heartedBtn: string;
-    showGridBtn: string;
-    hideGridBtn: string;
-    tapToSpotlight: string;
-  }
-> = {
-  en: {
-    bgWordTop: '5.0★',
-    bgWordBottom: 'TRUSTED',
-    swipeHint: 'Swipe card left/right or tap arrows',
-    spotlightPill: 'Featured Verified Experience',
-    heartBtn: 'Loved this',
-    heartedBtn: 'Thanked!',
-    showGridBtn: 'View All',
-    hideGridBtn: 'Hide All Grid',
-    tapToSpotlight: 'Tap any reviewer below to spotlight their card',
-  },
-  hi: {
-    bgWordTop: '5.0★',
-    bgWordBottom: 'भरोसा',
-    swipeHint: 'कार्ड को बाएं-दाएं स्वाइप करें या तीर दबाएं',
-    spotlightPill: 'सत्यापित ग्राहक अनुभव',
-    heartBtn: 'बहुत पसंद',
-    heartedBtn: 'धन्यवाद!',
-    showGridBtn: 'सभी देखें',
-    hideGridBtn: 'ग्रिड बंद करें',
-    tapToSpotlight: 'किसी भी ग्राहक का नाम चुनें और ऊपर कार्ड देखें',
-  },
-  hinglish: {
-    bgWordTop: '5.0★',
-    bgWordBottom: 'BHAROSA',
-    swipeHint: 'Card left-right swipe karein ya arrow dabayein',
-    spotlightPill: 'Verified Customer Dil Se',
-    heartBtn: 'Mast Laga',
-    heartedBtn: 'Shukriya!',
-    showGridBtn: 'Sabhi Dekhein',
-    hideGridBtn: 'Grid Band Karein',
-    tapToSpotlight: 'Niche kisi bhi customer par tap karke card dekhein',
-  },
-};
+/* Studio-Grade Obsidian-Gold Gliding Review Card inside Side-by-Side Auto-Scroll Marquee */
+const StudioMarqueeCard: React.FC<{
+  item: PublicReview;
+  celebrated: boolean;
+  onCelebrate: (id: string) => void;
+  onOpenModal: (item: PublicReview) => void;
+  verifiedBadge: string;
+  readFullLabel: string;
+  heartBtn: string;
+  heartedBtn: string;
+  ownerReplyTag: string;
+  lang: Language;
+  reverseSheenDelay?: boolean;
+}> = ({
+  item,
+  celebrated,
+  onCelebrate,
+  onOpenModal,
+  verifiedBadge,
+  readFullLabel,
+  heartBtn,
+  heartedBtn,
+  ownerReplyTag,
+  lang,
+  reverseSheenDelay = false,
+}) => {
+  const dateLabel = item.relativeTime || formatReviewDate(item.createdAt);
+  const needsFullModal =
+    item.quote.length > 155 || (item.ownerReply ? item.ownerReply.length > 105 : false);
 
-const deckCardVariants = {
-  enter: (direction: number) => ({
-    x: direction >= 0 ? 72 : -72,
-    opacity: 0,
-    scale: 0.94,
-    rotate: direction >= 0 ? 2.5 : -2.5,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-    scale: 1,
-    rotate: 0,
-  },
-  exit: (direction: number) => ({
-    x: direction >= 0 ? -78 : 78,
-    opacity: 0,
-    scale: 0.92,
-    rotate: direction >= 0 ? -2.8 : 2.8,
-  }),
+  return (
+    <article className="relative flex w-[288px] sm:w-[355px] shrink-0 flex-col justify-between overflow-hidden rounded-3xl border border-[#DF9D26]/40 bg-gradient-to-br from-[#0B3221]/95 via-[#072115]/95 to-[#04140D] p-5 shadow-[0_18px_42px_-16px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#DF9D26] hover:shadow-[0_24px_48px_-14px_rgba(223,157,38,0.34)]">
+      {/* Liquid Gold Metallic Diagonal Light Sheen Sweep */}
+      <span
+        aria-hidden="true"
+        style={reverseSheenDelay ? { animationDelay: '2.8s' } : undefined}
+        className="animate-mali-sheen pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#F3C25A]/12 to-transparent"
+      />
+
+      <div className="relative z-10">
+        {/* Top Reviewer Identity Bar */}
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ReviewAuthorAvatar
+              name={item.authorName}
+              photoUrl={item.authorPhotoUrl}
+              glowRing
+            />
+            <div className="min-w-0">
+              {item.authorProfileUrl ? (
+                <a
+                  href={item.authorProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block truncate font-serif text-base font-semibold text-[#F7F5EE] hover:text-[#F3C25A]"
+                >
+                  {item.authorName}
+                </a>
+              ) : (
+                <p className="truncate font-serif text-base font-semibold text-[#F7F5EE]">
+                  {item.authorName}
+                </p>
+              )}
+              <p className="truncate text-[11px] text-[#B7C9BE]">
+                {dateLabel || (item.source === 'google' ? 'Google Maps' : item.city)}
+              </p>
+            </div>
+          </div>
+
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#DF9D26]/35 bg-[#04150D]/80 px-2.5 py-0.5 text-[10px] font-semibold text-[#F3C25A]">
+            {item.source === 'google' ? (
+              <>
+                <GoogleBadgeIcon className="h-3 w-3" />
+                <span>Google</span>
+              </>
+            ) : (
+              <>
+                <CheckCircle2 className="h-3 w-3 text-[#DF9D26]" />
+                <span>{verifiedBadge}</span>
+              </>
+            )}
+          </span>
+        </div>
+
+        {/* 5-Star Rating + Celebrated Heart Button */}
+        <div className="mt-3.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1" aria-label={`${item.rating} out of 5 stars`}>
+            {Array.from({ length: 5 }).map((_, idx) => (
+              <Star
+                key={idx}
+                className={`h-4 w-4 ${
+                  idx < item.rating ? 'fill-[#DF9D26] text-[#DF9D26]' : 'text-[#4A5951]'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onCelebrate(item.id)}
+            aria-pressed={celebrated}
+            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold transition-all active:scale-90 ${
+              celebrated
+                ? 'border-[#DF9D26] bg-[#DF9D26] text-[#04150D] shadow-[0_0_16px_rgba(223,157,38,0.45)]'
+                : 'border-[#F7F5EE]/15 bg-[#04150D]/70 text-[#DDE6E0] hover:border-[#DF9D26]/70'
+            }`}
+          >
+            <Heart
+              className={`h-3 w-3 ${
+                celebrated ? 'fill-[#04150D] text-[#04150D]' : 'text-[#DF9D26]'
+              }`}
+            />
+            <span>{celebrated ? heartedBtn : heartBtn}</span>
+          </button>
+        </div>
+
+        {/* Quote or Verified 5-Star Rating Pill */}
+        {item.ratingOnly || !item.quote.trim() ? (
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-[#DF9D26]/35 bg-[#04150D]/75 px-3 py-2 text-xs font-medium text-[#F3C25A]">
+            <Sparkles className="h-3.5 w-3.5 text-[#DF9D26]" />
+            <span>
+              {lang === 'hi'
+                ? 'Google Maps पर 5-स्टार सत्यापित रेटिंग'
+                : lang === 'hinglish'
+                  ? 'Google Maps par 5-star verified rating'
+                  : '5-star verified rating on Google Maps'}
+            </span>
+          </p>
+        ) : (
+          <div className="mt-3">
+            <blockquote className="line-clamp-4 font-serif text-[15px] leading-relaxed text-[#F7F5EE]">
+              “{item.quote}”
+            </blockquote>
+            {needsFullModal && (
+              <button
+                type="button"
+                onClick={() => onOpenModal(item)}
+                className="mt-1.5 text-[11px] font-semibold text-[#F3C25A] hover:underline"
+              >
+                {readFullLabel}
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Owner Reply Preview */}
+        {item.ownerReply && (
+          <div className="mt-3 rounded-r-xl border-l-2 border-[#DF9D26] bg-[#04150D]/75 px-3 py-2 text-[11px] leading-relaxed text-[#DDE6E0]">
+            <p className="text-[9.5px] font-bold uppercase tracking-wider text-[#F3C25A]">
+              {ownerReplyTag}
+            </p>
+            <p className="mt-0.5 line-clamp-2 text-[#DDE6E0]/90">{item.ownerReply}</p>
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Source Bar */}
+      <footer className="relative z-10 mt-4 flex items-center justify-between gap-2 border-t border-[#F7F5EE]/12 pt-2.5 text-[11px] text-[#B7C9BE]">
+        <span className="truncate">
+          {item.source === 'google'
+            ? lang === 'hi'
+              ? 'Google Verified ग्राहक'
+              : 'Verified Google Review'
+            : `${item.city} • ${item.serviceUsed}`}
+        </span>
+        {item.authorProfileUrl && (
+          <a
+            href={item.authorProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Read ${item.authorName} on Google Maps`}
+            className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#F3C25A] hover:underline"
+          >
+            <span>Google</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        )}
+      </footer>
+    </article>
+  );
 };
 
 export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
@@ -494,7 +669,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].home;
   const copy = REVIEWS_COPY[lang];
-  const sCopy = SPOTLIGHT_UI[lang];
+  const mCopy = MARQUEE_UI[lang];
   const pillars = TRUST_PILLARS[lang];
   const prefersReducedMotion = useReducedMotion();
 
@@ -506,11 +681,10 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   const [gmbMapsUri, setGmbMapsUri] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [marqueePaused, setMarqueePaused] = useState(false);
   const [showAllGrid, setShowAllGrid] = useState(false);
   const [celebratedIds, setCelebratedIds] = useState<Record<string, boolean>>({});
-  const [deckPaused, setDeckPaused] = useState(false);
+  const [inspectedIdx, setInspectedIdx] = useState<number | null>(null);
 
   const [formOpen, setFormOpen] = useState(false);
   const [authorName, setAuthorName] = useState('');
@@ -568,43 +742,32 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
     };
   }, [loadReviews]);
 
-  // Keep activeIdx safe if review list updates
   useEffect(() => {
-    if (reviews.length > 0 && activeIdx >= reviews.length) {
-      setActiveIdx(0);
-    }
-  }, [reviews.length, activeIdx]);
+    if (inspectedIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setInspectedIdx(null);
+      if (e.key === 'ArrowRight' && reviews.length > 0) {
+        setInspectedIdx((prev) =>
+          prev === null ? 0 : (prev + 1) % reviews.length
+        );
+      }
+      if (e.key === 'ArrowLeft' && reviews.length > 0) {
+        setInspectedIdx((prev) =>
+          prev === null ? 0 : (prev - 1 + reviews.length) % reviews.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [inspectedIdx, reviews.length]);
 
-  // Gentle auto-advance on spotlight deck unless paused or user reduced-motion prefers static
-  useEffect(() => {
-    if (reviews.length <= 1 || deckPaused || showAllGrid || formOpen || prefersReducedMotion) {
-      return;
-    }
-    const timer = window.setInterval(() => {
-      setDirection(1);
-      setActiveIdx((prev) => (prev + 1) % reviews.length);
-    }, 6500);
-    return () => window.clearInterval(timer);
-  }, [reviews.length, deckPaused, showAllGrid, formOpen, prefersReducedMotion]);
-
-  const stepReview = (delta: number) => {
-    if (reviews.length === 0) return;
-    setDirection(delta >= 0 ? 1 : -1);
-    setActiveIdx((prev) => (prev + delta + reviews.length) % reviews.length);
+  const handleCelebrate = (id: string) => {
+    setCelebratedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const jumpToReview = (targetIdx: number) => {
-    if (targetIdx === activeIdx || reviews.length === 0) return;
-    setDirection(targetIdx > activeIdx ? 1 : -1);
-    setActiveIdx(targetIdx);
-  };
-
-  const handleCardDragEnd = (_event: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    if (info.offset.x < -55 || info.velocity.x < -380) {
-      stepReview(1);
-    } else if (info.offset.x > 55 || info.velocity.x > 380) {
-      stepReview(-1);
-    }
+  const handleOpenModal = (item: PublicReview) => {
+    const found = reviews.findIndex((r) => r.id === item.id);
+    if (found >= 0) setInspectedIdx(found);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -654,16 +817,14 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
     setSubmitErr(res.error || 'Could not submit review.');
   };
 
-  const activeReview = reviews[activeIdx] ?? null;
-  const nextOneReview = reviews.length > 1 ? reviews[(activeIdx + 1) % reviews.length] : null;
-  const nextTwoReview = reviews.length > 2 ? reviews[(activeIdx + 2) % reviews.length] : null;
+  const splitRows = reviews.length >= 6;
+  const rowOne = splitRows ? reviews.filter((_, idx) => idx % 2 === 0) : reviews;
+  const rowTwo = splitRows ? reviews.filter((_, idx) => idx % 2 === 1) : [];
+  const inspectedReview =
+    inspectedIdx !== null ? reviews[inspectedIdx] ?? null : null;
 
   return (
-    <section
-      onMouseEnter={() => setDeckPaused(true)}
-      onMouseLeave={() => setDeckPaused(false)}
-      className="relative w-full overflow-hidden border-t border-[#DF9D26]/25 bg-[#04150D] py-12 sm:py-16 text-[#F7F5EE]"
-    >
+    <section className="relative w-full overflow-hidden border-t border-[#DF9D26]/25 bg-[#04150D] py-12 sm:py-16 text-[#F7F5EE]">
       {/* Low-Key Emerald-Obsidian Spotlight + Haldi Rim Lighting */}
       <div
         aria-hidden="true"
@@ -674,34 +835,38 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
         }}
       />
 
-      {/* Shallow DOF Blurred Neem Leaves framing edges */}
+      {/* Shallow DOF Blurred Neem Leaves framing outer corners */}
       <img
         src="/images/neem-leaf-1.webp"
         alt=""
         aria-hidden="true"
-        width={365}
-        height={334}
+        width={361}
+        height={330}
         loading="eager"
         decoding="async"
-        className="pointer-events-none absolute top-10 -left-8 z-0 w-28 sm:w-36 opacity-45 blur-[3px] -rotate-12"
+        className="pointer-events-none absolute top-10 -left-8 z-0 w-28 sm:w-36 opacity-40 blur-[3px] -rotate-12"
       />
       <img
         src="/images/neem-leaf-2.webp"
         alt=""
         aria-hidden="true"
-        width={398}
-        height={364}
+        width={390}
+        height={360}
         loading="eager"
         decoding="async"
-        className="pointer-events-none absolute bottom-16 -right-8 z-0 w-32 sm:w-40 opacity-45 blur-[3px] rotate-12"
+        className="pointer-events-none absolute bottom-16 -right-8 z-0 w-32 sm:w-40 opacity-40 blur-[3px] rotate-12"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Top Heading & Verified Google Badge */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <HeartHandshake className="h-5 w-5 text-[#DF9D26]" strokeWidth={1.6} />
-              <h2 id="customer-reviews" className="font-serif text-2xl font-medium text-[#F7F5EE] sm:text-4xl">
+              <h2
+                id="customer-reviews"
+                className="font-serif text-2xl font-medium text-[#F7F5EE] sm:text-4xl"
+              >
                 {t.testimonialsTitle}
               </h2>
               {gmbRating !== null && gmbCount > 0 && (
@@ -750,7 +915,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
           </div>
         </div>
 
-        {/* Customer Review Submission Form (crisp cream contrast card when expanded) */}
+        {/* Customer Review Submission Form */}
         {formOpen && (
           <form
             onSubmit={handleSubmit}
@@ -876,422 +1041,145 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
           </form>
         )}
 
-        {/* Main Reviews Experience: Interactive 3D Tactile Spotlight Deck + Mosaic Ribbon */}
+        {/* Main Continuous Side-by-Side Auto-Scrolling Reviews Showcase */}
         {loading ? (
           <div className="mt-8 flex items-center justify-center py-12 text-xs text-[#B7C9BE]">
             <Loader2 className="mr-2 h-4 w-4 animate-spin text-[#DF9D26]" />
             <span>Loading verified reviews...</span>
           </div>
-        ) : reviews.length > 0 && activeReview ? (
-          <div className="mt-8 space-y-6">
-            {/* Asymmetric Spotlight Deck Theater */}
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-              {/* Left Google Scoreboard + Tactile Controls */}
-              <div className="lg:col-span-5 space-y-4">
-                <div className="rounded-3xl border border-[#DF9D26]/30 bg-[#072216]/85 p-5 backdrop-blur-md shadow-[0_20px_50px_-24px_rgba(0,0,0,0.85)]">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#DF9D26]/35 bg-[#FFFDF8]">
-                      <GoogleBadgeIcon className="h-6 w-6" />
-                    </div>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-serif text-lg font-semibold text-[#F7F5EE]">
-                          {gmbPlaceName || 'MALI INDIA'}
-                        </span>
-                        <span className="rounded-full bg-[#DF9D26]/20 px-2.5 py-0.5 text-[10px] font-semibold text-[#F3C25A]">
-                          Google Verified
-                        </span>
-                      </div>
-                      {gmbRating !== null && gmbCount > 0 ? (
-                        <div className="mt-1 flex items-center gap-1.5 text-xs">
-                          <span className="font-serif text-2xl font-bold text-[#F3C25A]">
-                            {gmbRating.toFixed(1)}
-                          </span>
-                          <span className="inline-flex items-center gap-0.5">
-                            {Array.from({ length: 5 }).map((_, idx) => (
-                              <Star
-                                key={idx}
-                                className="h-4 w-4 fill-[#DF9D26] text-[#DF9D26]"
-                              />
-                            ))}
-                          </span>
-                          <span className="text-[#B7C9BE]">
-                            ({gmbCount}{' '}
-                            {lang === 'hi' ? 'सत्यापित रिव्यू' : 'verified Google reviews'})
-                          </span>
-                        </div>
-                      ) : (
-                        <p className="mt-1 text-xs text-[#B7C9BE]">
-                          Verified Google listing connected live
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Interactive Navigation Bar & Mode Toggle */}
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#F7F5EE]/10 pt-4">
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => stepReview(-1)}
-                        aria-label="Previous review"
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#F7F5EE]/20 bg-[#04150D]/80 text-[#F7F5EE] transition-transform active:scale-95 hover:border-[#DF9D26] hover:text-[#DF9D26]"
-                      >
-                        <ChevronLeft className="h-5 w-5" />
-                      </button>
-                      <span className="min-w-[54px] text-center font-serif text-base font-semibold tracking-wider text-[#F3C25A]">
-                        {String(activeIdx + 1).padStart(2, '0')} / {String(reviews.length).padStart(2, '0')}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => stepReview(1)}
-                        aria-label="Next review"
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DF9D26]/60 bg-[#DF9D26] text-[#04150D] transition-transform active:scale-95 hover:bg-[#F3C25A]"
-                      >
-                        <ChevronRight className="h-5 w-5" />
-                      </button>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setShowAllGrid((v) => !v)}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#F7F5EE]/20 bg-[#0C472D]/60 px-3.5 py-2 text-xs font-semibold text-[#F7F5EE] transition-transform active:scale-[0.97] hover:border-[#DF9D26]"
-                      >
-                        {showAllGrid ? (
-                          <Layers className="h-3.5 w-3.5 text-[#DF9D26]" />
-                        ) : (
-                          <LayoutGrid className="h-3.5 w-3.5 text-[#DF9D26]" />
-                        )}
-                        <span>
-                          {showAllGrid
-                            ? sCopy.hideGridBtn
-                            : `${sCopy.showGridBtn} (${reviews.length})`}
-                        </span>
-                      </button>
-
-                      {(gmbMapsUri || gmbReviewUrl) && (
-                        <a
-                          href={gmbMapsUri || gmbReviewUrl || undefined}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-[#DF9D26]/40 px-3 py-2 text-xs font-semibold text-[#F3C25A] hover:bg-[#DF9D26]/10"
-                        >
-                          <span>Maps</span>
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
+        ) : reviews.length > 0 ? (
+          <div className="mt-7 space-y-5">
+            {/* Scoreboard + Continuous Scroll Control Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DF9D26]/30 bg-[#072216]/85 px-4 py-3 backdrop-blur-md">
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DF9D26]/35 bg-[#FFFDF8]">
+                  <GoogleBadgeIcon className="h-5 w-5" />
                 </div>
-
-                <p className="flex items-center gap-1.5 px-1 text-[11px] text-[#B7C9BE]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#DF9D26]" />
-                  <span>{sCopy.tapToSpotlight}</span>
-                </p>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-serif text-base font-semibold text-[#F7F5EE]">
+                      {gmbPlaceName || 'MALI INDIA'}
+                    </span>
+                    {gmbRating !== null && gmbCount > 0 && (
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#F3C25A]">
+                        <span>{gmbRating.toFixed(1)}</span>
+                        <Star className="h-3.5 w-3.5 fill-[#DF9D26] text-[#DF9D26]" />
+                        <span className="text-[#B7C9BE]">
+                          ({gmbCount}{' '}
+                          {lang === 'hi' ? 'सत्यापित रिव्यू' : 'verified reviews'})
+                        </span>
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-[#B7C9BE]">{mCopy.streamHint}</p>
+                </div>
               </div>
 
-              {/* Right Physical 3D Swipeable Card Stack */}
-              <div className="relative lg:col-span-7 pt-6 sm:pt-8">
-                {/* Monumental Upper Type in the Scene behind the Deck */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 inset-x-0 z-0 flex items-baseline justify-between px-2 sm:px-4 select-none overflow-hidden"
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setMarqueePaused((v) => !v)}
+                  aria-pressed={!marqueePaused}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all active:scale-95 ${
+                    !marqueePaused
+                      ? 'border-[#DF9D26]/70 bg-[#0C472D]/85 text-[#F3C25A]'
+                      : 'border-[#F7F5EE]/20 bg-[#04150D]/80 text-[#DDE6E0]'
+                  }`}
                 >
-                  <span className="font-serif text-[3.1rem] sm:text-[5.5rem] font-bold tracking-tight text-[#DF9D26]/[0.20] leading-none">
-                    {sCopy.bgWordTop}
-                  </span>
-                  <span className="font-serif text-[1.45rem] sm:text-[3rem] font-semibold uppercase tracking-widest text-[#F7F5EE]/[0.14] leading-none">
-                    {sCopy.bgWordBottom}
-                  </span>
-                </div>
-
-                <div className="relative mx-auto h-[420px] sm:h-[395px] max-w-xl mb-5">
-                  {/* Stacked Back Depth Cards (+2 and +1) peeking seamlessly behind active card */}
-                  {nextTwoReview && !prefersReducedMotion && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 z-0 rounded-3xl border border-[#F7F5EE]/10 bg-[#072216]/70 translate-y-5 scale-[0.91] -rotate-[1.6deg] opacity-40"
-                    />
+                  {marqueePaused ? (
+                    <Play className="h-3.5 w-3.5 text-[#DF9D26]" />
+                  ) : (
+                    <Pause className="h-3.5 w-3.5 text-[#DF9D26]" />
                   )}
-                  {nextOneReview && (
-                    <div
-                      onClick={() => stepReview(1)}
-                      aria-hidden="true"
-                      className="cursor-pointer absolute inset-0 z-10 rounded-3xl border border-[#DF9D26]/25 bg-[#092C1D]/85 translate-y-2.5 scale-[0.955] rotate-[1.2deg] opacity-75 transition-opacity hover:opacity-95"
-                    />
+                  <span>{marqueePaused ? mCopy.pausedLabel : mCopy.autoLabel}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowAllGrid((v) => !v)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F7F5EE]/20 bg-[#0C472D]/60 px-3.5 py-1.5 text-xs font-semibold text-[#F7F5EE] transition-transform active:scale-95 hover:border-[#DF9D26]"
+                >
+                  {showAllGrid ? (
+                    <Layers className="h-3.5 w-3.5 text-[#DF9D26]" />
+                  ) : (
+                    <LayoutGrid className="h-3.5 w-3.5 text-[#DF9D26]" />
                   )}
+                  <span>
+                    {showAllGrid
+                      ? mCopy.hideGridBtn
+                      : `${mCopy.showGridBtn} (${reviews.length})`}
+                  </span>
+                </button>
 
-                  {/* Active Draggable Front Review Card: Separate transition layer from drag layer so exit & swipe never clash */}
-                  <AnimatePresence custom={direction} initial={false}>
-                    <motion.div
-                      key={activeReview.id}
-                      custom={direction}
-                      variants={prefersReducedMotion ? undefined : deckCardVariants}
-                      initial="enter"
-                      animate="center"
-                      exit="exit"
-                      transition={{
-                        duration: prefersReducedMotion ? 0.14 : 0.34,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="absolute inset-0 z-20"
-                    >
-                      <motion.div
-                        drag={prefersReducedMotion ? false : 'x'}
-                        dragConstraints={{ left: 0, right: 0 }}
-                        dragElastic={0.22}
-                        onDragEnd={handleCardDragEnd}
-                        style={{ touchAction: 'pan-y' }}
-                        className="relative flex h-full w-full flex-col justify-between cursor-grab active:cursor-grabbing overflow-hidden rounded-3xl border border-[#DF9D26]/55 bg-gradient-to-br from-[#0A2E1E] via-[#072115] to-[#05180F] p-5 sm:p-6 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.92)]"
-                      >
-                      {/* Celebratory Warm Rim Light Sweep on card settle */}
-                      {!prefersReducedMotion && (
-                        <motion.div
-                          aria-hidden="true"
-                          initial={{ x: '-90%', opacity: 0.75 }}
-                          animate={{ x: '140%', opacity: 0 }}
-                          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                          className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[#F3C25A]/18 to-transparent"
-                        />
-                      )}
-
-                      {/* Top Reviewer Profile & Source Pill */}
-                      <div className="relative shrink-0 flex items-start justify-between gap-3">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="relative">
-                            <span
-                              aria-hidden="true"
-                              className={`absolute -inset-1 rounded-full blur-sm transition-colors duration-300 ${
-                                celebratedIds[activeReview.id]
-                                  ? 'bg-[#F3C25A]/55'
-                                  : 'bg-[#DF9D26]/30'
-                              }`}
-                            />
-                            <div className="relative">
-                              <ReviewAuthorAvatar
-                                name={activeReview.authorName}
-                                photoUrl={activeReview.authorPhotoUrl}
-                              />
-                            </div>
-                          </div>
-                          <div className="min-w-0">
-                            {activeReview.authorProfileUrl ? (
-                              <a
-                                href={activeReview.authorProfileUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="block truncate font-serif text-lg sm:text-xl font-semibold text-[#F7F5EE] hover:text-[#F3C25A]"
-                              >
-                                {activeReview.authorName}
-                              </a>
-                            ) : (
-                              <p className="truncate font-serif text-lg sm:text-xl font-semibold text-[#F7F5EE]">
-                                {activeReview.authorName}
-                              </p>
-                            )}
-                            <p className="truncate text-[11px] text-[#B7C9BE]">
-                              {activeReview.relativeTime ||
-                                formatReviewDate(activeReview.createdAt) ||
-                                activeReview.city}
-                              {activeReview.serviceUsed ? ` • ${activeReview.serviceUsed}` : ''}
-                            </p>
-                          </div>
-                        </div>
-
-                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#DF9D26]/40 bg-[#FFFDF8] px-2.5 py-1 text-[10.5px] font-bold text-[#0C472D]">
-                          {activeReview.source === 'google' ? (
-                            <>
-                              <GoogleBadgeIcon className="h-3.5 w-3.5" />
-                              <span>Google</span>
-                            </>
-                          ) : (
-                            <>
-                              <CheckCircle2 className="h-3.5 w-3.5 text-[#0C472D]" />
-                              <span>{copy.verifiedBadge}</span>
-                            </>
-                          )}
-                        </span>
-                      </div>
-
-                      {/* Coordinated Star Wave Celebration */}
-                      <div
-                        className="mt-3.5 shrink-0 flex items-center gap-1"
-                        aria-label={`${activeReview.rating} out of 5 stars`}
-                      >
-                        {Array.from({ length: 5 }).map((_, idx) => (
-                          <motion.span
-                            key={`${activeReview.id}-star-${idx}`}
-                            initial={
-                              prefersReducedMotion ? undefined : { scale: 0.65, opacity: 0.3 }
-                            }
-                            animate={{ scale: 1, opacity: 1 }}
-                            transition={{
-                              type: 'spring',
-                              bounce: 0.35,
-                              duration: 0.36,
-                              delay: prefersReducedMotion ? 0 : idx * 0.04,
-                            }}
-                          >
-                            <Star
-                              className={`h-4 w-4 drop-shadow-[0_0_6px_rgba(223,157,38,0.45)] ${
-                                idx < activeReview.rating
-                                  ? 'fill-[#DF9D26] text-[#DF9D26]'
-                                  : 'text-[#4A5951]'
-                              }`}
-                            />
-                          </motion.span>
-                        ))}
-                        <span className="ml-2 text-[10.5px] font-semibold uppercase tracking-wider text-[#F3C25A]">
-                          {sCopy.spotlightPill}
-                        </span>
-                      </div>
-
-                      {/* Scrollable Quote + Warm Owner Reply inside Consistent Stage */}
-                      <div className="my-3 flex-1 min-h-0 overflow-y-auto pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                        {activeReview.ratingOnly || !activeReview.quote.trim() ? (
-                          <div className="flex h-full items-center">
-                            <p className="inline-flex items-center gap-2 rounded-2xl border border-[#DF9D26]/40 bg-[#0C472D]/60 px-4 py-3 text-xs sm:text-sm font-medium text-[#F3C25A]">
-                              <Sparkles className="h-4 w-4 shrink-0 text-[#DF9D26]" />
-                              <span>
-                                {lang === 'hi'
-                                  ? 'Google Maps पर 5-स्टार सत्यापित रेटिंग'
-                                  : lang === 'hinglish'
-                                    ? 'Google Maps par 5-star verified rating'
-                                    : '5-star verified rating on Google Maps'}
-                              </span>
-                            </p>
-                          </div>
-                        ) : (
-                          <p className="text-sm sm:text-[15.5px] leading-relaxed text-[#F7F5EE]/95">
-                            “{activeReview.quote}”
-                          </p>
-                        )}
-
-                        {activeReview.ownerReply && (
-                          <div className="mt-3 rounded-r-xl border-l-2 border-[#DF9D26] bg-[#0C472D]/45 px-3.5 py-2.5 text-xs leading-relaxed text-[#DDE6E0]">
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#F3C25A]">
-                              {lang === 'hi' ? 'Mali India का जवाब' : 'Response from Mali India'}
-                            </p>
-                            <p className="mt-1 line-clamp-3">{activeReview.ownerReply}</p>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Interactive Footer: Swipe Cue + Joyful Gold Sparkle Burst + Google Maps Link */}
-                      <div className="relative shrink-0 flex flex-wrap items-center justify-between gap-2 border-t border-[#F7F5EE]/10 pt-3">
-                        <span className="text-[10.5px] text-[#B7C9BE]">{sCopy.swipeHint}</span>
-
-                        <div className="relative flex items-center gap-2.5">
-                          {/* Celebratory micro-sparks burst when user taps Heart */}
-                          {!prefersReducedMotion && celebratedIds[activeReview.id] && (
-                            <div
-                              aria-hidden="true"
-                              className="pointer-events-none absolute -top-2 left-4 flex items-center justify-center"
-                            >
-                              {[
-                                { x: -16, y: -22, d: 0 },
-                                { x: 0, y: -28, d: 0.04 },
-                                { x: 16, y: -20, d: 0.08 },
-                                { x: -9, y: -14, d: 0.12 },
-                                { x: 11, y: -15, d: 0.06 },
-                              ].map((sp, spIdx) => (
-                                <motion.span
-                                  key={`${activeReview.id}-sp-${spIdx}`}
-                                  initial={{ opacity: 0.95, scale: 0.4, x: 0, y: 0 }}
-                                  animate={{ opacity: 0, scale: 1.15, x: sp.x, y: sp.y }}
-                                  transition={{
-                                    duration: 0.72,
-                                    delay: sp.d,
-                                    ease: [0.16, 1, 0.3, 1],
-                                  }}
-                                  className="absolute h-1.5 w-1.5 rounded-full bg-[#F3C25A] shadow-[0_0_8px_#DF9D26]"
-                                />
-                              ))}
-                            </div>
-                          )}
-
-                          <motion.button
-                            type="button"
-                            whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setCelebratedIds((prev) => ({
-                                ...prev,
-                                [activeReview.id]: !prev[activeReview.id],
-                              }));
-                            }}
-                            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                              celebratedIds[activeReview.id]
-                                ? 'border-[#DF9D26] bg-[#DF9D26]/20 text-[#F3C25A]'
-                                : 'border-[#F7F5EE]/20 bg-[#04150D]/60 text-[#DDE6E0] hover:border-[#DF9D26]/60'
-                            }`}
-                          >
-                            <Heart
-                              className={`h-3 w-3 ${
-                                celebratedIds[activeReview.id]
-                                  ? 'fill-[#DF9D26] text-[#DF9D26]'
-                                  : 'text-[#DF9D26]'
-                              }`}
-                            />
-                            <span>
-                              {celebratedIds[activeReview.id]
-                                ? sCopy.heartedBtn
-                                : sCopy.heartBtn}
-                            </span>
-                          </motion.button>
-
-                          {activeReview.authorProfileUrl && (
-                            <a
-                              href={activeReview.authorProfileUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#F3C25A] hover:underline"
-                            >
-                              <span>Google Maps</span>
-                              <ExternalLink className="h-3 w-3" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                      </motion.div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
+                {(gmbMapsUri || gmbReviewUrl) && (
+                  <a
+                    href={gmbMapsUri || gmbReviewUrl || undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#DF9D26]/40 px-3 py-1.5 text-xs font-semibold text-[#F3C25A] hover:bg-[#DF9D26]/10"
+                  >
+                    <span>Maps</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
               </div>
             </div>
 
-            {/* Smooth Pause-on-Hover Dual-Loop Reviewer Mosaic Selector Ribbon */}
-            <div className="group relative overflow-hidden py-1">
-              <div className="flex w-max gap-2.5 animate-mali-marquee">
-                {[...reviews, ...reviews].map((rev, dupIdx) => {
-                  const realIdx = dupIdx % reviews.length;
-                  const isActive = realIdx === activeIdx;
-                  return (
-                    <button
-                      key={`${rev.id}-${dupIdx}`}
-                      type="button"
-                      onClick={() => jumpToReview(realIdx)}
-                      className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-left transition-all active:scale-95 ${
-                        isActive
-                          ? 'border-[#DF9D26] bg-[#0C472D] text-[#F7F5EE] shadow-[0_0_16px_rgba(223,157,38,0.28)]'
-                          : 'border-[#F7F5EE]/15 bg-[#072216]/80 text-[#DDE6E0] hover:border-[#DF9D26]/60'
-                      }`}
-                    >
-                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#DF9D26] text-[10px] font-bold text-[#04150D]">
-                        {(rev.authorName.trim()[0] || 'G').toUpperCase()}
-                      </span>
-                      <span className="max-w-[115px] truncate text-[11px] font-semibold">
-                        {rev.authorName}
-                      </span>
-                      <span className="text-[10px] text-[#DF9D26]">★5</span>
-                    </button>
-                  );
-                })}
+            {/* Dual-Row Continuous Edge-Masked Obsidian-Gold Review Streams */}
+            <div
+              className={`mali-marquee-group space-y-4 ${
+                marqueePaused || formOpen || inspectedReview || prefersReducedMotion
+                  ? 'mali-marquee-paused'
+                  : ''
+              }`}
+            >
+              {/* Stream 1: Continuous Right-to-Left Glide */}
+              <div className="relative overflow-hidden py-1.5 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+                <div className="flex w-max gap-4 animate-mali-marquee-slow">
+                  {[...rowOne, ...rowOne].map((item, dupIdx) => (
+                    <StudioMarqueeCard
+                      key={`r1-${item.id}-${dupIdx}`}
+                      item={item}
+                      celebrated={!!celebratedIds[item.id]}
+                      onCelebrate={handleCelebrate}
+                      onOpenModal={handleOpenModal}
+                      verifiedBadge={copy.verifiedBadge}
+                      readFullLabel={mCopy.readFull}
+                      heartBtn={mCopy.heartBtn}
+                      heartedBtn={mCopy.heartedBtn}
+                      ownerReplyTag={mCopy.ownerReplyTag}
+                      lang={lang}
+                    />
+                  ))}
+                </div>
               </div>
+
+              {/* Stream 2: Opposing Left-to-Right Counter-Drift when 6+ live reviews */}
+              {rowTwo.length > 0 && (
+                <div className="relative overflow-hidden py-1.5 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+                  <div className="flex w-max gap-4 animate-mali-marquee-reverse">
+                    {[...rowTwo, ...rowTwo].map((item, dupIdx) => (
+                      <StudioMarqueeCard
+                        key={`r2-${item.id}-${dupIdx}`}
+                        item={item}
+                        celebrated={!!celebratedIds[item.id]}
+                        onCelebrate={handleCelebrate}
+                        onOpenModal={handleOpenModal}
+                        verifiedBadge={copy.verifiedBadge}
+                        readFullLabel={mCopy.readFull}
+                        heartBtn={mCopy.heartBtn}
+                        heartedBtn={mCopy.heartedBtn}
+                        ownerReplyTag={mCopy.ownerReplyTag}
+                        lang={lang}
+                        reverseSheenDelay
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
-            {/* Expandable Full Courtyard Grid of All 19 Verified Reviews */}
+            {/* Expandable Full Courtyard Grid of All Verified Reviews */}
             <AnimatePresence initial={false}>
               {showAllGrid && (
                 <motion.div
@@ -1302,7 +1190,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                   className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-4 text-[#1C2621]"
                 >
                   {reviews.slice(0, 24).map((item) => (
-                    <ReviewCard
+                    <CourtyardReviewCard
                       key={item.id}
                       item={item}
                       googleBadge={copy.googleBadge}
@@ -1348,6 +1236,127 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Full-Text Verified Review Spotlight Lightbox Modal */}
+      <AnimatePresence>
+        {inspectedReview && (
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+            onClick={() => setInspectedIdx(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-label={inspectedReview.authorName}
+          >
+            <motion.div
+              initial={prefersReducedMotion ? false : { scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={prefersReducedMotion ? undefined : { scale: 0.94, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-lg rounded-3xl border border-[#DF9D26]/50 bg-[#072115] p-6 text-[#F7F5EE] shadow-2xl"
+            >
+              <button
+                type="button"
+                onClick={() => setInspectedIdx(null)}
+                aria-label="Close review"
+                className="absolute right-4 top-4 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F7F5EE]/20 bg-[#04150D] text-[#DDE6E0] hover:border-[#DF9D26]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <div className="flex items-center gap-3 pr-10">
+                <ReviewAuthorAvatar
+                  name={inspectedReview.authorName}
+                  photoUrl={inspectedReview.authorPhotoUrl}
+                  glowRing
+                />
+                <div>
+                  <p className="font-serif text-lg font-semibold text-[#F7F5EE]">
+                    {inspectedReview.authorName}
+                  </p>
+                  <p className="text-xs text-[#B7C9BE]">
+                    {inspectedReview.relativeTime ||
+                      formatReviewDate(inspectedReview.createdAt) ||
+                      inspectedReview.city}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-3 flex items-center gap-1">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <Star
+                    key={idx}
+                    className={`h-4 w-4 ${
+                      idx < inspectedReview.rating
+                        ? 'fill-[#DF9D26] text-[#DF9D26]'
+                        : 'text-[#4A5951]'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <p className="mt-4 max-h-60 overflow-y-auto pr-1 font-serif text-base leading-relaxed text-[#F7F5EE]">
+                “{inspectedReview.quote}”
+              </p>
+
+              {inspectedReview.ownerReply && (
+                <div className="mt-4 rounded-r-xl border-l-2 border-[#DF9D26] bg-[#04150D]/80 px-3.5 py-2.5 text-xs leading-relaxed text-[#DDE6E0]">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#F3C25A]">
+                    {mCopy.ownerReplyTag}
+                  </p>
+                  <p className="mt-1">{inspectedReview.ownerReply}</p>
+                </div>
+              )}
+
+              <div className="mt-5 flex items-center justify-between border-t border-[#F7F5EE]/15 pt-4">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setInspectedIdx((prev) =>
+                        prev === null
+                          ? 0
+                          : (prev - 1 + reviews.length) % reviews.length
+                      )
+                    }
+                    aria-label="Previous review"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F5EE]/20 bg-[#04150D] text-[#F7F5EE] hover:border-[#DF9D26]"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setInspectedIdx((prev) =>
+                        prev === null ? 0 : (prev + 1) % reviews.length
+                      )
+                    }
+                    aria-label="Next review"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DF9D26] bg-[#DF9D26] text-[#04150D] hover:bg-[#F3C25A]"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+
+                {inspectedReview.authorProfileUrl && (
+                  <a
+                    href={inspectedReview.authorProfileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/40 px-3.5 py-1.5 text-xs font-semibold text-[#F3C25A] hover:bg-[#DF9D26]/10"
+                  >
+                    <span>Google Maps</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

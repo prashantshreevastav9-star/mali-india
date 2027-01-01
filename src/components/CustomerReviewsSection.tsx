@@ -8,12 +8,8 @@ import {
   Heart,
   HeartHandshake,
   Home,
-  LayoutGrid,
-  Layers,
   Loader2,
   MessageSquarePlus,
-  Pause,
-  Play,
   ShieldCheck,
   Sparkles,
   Sprout,
@@ -221,47 +217,31 @@ const REVIEWS_COPY: Record<
 const MARQUEE_UI: Record<
   Language,
   {
-    autoLabel: string;
-    pausedLabel: string;
     streamHint: string;
     heartBtn: string;
     heartedBtn: string;
-    showGridBtn: string;
-    hideGridBtn: string;
     readFull: string;
     ownerReplyTag: string;
   }
 > = {
   en: {
-    autoLabel: 'Auto-Scrolling',
-    pausedLabel: 'Paused',
-    streamHint: 'Hover or tap any card to pause & read in full',
+    streamHint: 'Verified 5-star reviews gliding continuously • Tap any card to read in full',
     heartBtn: 'Loved this',
     heartedBtn: 'Thanked!',
-    showGridBtn: 'View All',
-    hideGridBtn: 'Close Grid',
     readFull: 'Read full →',
     ownerReplyTag: 'Response from Mali India',
   },
   hi: {
-    autoLabel: 'ऑटो-स्क्रॉल चालू',
-    pausedLabel: 'रुका हुआ',
-    streamHint: 'रुकने या पूरा पढ़ने के लिए किसी भी कार्ड पर टैप करें',
+    streamHint: 'लगातार चल रहे असली 5-स्टार रिव्यू • पूरा पढ़ने के लिए किसी भी कार्ड पर टैप करें',
     heartBtn: 'बहुत पसंद',
     heartedBtn: 'धन्यवाद!',
-    showGridBtn: 'सभी देखें',
-    hideGridBtn: 'ग्रिड बंद करें',
     readFull: 'पूरा पढ़ें →',
     ownerReplyTag: 'Mali India का जवाब',
   },
   hinglish: {
-    autoLabel: 'Auto-Scroll On',
-    pausedLabel: 'Paused',
-    streamHint: 'Pause karne ya poora padhne ke liye card par hover/tap karein',
+    streamHint: 'Lagatar chal rahe asli 5-star reviews • Poora padhne ke liye card par tap karein',
     heartBtn: 'Mast Laga',
     heartedBtn: 'Shukriya!',
-    showGridBtn: 'Sabhi Dekhein',
-    hideGridBtn: 'Grid Band Karein',
     readFull: 'Poora Padhein →',
     ownerReplyTag: 'Mali India Ka Jawab',
   },
@@ -350,134 +330,6 @@ const ReviewAuthorAvatar: React.FC<{
     >
       {initial}
     </span>
-  );
-};
-
-/* Static Cream Courtyard Card used when the user opens "View All (N)" full grid */
-const CourtyardReviewCard: React.FC<{
-  item: PublicReview;
-  googleBadge: string;
-  verifiedBadge: string;
-  lang: Language;
-}> = ({ item, googleBadge, verifiedBadge, lang }) => {
-  const [expanded, setExpanded] = useState(false);
-  const isLong = item.quote.length > 200;
-  const shownQuote = !isLong || expanded ? item.quote : `${item.quote.slice(0, 200).trimEnd()}...`;
-  const dateLabel = item.relativeTime || formatReviewDate(item.createdAt);
-
-  return (
-    <blockquote className="courtyard-card flex flex-col justify-between rounded-2xl p-4 sm:p-5">
-      <div>
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <ReviewAuthorAvatar name={item.authorName} photoUrl={item.authorPhotoUrl} />
-            <div className="min-w-0">
-              {item.authorProfileUrl ? (
-                <a
-                  href={item.authorProfileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block truncate font-serif text-sm font-semibold text-[#0C472D] hover:underline"
-                >
-                  {item.authorName}
-                </a>
-              ) : (
-                <p className="truncate font-serif text-sm font-semibold text-[#0C472D]">
-                  {item.authorName}
-                </p>
-              )}
-              <p className="truncate text-[10.5px] text-[#4A5951]">
-                {dateLabel || (item.source === 'google' ? 'Google Maps' : item.city)}
-              </p>
-            </div>
-          </div>
-
-          <span
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-2 py-0.5 text-[10px] font-semibold text-[#0C472D]"
-            title={item.source === 'google' ? googleBadge : verifiedBadge}
-          >
-            {item.source === 'google' ? (
-              <>
-                <GoogleBadgeIcon className="h-3 w-3" />
-                <span>Google</span>
-              </>
-            ) : (
-              <>
-                <CheckCircle2 className="h-3 w-3 text-[#0C472D]" />
-                <span>{verifiedBadge}</span>
-              </>
-            )}
-          </span>
-        </div>
-
-        <div className="mt-3 flex items-center gap-0.5" aria-label={`${item.rating} out of 5 stars`}>
-          {Array.from({ length: 5 }).map((_, idx) => (
-            <Star
-              key={idx}
-              className={`h-3.5 w-3.5 ${
-                idx < item.rating ? 'fill-[#DF9D26] text-[#DF9D26]' : 'text-[#DCD6C8]'
-              }`}
-            />
-          ))}
-        </div>
-
-        {item.ratingOnly || !item.quote.trim() ? (
-          <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-[#DF9D26]/40 bg-[#FFFDF8] px-2.5 py-1.5 text-[11.5px] font-medium text-[#0C472D]">
-            <span>
-              {lang === 'hi'
-                ? 'Google Maps पर 5-स्टार सत्यापित रेटिंग'
-                : lang === 'hinglish'
-                  ? 'Google Maps par 5-star verified rating'
-                  : '5-star verified rating on Google Maps'}
-            </span>
-          </p>
-        ) : (
-          <>
-            <p className="mt-2.5 text-xs leading-relaxed text-[#1C2621]">“{shownQuote}”</p>
-            {isLong && (
-              <button
-                type="button"
-                onClick={() => setExpanded((v) => !v)}
-                className="mt-1 text-[11px] font-semibold text-[#0C472D] underline"
-              >
-                {expanded ? (lang === 'hi' ? 'कम देखें' : 'Show less') : lang === 'hi' ? 'पूरा पढ़ें' : 'Read full review'}
-              </button>
-            )}
-          </>
-        )}
-
-        {item.ownerReply && (
-          <div className="mt-3 rounded-r-xl border-l-2 border-[#0C472D]/55 bg-[#F7F5EE]/90 px-3 py-2 text-[11px] leading-relaxed text-[#4A5951]">
-            <p className="text-[10px] font-semibold uppercase tracking-wide text-[#0C472D]">
-              {lang === 'hi' ? 'Mali India का जवाब' : 'Response from Mali India'}
-            </p>
-            <p className="mt-0.5">{item.ownerReply}</p>
-          </div>
-        )}
-      </div>
-
-      <footer className="mt-3 border-t border-[#DCD6C8] pt-2.5 flex items-center justify-between gap-2 text-[11px] text-[#4A5951]">
-        <span className="truncate">
-          {item.source === 'google'
-            ? lang === 'hi'
-              ? 'Google Verified ग्राहक • MALI INDIA'
-              : 'Verified Google Maps Review'
-            : `${item.city} • ${item.serviceUsed}`}
-        </span>
-        {item.authorProfileUrl && (
-          <a
-            href={item.authorProfileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Read ${item.authorName}'s review on Google Maps`}
-            className="shrink-0 inline-flex items-center gap-0.5 font-semibold text-[#0C472D] hover:underline"
-          >
-            <span className="sr-only">Google Maps</span>
-            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-          </a>
-        )}
-      </footer>
-    </blockquote>
   );
 };
 
@@ -681,8 +533,6 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   const [gmbMapsUri, setGmbMapsUri] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const [marqueePaused, setMarqueePaused] = useState(false);
-  const [showAllGrid, setShowAllGrid] = useState(false);
   const [celebratedIds, setCelebratedIds] = useState<Record<string, boolean>>({});
   const [inspectedIdx, setInspectedIdx] = useState<number | null>(null);
 
@@ -1075,64 +925,23 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setMarqueePaused((v) => !v)}
-                  aria-pressed={!marqueePaused}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-all active:scale-95 ${
-                    !marqueePaused
-                      ? 'border-[#DF9D26]/70 bg-[#0C472D]/85 text-[#F3C25A]'
-                      : 'border-[#F7F5EE]/20 bg-[#04150D]/80 text-[#DDE6E0]'
-                  }`}
-                >
-                  {marqueePaused ? (
-                    <Play className="h-3.5 w-3.5 text-[#DF9D26]" />
-                  ) : (
-                    <Pause className="h-3.5 w-3.5 text-[#DF9D26]" />
-                  )}
-                  <span>{marqueePaused ? mCopy.pausedLabel : mCopy.autoLabel}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowAllGrid((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F7F5EE]/20 bg-[#0C472D]/60 px-3.5 py-1.5 text-xs font-semibold text-[#F7F5EE] transition-transform active:scale-95 hover:border-[#DF9D26]"
-                >
-                  {showAllGrid ? (
-                    <Layers className="h-3.5 w-3.5 text-[#DF9D26]" />
-                  ) : (
-                    <LayoutGrid className="h-3.5 w-3.5 text-[#DF9D26]" />
-                  )}
-                  <span>
-                    {showAllGrid
-                      ? mCopy.hideGridBtn
-                      : `${mCopy.showGridBtn} (${reviews.length})`}
-                  </span>
-                </button>
-
-                {(gmbMapsUri || gmbReviewUrl) && (
+              {(gmbMapsUri || gmbReviewUrl) && (
+                <div className="flex flex-wrap items-center gap-2">
                   <a
                     href={gmbMapsUri || gmbReviewUrl || undefined}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-[#DF9D26]/40 px-3 py-1.5 text-xs font-semibold text-[#F3C25A] hover:bg-[#DF9D26]/10"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#DF9D26]/40 px-3.5 py-1.5 text-xs font-semibold text-[#F3C25A] hover:bg-[#DF9D26]/10"
                   >
                     <span>Maps</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
-                )}
-              </div>
+                </div>
+              )}
             </div>
 
-            {/* Dual-Row Continuous Edge-Masked Obsidian-Gold Review Streams */}
-            <div
-              className={`mali-marquee-group space-y-4 ${
-                marqueePaused || formOpen || inspectedReview || prefersReducedMotion
-                  ? 'mali-marquee-paused'
-                  : ''
-              }`}
-            >
+            {/* Dual-Row Continuous Uninterrupted Edge-Masked Obsidian-Gold Review Streams */}
+            <div className="space-y-4">
               {/* Stream 1: Continuous Right-to-Left Glide */}
               <div className="relative overflow-hidden py-1.5 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
                 <div className="flex w-max gap-4 animate-mali-marquee-slow">
@@ -1178,29 +987,6 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                 </div>
               )}
             </div>
-
-            {/* Expandable Full Courtyard Grid of All Verified Reviews */}
-            <AnimatePresence initial={false}>
-              {showAllGrid && (
-                <motion.div
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
-                  transition={{ duration: 0.25 }}
-                  className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-4 text-[#1C2621]"
-                >
-                  {reviews.slice(0, 24).map((item) => (
-                    <CourtyardReviewCard
-                      key={item.id}
-                      item={item}
-                      googleBadge={copy.googleBadge}
-                      verifiedBadge={copy.verifiedBadge}
-                      lang={lang}
-                    />
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
         ) : (
           <div className="mt-6 space-y-4 text-[#1C2621]">

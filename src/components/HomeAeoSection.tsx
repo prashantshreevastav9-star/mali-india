@@ -195,36 +195,36 @@ export const HomeAeoSection: React.FC = () => {
   return (
     <section
       aria-labelledby="quick-answers-heading"
-      className="border-t border-[#DCD6C8] bg-[#EDEAE0]/40 py-10 sm:py-14"
+      className="border-t border-[#DF9D26]/20 bg-[#04140D] py-10 sm:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Service & Product Comparison Table */}
         <div>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
-                <Table2 className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3C25A]">
+                <Table2 className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                 {c.eyebrow}
               </span>
               <h2
                 id="quick-answers-heading"
-                className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl"
+                className="mt-1 font-serif text-2xl font-medium text-[#F7F5EE] sm:text-3xl"
               >
                 {c.tableTitle}
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-[#4A5951]">{c.tableSub}</p>
+              <p className="mt-1 text-xs sm:text-sm text-[#B7C9BE]">{c.tableSub}</p>
             </div>
             <time
               dateTime="2026-12-22"
-              className="shrink-0 text-[11px] font-medium text-[#4A5951]"
+              className="shrink-0 text-[11px] font-medium text-[#B7C9BE]"
             >
               {c.updatedLabel}
             </time>
           </div>
 
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-[#DCD6C8] bg-[#FFFDF8] shadow-xs">
+          <div className="mt-4 overflow-x-auto rounded-2xl obsidian-panel shadow-xl">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs sm:text-[13px]">
-              <thead className="bg-[#0C472D] text-[#F7F5EE]">
+              <thead className="bg-[#0C472D] text-[#F3C25A]">
                 <tr>
                   {c.headers.map((h) => (
                     <th key={h} scope="col" className="px-4 py-3 font-semibold tracking-wide">
@@ -233,15 +233,15 @@ export const HomeAeoSection: React.FC = () => {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCD6C8]/80 text-[#1C2621]">
+              <tbody className="divide-y divide-[#F7F5EE]/10 text-[#DDE6E0]">
                 {c.rows.map((row) => (
-                  <tr key={row[0]} className="hover:bg-[#F7F5EE]/70">
-                    <td className="px-4 py-3 font-serif text-sm font-semibold text-[#0C472D]">
+                  <tr key={row[0]} className="hover:bg-[#0C472D]/30">
+                    <td className="px-4 py-3 font-serif text-sm font-semibold text-[#F7F5EE]">
                       {row[0]}
                     </td>
-                    <td className="px-4 py-3 font-semibold whitespace-nowrap">{row[1]}</td>
-                    <td className="px-4 py-3 text-[#4A5951]">{row[2]}</td>
-                    <td className="px-4 py-3 text-[#4A5951]">{row[3]}</td>
+                    <td className="px-4 py-3 font-semibold text-[#F3C25A] whitespace-nowrap">{row[1]}</td>
+                    <td className="px-4 py-3 text-[#B7C9BE]">{row[2]}</td>
+                    <td className="px-4 py-3 text-[#B7C9BE]">{row[3]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -253,16 +253,16 @@ export const HomeAeoSection: React.FC = () => {
         <div>
           <h2
             id="organic-glossary"
-            className="inline-flex items-center gap-2 font-serif text-xl font-medium text-[#0C472D] sm:text-2xl"
+            className="inline-flex items-center gap-2 font-serif text-xl font-medium text-[#F7F5EE] sm:text-2xl"
           >
-            <BookOpen className="h-5 w-5 text-[#A84A2D]" strokeWidth={1.6} />
+            <BookOpen className="h-5 w-5 text-[#DF9D26]" strokeWidth={1.6} />
             {c.glossaryTitle}
           </h2>
           <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {c.glossary.map((item) => (
-              <div key={item.term} className="courtyard-card rounded-2xl p-4">
-                <dt className="font-serif text-base font-semibold text-[#0C472D]">{item.term}</dt>
-                <dd className="mt-1.5 text-xs leading-relaxed text-[#4A5951]">{item.def}</dd>
+              <div key={item.term} className="obsidian-panel rounded-2xl p-4">
+                <dt className="font-serif text-base font-semibold text-[#F3C25A]">{item.term}</dt>
+                <dd className="mt-1.5 text-xs leading-relaxed text-[#DDE6E0]">{item.def}</dd>
               </div>
             ))}
           </dl>
@@ -272,33 +272,33 @@ export const HomeAeoSection: React.FC = () => {
         <div>
           <h2
             id="frequently-asked-questions"
-            className="inline-flex items-center gap-2 font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl"
+            className="inline-flex items-center gap-2 font-serif text-2xl font-medium text-[#F7F5EE] sm:text-3xl"
           >
             <HelpCircle className="h-5 w-5 text-[#DF9D26]" strokeWidth={1.7} />
             {c.faqTitle}
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-[#4A5951]">{c.faqSub}</p>
+          <p className="mt-1 text-xs sm:text-sm text-[#B7C9BE]">{c.faqSub}</p>
 
           <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
             {c.faqs.map((faq) => (
               <details
                 key={faq.id}
                 open
-                className="courtyard-card group rounded-2xl p-4 sm:p-5"
+                className="obsidian-panel group rounded-2xl p-4 sm:p-5"
               >
                 <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
                   <h3
                     id={faq.id}
-                    className="font-serif text-base font-semibold leading-snug text-[#0C472D]"
+                    className="font-serif text-base font-semibold leading-snug text-[#F7F5EE]"
                   >
                     {faq.q}
                   </h3>
                   <ChevronDown
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#4A5951] transition-transform group-open:rotate-180"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#F3C25A] transition-transform group-open:rotate-180"
                     strokeWidth={1.8}
                   />
                 </summary>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#4A5951] sm:text-[13px]">
+                <p className="mt-2.5 text-xs leading-relaxed text-[#DDE6E0] sm:text-[13px]">
                   {faq.a}
                 </p>
               </details>

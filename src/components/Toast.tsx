@@ -36,7 +36,7 @@ export const Toast: React.FC<ToastProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto flex items-center gap-3 rounded-full border border-[#0C472D]/30 bg-[#0C472D] py-2.5 pr-3 pl-3.5 text-xs text-[#F7F5EE]"
+            className="pointer-events-auto flex items-center gap-3 rounded-full border border-[#DF9D26]/45 bg-[#072216] py-2.5 pr-3 pl-3.5 text-xs text-[#F7F5EE] shadow-xl"
           >
             <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DF9D26] text-[#1C2621]">
               <Check className="h-3 w-3" strokeWidth={2.5} />

@@ -137,21 +137,21 @@ export const IndoreCarePage: React.FC = () => {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Service Overview */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="courtyard-card rounded-3xl p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#A84A2D]/30 bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
-                <MapPin className="h-3.5 w-3.5" strokeWidth={1.6} />
+            <div className="obsidian-panel rounded-3xl p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F3C25A]">
+                <MapPin className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                 <span>{t.badge}</span>
               </div>
 
-              <h1 className="mt-3 font-serif text-3xl font-medium text-[#0C472D] sm:text-4xl">
+              <h1 className="mt-3 font-serif text-3xl font-medium text-[#F7F5EE] sm:text-4xl">
                 {t.title}
               </h1>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#4A5951]">{t.desc}</p>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#DDE6E0]">{t.desc}</p>
 
-              <ul className="mt-5 space-y-3 border-t border-[#DCD6C8] pt-4 text-xs sm:text-sm text-[#1C2621]">
+              <ul className="mt-5 space-y-3 border-t border-[#DF9D26]/20 pt-4 text-xs sm:text-sm text-[#DDE6E0]">
                 {t.bullets.map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DF9D26]/25 text-[#0C472D]">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DF9D26]/20 text-[#DF9D26]">
                       <Check className="h-3 w-3" strokeWidth={2} />
                     </span>
                     <span>{pt}</span>
@@ -159,15 +159,15 @@ export const IndoreCarePage: React.FC = () => {
                 ))}
               </ul>
 
-              <div className="mt-6 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0C472D]">
+              <div className="mt-6 rounded-2xl border border-[#DF9D26]/25 bg-[#04140D]/65 p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#F3C25A]">
                   {t.areasTitle}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {areas.map((loc) => (
                     <span
                       key={loc}
-                      className="rounded-full border border-[#DCD6C8] bg-[#EDEAE0]/60 px-2.5 py-0.5 text-[11px] text-[#4A5951]"
+                      className="rounded-full border border-[#F7F5EE]/15 bg-[#072216] px-2.5 py-0.5 text-[11px] text-[#DDE6E0]"
                     >
                       {loc}
                     </span>
@@ -175,7 +175,7 @@ export const IndoreCarePage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-5 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE]">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-[#DF9D26]/25 bg-[#04140D]">
                 <img
                   src="/ambassadors/duo-courtyard.webp"
                   alt="Mali India Indore Garden Care Team"
@@ -191,7 +191,7 @@ export const IndoreCarePage: React.FC = () => {
 
           {/* Right Enquiry Form */}
           <div className="lg:col-span-6">
-            <div className="rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-8">
+            <div className="rounded-3xl border border-[#DF9D26]/35 bg-[#FFFDF8] p-5 sm:p-8 text-[#1C2621]">
               {!submittedRef ? (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <input
@@ -222,7 +222,7 @@ export const IndoreCarePage: React.FC = () => {
                       id="indore-page-area"
                       value={areaIndex}
                       onChange={(e) => setAreaIndex(Number(e.target.value))}
-                      className="mt-2 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                      className="mt-2 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] focus:border-[#0C472D] focus:outline-none"
                     >
                       {areas.map((loc, idx) => (
                         <option key={loc} value={idx}>
@@ -269,7 +269,7 @@ export const IndoreCarePage: React.FC = () => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder={t.namePlaceholder}
-                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -282,7 +282,7 @@ export const IndoreCarePage: React.FC = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder={t.phonePlaceholder}
-                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -297,7 +297,7 @@ export const IndoreCarePage: React.FC = () => {
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder={t.notesPlaceholder}
-                      className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none"
                     />
                   </div>
 

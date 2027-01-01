@@ -99,10 +99,10 @@ export const AmbassadorSpotlightBand: React.FC<{
   return (
     <section className="py-7 sm:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="courtyard-card overflow-hidden rounded-3xl royal-brass-hairline">
+        <div className="obsidian-panel overflow-hidden rounded-3xl">
           <div className="grid grid-cols-1 items-center lg:grid-cols-12">
             {/* Left Courtyard Photo of Both Brand Ambassadors */}
-            <div className="relative min-h-[320px] h-72 sm:h-96 lg:col-span-5 lg:h-full bg-[#EDEAE0]">
+            <div className="relative min-h-[320px] h-72 sm:h-96 lg:col-span-5 lg:h-full bg-[#04140D]">
               <img
                 src="/ambassadors/duo-courtyard.webp"
                 alt="Mali India Brand Ambassadors in Sunny Indian Courtyard"
@@ -134,15 +134,15 @@ export const AmbassadorSpotlightBand: React.FC<{
 
             {/* Right Dual-Voice Conversation & Live Advice */}
             <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#A84A2D]/30 bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F3C25A]">
                 <InstagramIcon className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                 <span>{ui.ambassadorEyebrow}</span>
               </div>
 
-              <h2 id="mali-india-guides" className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-[#0C472D]">
+              <h2 id="mali-india-guides" className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-[#F7F5EE]">
                 {ambassadorHeading}
               </h2>
-              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#DDE6E0]/88">
                 {ui.ambassadorDesc}
               </p>
 
@@ -193,9 +193,9 @@ export const AmbassadorSpotlightBand: React.FC<{
                 <button
                   type="button"
                   onClick={() => onBookCheckup('Balcony / garden consultation with Mali India team')}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0C472D] px-5 py-2.5 text-xs font-semibold text-[#F7F5EE] transition-colors hover:bg-[#083521]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#DF9D26] px-5 py-2.5 text-xs font-bold text-[#04140D] transition-colors hover:bg-[#F3C25A]"
                 >
-                  <Stethoscope className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
+                  <Stethoscope className="h-3.5 w-3.5 text-[#04140D]" strokeWidth={1.7} />
                   <span>{ui.ambassadorCtaConsult}</span>
                 </button>
 
@@ -203,9 +203,9 @@ export const AmbassadorSpotlightBand: React.FC<{
                   href={BUSINESS_INFO.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-4 py-2.5 text-xs font-semibold text-[#0C472D] transition-colors hover:border-[#0C472D]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#DF9D26]/35 bg-[#04140D]/70 px-4 py-2.5 text-xs font-semibold text-[#F7F5EE] transition-colors hover:border-[#DF9D26]"
                 >
-                  <InstagramIcon className="h-3.5 w-3.5 text-[#A84A2D]" strokeWidth={1.6} />
+                  <InstagramIcon className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                   <span>{ui.ambassadorCtaInsta}</span>
                 </a>
               </div>
@@ -248,18 +248,18 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
     .filter((p): p is Product => Boolean(p));
 
   return (
-    <section className="border-y border-[#DCD6C8]/80 bg-[#EDEAE0]/50 py-10 sm:py-12">
+    <section className="border-y border-[#DF9D26]/20 bg-[#061A11] py-10 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Unified Royal Tab Header */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3C25A]">
               {hubCopy.eyebrow}
             </span>
-            <h2 id="indian-garden-hub" className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
+            <h2 id="indian-garden-hub" className="mt-1 font-serif text-2xl font-medium text-[#F7F5EE] sm:text-3xl">
               {hubCopy.heading}
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#4A5951]">{hubCopy.sub}</p>
+            <p className="mt-1 text-xs sm:text-sm text-[#B7C9BE]">{hubCopy.sub}</p>
           </div>
 
           <div
@@ -278,31 +278,31 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
                   onClick={() => setActiveTab(tab.id)}
                   className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all ${
                     selected
-                      ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE] shadow-xs'
-                      : 'border-[#DCD6C8] bg-[#FFFDF8] text-[#1C2621] hover:border-[#0C472D]'
+                      ? 'border-[#DF9D26] bg-[#DF9D26] text-[#04140D] shadow-xs'
+                      : 'border-[#F7F5EE]/15 bg-[#072216] text-[#DDE6E0] hover:border-[#DF9D26]/60'
                   }`}
                 >
                   {tab.id === 'vastu' && (
                     <Compass
-                      className={`h-3.5 w-3.5 ${selected ? 'text-[#DF9D26]' : 'text-[#0C472D]'}`}
+                      className={`h-3.5 w-3.5 ${selected ? 'text-[#04140D]' : 'text-[#DF9D26]'}`}
                       strokeWidth={1.7}
                     />
                   )}
                   {tab.id === 'aushadhi' && (
                     <Leaf
-                      className={`h-3.5 w-3.5 ${selected ? 'text-[#DF9D26]' : 'text-[#0C472D]'}`}
+                      className={`h-3.5 w-3.5 ${selected ? 'text-[#04140D]' : 'text-[#DF9D26]'}`}
                       strokeWidth={1.7}
                     />
                   )}
                   {tab.id === 'shagun' && (
                     <Gift
-                      className={`h-3.5 w-3.5 ${selected ? 'text-[#DF9D26]' : 'text-[#A84A2D]'}`}
+                      className={`h-3.5 w-3.5 ${selected ? 'text-[#04140D]' : 'text-[#F3C25A]'}`}
                       strokeWidth={1.7}
                     />
                   )}
                   {tab.id === 'nature' && (
                     <Flower2
-                      className={`h-3.5 w-3.5 ${selected ? 'text-[#DF9D26]' : 'text-[#A84A2D]'}`}
+                      className={`h-3.5 w-3.5 ${selected ? 'text-[#04140D]' : 'text-[#F3C25A]'}`}
                       strokeWidth={1.7}
                     />
                   )}
@@ -315,19 +315,19 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
 
         {/* Tab 1: Interactive Vastu & Sacred Placement Explorer */}
         {activeTab === 'vastu' && (
-          <div className="mt-5 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-7 shadow-xs">
+          <div className="mt-5 obsidian-panel rounded-3xl p-5 sm:p-7">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D]/25 bg-[#EDEAE0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#0C472D]">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#F3C25A]">
                   <Compass className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                   <span>{ui.vastuEyebrow}</span>
                 </div>
-                <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-[#0C472D]">
+                <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-[#F7F5EE]">
                   {ui.vastuTitle}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#4A5951]">{ui.vastuDesc}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#B7C9BE]">{ui.vastuDesc}</p>
               </div>
-              <div className="flex items-center gap-2.5 self-start rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1.5 sm:self-center">
+              <div className="flex items-center gap-2.5 self-start rounded-full border border-[#DF9D26]/30 bg-[#04140D]/70 px-3 py-1.5 sm:self-center">
                 <img
                   src="/ambassadors/duo-courtyard.webp"
                   alt={ui.bhaiyaRole}
@@ -335,9 +335,9 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
                   height={1678}
                   loading="lazy"
                   decoding="async"
-                  className="h-8 w-8 shrink-0 rounded-full border-2 border-[#0C472D] object-cover object-[72%_5%]"
+                  className="h-8 w-8 shrink-0 rounded-full border-2 border-[#DF9D26] object-cover object-[72%_5%]"
                 />
-                <span className="text-[11px] font-semibold text-[#0C472D]">{ui.bhaiyaRole}</span>
+                <span className="text-[11px] font-semibold text-[#F3C25A]">{ui.bhaiyaRole}</span>
               </div>
             </div>
 
@@ -351,8 +351,8 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
                     onClick={() => setActiveSpotId(spot.id)}
                     className={`rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
                       active
-                        ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                        : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
+                        ? 'border-[#DF9D26] bg-[#DF9D26] text-[#04140D] font-bold'
+                        : 'border-[#F7F5EE]/15 bg-[#04140D]/60 text-[#DDE6E0] hover:border-[#DF9D26]/60'
                     }`}
                   >
                     {spot.label}
@@ -383,7 +383,7 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
                       <button
                         type="button"
                         onClick={() => onQuickView(prod)}
-                        className="text-left"
+                        className="text-left text-[#1C2621]"
                       >
                         <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#DCD6C8] bg-[#EDEAE0]">
                           <ProductPhoto
@@ -421,19 +421,19 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
 
         {/* Tab 2: Grandmother's Balcony Aushadhalaya */}
         {activeTab === 'aushadhi' && (
-          <div className="mt-5 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-7 shadow-xs">
+          <div className="mt-5 obsidian-panel rounded-3xl p-5 sm:p-7">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#A84A2D]/30 bg-[#EDEAE0] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#A84A2D]">
-                  <Leaf className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#F3C25A]">
+                  <Leaf className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                   <span>{ui.aushadhiEyebrow}</span>
                 </div>
-                <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-[#0C472D]">
+                <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-[#F7F5EE]">
                   {ui.aushadhiTitle}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#4A5951]">{ui.aushadhiDesc}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#B7C9BE]">{ui.aushadhiDesc}</p>
               </div>
-              <div className="flex items-center gap-2.5 self-start rounded-full border border-[#DF9D26]/40 bg-[#F7F5EE] px-3 py-1.5 sm:self-center">
+              <div className="flex items-center gap-2.5 self-start rounded-full border border-[#DF9D26]/35 bg-[#04140D]/70 px-3 py-1.5 sm:self-center">
                 <img
                   src="/ambassadors/duo-courtyard.webp"
                   alt={ui.didiRole}
@@ -443,7 +443,7 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
                   decoding="async"
                   className="h-8 w-8 shrink-0 rounded-full border-2 border-[#DF9D26] object-cover object-[28%_10%]"
                 />
-                <span className="text-[11px] font-semibold text-[#A84A2D]">{ui.didiRole}</span>
+                <span className="text-[11px] font-semibold text-[#F3C25A]">{ui.didiRole}</span>
               </div>
             </div>
 
@@ -455,12 +455,12 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
                 return (
                   <div
                     key={entry.productId}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-3 transition-colors hover:border-[#0C472D]/50"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-[#DF9D26]/25 bg-[#FFFDF8] p-3 text-[#1C2621] transition-colors hover:border-[#DF9D26]"
                   >
                     <button
                       type="button"
                       onClick={() => onQuickView(prod)}
-                      className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                      className="flex min-w-0 flex-1 items-center gap-3 text-left text-[#1C2621]"
                     >
                       <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#DCD6C8] bg-[#EDEAE0]">
                         <ProductPhoto
@@ -502,7 +502,7 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
               })}
             </div>
 
-            <p className="mt-4 border-t border-[#DCD6C8] pt-3 text-[11px] font-medium text-[#4A5951]">
+            <p className="mt-4 border-t border-[#F7F5EE]/10 pt-3 text-[11px] font-medium text-[#B7C9BE]">
               {ui.aushadhiVoice}
             </p>
           </div>
@@ -547,7 +547,7 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
                         <button
                           type="button"
                           onClick={() => onQuickView(p)}
-                          className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                          className="flex min-w-0 flex-1 items-center gap-2.5 text-left text-[#1C2621]"
                         >
                           <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#DCD6C8]">
                             <ProductPhoto
@@ -574,7 +574,7 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-2 hidden lg:flex flex-col items-center justify-end overflow-hidden rounded-3xl border border-[#DCD6C8] bg-[#EDEAE0]/80 pt-4 px-2">
+            <div className="lg:col-span-2 hidden lg:flex flex-col items-center justify-end overflow-hidden obsidian-panel rounded-3xl pt-4 px-2">
               <img
                 src="/ambassadors/duo-cutout.webp"
                 alt="Mali India Brand Ambassadors Studio Cutout"
@@ -620,7 +620,7 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
                       <button
                         type="button"
                         onClick={() => onQuickView(p)}
-                        className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                        className="flex min-w-0 flex-1 items-center gap-2.5 text-left text-[#F7F5EE]"
                       >
                         <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#F7F5EE]/25">
                           <ProductPhoto
@@ -659,24 +659,24 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
 
         {/* Tab 4: Butterflies, Honeybees & Cow-Dung Stewardship */}
         {activeTab === 'nature' && (
-          <div className="mt-5 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-7 shadow-xs">
+          <div className="mt-5 obsidian-panel rounded-3xl p-5 sm:p-7">
             <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#0C472D]">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#F3C25A]">
                   <Flower2 className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                   <span>{ui.pollinatorEyebrow}</span>
                 </div>
-                <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-[#0C472D]">
+                <h3 className="mt-2 font-serif text-xl sm:text-2xl font-medium text-[#F7F5EE]">
                   {ui.pollinatorTitle}
                 </h3>
-                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
+                <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#B7C9BE]">
                   {ui.pollinatorDesc}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {ui.pollinatorTags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1 rounded-full border border-[#0C472D]/25 bg-[#F7F5EE] px-2.5 py-1 text-[10.5px] font-medium text-[#0C472D]"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#DF9D26]/30 bg-[#04140D]/70 px-2.5 py-1 text-[10.5px] font-medium text-[#DDE6E0]"
                     >
                       <Sparkles className="h-2.5 w-2.5 text-[#DF9D26]" strokeWidth={1.6} />
                       {tag}
@@ -693,7 +693,7 @@ export const LivingCulturalHubSection: React.FC<CulturalSectionsProps> = ({
                       key={p.id}
                       type="button"
                       onClick={() => onQuickView(p)}
-                      className="group rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-2 text-left hover:border-[#0C472D]"
+                      className="group rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-2 text-left text-[#1C2621] hover:border-[#0C472D]"
                     >
                       <div className="aspect-square w-full overflow-hidden rounded-xl border border-[#DCD6C8]/80">
                         <ProductPhoto

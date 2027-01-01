@@ -534,7 +534,7 @@ export const AdminPage: React.FC = () => {
 
   if (!token) {
     return (
-      <div className="py-10 sm:py-16">
+      <div className="py-10 sm:py-16 text-[#1C2621]">
         <div className="mx-auto max-w-md px-4">
           <div className="courtyard-card rounded-3xl p-6 sm:p-8">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#0C472D]">
@@ -586,7 +586,7 @@ export const AdminPage: React.FC = () => {
   }
 
   return (
-    <div className={`py-6 sm:py-10 ${slipOrders ? 'print:py-0' : ''}`}>
+    <div className={`min-h-screen bg-[#F7F5EE] text-[#1C2621] py-6 sm:py-10 ${slipOrders ? 'print:py-0 print:bg-white' : ''}`}>
       {/* Floating Always-Visible Toast (works at any mobile scroll position) */}
       {toast && (
         <div

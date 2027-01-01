@@ -23,23 +23,23 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Context & Inclusions Column */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="courtyard-card rounded-3xl p-6 sm:p-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
-                <Video className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+            <div className="obsidian-panel rounded-3xl p-6 sm:p-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F3C25A]">
+                <Video className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                 <span>{t.badge}</span>
               </div>
 
               <div className="mt-4 flex items-baseline justify-between">
-                <h1 className="font-serif text-3xl font-medium text-[#0C472D]">{t.title}</h1>
-                <span className="font-serif text-3xl font-semibold text-[#A84A2D]">₹99</span>
+                <h1 className="font-serif text-3xl font-medium text-[#F7F5EE]">{t.title}</h1>
+                <span className="font-serif text-3xl font-semibold text-[#F3C25A]">₹99</span>
               </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-[#4A5951]">{t.description}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#DDE6E0]">{t.description}</p>
 
-              <ul className="mt-5 space-y-3 border-t border-[#DCD6C8] pt-4 text-xs sm:text-sm text-[#1C2621]">
+              <ul className="mt-5 space-y-3 border-t border-[#DF9D26]/20 pt-4 text-xs sm:text-sm text-[#DDE6E0]">
                 {t.inclusions.map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0C472D]/10 text-[#0C472D]">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DF9D26]/20 text-[#DF9D26]">
                       <Check className="h-3 w-3" strokeWidth={2} />
                     </span>
                     <span>{pt}</span>
@@ -48,7 +48,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({
               </ul>
 
               {/* Conversational Ambassadors Preview Card */}
-              <div className="mt-5 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE]">
+              <div className="mt-5 overflow-hidden rounded-2xl border border-[#DF9D26]/25 bg-[#04140D]">
                 <img
                   src="/ambassadors/duo-consult.webp"
                   alt="Mali India Consultation Guides"
@@ -64,7 +64,7 @@ export const ConsultPage: React.FC<ConsultPageProps> = ({
 
           {/* Right Interactive Booking Flow */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-8">
+            <div className="rounded-3xl border border-[#DF9D26]/35 bg-[#FFFDF8] p-5 sm:p-8 text-[#1C2621]">
               <BookingFlow
                 initialIssue={initialIssue}
                 resetSignal={false}

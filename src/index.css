@@ -20,21 +20,21 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F7F5EE;
-    color: #1C2621;
+    background-color: #04140D;
+    color: #F7F5EE;
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
     overflow-x: clip;
   }
 
   body {
-    background-color: #F7F5EE;
+    background-color: #04140D;
     background-image:
-      radial-gradient(rgba(12, 71, 45, 0.035) 1px, transparent 1px),
-      radial-gradient(rgba(168, 74, 45, 0.025) 1px, transparent 1px);
-    background-size: 28px 28px;
-    background-position: 0 0, 14px 14px;
-    color: #1C2621;
+      radial-gradient(rgba(223, 157, 38, 0.045) 1px, transparent 1px),
+      radial-gradient(rgba(21, 108, 68, 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+    color: #F7F5EE;
     overflow-x: clip;
   }
 
@@ -48,14 +48,25 @@
   }
 }
 
-/* Courtyard & royal botanical surface helpers */
+/* Strategic Warm Cream surface for products, search & forms inside dark Obsidian canvas */
 .courtyard-card {
-  background: linear-gradient(180deg, rgba(255, 253, 248, 0.88) 0%, rgba(237, 234, 224, 0.68) 100%);
-  border: 1px solid #DCD6C8;
+  background: linear-gradient(180deg, #FFFDF8 0%, #F4F0E5 100%);
+  border: 1px solid rgba(223, 157, 38, 0.34);
+  color: #1C2621;
   box-shadow:
-    0 12px 30px -20px rgba(12, 71, 45, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    0 18px 40px -22px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Unified Dark Green-Black Emerald Glass Panel for studio sections, headers & guides */
+.obsidian-panel {
+  background: linear-gradient(155deg, rgba(9, 40, 26, 0.88) 0%, rgba(4, 21, 13, 0.94) 100%);
+  border: 1px solid rgba(223, 157, 38, 0.24);
+  color: #F7F5EE;
+  box-shadow:
+    0 22px 46px -26px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(247, 245, 238, 0.06);
 }
 
 .royal-brass-hairline {
@@ -82,16 +93,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F7F5EE;
+  background: #04140D;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #DCD6C8;
+  background: #164631;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4A5951;
+  background: #DF9D26;
 }
 
 @keyframes mali-marquee-x {

@@ -262,16 +262,16 @@ export const SmartValueAndGifting: React.FC<SmartValueAndGiftingProps> = ({
   return (
     <div className="space-y-8">
       {/* Smart 3-Tier Combo Anchor Comparison */}
-      <section className="courtyard-card rounded-3xl p-5 sm:p-8">
+      <section className="obsidian-panel rounded-3xl p-5 sm:p-8">
         <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#A84A2D]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#F3C25A]">
             <Sparkles className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
             <span>{c.compareEyebrow}</span>
           </span>
-          <h2 className="mt-2.5 font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#0C472D]">
+          <h2 className="mt-2.5 font-serif text-2xl sm:text-3xl font-medium tracking-tight text-[#F7F5EE]">
             {c.compareTitle}
           </h2>
-          <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
+          <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#B7C9BE]">
             {c.compareSubtitle}
           </p>
         </div>
@@ -425,7 +425,7 @@ export const SmartValueAndGifting: React.FC<SmartValueAndGiftingProps> = ({
       </section>
 
       {/* Luxury Gifting, Balcony Makeover & B2B Styling (Custom Quote) */}
-      <section className="rounded-3xl border border-[#0C472D]/18 bg-gradient-to-br from-[#0C472D] via-[#0B3F28] to-[#082D1D] p-5 text-[#F7F5EE] sm:p-8">
+      <section className="rounded-3xl border border-[#DF9D26]/25 bg-gradient-to-br from-[#092C1D] via-[#062014] to-[#04150D] p-5 text-[#F7F5EE] sm:p-8">
         <div className="max-w-2xl">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/40 bg-[#DF9D26]/12 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#DF9D26]">
             <Gift className="h-3.5 w-3.5" strokeWidth={1.6} />

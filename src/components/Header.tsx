@@ -54,12 +54,12 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DCD6C8] bg-[#F7F5EE]/94 backdrop-blur-md print:hidden">
-      {/* Subtle Top Indore & Pan-India Courtyard Strip (Desktop & Tablet) */}
-      <div className="hidden sm:block border-b border-[#DCD6C8]/70 bg-[#0C472D] px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-[#EDEAE0]">
+    <header className="sticky top-0 z-40 border-b border-[#DF9D26]/22 bg-[#04140D]/92 backdrop-blur-md text-[#F7F5EE] print:hidden">
+      {/* Subtle Top Indore & Pan-India Obsidian Courtyard Strip (Desktop & Tablet) */}
+      <div className="hidden sm:block border-b border-[#DF9D26]/15 bg-[#082619] px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-[#DDE6E0]">
         <span>
           {t.topStripPrefix}{' '}
-          <strong className="text-[#DF9D26]">{t.topStripHighlight}</strong>{' '}
+          <strong className="text-[#F3C25A]">{t.topStripHighlight}</strong>{' '}
           {t.topStripSuffix}
         </span>
       </div>
@@ -70,9 +70,9 @@ export const Header: React.FC<HeaderProps> = ({
           href="/"
           onClick={(e) => handleAnchorNav(e, '/')}
           aria-label="Mali India — Home"
-          className="shrink-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0C472D] rounded-lg"
+          className="shrink-0 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF9D26] rounded-lg"
         >
-          <MaliIndiaLogo variant="default" layout="horizontal" showTagline hideTaglineOnXs />
+          <MaliIndiaLogo variant="inverted" layout="horizontal" showTagline hideTaglineOnXs />
         </a>
 
         {/* Desktop Multi-Page Navigation */}
@@ -86,8 +86,8 @@ export const Header: React.FC<HeaderProps> = ({
                 onClick={(e) => handleAnchorNav(e, route)}
                 className={`relative rounded-full px-2 py-2 text-[11.5px] 2xl:px-2.5 2xl:text-[12px] font-medium tracking-wide transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#EDEAE0] text-[#0C472D] font-semibold'
-                    : 'text-[#4A5951] hover:bg-[#EDEAE0]/60 hover:text-[#0C472D]'
+                    ? 'border border-[#DF9D26]/35 bg-[#0C472D] text-[#F3C25A] font-semibold'
+                    : 'text-[#DDE6E0]/85 hover:bg-[#072216] hover:text-[#F7F5EE]'
                 }`}
               >
                 {t.nav[route]}
@@ -108,7 +108,7 @@ export const Header: React.FC<HeaderProps> = ({
           <div
             role="group"
             aria-label={t.langToggleAria}
-            className="inline-flex items-center rounded-full border border-[#0C472D]/30 bg-[#EDEAE0]/80 p-0.5"
+            className="inline-flex items-center rounded-full border border-[#DF9D26]/30 bg-[#072216] p-0.5"
           >
             {t.langOptions.map((opt) => {
               const active = lang === opt.code;
@@ -120,8 +120,8 @@ export const Header: React.FC<HeaderProps> = ({
                   aria-pressed={active}
                   className={`rounded-full px-2 py-1 text-[10.5px] sm:text-[11px] font-semibold transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[#0C472D] text-[#F7F5EE] shadow-xs'
-                      : 'text-[#4A5951] hover:text-[#0C472D]'
+                      ? 'bg-[#DF9D26] text-[#04140D] shadow-xs'
+                      : 'text-[#B7C9BE] hover:text-[#F7F5EE]'
                   }`}
                 >
                   <span className="2xl:hidden">{opt.short}</span>
@@ -135,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({
             href="/plants"
             onClick={(e) => handleAnchorNav(e, '/plants')}
             aria-label={t.browseAllPlantsBtn}
-            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] transition-colors hover:border-[#0C472D] hover:text-[#0C472D]"
+            className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F5EE]/20 bg-[#072216]/90 text-[#F7F5EE] transition-colors hover:border-[#DF9D26] hover:text-[#F3C25A]"
           >
             <Search className="h-4 w-4" strokeWidth={1.5} />
           </a>
@@ -144,11 +144,11 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={onOpenCart}
             aria-label={`${t.cart.title} (${cartCount})`}
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] transition-colors hover:border-[#0C472D] hover:text-[#0C472D]"
+            className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F5EE]/20 bg-[#072216]/90 text-[#F7F5EE] transition-colors hover:border-[#DF9D26] hover:text-[#F3C25A]"
           >
             <ShoppingBag className="h-4 w-4" strokeWidth={1.5} />
             {cartCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#DF9D26] px-1 text-[10px] font-bold text-[#1C2621]">
+              <span className="absolute -top-1 -right-1 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#DF9D26] px-1 text-[10px] font-bold text-[#04140D]">
                 {cartCount}
               </span>
             )}
@@ -157,9 +157,9 @@ export const Header: React.FC<HeaderProps> = ({
           <a
             href="/consult"
             onClick={(e) => handleAnchorNav(e, '/consult')}
-            className="hidden sm:inline-flex xl:hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-[#0C472D] px-3 py-2 text-[11.5px] 2xl:px-4 2xl:text-xs font-medium tracking-wide text-[#F7F5EE] transition-colors hover:bg-[#083521] whitespace-nowrap"
+            className="hidden sm:inline-flex xl:hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-[#DF9D26] px-3 py-2 text-[11.5px] 2xl:px-4 2xl:text-xs font-bold tracking-wide text-[#04140D] transition-colors hover:bg-[#F3C25A] whitespace-nowrap"
           >
-            <Stethoscope className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
+            <Stethoscope className="h-3.5 w-3.5 text-[#04140D]" strokeWidth={1.7} />
             <span>{t.bookCheckupCta}</span>
           </a>
 
@@ -169,7 +169,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close page menu' : 'Open page menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] transition-colors hover:border-[#0C472D] xl:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#F7F5EE]/20 bg-[#072216]/90 text-[#F7F5EE] transition-colors hover:border-[#DF9D26] xl:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" strokeWidth={1.5} />
@@ -182,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Mobile / Tablet Page Drawer */}
       {mobileMenuOpen && (
-        <div className="border-t border-[#DCD6C8] bg-[#F7F5EE] px-4 py-4 xl:hidden">
+        <div className="border-t border-[#DF9D26]/20 bg-[#04140D] px-4 py-4 xl:hidden">
           <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
             {NAV_ROUTES.map((route) => {
               const isActive = currentRoute === route;
@@ -193,8 +193,8 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={() => handleLinkClick(route)}
                   className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs font-medium transition-colors ${
                     isActive
-                      ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                      : 'border-[#DCD6C8] bg-[#EDEAE0]/50 text-[#1C2621] hover:border-[#0C472D]'
+                      ? 'border-[#DF9D26]/60 bg-[#0C472D] text-[#F3C25A]'
+                      : 'border-[#F7F5EE]/15 bg-[#072216]/90 text-[#F7F5EE] hover:border-[#DF9D26]/60'
                   }`}
                 >
                   <span>{t.nav[route]}</span>
@@ -204,21 +204,21 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </div>
 
-          <div className="mt-3 flex flex-col gap-2 border-t border-[#DCD6C8] pt-3 sm:flex-row">
+          <div className="mt-3 flex flex-col gap-2 border-t border-[#DF9D26]/15 pt-3 sm:flex-row">
             <button
               type="button"
               onClick={() => handleLinkClick('/plants')}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#0C472D] bg-[#EDEAE0]/60 px-4 py-2.5 text-xs font-semibold text-[#0C472D]"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#DF9D26]/40 bg-[#072216] px-4 py-2.5 text-xs font-semibold text-[#F3C25A]"
             >
-              <Sprout className="h-4 w-4" strokeWidth={1.5} />
+              <Sprout className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
               <span>{t.browseAllPlantsBtn}</span>
             </button>
 
             <a
               href={`tel:${BUSINESS_INFO.phoneDisplay.replace(/\s+/g, '')}`}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-4 py-2.5 text-xs font-medium text-[#4A5951]"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#F7F5EE]/15 bg-[#072216]/75 px-4 py-2.5 text-xs font-medium text-[#DDE6E0]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.5} />
+              <Phone className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.5} />
               <span>
                 {t.indoreClinicLabel} {BUSINESS_INFO.phoneDisplay}
               </span>

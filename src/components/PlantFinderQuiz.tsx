@@ -208,17 +208,17 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
   return (
     <section className="py-8 sm:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="courtyard-card rounded-3xl p-5 sm:p-8 royal-brass-hairline">
+        <div className="obsidian-panel rounded-3xl p-5 sm:p-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0C472D]/25 bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#0C472D]">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#F3C25A]">
                 <Compass className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.7} />
                 <span>{q.badge}</span>
               </div>
-              <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-medium text-[#0C472D]">
+              <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-medium text-[#F7F5EE]">
                 {q.title}
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-[#4A5951]">{q.sub}</p>
+              <p className="mt-1 text-xs sm:text-sm text-[#B7C9BE]">{q.sub}</p>
             </div>
 
             <button
@@ -228,7 +228,7 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
                 setGoal('vastu');
                 setNeed('lowcare');
               }}
-              className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-3 py-1.5 text-[11px] font-semibold text-[#4A5951] hover:border-[#0C472D] hover:text-[#0C472D]"
+              className="inline-flex items-center gap-1.5 self-start rounded-full border border-[#DF9D26]/35 bg-[#04140D]/70 px-3 py-1.5 text-[11px] font-semibold text-[#F3C25A] hover:border-[#DF9D26]"
             >
               <RotateCcw className="h-3 w-3" strokeWidth={1.7} />
               <span>{q.resetBtn}</span>
@@ -309,7 +309,7 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
           {/* 4 Live Results */}
           <div className="mt-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#0C472D]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#F3C25A]">
                 {q.matchedTitle}
               </p>
               {onNavigate && (
@@ -318,7 +318,7 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
                   onClick={() =>
                     onNavigate('/plants', { plantCategory: GOAL_TO_CATEGORY[goal] })
                   }
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0C472D] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#F3C25A] hover:underline"
                 >
                   <span>{q.browseMoreBtn}</span>
                   <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -337,7 +337,7 @@ export const PlantFinderQuiz: React.FC<PlantFinderQuizProps> = ({
                     <button
                       type="button"
                       onClick={() => onQuickView(plant)}
-                      className="text-left"
+                      className="text-left text-[#1C2621]"
                     >
                       <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#DCD6C8] bg-[#EDEAE0]">
                         <ProductPhoto

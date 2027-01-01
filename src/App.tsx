@@ -56,7 +56,7 @@ const CheckoutModal = lazy(() =>
 
 const RouteLoadingFallback: React.FC = () => (
   <div className="mx-auto flex min-h-[55vh] max-w-7xl items-center justify-center px-4 py-16">
-    <div className="inline-flex items-center gap-2.5 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-4 py-2 text-xs font-medium text-[#0C472D] shadow-sm">
+    <div className="inline-flex items-center gap-2.5 rounded-full border border-[#DF9D26]/35 bg-[#072216] px-4 py-2 text-xs font-medium text-[#F3C25A] shadow-lg">
       <span className="h-2 w-2 rounded-full bg-[#DF9D26] animate-pulse" />
       <span>Loading Mali India...</span>
     </div>
@@ -658,7 +658,7 @@ export function App(): React.ReactElement {
   };
 
   return (
-    <div className="flex min-h-screen flex-col text-[#1C2621]">
+    <div className="flex min-h-screen flex-col bg-[#04140D] text-[#F7F5EE]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#0C472D] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#F7F5EE] focus:shadow-lg"

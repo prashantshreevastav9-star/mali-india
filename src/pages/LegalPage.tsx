@@ -94,8 +94,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
                 onClick={() => onNavigate(tab.route)}
                 className={`rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                    : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#4A5951] hover:border-[#0C472D]'
+                    ? 'border-[#DF9D26] bg-[#DF9D26] text-[#04140D] font-bold'
+                    : 'border-[#F7F5EE]/15 bg-[#072216] text-[#DDE6E0] hover:border-[#DF9D26]/60 hover:text-[#F7F5EE]'
                 }`}
               >
                 {policyLabels[tab.route]}
@@ -104,19 +104,19 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
           })}
         </div>
 
-        <article className="courtyard-card rounded-3xl p-6 sm:p-10">
-          <div className="border-b border-[#DCD6C8] pb-5">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
+        <article className="obsidian-panel rounded-3xl p-6 sm:p-10">
+          <div className="border-b border-[#DF9D26]/20 pb-5">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3C25A]">
               {doc.lastUpdated}
             </span>
-            <h1 className="mt-1.5 font-serif text-3xl font-medium text-[#0C472D] sm:text-4xl">
+            <h1 className="mt-1.5 font-serif text-3xl font-medium text-[#F7F5EE] sm:text-4xl">
               {doc.title}
             </h1>
-            <p className="mt-2 text-sm text-[#4A5951]">{doc.subtitle}</p>
+            <p className="mt-2 text-sm text-[#B7C9BE]">{doc.subtitle}</p>
           </div>
 
           {docKey === 'about' && (
-            <div className="mt-6 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]">
+            <div className="mt-6 overflow-hidden rounded-2xl border border-[#DF9D26]/25 bg-[#04140D]">
               <img
                 src="/ambassadors/duo-courtyard.webp"
                 alt="Mali India Plant Clinic & @mali_india777 Ambassadors"
@@ -132,18 +132,18 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
           <div className="mt-6 space-y-6">
             {doc.sections.map((section) => (
               <section key={section.heading} className="space-y-2.5">
-                <h2 className="font-serif text-xl font-semibold text-[#0C472D] sm:text-2xl">
+                <h2 className="font-serif text-xl font-semibold text-[#F3C25A] sm:text-2xl">
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((p) => (
-                  <p key={p} className="text-sm leading-relaxed text-[#4A5951]">
+                  <p key={p} className="text-sm leading-relaxed text-[#DDE6E0]">
                     {socialStats
                       ? p.replace(/72\.7K\+/g, formatCompactCount(socialStats.followersCount))
                       : p}
                   </p>
                 ))}
                 {section.bullets && (
-                  <ul className="mt-2 space-y-2 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-4 text-xs sm:text-sm text-[#1C2621]">
+                  <ul className="mt-2 space-y-2 rounded-2xl border border-[#DF9D26]/20 bg-[#04140D]/65 p-4 text-xs sm:text-sm text-[#DDE6E0]">
                     {section.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-start gap-2.5">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#DF9D26]" />
@@ -158,7 +158,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
 
           {/* Interactive Contact Us Enquiry Form */}
           {docKey === 'contact' && (
-            <div className="mt-8 rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-5 sm:p-6">
+            <div className="mt-8 rounded-2xl border border-[#DF9D26]/35 bg-[#FFFDF8] p-5 sm:p-6 text-[#1C2621]">
               <h2 className="font-serif text-2xl font-semibold text-[#0C472D]">
                 {t.sendMsgTitle}
               </h2>
@@ -176,7 +176,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
                         placeholder={t.namePlaceholder}
-                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -189,7 +189,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
                         value={contactReach}
                         onChange={(e) => setContactReach(e.target.value)}
                         placeholder={t.reachPlaceholder}
-                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -202,7 +202,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
                       id="lp-topic"
                       value={contactTopicIndex}
                       onChange={(e) => setContactTopicIndex(Number(e.target.value))}
-                      className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] focus:border-[#0C472D] focus:outline-none"
                     >
                       {t.topics.map((topic, idx) => (
                         <option key={topic} value={idx}>
@@ -222,7 +222,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
                       value={contactMessage}
                       onChange={(e) => setContactMessage(e.target.value)}
                       placeholder={t.msgPlaceholder}
-                      className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#FFFDF8] px-3.5 py-2.5 text-sm focus:border-[#0C472D] focus:outline-none"
+                      className="mt-1 w-full rounded-xl border border-[#DCD6C8] bg-[#F7F5EE] px-3.5 py-2.5 text-sm text-[#1C2621] placeholder:text-[#4A5951]/70 focus:border-[#0C472D] focus:outline-none"
                     />
                   </div>
 
@@ -308,7 +308,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ docKey, socialStats, onNav
 
           {/* DPDP User Controls & Browser Data Wipe on /privacy */}
           {docKey === 'privacy' && (
-            <div className="mt-8 rounded-2xl border border-[#0C472D]/25 bg-[#F7F5EE] p-5 sm:p-6 space-y-4">
+            <div className="mt-8 rounded-2xl border border-[#DF9D26]/35 bg-[#FFFDF8] p-5 sm:p-6 space-y-4 text-[#1C2621]">
               <div className="flex items-start gap-3">
                 <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#0C472D] text-[#DF9D26]">
                   <ShieldCheck className="h-5 w-5" strokeWidth={1.6} />

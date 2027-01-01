@@ -45,14 +45,14 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
   return (
     <div className="py-6 sm:py-12">
       <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
-        <div className="courtyard-card rounded-3xl p-5 sm:p-8">
+        <div className="obsidian-panel rounded-3xl p-5 sm:p-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#A84A2D]">
-                <BookOpen className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F3C25A]">
+                <BookOpen className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                 <span>{t.badge}</span>
               </div>
-              <h1 className="mt-2.5 font-serif text-3xl font-medium text-[#0C472D] sm:text-4xl">
+              <h1 className="mt-2.5 font-serif text-3xl font-medium text-[#F7F5EE] sm:text-4xl">
                 {t.title}
               </h1>
             </div>
@@ -61,7 +61,7 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
               href={BUSINESS_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 self-start rounded-full border border-[#DCD6C8] bg-[#F7F5EE] px-4 py-2 text-xs font-semibold text-[#0C472D] hover:border-[#0C472D]"
+              className="inline-flex items-center gap-2 self-start rounded-full border border-[#DF9D26]/40 bg-[#04140D]/75 px-4 py-2 text-xs font-semibold text-[#F7F5EE] hover:border-[#DF9D26] hover:bg-[#0C472D]"
             >
               <InstagramIcon className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
               <span>
@@ -84,11 +84,11 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
                   onClick={() => setSelectedGuideId(guide.id)}
                   className={`flex w-full items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-all ${
                     active
-                      ? 'border-[#0C472D] bg-[#0C472D] text-[#F7F5EE]'
-                      : 'border-[#DCD6C8] bg-[#F7F5EE] text-[#1C2621] hover:border-[#0C472D]'
+                      ? 'border-[#DF9D26] bg-[#0C472D] text-[#F7F5EE]'
+                      : 'border-[#F7F5EE]/15 bg-[#072216] text-[#F7F5EE] hover:border-[#DF9D26]/60'
                   }`}
                 >
-                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#DCD6C8]/60 bg-[#F7F5EE]">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-[#DF9D26]/25 bg-[#FFFDF8]">
                     <ProductPhoto
                       productId={guide.relatedProductId}
                       alt={guide.title}
@@ -96,19 +96,15 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
                     />
                   </div>
                   <div className="min-w-0">
-                    <span
-                      className={`text-[10px] font-semibold uppercase tracking-wider ${
-                        active ? 'text-[#DF9D26]' : 'text-[#A84A2D]'
-                      }`}
-                    >
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#F3C25A]">
                       {guide.categoryLabel}
                     </span>
-                    <p className="mt-0.5 font-serif text-base font-semibold leading-snug">
+                    <p className="mt-0.5 font-serif text-base font-semibold leading-snug text-[#F7F5EE]">
                       {guide.title}
                     </p>
                     <span
                       className={`mt-1 inline-flex items-center gap-1 text-[10.5px] ${
-                        active ? 'text-[#EDEAE0]/80' : 'text-[#4A5951]'
+                        active ? 'text-[#DDE6E0]' : 'text-[#B7C9BE]'
                       }`}
                     >
                       <Clock className="h-3 w-3" strokeWidth={1.5} />
@@ -121,17 +117,17 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
           </div>
 
           {/* Right Full Inline Guide Reader */}
-          <article className="lg:col-span-8 rounded-3xl border border-[#DCD6C8] bg-[#FFFDF8] p-5 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCD6C8] pb-4">
+          <article className="lg:col-span-8 obsidian-panel rounded-3xl p-5 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DF9D26]/20 pb-4">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A84A2D]">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#F3C25A]">
                   {activeGuide.categoryLabel} • {activeGuide.seasonTag}
                 </span>
-                <h2 className="mt-1 font-serif text-2xl font-semibold text-[#0C472D] sm:text-3xl">
+                <h2 className="mt-1 font-serif text-2xl font-semibold text-[#F7F5EE] sm:text-3xl">
                   {activeGuide.title}
                 </h2>
               </div>
-              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#DCD6C8] bg-[#EDEAE0]/50">
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-2xl border border-[#DF9D26]/25 bg-[#FFFDF8]">
                 <ProductPhoto
                   productId={activeGuide.relatedProductId}
                   alt={activeGuide.title}
@@ -141,39 +137,39 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
               </div>
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#1C2621]">{activeGuide.summary}</p>
+            <p className="mt-4 text-sm leading-relaxed text-[#DDE6E0]">{activeGuide.summary}</p>
 
             <div className="mt-5 space-y-3.5">
               {activeGuide.steps.map((step) => (
                 <div
                   key={step.heading}
-                  className="rounded-2xl border border-[#DCD6C8] bg-[#F7F5EE] p-4"
+                  className="rounded-2xl border border-[#DF9D26]/20 bg-[#04140D]/60 p-4"
                 >
-                  <h3 className="font-serif text-lg font-semibold text-[#0C472D]">
+                  <h3 className="font-serif text-lg font-semibold text-[#F3C25A]">
                     {step.heading}
                   </h3>
-                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
+                  <p className="mt-1 text-xs sm:text-sm leading-relaxed text-[#DDE6E0]">
                     {step.detail}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#0C472D]/20 bg-[#EDEAE0]/60 p-4 text-xs">
-              <Leaf className="mt-0.5 h-4 w-4 shrink-0 text-[#0C472D]" strokeWidth={1.5} />
+            <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-[#DF9D26]/30 bg-[#0C472D]/50 p-4 text-xs">
+              <Leaf className="mt-0.5 h-4 w-4 shrink-0 text-[#DF9D26]" strokeWidth={1.5} />
               <div>
-                <strong className="uppercase tracking-wider text-[#0C472D]">{t.fieldTip}</strong>{' '}
-                <span className="text-[#4A5951]">{activeGuide.proTip}</span>
+                <strong className="uppercase tracking-wider text-[#F3C25A]">{t.fieldTip}</strong>{' '}
+                <span className="text-[#DDE6E0]">{activeGuide.proTip}</span>
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 border-t border-[#DCD6C8] pt-5 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 border-t border-[#DF9D26]/20 pt-5 sm:flex-row">
               <button
                 type="button"
                 onClick={() => onAddToCart(relatedProduct)}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#0C472D] px-5 py-3 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#DF9D26] px-5 py-3 text-xs font-bold text-[#04140D] hover:bg-[#F3C25A]"
               >
-                <ShoppingBag className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
+                <ShoppingBag className="h-4 w-4 text-[#04140D]" strokeWidth={1.5} />
                 <span>
                   {t.addWord} {relView.displayName} ({formatINR(relatedProduct.price)})
                 </span>
@@ -182,9 +178,9 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
               <button
                 type="button"
                 onClick={() => onBookCheckup(activeGuide.bookingIssue)}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#0C472D] px-5 py-3 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#DF9D26]/45 bg-[#04140D]/60 px-5 py-3 text-xs font-semibold text-[#F7F5EE] hover:border-[#DF9D26] hover:bg-[#0C472D]"
               >
-                <Stethoscope className="h-4 w-4" strokeWidth={1.5} />
+                <Stethoscope className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
                 <span>{t.bookCheckup}</span>
               </button>
             </div>
@@ -192,11 +188,11 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
         </div>
 
         {/* FAQ Accordion */}
-        <section className="mt-12 rounded-3xl border border-[#DCD6C8] bg-[#F7F5EE] p-6 sm:p-10">
-          <h2 className="font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
+        <section className="mt-12 obsidian-panel rounded-3xl p-6 sm:p-10">
+          <h2 className="font-serif text-2xl font-medium text-[#F7F5EE] sm:text-3xl">
             {t.faqTitle}
           </h2>
-          <div className="mt-5 divide-y divide-[#DCD6C8]">
+          <div className="mt-5 divide-y divide-[#DF9D26]/15">
             {faqs.map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
@@ -207,18 +203,18 @@ export const GuidesPage: React.FC<GuidesPageProps> = ({
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-4 text-left"
                   >
-                    <span className="font-serif text-lg font-medium text-[#0C472D] sm:text-xl">
+                    <span className="font-serif text-lg font-medium text-[#F7F5EE] sm:text-xl">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#4A5951] transition-transform ${
-                        isOpen ? 'rotate-180 text-[#0C472D]' : ''
+                      className={`h-4 w-4 shrink-0 text-[#F3C25A] transition-transform ${
+                        isOpen ? 'rotate-180 text-[#DF9D26]' : ''
                       }`}
                       strokeWidth={1.5}
                     />
                   </button>
                   {isOpen && (
-                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A5951]">
+                    <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#DDE6E0]">
                       {faq.answer}
                     </p>
                   )}

@@ -406,8 +406,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Warm Courtyard Trust Strip cleanly grounding the Dark Studio Hero */}
-      <section className="border-b border-[#DCD6C8] bg-[#F7F5EE] py-5 sm:py-6">
+      {/* Obsidian Emerald Trust Strip seamlessly grounding the Dark Studio Hero */}
+      <section className="border-y border-[#DF9D26]/20 bg-[#072216]/85 py-5 sm:py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-y-4 gap-x-6 sm:grid-cols-4">
             {t.trustMetrics.map((stat, idx) => {
@@ -419,19 +419,19 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div
                   key={stat.label}
                   className={`flex items-center gap-2.5 ${
-                    idx > 0 ? 'sm:border-l sm:border-[#DCD6C8] sm:pl-6' : ''
+                    idx > 0 ? 'sm:border-l sm:border-[#DF9D26]/20 sm:pl-6' : ''
                   }`}
                 >
                   <span className="h-2 w-2 shrink-0 rounded-full bg-[#DF9D26]" />
                   <div>
-                    <p className="font-serif text-xl sm:text-2xl font-semibold leading-none text-[#0C472D]">
+                    <p className="font-serif text-xl sm:text-2xl font-semibold leading-none text-[#F7F5EE]">
                       {displayVal}
                     </p>
-                    <p className="mt-1 text-[10.5px] sm:text-xs font-medium uppercase tracking-wider text-[#4A5951]">
+                    <p className="mt-1 text-[10.5px] sm:text-xs font-medium uppercase tracking-wider text-[#B7C9BE]">
                       {stat.label}
                     </p>
                     {isInstaStat && socialStats.views90d > 0 && (
-                      <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#DF9D26]/20 px-2 py-0.5 text-[10px] font-semibold text-[#0C472D]">
+                      <p className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#DF9D26]/20 px-2 py-0.5 text-[10px] font-semibold text-[#F3C25A]">
                         {formatViewsCount(socialStats.views90d, lang)}{' '}
                         {lang === 'hi' ? 'व्यूज़ (90 दिन)' : 'views (90 days)'}
                       </p>
@@ -445,7 +445,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Brand Ambassadors Spotlight (@mali_india777) */}
-      <Suspense fallback={<div className="min-h-[160px] bg-[#F7F5EE]" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-[160px] bg-[#04140D]" aria-hidden="true" />}>
         <AmbassadorSpotlightBand socialStats={socialStats} onBookCheckup={onBookCheckup} />
       </Suspense>
 
@@ -454,16 +454,16 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             {/* Real Organic Compost Guarantee */}
-            <div className="rounded-3xl border border-[#0C472D]/20 bg-[#0C472D] p-6 sm:p-8 text-[#F7F5EE]">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#F7F5EE]/25 bg-[#F7F5EE]/10 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#DF9D26]">
-                <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.6} />
+            <div className="obsidian-panel rounded-3xl p-6 sm:p-8 text-[#F7F5EE]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DF9D26]/35 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F3C25A]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                 <span>{t.khaadBadge}</span>
               </div>
-              <h2 id="organic-khaad-promise" className="mt-3 font-serif text-2xl sm:text-3xl font-medium">{t.khaadTitle}</h2>
-              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#EDEAE0]/85">
+              <h2 id="organic-khaad-promise" className="mt-3 font-serif text-2xl sm:text-3xl font-medium text-[#F7F5EE]">{t.khaadTitle}</h2>
+              <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#DDE6E0]">
                 {t.khaadDesc}
               </p>
-              <ul className="mt-4 space-y-2 text-xs text-[#EDEAE0]">
+              <ul className="mt-4 space-y-2 text-xs text-[#DDE6E0]">
                 {t.khaadPoints.map((pt) => (
                   <li key={pt} className="flex items-center gap-2">
                     <Check className="h-3.5 w-3.5 shrink-0 text-[#DF9D26]" strokeWidth={2.2} />
@@ -474,7 +474,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('/shop')}
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#F7F5EE] px-5 py-2.5 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
+                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#DF9D26] px-5 py-2.5 text-xs font-bold text-[#04140D] hover:bg-[#F3C25A]"
               >
                 <span>{t.khaadBtn}</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -522,15 +522,15 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Below-the-fold heavy sections loaded lazily so Hero & Services paint immediately */}
-      <Suspense fallback={<div className="min-h-[420px] bg-[#04150D]" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-[420px] bg-[#04140D]" aria-hidden="true" />}>
         <OrganicKhaadExplodedShowcase onAddToCart={onAddToCart} onQuickView={onQuickView} />
       </Suspense>
 
-      <Suspense fallback={<div className="min-h-[320px] bg-[#F7F5EE]" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-[320px] bg-[#04140D]" aria-hidden="true" />}>
         <KhaadProofAndCalculator onAddToCart={onAddToCart} onNavigate={onNavigate} />
       </Suspense>
 
-      <Suspense fallback={<div className="min-h-[320px] bg-[#F7F5EE]" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-[320px] bg-[#04140D]" aria-hidden="true" />}>
         <LivingCulturalHubSection
           onQuickView={onQuickView}
           onAddToCart={onAddToCart}
@@ -539,7 +539,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         />
       </Suspense>
 
-      <Suspense fallback={<div className="min-h-[260px] bg-[#F7F5EE]" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-[260px] bg-[#04140D]" aria-hidden="true" />}>
         <PlantFinderQuiz
           onQuickView={onQuickView}
           onAddToCart={onAddToCart}
@@ -552,17 +552,17 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3C25A]">
                 {t.collectionEyebrow}
               </span>
-              <h2 id="plant-collections" className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-3xl">
+              <h2 id="plant-collections" className="mt-1 font-serif text-2xl font-medium text-[#F7F5EE] sm:text-3xl">
                 {t.collectionTitle}
               </h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('/plants')}
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#0C472D] hover:underline"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3C25A] hover:underline"
             >
               <span>{t.viewAllPlants}</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -575,13 +575,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 key={category}
                 type="button"
                 onClick={() => onNavigate('/plants', { plantCategory: category })}
-                className="courtyard-card flex flex-col justify-between rounded-2xl p-3.5 text-left transition-all hover:border-[#0C472D]"
+                className="obsidian-panel flex flex-col justify-between rounded-2xl p-3.5 text-left transition-all hover:border-[#DF9D26]/65"
               >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0C472D]/10 text-[#0C472D]">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DF9D26]/30 bg-[#0C472D] text-[#5DD39E]">
                   {category.includes('Sacred') ? (
                     <Sparkles className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
                   ) : category.includes('Flowers') || category.includes('Blooms') ? (
-                    <Flower2 className="h-4 w-4 text-[#A84A2D]" strokeWidth={1.5} />
+                    <Flower2 className="h-4 w-4 text-[#F3C25A]" strokeWidth={1.5} />
                   ) : category.includes('Fruits') ? (
                     <Sun className="h-4 w-4 text-[#DF9D26]" strokeWidth={1.5} />
                   ) : (
@@ -589,10 +589,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   )}
                 </span>
                 <div className="mt-3">
-                  <p className="font-serif text-base font-semibold leading-snug text-[#0C472D]">
+                  <p className="font-serif text-base font-semibold leading-snug text-[#F7F5EE]">
                     {label}
                   </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-[#4A5951]">
+                  <p className="mt-0.5 text-[11px] font-medium text-[#B7C9BE]">
                     {count} {t.varietiesSuffix}
                   </p>
                 </div>
@@ -607,10 +607,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A84A2D]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3C25A]">
                 {t.favoritesEyebrow}
               </span>
-              <h2 id="popular-bestsellers" className="mt-1 font-serif text-2xl font-medium text-[#0C472D] sm:text-4xl">
+              <h2 id="popular-bestsellers" className="mt-1 font-serif text-2xl font-medium text-[#F7F5EE] sm:text-4xl">
                 {t.favoritesTitle}
               </h2>
             </div>
@@ -618,14 +618,14 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('/plants')}
-                className="rounded-full bg-[#0C472D] px-4 py-2 text-xs font-semibold text-[#F7F5EE] hover:bg-[#083521]"
+                className="rounded-full bg-[#DF9D26] px-4 py-2 text-xs font-bold text-[#04140D] hover:bg-[#F3C25A]"
               >
                 {t.allPlantsBtn}
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('/shop')}
-                className="rounded-full border border-[#0C472D] px-4 py-2 text-xs font-semibold text-[#0C472D] hover:bg-[#EDEAE0]"
+                className="rounded-full border border-[#DF9D26]/45 bg-[#072216] px-4 py-2 text-xs font-semibold text-[#F7F5EE] hover:border-[#DF9D26] hover:bg-[#0C472D]"
               >
                 {t.shopKhaadBtn}
               </button>
@@ -649,63 +649,63 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            <div className="courtyard-card flex flex-col justify-between rounded-3xl p-6">
+            <div className="obsidian-panel flex flex-col justify-between rounded-3xl p-6">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0C472D]/10 px-3 py-1 text-[10.5px] font-semibold text-[#0C472D]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/30 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold text-[#F3C25A]">
                   <Stethoscope className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                   {t.hubClinicBadge}
                 </span>
-                <h3 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
+                <h3 className="mt-3 font-serif text-2xl font-semibold text-[#F7F5EE]">
                   {t.hubClinicTitle}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#4A5951]">{t.hubClinicDesc}</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#B7C9BE]">{t.hubClinicDesc}</p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('/clinic')}
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0C472D] hover:underline"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3C25A] hover:text-[#DF9D26] hover:underline"
               >
                 <span>{t.hubClinicBtn}</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
               </button>
             </div>
 
-            <div className="courtyard-card flex flex-col justify-between rounded-3xl p-6">
+            <div className="obsidian-panel flex flex-col justify-between rounded-3xl p-6">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A84A2D]/15 px-3 py-1 text-[10.5px] font-semibold text-[#A84A2D]">
-                  <MapPin className="h-3.5 w-3.5" strokeWidth={1.6} />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/30 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold text-[#F3C25A]">
+                  <MapPin className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                   {t.hubIndoreBadge}
                 </span>
-                <h3 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
+                <h3 className="mt-3 font-serif text-2xl font-semibold text-[#F7F5EE]">
                   {t.hubIndoreTitle}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#4A5951]">{t.hubIndoreDesc}</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#B7C9BE]">{t.hubIndoreDesc}</p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('/indore-care')}
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0C472D] hover:underline"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3C25A] hover:text-[#DF9D26] hover:underline"
               >
                 <span>{t.hubIndoreBtn}</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
               </button>
             </div>
 
-            <div className="courtyard-card flex flex-col justify-between rounded-3xl p-6">
+            <div className="obsidian-panel flex flex-col justify-between rounded-3xl p-6">
               <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DF9D26]/20 px-3 py-1 text-[10.5px] font-semibold text-[#1C2621]">
-                  <BookOpen className="h-3.5 w-3.5 text-[#0C472D]" strokeWidth={1.6} />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/30 bg-[#0C472D]/70 px-3 py-1 text-[10.5px] font-semibold text-[#F3C25A]">
+                  <BookOpen className="h-3.5 w-3.5 text-[#DF9D26]" strokeWidth={1.6} />
                   {t.hubGuidesBadge}
                 </span>
-                <h3 className="mt-3 font-serif text-2xl font-semibold text-[#0C472D]">
+                <h3 className="mt-3 font-serif text-2xl font-semibold text-[#F7F5EE]">
                   {t.hubGuidesTitle}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#4A5951]">{t.hubGuidesDesc}</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#B7C9BE]">{t.hubGuidesDesc}</p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('/guides')}
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0C472D] hover:underline"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F3C25A] hover:text-[#DF9D26] hover:underline"
               >
                 <span>{t.hubGuidesBtn}</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -715,11 +715,11 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      <Suspense fallback={<div className="min-h-[280px] bg-[#F7F5EE]" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-[280px] bg-[#04140D]" aria-hidden="true" />}>
         <HomeAeoSection />
       </Suspense>
 
-      <Suspense fallback={<div className="min-h-[480px] bg-[#04150D]" aria-hidden="true" />}>
+      <Suspense fallback={<div className="min-h-[480px] bg-[#04140D]" aria-hidden="true" />}>
         <CustomerReviewsSection onNavigate={onNavigate} />
       </Suspense>
     </div>

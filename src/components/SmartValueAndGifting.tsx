@@ -9,7 +9,7 @@ import {
   SunMedium,
   Truck,
 } from 'lucide-react';
-import { COMBO_PACKS } from '../data/products';
+import { COMBO_PACKS } from '../data/coreProducts';
 import { localizeProduct } from '../i18n/catalogHi';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import type { Product } from '../types';

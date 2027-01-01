@@ -10,7 +10,7 @@ import {
   Sun,
   Truck,
 } from 'lucide-react';
-import { PRODUCTS } from '../../data/products';
+import { CORE_PRODUCTS as PRODUCTS } from '../../data/coreProducts';
 import { localizeProduct } from '../../i18n/catalogHi';
 import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';

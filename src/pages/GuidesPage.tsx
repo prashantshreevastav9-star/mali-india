@@ -11,7 +11,7 @@ import { InstagramIcon } from '../components/InstagramIcon';
 import { ProductPhoto } from '../components/ProductPhoto';
 import { CARE_GUIDES } from '../data/guides';
 import { FAQ_ITEMS } from '../data/community';
-import { BUSINESS_INFO } from '../data/legal';
+import { BUSINESS_INFO } from '../data/businessInfo';
 import { PRODUCTS } from '../data/products';
 import { localizeProduct } from '../i18n/catalogHi';
 import { getCareGuides, getFaqItems } from '../i18n/contentHi';

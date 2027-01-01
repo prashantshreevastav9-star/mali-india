@@ -1,34 +1,18 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { MaliAssistantWidget } from './components/MaliAssistantWidget';
 import { MobileBottomBar } from './components/MobileBottomBar';
 import { Toast } from './components/Toast';
-import { BookingModal } from './components/modals/BookingModal';
-import { CartDrawer } from './components/modals/CartDrawer';
-import { CheckoutModal } from './components/modals/CheckoutModal';
-import { ProductModal } from './components/modals/ProductModal';
-import { PRODUCTS } from './data/products';
+import { CORE_PRODUCTS } from './data/coreProducts';
 import {
   normalizeAppRoute,
   ROUTE_SEO_META,
   SITE_ORIGIN,
   VALID_APP_ROUTES,
-} from './data/seo';
-import { localizeProduct } from './i18n/catalogHi';
+} from './data/routeMeta';
 import { useLanguage } from './i18n/LanguageContext';
 import { UI_TEXT } from './i18n/ui';
-import { AdminPage } from './pages/AdminPage';
-import { ClinicPage } from './pages/ClinicPage';
-import { ConsultPage } from './pages/ConsultPage';
-import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
-import { IndoreCarePage } from './pages/IndoreCarePage';
-import { LegalPage } from './pages/LegalPage';
-import { PlantsPage } from './pages/PlantsPage';
-import { ShopPage } from './pages/ShopPage';
-import { TrackOrderPage } from './pages/TrackOrderPage';
 import type { AppRoute, CartItem, PlantCategory, Product } from './types';
 import {
   DEFAULT_PAYMENT_CONFIG,
@@ -37,6 +21,47 @@ import {
   type PaymentConfig,
   type PublicSocialStats,
 } from './utils/api';
+
+const ShopPage = lazy(() => import('./pages/ShopPage').then((m) => ({ default: m.ShopPage })));
+const PlantsPage = lazy(() => import('./pages/PlantsPage').then((m) => ({ default: m.PlantsPage })));
+const ClinicPage = lazy(() => import('./pages/ClinicPage').then((m) => ({ default: m.ClinicPage })));
+const ConsultPage = lazy(() =>
+  import('./pages/ConsultPage').then((m) => ({ default: m.ConsultPage }))
+);
+const GuidesPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ default: m.GuidesPage })));
+const IndoreCarePage = lazy(() =>
+  import('./pages/IndoreCarePage').then((m) => ({ default: m.IndoreCarePage }))
+);
+const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
+const TrackOrderPage = lazy(() =>
+  import('./pages/TrackOrderPage').then((m) => ({ default: m.TrackOrderPage }))
+);
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })));
+
+const MaliAssistantWidget = lazy(() =>
+  import('./components/MaliAssistantWidget').then((m) => ({ default: m.MaliAssistantWidget }))
+);
+const BookingModal = lazy(() =>
+  import('./components/modals/BookingModal').then((m) => ({ default: m.BookingModal }))
+);
+const ProductModal = lazy(() =>
+  import('./components/modals/ProductModal').then((m) => ({ default: m.ProductModal }))
+);
+const CartDrawer = lazy(() =>
+  import('./components/modals/CartDrawer').then((m) => ({ default: m.CartDrawer }))
+);
+const CheckoutModal = lazy(() =>
+  import('./components/modals/CheckoutModal').then((m) => ({ default: m.CheckoutModal }))
+);
+
+const RouteLoadingFallback: React.FC = () => (
+  <div className="mx-auto flex min-h-[55vh] max-w-7xl items-center justify-center px-4 py-16">
+    <div className="inline-flex items-center gap-2.5 rounded-full border border-[#DCD6C8] bg-[#FFFDF8] px-4 py-2 text-xs font-medium text-[#0C472D] shadow-sm">
+      <span className="h-2 w-2 rounded-full bg-[#DF9D26] animate-pulse" />
+      <span>Loading Mali India...</span>
+    </div>
+  </div>
+);
 
 const SOCIAL_STATS_STORAGE_KEY = 'mali_india_social_stats_v1';
 const PAYMENT_CONFIG_STORAGE_KEY = 'mali_india_payment_config_v1';
@@ -108,7 +133,12 @@ function readInitialPlantQuery(): string {
   return new URLSearchParams(search).get('q')?.trim() ?? '';
 }
 
-const PRODUCT_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
+const PRODUCT_BY_ID = new Map(CORE_PRODUCTS.map((p) => [p.id, p]));
+
+function readQueryId(param: string): string {
+  const search = readSearchString();
+  return search ? new URLSearchParams(search).get(param)?.trim() ?? '' : '';
+}
 
 function readSearchString(): string {
   if (typeof window === 'undefined') return '';
@@ -140,13 +170,17 @@ function loadSavedCartWithCheckout(): CartItem[] {
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          // Reconcile persisted items against active catalog so removed SKUs drop and updated prices sync immediately.
+          // Reconcile persisted items against core catalog immediately; plant items preserve valid shape until full catalog loads lazily.
           saved = parsed.reduce<CartItem[]>((acc, entry) => {
             const id = entry?.product?.id;
             const qty = Number(entry?.quantity);
-            const liveProduct = typeof id === 'string' ? PRODUCT_BY_ID.get(id) : undefined;
-            if (liveProduct && Number.isFinite(qty) && qty >= 1) {
-              acc.push({ product: liveProduct, quantity: Math.floor(qty) });
+            if (typeof id === 'string' && Number.isFinite(qty) && qty >= 1) {
+              const liveProduct = PRODUCT_BY_ID.get(id);
+              if (liveProduct) {
+                acc.push({ product: liveProduct, quantity: Math.floor(qty) });
+              } else if (entry?.product && typeof entry.product.price === 'number' && typeof entry.product.name === 'string') {
+                acc.push({ product: entry.product as Product, quantity: Math.floor(qty) });
+              }
             }
             return acc;
           }, []);
@@ -178,8 +212,79 @@ export function App(): React.ReactElement {
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const [checkoutOpen, setCheckoutOpen] = useState(() => Boolean(readInitialCheckoutProduct()));
+  const [checkoutOpen, setCheckoutOpen] = useState(() => Boolean(readQueryId('checkout')));
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(readInitialItemProduct);
+  const [mountedOverlays, setMountedOverlays] = useState({
+    booking: false,
+    cart: false,
+    checkout: Boolean(readQueryId('checkout')),
+    product: Boolean(readInitialItemProduct()),
+  });
+
+  useEffect(() => {
+    if (bookingModalOpen && !mountedOverlays.booking) {
+      setMountedOverlays((prev) => ({ ...prev, booking: true }));
+    }
+  }, [bookingModalOpen, mountedOverlays.booking]);
+
+  useEffect(() => {
+    if (cartOpen && !mountedOverlays.cart) {
+      setMountedOverlays((prev) => ({ ...prev, cart: true }));
+    }
+  }, [cartOpen, mountedOverlays.cart]);
+
+  useEffect(() => {
+    if (checkoutOpen && !mountedOverlays.checkout) {
+      setMountedOverlays((prev) => ({ ...prev, checkout: true }));
+    }
+  }, [checkoutOpen, mountedOverlays.checkout]);
+
+  useEffect(() => {
+    if (quickViewProduct && !mountedOverlays.product) {
+      setMountedOverlays((prev) => ({ ...prev, product: true }));
+    }
+  }, [quickViewProduct, mountedOverlays.product]);
+
+  // If URL deep-link (?item=/checkout=) or saved cart references a non-core plant SKU, resolve lazily without bloating initial bundle
+  useEffect(() => {
+    const itemQ = readQueryId('item');
+    const checkoutQ = readQueryId('checkout');
+    const needsFullCatalog =
+      (itemQ && !PRODUCT_BY_ID.has(itemQ)) ||
+      (checkoutQ && !PRODUCT_BY_ID.has(checkoutQ)) ||
+      cartItems.some((entry) => !PRODUCT_BY_ID.has(entry.product.id));
+
+    if (!needsFullCatalog) return;
+    let active = true;
+    void import('./data/products').then(({ PRODUCTS }) => {
+      if (!active) return;
+      const fullMap = new Map(PRODUCTS.map((p) => [p.id, p]));
+      if (itemQ && !PRODUCT_BY_ID.has(itemQ)) {
+        const match = fullMap.get(itemQ);
+        if (match) setQuickViewProduct(match);
+      }
+      if (checkoutQ && !PRODUCT_BY_ID.has(checkoutQ)) {
+        const checkoutMatch = fullMap.get(checkoutQ);
+        if (checkoutMatch) {
+          setCartItems((prev) =>
+            prev.some((entry) => entry.product.id === checkoutMatch.id)
+              ? prev
+              : [{ product: checkoutMatch, quantity: 1 }, ...prev]
+          );
+          setCheckoutOpen(true);
+        }
+      }
+      setCartItems((prev) =>
+        prev.map((entry) => {
+          const fresh = fullMap.get(entry.product.id);
+          return fresh ? { product: fresh, quantity: entry.quantity } : entry;
+        })
+      );
+    });
+    return () => {
+      active = false;
+    };
+  }, [route]);
 
   // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -438,9 +543,8 @@ export function App(): React.ReactElement {
       }
       return [...prev, { product, quantity }];
     });
-    const view = localizeProduct(product, lang);
+    const itemName = lang === 'hi' ? product.hindiName || product.shortName : product.shortName;
     const toastT = UI_TEXT[lang].toast;
-    const itemName = view.displayName;
     showToast(
       toastT.addedSuffix
         ? `${toastT.addedPrefix} ${itemName} ${toastT.addedSuffix}`
@@ -569,17 +673,9 @@ export function App(): React.ReactElement {
       />
 
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={route}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18 }}
-          >
-            {renderPage()}
-          </motion.div>
-        </AnimatePresence>
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <div key={route}>{renderPage()}</div>
+        </Suspense>
       </main>
 
       <Footer onNavigate={(r) => navigate(r)} />
@@ -591,17 +687,19 @@ export function App(): React.ReactElement {
         onOpenCart={() => setCartOpen(true)}
       />
 
-      <MaliAssistantWidget
-        currentRoute={route}
-        cartSubtotal={cartSubtotal}
-        hideTrigger={cartOpen || checkoutOpen || bookingModalOpen || quickViewProduct !== null}
-        open={assistantOpen}
-        onOpenChange={setAssistantOpen}
-        onAddToCart={(product) => handleAddToCart(product, 1)}
-        onQuickView={openQuickView}
-        onNavigate={(r) => navigate(r)}
-        onBookCheckup={(issue) => handleBookFromAnywhere(issue)}
-      />
+      <Suspense fallback={null}>
+        <MaliAssistantWidget
+          currentRoute={route}
+          cartSubtotal={cartSubtotal}
+          hideTrigger={cartOpen || checkoutOpen || bookingModalOpen || quickViewProduct !== null}
+          open={assistantOpen}
+          onOpenChange={setAssistantOpen}
+          onAddToCart={(product) => handleAddToCart(product, 1)}
+          onQuickView={openQuickView}
+          onNavigate={(r) => navigate(r)}
+          onBookCheckup={(issue) => handleBookFromAnywhere(issue)}
+        />
+      </Suspense>
 
       <Toast
         message={toastMessage}
@@ -614,41 +712,57 @@ export function App(): React.ReactElement {
         }}
       />
 
-      <BookingModal
-        open={bookingModalOpen}
-        initialIssue={bookingInitialIssue}
-        paymentConfig={paymentConfig}
-        onClose={() => setBookingModalOpen(false)}
-      />
+      {mountedOverlays.booking && (
+        <Suspense fallback={null}>
+          <BookingModal
+            open={bookingModalOpen}
+            initialIssue={bookingInitialIssue}
+            paymentConfig={paymentConfig}
+            onClose={() => setBookingModalOpen(false)}
+          />
+        </Suspense>
+      )}
 
-      <ProductModal
-        product={quickViewProduct}
-        onClose={closeQuickView}
-        onAddToCart={(product, qty) => handleAddToCart(product, qty)}
-        onBookForProduct={(productName) => {
-          setQuickViewProduct(null);
-          handleBookFromAnywhere(`Guidance & care checkup for: ${productName}`);
-        }}
-      />
+      {mountedOverlays.product && (
+        <Suspense fallback={null}>
+          <ProductModal
+            product={quickViewProduct}
+            onClose={closeQuickView}
+            onAddToCart={(product, qty) => handleAddToCart(product, qty)}
+            onBookForProduct={(productName) => {
+              setQuickViewProduct(null);
+              handleBookFromAnywhere(`Guidance & care checkup for: ${productName}`);
+            }}
+          />
+        </Suspense>
+      )}
 
-      <CartDrawer
-        open={cartOpen}
-        items={cartItems}
-        onClose={() => setCartOpen(false)}
-        onUpdateQuantity={handleUpdateCartQuantity}
-        onRemoveItem={handleRemoveCartItem}
-        onAddProduct={(p) => handleAddToCart(p, 1)}
-        onProceedToCheckout={handleProceedToCheckout}
-        onBrowseShop={() => navigate('/plants')}
-      />
+      {mountedOverlays.cart && (
+        <Suspense fallback={null}>
+          <CartDrawer
+            open={cartOpen}
+            items={cartItems}
+            onClose={() => setCartOpen(false)}
+            onUpdateQuantity={handleUpdateCartQuantity}
+            onRemoveItem={handleRemoveCartItem}
+            onAddProduct={(p) => handleAddToCart(p, 1)}
+            onProceedToCheckout={handleProceedToCheckout}
+            onBrowseShop={() => navigate('/plants')}
+          />
+        </Suspense>
+      )}
 
-      <CheckoutModal
-        open={checkoutOpen}
-        items={cartItems}
-        paymentConfig={paymentConfig}
-        onClose={handleCloseCheckout}
-        onOrderConfirmed={handleOrderConfirmed}
-      />
+      {mountedOverlays.checkout && (
+        <Suspense fallback={null}>
+          <CheckoutModal
+            open={checkoutOpen}
+            items={cartItems}
+            paymentConfig={paymentConfig}
+            onClose={handleCloseCheckout}
+            onOrderConfirmed={handleOrderConfirmed}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

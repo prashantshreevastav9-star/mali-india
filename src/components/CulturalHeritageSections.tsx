@@ -10,7 +10,7 @@ import {
   Sparkles,
   Stethoscope,
 } from 'lucide-react';
-import { BUSINESS_INFO } from '../data/legal';
+import { BUSINESS_INFO } from '../data/businessInfo';
 import { PRODUCTS } from '../data/products';
 import { localizeProduct } from '../i18n/catalogHi';
 import { getCulturalData, type VastuSpot } from '../i18n/culturalData';

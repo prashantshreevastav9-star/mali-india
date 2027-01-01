@@ -8,7 +8,7 @@ import {
   Stethoscope,
   X,
 } from 'lucide-react';
-import { BUSINESS_INFO } from '../data/legal';
+import { BUSINESS_INFO } from '../data/businessInfo';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute } from '../types';

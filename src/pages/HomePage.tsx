@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { Suspense, lazy, useRef, useState } from 'react';
 import {
   motion,
   useReducedMotion,
@@ -19,24 +19,54 @@ import {
   Stethoscope,
   Sun,
 } from 'lucide-react';
-import { CustomerReviewsSection } from '../components/CustomerReviewsSection';
-import { HomeAeoSection } from '../components/HomeAeoSection';
-import {
-  AmbassadorSpotlightBand,
-  LivingCulturalHubSection,
-} from '../components/CulturalHeritageSections';
-import { KhaadProofAndCalculator } from '../components/KhaadProofAndCalculator';
-import { OrganicKhaadExplodedShowcase } from '../components/OrganicKhaadExplodedShowcase';
-import { PlantFinderQuiz } from '../components/PlantFinderQuiz';
 import { ProductCard } from '../components/ProductCard';
-import { INDIAN_PLANTS, PLANT_CATEGORIES } from '../data/indianPlants';
-import { PRODUCTS } from '../data/products';
-import { getPlantCategoryLabel } from '../i18n/catalogHi';
+import { CORE_PRODUCTS as PRODUCTS } from '../data/coreProducts';
+import {
+  PLANT_CATEGORIES,
+  PLANT_CATEGORY_COUNTS,
+  getFastPlantCategoryLabel,
+} from '../data/plantMeta';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';
 import type { AppRoute, PlantCategory, Product } from '../types';
 import type { PublicSocialStats } from '../utils/api';
 import { formatCompactCount, formatViewsCount } from '../utils/format';
+
+const OrganicKhaadExplodedShowcase = lazy(() =>
+  import('../components/OrganicKhaadExplodedShowcase').then((m) => ({
+    default: m.OrganicKhaadExplodedShowcase,
+  }))
+);
+const KhaadProofAndCalculator = lazy(() =>
+  import('../components/KhaadProofAndCalculator').then((m) => ({
+    default: m.KhaadProofAndCalculator,
+  }))
+);
+const LivingCulturalHubSection = lazy(() =>
+  import('../components/CulturalHeritageSections').then((m) => ({
+    default: m.LivingCulturalHubSection,
+  }))
+);
+const AmbassadorSpotlightBand = lazy(() =>
+  import('../components/CulturalHeritageSections').then((m) => ({
+    default: m.AmbassadorSpotlightBand,
+  }))
+);
+const PlantFinderQuiz = lazy(() =>
+  import('../components/PlantFinderQuiz').then((m) => ({
+    default: m.PlantFinderQuiz,
+  }))
+);
+const HomeAeoSection = lazy(() =>
+  import('../components/HomeAeoSection').then((m) => ({
+    default: m.HomeAeoSection,
+  }))
+);
+const CustomerReviewsSection = lazy(() =>
+  import('../components/CustomerReviewsSection').then((m) => ({
+    default: m.CustomerReviewsSection,
+  }))
+);
 
 interface HomePageProps {
   socialStats: PublicSocialStats;
@@ -134,14 +164,11 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const luckyBambooProduct = PRODUCTS.find((p) => p.id === 'lucky-bamboo-glass-bowl');
 
-  const categoryCards = PLANT_CATEGORIES.filter((c) => c !== 'All Plants').map((cat) => {
-    const count = INDIAN_PLANTS.filter((p) => p.plantCategory === cat).length;
-    return {
-      category: cat,
-      label: getPlantCategoryLabel(cat, lang),
-      count,
-    };
-  });
+  const categoryCards = PLANT_CATEGORIES.filter((c) => c !== 'All Plants').map((cat) => ({
+    category: cat,
+    label: getFastPlantCategoryLabel(cat, lang),
+    count: PLANT_CATEGORY_COUNTS[cat as Exclude<PlantCategory, 'All Plants'>] ?? 0,
+  }));
 
   return (
     <div>
@@ -418,7 +445,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Brand Ambassadors Spotlight (@mali_india777) */}
-      <AmbassadorSpotlightBand socialStats={socialStats} onBookCheckup={onBookCheckup} />
+      <Suspense fallback={<div className="min-h-[160px] bg-[#F7F5EE]" aria-hidden="true" />}>
+        <AmbassadorSpotlightBand socialStats={socialStats} onBookCheckup={onBookCheckup} />
+      </Suspense>
 
       {/* Pure Real Compost & ₹99 All-India Consultation Promise */}
       <section className="py-8 sm:py-12">
@@ -492,26 +521,31 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Interactive 6-Layer Exploded Vermicompost Anatomy Studio */}
-      <OrganicKhaadExplodedShowcase onAddToCart={onAddToCart} onQuickView={onQuickView} />
+      {/* Below-the-fold heavy sections loaded lazily so Hero & Services paint immediately */}
+      <Suspense fallback={<div className="min-h-[420px] bg-[#04150D]" aria-hidden="true" />}>
+        <OrganicKhaadExplodedShowcase onAddToCart={onAddToCart} onQuickView={onQuickView} />
+      </Suspense>
 
-      {/* 60-Second Asli vs Nakli Khaad Test + Smart Gamla Dose Calculator */}
-      <KhaadProofAndCalculator onAddToCart={onAddToCart} onNavigate={onNavigate} />
+      <Suspense fallback={<div className="min-h-[320px] bg-[#F7F5EE]" aria-hidden="true" />}>
+        <KhaadProofAndCalculator onAddToCart={onAddToCart} onNavigate={onNavigate} />
+      </Suspense>
 
-      {/* 4-Tab Living Indian Garden Heritage Hub (Vastu, Balcony Pharmacy, Budget & Shagun, Nature) */}
-      <LivingCulturalHubSection
-        onQuickView={onQuickView}
-        onAddToCart={onAddToCart}
-        onBookCheckup={onBookCheckup}
-        onNavigate={onNavigate}
-      />
+      <Suspense fallback={<div className="min-h-[320px] bg-[#F7F5EE]" aria-hidden="true" />}>
+        <LivingCulturalHubSection
+          onQuickView={onQuickView}
+          onAddToCart={onAddToCart}
+          onBookCheckup={onBookCheckup}
+          onNavigate={onNavigate}
+        />
+      </Suspense>
 
-      {/* 3-Tap Interactive Balcony & Room Plant Matcher */}
-      <PlantFinderQuiz
-        onQuickView={onQuickView}
-        onAddToCart={onAddToCart}
-        onNavigate={onNavigate}
-      />
+      <Suspense fallback={<div className="min-h-[260px] bg-[#F7F5EE]" aria-hidden="true" />}>
+        <PlantFinderQuiz
+          onQuickView={onQuickView}
+          onAddToCart={onAddToCart}
+          onNavigate={onNavigate}
+        />
+      </Suspense>
 
       {/* Browse 7 Indian Plant Collections */}
       <section className="py-10 sm:py-14">
@@ -681,11 +715,13 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Answer-Ready Comparison Table, Organic Glossary & Visible FAQs */}
-      <HomeAeoSection />
+      <Suspense fallback={<div className="min-h-[280px] bg-[#F7F5EE]" aria-hidden="true" />}>
+        <HomeAeoSection />
+      </Suspense>
 
-      {/* Verified Customer & Google Reviews / Quality Guarantees */}
-      <CustomerReviewsSection onNavigate={onNavigate} />
+      <Suspense fallback={<div className="min-h-[480px] bg-[#04150D]" aria-hidden="true" />}>
+        <CustomerReviewsSection onNavigate={onNavigate} />
+      </Suspense>
     </div>
   );
 };

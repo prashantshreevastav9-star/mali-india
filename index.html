@@ -123,9 +123,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      id="mali-gfonts"
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <style id="mali-boot-style">
       #mali-boot-shell {
         display: none;
@@ -137,22 +145,147 @@
         display: flex;
         flex-direction: column;
         min-height: 100vh;
+        background: #04140D;
+        color: #F7F5EE;
+        font-family: system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif;
+      }
+      .mali-boot-nav {
+        border-bottom: 1px solid rgba(223, 157, 38, 0.22);
         background: #F7F5EE;
-        color: #1C2621;
-        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        padding: 14px 20px;
+      }
+      .mali-boot-nav-inner {
+        max-width: 72rem;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .mali-boot-brand {
+        font-family: Georgia, 'Cormorant Garamond', serif;
+        font-weight: 700;
+        font-size: 22px;
+        color: #0C472D;
+        letter-spacing: -0.01em;
+      }
+      .mali-boot-loc {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #47544D;
+      }
+      .mali-boot-hero {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 20px;
+        background: radial-gradient(circle at 70% 42%, rgba(223, 157, 38, 0.18) 0%, rgba(15, 86, 54, 0.42) 38%, #04140D 76%);
+      }
+      .mali-boot-card {
+        max-width: 42rem;
+        width: 100%;
+      }
+      .mali-boot-pill {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid rgba(223, 157, 38, 0.4);
+        border-radius: 9999px;
+        padding: 6px 14px;
+        background: rgba(12, 71, 45, 0.6);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #F3C25A;
+      }
+      .mali-boot-title {
+        margin: 18px 0 0;
+        font-family: Georgia, 'Cormorant Garamond', serif;
+        font-size: clamp(2rem, 5.5vw, 3.5rem);
+        line-height: 1.08;
+        font-weight: 600;
+        color: #F7F5EE;
+      }
+      .mali-boot-status {
+        margin-top: 22px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        color: #B7C9BE;
+      }
+      .mali-boot-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: #DF9D26;
+        box-shadow: 0 0 12px #DF9D26;
+        animation: maliBootPulse 1.1s ease-in-out infinite;
+      }
+      .mali-boot-retry {
+        display: none;
+        margin-top: 18px;
+        border: 1px solid rgba(223, 157, 38, 0.55);
+        background: #DF9D26;
+        color: #04140D;
+        font-weight: 700;
+        font-size: 12px;
+        padding: 8px 16px;
+        border-radius: 9999px;
+        cursor: pointer;
+      }
+      .mali-boot-slow .mali-boot-retry {
+        display: inline-flex;
+      }
+      @keyframes maliBootPulse {
+        0%, 100% { opacity: 0.4; transform: scale(0.85); }
+        50% { opacity: 1; transform: scale(1.15); }
       }
     </style>
     <script>
       document.documentElement.classList.add('mali-js');
-      setTimeout(function () {
-        if (!window.__MALI_MOUNTED__) {
-          document.documentElement.classList.remove('mali-js');
+      (function () {
+        var gf = document.getElementById('mali-gfonts');
+        if (gf) {
+          gf.addEventListener('load', function () {
+            gf.media = 'all';
+          });
+          setTimeout(function () {
+            gf.media = 'all';
+          }, 80);
         }
-      }, 4500);
+        setTimeout(function () {
+          if (!window.__MALI_MOUNTED__) {
+            document.documentElement.classList.add('mali-boot-slow');
+          }
+        }, 12000);
+      })();
     </script>
   </head>
   <body class="bg-[#F7F5EE] text-[#1C2621] antialiased selection:bg-[#0C472D] selection:text-[#F7F5EE]">
-    <div id="root"></div>
+    <!-- MALI_SSR_ROOT_START --><div id="root">
+      <div id="mali-boot-shell" aria-hidden="true">
+        <div class="mali-boot-nav">
+          <div class="mali-boot-nav-inner">
+            <span class="mali-boot-brand">Mali India</span>
+            <span class="mali-boot-loc">Indore &bull; Pan-India</span>
+          </div>
+        </div>
+        <div class="mali-boot-hero">
+          <div class="mali-boot-card">
+            <span class="mali-boot-pill">Indore Courtyard Nursery &bull; 177+ Live Plants</span>
+            <p class="mali-boot-title">Pure Indian Plants, Organic Care.</p>
+            <div class="mali-boot-status">
+              <span class="mali-boot-dot"></span>
+              <span>Preparing organic store...</span>
+            </div>
+            <button type="button" id="mali-boot-retry" class="mali-boot-retry" onclick="window.location.reload()">Slow connection &mdash; Tap to Reload</button>
+          </div>
+        </div>
+      </div>
+    </div><!-- MALI_SSR_ROOT_END -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

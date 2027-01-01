@@ -5,7 +5,7 @@ import { OrganicKhaadExplodedShowcase } from '../components/OrganicKhaadExploded
 import { DeliveryRateChecker } from '../components/DeliveryRateChecker';
 import { ProductCard } from '../components/ProductCard';
 import { SmartValueAndGifting } from '../components/SmartValueAndGifting';
-import { FEATURED_STORE_PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
+import { FEATURED_STORE_PRODUCTS, PRODUCT_CATEGORIES } from '../data/coreProducts';
 import { getStoreCategoryLabel } from '../i18n/catalogHi';
 import { useLanguage } from '../i18n/LanguageContext';
 import { UI_TEXT } from '../i18n/ui';

@@ -1,4 +1,4 @@
-import { BUSINESS_INFO } from '../data/legal';
+import { BUSINESS_INFO } from '../data/businessInfo';
 import { localizeProduct } from '../i18n/catalogHi';
 import type { Language } from '../i18n/LanguageContext';
 import type { CartItem } from '../types';

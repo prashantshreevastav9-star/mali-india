@@ -13,7 +13,7 @@ import {
   ShoppingBag,
   Sparkles,
 } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
+import { CORE_PRODUCTS as PRODUCTS } from '../data/coreProducts';
 import { useLanguage, type Language } from '../i18n/LanguageContext';
 import type { Product } from '../types';
 

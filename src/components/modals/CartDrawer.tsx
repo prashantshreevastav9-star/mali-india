@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Minus, Plus, ShoppingBag, Sparkles, Trash2, Truck, X } from 'lucide-react';
-import { PRODUCTS } from '../../data/products';
+import { CORE_PRODUCTS as PRODUCTS } from '../../data/coreProducts';
 import { localizeProduct } from '../../i18n/catalogHi';
 import { useLanguage, type Language } from '../../i18n/LanguageContext';
 import { UI_TEXT } from '../../i18n/ui';

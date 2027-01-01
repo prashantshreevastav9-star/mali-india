@@ -1,61 +1,21 @@
-import type {
-  DosageRow,
-  IllustrationKey,
-  PlantCategory,
-  PlantTag,
-  Product,
-  SunlightLevel,
-  WaterNeed,
-} from '../types';
+import type { Product } from '../types';
+import {
+  PLANT_CATEGORIES,
+  TUPLE_BRAHMA_KAMAL,
+  TUPLE_LAXMI_KAMAL,
+  TUPLE_LUCKY_BAMBOO_BOWL,
+  TUPLE_MEETHI_NEEM,
+  TUPLE_MOTIA_MOGRA,
+  TUPLE_RAMA_TULSI,
+  hydratePlantTuple,
+  type RawPlantTuple,
+} from './plantMeta';
 
-type RawPlantTuple = [
-  id: string,
-  name: string,
-  hindiName: string,
-  botanicalName: string,
-  category: Exclude<PlantCategory, 'All Plants'>,
-  price: number,
-  unit: string,
-  sunlight: SunlightLevel,
-  water: WaterNeed,
-  placement: string,
-  tags: PlantTag[],
-  illustration: IllustrationKey,
-  indoreOnly: boolean,
-  aliases: string,
-  tagline: string
-];
-
-export const PLANT_CATEGORIES: PlantCategory[] = [
-  'All Plants',
-  'Sacred & Vastu',
-  'Kitchen & Spices',
-  'Medicinal & Ayurvedic',
-  'Fragrant & Puja Flowers',
-  'Balcony Blooms',
-  'Air-Purifying Indoor',
-  'Fruits & Edibles',
-];
+export { PLANT_CATEGORIES };
 
 const RAW_INDIAN_PLANTS: RawPlantTuple[] = [
   // 0. Popular & Most-Requested Indian Plants (Top 29)
-  [
-    'rama-tulsi',
-    'Rama Tulsi (Green Holy Basil)',
-    'रामा तुलसी',
-    'Ocimum tenuiflorum',
-    'Sacred & Vastu',
-    80,
-    '5" Terracotta Pot / Coco-Plug',
-    'Morning Sun',
-    'Daily Light',
-    'Courtyard / East Balcony',
-    ['Vastu', 'Medicinal', 'Edible', 'Pet Safe'],
-    'sacred-tulsi',
-    false,
-    'tulsi holy basil rama green puja sacred courtyard tea',
-    'Aromatic green-leaved auspicious Tulsi bred organically for Indian courtyards & daily herbal kadha',
-  ],
+  TUPLE_RAMA_TULSI,
   [
     'krishna-tulsi',
     'Krishna / Shyama Tulsi (Purple Leaf)',
@@ -107,23 +67,7 @@ const RAW_INDIAN_PLANTS: RawPlantTuple[] = [
     'kapoor tulsi camphor mosquito repellent fast growing',
     'Naturally mosquito-deterring tulsi variety blooming profusely with soothing camphor aroma',
   ],
-  [
-    'lucky-bamboo-glass-bowl',
-    '3-Tier Healthy Lucky Bamboo in Glass Bowl (Indore Delivery)',
-    'लकी बैंबू (कांच का बाउल)',
-    'Dracaena sanderiana',
-    'Sacred & Vastu',
-    899,
-    '6.5" Glass Bowl + Pebbles',
-    'Bright Indirect',
-    'Weekly',
-    'Living Room / Study Desk',
-    ['Vastu', 'Air Purifier', 'Low Care'],
-    'lucky-bamboo',
-    true,
-    'lucky bamboo feng shui vastu glass bowl pebbles indoor indore',
-    'Signature 3-tier auspicious arrangement rooted in RO-conditioned water with white river pebbles',
-  ],
+  TUPLE_LUCKY_BAMBOO_BOWL,
   [
     'jade-kuber-plant',
     'Kuber Jade Plant (Lucky Money Succulent)',
@@ -243,23 +187,7 @@ const RAW_INDIAN_PLANTS: RawPlantTuple[] = [
     'genda marigold orange yellow puja flower companion pest',
     'Saffron-gold & haldi-yellow desi marigold duo that also deters whiteflies naturally near vegetables',
   ],
-  [
-    'meethi-neem-kadi-patta',
-    'Meethi Neem / Kadi Patta (Grafted Dwarf Curry Leaf)',
-    'मीठी नीम / कड़ी पत्ता',
-    'Murraya koenigii',
-    'Kitchen & Spices',
-    149,
-    '5" Pot / Deep Root Pack',
-    'Full Sun',
-    'Every 2-3 Days',
-    'Sunny Balcony / Terrace',
-    ['Edible', 'Medicinal', 'Fragrant', 'Pet Safe'],
-    'curry-leaf',
-    false,
-    'meethi neem kadi patta curry leaf tadka kitchen spice dwarf',
-    'Fragrant desi dwarf Kadi Patta packed with deep taproots for daily fresh kitchen tadka',
-  ],
+  TUPLE_MEETHI_NEEM,
   [
     'desi-pudina-pot',
     'Desi Pahadi Pudina (Garden Mint)',
@@ -862,23 +790,7 @@ const RAW_INDIAN_PLANTS: RawPlantTuple[] = [
   ],
 
   // 4. Fragrant & Puja Flowers (18)
-  [
-    'motia-mogra',
-    'Motia Mogra (Fragrant Arabian Jasmine)',
-    'मोतिया मोगरा',
-    'Jasminum sambac',
-    'Fragrant & Puja Flowers',
-    129,
-    '5" Budding Plant Pack',
-    'Full Sun',
-    'Every 2-3 Days',
-    'Sunny Balcony / Terrace',
-    ['Fragrant', 'Flowering', 'Vastu'],
-    'jasmine-mogra',
-    false,
-    'mogra motia jasmine bela gajra fragrant white puja',
-    'Classic intensely fragrant white evening blooms bred for lush gajras & puja garlands',
-  ],
+  TUPLE_MOTIA_MOGRA,
   [
     'bela-mogra-double',
     'Bela Mogra (Grand Duke Double-Petal)',
@@ -2452,40 +2364,8 @@ const RAW_INDIAN_PLANTS: RawPlantTuple[] = [
   ],
 
   // 9. Sacred Lotus, Rare Succulents, Fragrant Blooms, Collector Foliage & Fruits (36)
-  [
-    'brahma-kamal-night-blooming',
-    'Brahma Kamal (Night-Blooming Orchid Cactus)',
-    'ब्रह्म कमल',
-    'Epiphyllum oxypetalum',
-    'Sacred & Vastu',
-    139,
-    '5" Rooted Cutting / Coco-Plug',
-    'Bright Indirect',
-    'Every 2-3 Days',
-    'Balcony Shade / Terrace Corner',
-    ['Vastu', 'Fragrant', 'Flowering'],
-    'flowering-gulab',
-    false,
-    'brahma kamal epiphyllum oxypetalum night blooming sacred saussurea lotus succulent cactus',
-    'Auspicious night-blooming home Brahma Kamal (Epiphyllum variety thriving in Indian balconies, unlike cold Himalayan peaks)',
-  ],
-  [
-    'laxmi-kamal-succulent',
-    'Laxmi Kamal (Sacred Vastu Rosette Succulent)',
-    'लक्ष्मी कमल',
-    'Graptopetalum bellum',
-    'Sacred & Vastu',
-    129,
-    '4" Lotus Rosette Cup',
-    'Morning Sun',
-    'Weekly',
-    'East Window / Puja Corner',
-    ['Vastu', 'Low Care'],
-    'succulent-jade',
-    false,
-    'laxmi kamal lakshmi lotus succulent rosette diwali dhanteras vastu',
-    'Symmetric lotus-shaped prosperity succulent cherished for Dhanteras, Diwali gifting & effortless window corners',
-  ],
+  TUPLE_BRAHMA_KAMAL,
+  TUPLE_LAXMI_KAMAL,
   [
     'vishnu-kamal-succulent',
     'Vishnu Kamal (Silver-Green Lotus Succulent)',
@@ -3066,114 +2946,4 @@ const RAW_INDIAN_PLANTS: RawPlantTuple[] = [
   ],
 ];
 
-function buildDosageGuide(
-  name: string,
-  sunlight: SunlightLevel,
-  water: WaterNeed,
-  placement: string
-): DosageRow[] {
-  const waterInstruction =
-    water === 'Daily Light'
-      ? 'Light morning watering keeping topsoil moist, never waterlogged'
-      : water === 'Every 2-3 Days'
-        ? 'Water thoroughly when top 1.5" soil feels dry'
-        : 'Allow top 2–3" soil to dry completely before watering';
-
-  return [
-    {
-      plantType: 'Light & Placement',
-      dosage: `${sunlight} • Best in ${placement}`,
-      frequency: 'Rotate pot weekly',
-    },
-    {
-      plantType: 'Watering Rhythm',
-      dosage: waterInstruction,
-      frequency: water,
-    },
-    {
-      plantType: `Organic Feeding (${name.split('(')[0].trim()})`,
-      dosage: '100 g Vermicompost + Neem Khali + fortnightly dusk Neem mist',
-      frequency: 'Every 20–25 days',
-    },
-  ];
-}
-
-export const INDIAN_PLANTS: Product[] = RAW_INDIAN_PLANTS.map((row) => {
-  const [
-    id,
-    name,
-    hindiName,
-    botanicalName,
-    plantCategory,
-    price,
-    unit,
-    sunlight,
-    water,
-    placement,
-    tags,
-    illustration,
-    indoreOnly,
-    aliases,
-    tagline,
-  ] = row;
-
-  const isBowl = id === 'lucky-bamboo-glass-bowl';
-
-  return {
-    id,
-    name,
-    shortName: name.split('(')[0].trim(),
-    hindiName,
-    botanicalName,
-    isLivePlant: true,
-    plantCategory,
-    category: 'Live Plants',
-    price,
-    unit,
-    badge: indoreOnly ? 'Indore Same-Day' : 'Pan-India Coco-Plug',
-    indoreOnly,
-    sunlight,
-    water,
-    placement,
-    tags,
-    searchAliases: `${aliases} ${hindiName} ${botanicalName} ${plantCategory} ${sunlight} ${placement} ${tags.join(' ')}`,
-    tagline,
-    description: isBowl
-      ? 'Our signature indoor study and living-room arrangement, rooted cleanly in Indore using RO-conditioned water to prevent leaf-tip browning. Includes a thick round borosilicate glass bowl, washed white river pebbles, and a breathable care card.'
-      : `${tagline}. Acclimatized organically at Mali India’s Indore nursery without synthetic growth hormones, packed in breathable moisture-retentive coco-moss for stress-free arrival.`,
-    ingredients: isBowl
-      ? [
-          '19-stalk 3-Tier Healthy Dracaena sanderiana (Acclimatized in Indore)',
-          'Crystal-clear Round Borosilicate Glass Bowl (6.5 inch diameter)',
-          'Washed Natural White River Pebbles + Crimson Silk Ribbon',
-        ]
-      : [
-          `Healthy Nursery-Conditioned ${name} (${botanicalName})`,
-          'Grown in 100% Chemical-Free Vermicompost + Neem Khali Potting Mix',
-          'Includes Printed Seasonal Care & Watering Card',
-        ],
-    dosageGuide: isBowl
-      ? [
-          {
-            plantType: 'Water Depth Rule',
-            dosage: 'Maintain 1 inch of RO / filtered water over pebbles',
-            frequency: 'Top up every 4–5 days',
-          },
-          {
-            plantType: 'Complete Bowl Refresh',
-            dosage: 'Rinse pebbles & bowl with plain water (no soap)',
-            frequency: 'Every 10–14 days',
-          },
-          {
-            plantType: 'Light Placement',
-            dosage: 'Bright indirect indoor light; zero harsh afternoon sun',
-            frequency: 'Rotate bowl weekly',
-          },
-        ]
-      : buildDosageGuide(name, sunlight, water, placement),
-    bestTime: indoreOnly
-      ? 'Delivered fresh by our Indore clinic van across Vijay Nagar, Palasia, Saket, Bypass & 452xxx.'
-      : 'Dispatched in ventilated coco-plug eco sleeves across India (3–5 days) & Same-Day in Indore.',
-    illustration,
-  };
-});
+export const INDIAN_PLANTS: Product[] = RAW_INDIAN_PLANTS.map(hydratePlantTuple);

@@ -68,6 +68,7 @@ const ViewportLazySection: React.FC<{
   children: React.ReactNode;
 }> = ({ minHeightClass, anchorIds, children }) => {
   const hostRef = useRef<HTMLDivElement>(null);
+  const anchorKey = anchorIds?.join('|') ?? '';
   const [visible, setVisible] = useState(() => {
     if (typeof window === 'undefined') return false;
     const hash = window.location.hash.replace('#', '');
@@ -82,6 +83,20 @@ const ViewportLazySection: React.FC<{
       setVisible(true);
       return;
     }
+    const anchors = anchorKey ? anchorKey.split('|') : [];
+    const checkBounds = () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && anchors.includes(hash)) {
+        setVisible(true);
+        return;
+      }
+      if (window.innerHeight <= 0) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 320 && rect.bottom >= -320) {
+        setVisible(true);
+      }
+    };
+    checkBounds();
     const obs = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -92,8 +107,16 @@ const ViewportLazySection: React.FC<{
       { rootMargin: '320px 0px' }
     );
     obs.observe(el);
-    return () => obs.disconnect();
-  }, [visible]);
+    window.addEventListener('scroll', checkBounds, { passive: true });
+    window.addEventListener('resize', checkBounds, { passive: true });
+    window.addEventListener('hashchange', checkBounds);
+    return () => {
+      obs.disconnect();
+      window.removeEventListener('scroll', checkBounds);
+      window.removeEventListener('resize', checkBounds);
+      window.removeEventListener('hashchange', checkBounds);
+    };
+  }, [visible, anchorKey]);
 
   return (
     <div ref={hostRef}>

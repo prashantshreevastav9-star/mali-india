@@ -59,7 +59,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           />
 
           {product.isPopular && (
-            <span className="absolute top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#F7F5EE]/50 bg-[#0C472D]/95 px-2.5 py-0.5 text-[9px] sm:text-[9.5px] font-semibold uppercase tracking-wider text-[#DF9D26] shadow-sm backdrop-blur-xs">
+            <span className="absolute top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#F7F5EE]/50 bg-[#0C472D]/95 px-2.5 py-0.5 text-[9px] sm:text-[9.5px] font-semibold uppercase tracking-wider text-[#DF9D26] shadow-sm">
               {lang === 'hi'
                 ? '★ सबसे पसंदीदा'
                 : lang === 'hinglish'
@@ -76,10 +76,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* Delivery / Badge Pill aligned on wide flat bottom edge */}
           <span
-            className={`absolute bottom-2 left-2 max-w-[calc(100%-16px)] truncate rounded-full border px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold tracking-wide backdrop-blur-xs ${
+            className={`absolute bottom-2 left-2 max-w-[calc(100%-16px)] truncate rounded-full border px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold tracking-wide ${
               product.indoreOnly
-                ? 'border-[#F7F5EE]/40 bg-[#A84A2D]/90 text-[#F7F5EE]'
-                : 'border-[#DCD6C8]/90 bg-[#F7F5EE]/94 text-[#0C472D]'
+                ? 'border-[#F7F5EE]/40 bg-[#A84A2D]/95 text-[#F7F5EE]'
+                : 'border-[#DCD6C8]/90 bg-[#F7F5EE]/96 text-[#0C472D]'
             }`}
           >
             {view.badge}
@@ -87,7 +87,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           {/* Benefit Micro-Pill */}
           {view.tags && view.tags[0] && (
-            <span className="absolute bottom-2 right-2 hidden sm:inline-flex items-center gap-1 rounded-full bg-[#F7F5EE]/94 px-2 py-0.5 text-[9.5px] font-semibold text-[#1C2621] backdrop-blur-xs">
+            <span className="absolute bottom-2 right-2 hidden sm:inline-flex items-center gap-1 rounded-full bg-[#F7F5EE]/96 px-2 py-0.5 text-[9.5px] font-semibold text-[#1C2621]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#DF9D26]" />
               {view.tags[0]}
             </span>

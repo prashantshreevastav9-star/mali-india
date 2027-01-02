@@ -1,10 +1,4 @@
-import React, { Suspense, lazy, useRef, useState } from 'react';
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BookOpen,
@@ -67,6 +61,52 @@ const CustomerReviewsSection = lazy(() =>
     default: m.CustomerReviewsSection,
   }))
 );
+
+const ViewportLazySection: React.FC<{
+  minHeightClass: string;
+  anchorIds?: string[];
+  children: React.ReactNode;
+}> = ({ minHeightClass, anchorIds, children }) => {
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    const hash = window.location.hash.replace('#', '');
+    if (hash && anchorIds?.includes(hash)) return true;
+    return typeof IntersectionObserver === 'undefined';
+  });
+
+  useEffect(() => {
+    if (visible) return;
+    const el = hostRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '320px 0px' }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [visible]);
+
+  return (
+    <div ref={hostRef}>
+      {visible ? (
+        <Suspense fallback={<div className={`${minHeightClass} bg-[#04140D]`} aria-hidden="true" />}>
+          {children}
+        </Suspense>
+      ) : (
+        <div className={`${minHeightClass} bg-[#04140D]`} aria-hidden="true" />
+      )}
+    </div>
+  );
+};
 
 interface HomePageProps {
   socialStats: PublicSocialStats;
@@ -141,17 +181,47 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { lang } = useLanguage();
   const t = UI_TEXT[lang].home;
   const [heroSearch, setHeroSearch] = useState('');
-  const prefersReducedMotion = useReducedMotion();
   const heroSectionRef = useRef<HTMLElement>(null);
+  const specimenParallaxRef = useRef<HTMLDivElement>(null);
+  const leafLeftRef = useRef<HTMLImageElement>(null);
+  const leafRightRef = useRef<HTMLImageElement>(null);
 
-  const { scrollYProgress: heroScrollProgress } = useScroll({
-    target: heroSectionRef,
-    offset: ['start start', 'end start'],
-  });
-  const heroSpecimenScale = useTransform(heroScrollProgress, [0, 1], [1, 1.1]);
-  const heroSpecimenY = useTransform(heroScrollProgress, [0, 1], [0, -18]);
-  const heroLeafDriftLeft = useTransform(heroScrollProgress, [0, 1], [0, -24]);
-  const heroLeafDriftRight = useTransform(heroScrollProgress, [0, 1], [0, 26]);
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    let rafId = 0;
+    const updateParallax = () => {
+      rafId = 0;
+      const section = heroSectionRef.current;
+      if (!section) return;
+      const h = section.offsetHeight || 600;
+      const progress = Math.min(1, Math.max(0, -section.getBoundingClientRect().top / h));
+      if (specimenParallaxRef.current) {
+        const sc = (1 + progress * 0.1).toFixed(4);
+        const y = (progress * -18).toFixed(2);
+        specimenParallaxRef.current.style.transform = `translate3d(0, ${y}px, 0) scale(${sc})`;
+      }
+      if (leafLeftRef.current) {
+        leafLeftRef.current.style.transform = `translate3d(0, ${(progress * -24).toFixed(2)}px, 0) rotate(-12deg)`;
+      }
+      if (leafRightRef.current) {
+        leafRightRef.current.style.transform = `translate3d(0, ${(progress * 26).toFixed(2)}px, 0) rotate(12deg)`;
+      }
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateParallax);
+    };
+    updateParallax();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const handleHeroSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -249,7 +319,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       key={term.query}
                       type="button"
                       onClick={() => onNavigate('/plants', { searchQuery: term.query })}
-                      className="shrink-0 rounded-full border border-[#F7F5EE]/15 bg-[#0C472D]/50 px-2.5 py-1 text-[11px] font-medium text-[#EDEAE0] backdrop-blur-sm transition-colors hover:border-[#DF9D26] hover:text-[#F3C25A]"
+                      className="shrink-0 rounded-full border border-[#F7F5EE]/15 bg-[#0C472D]/75 px-2.5 py-1 text-[11px] font-medium text-[#EDEAE0] transition-colors hover:border-[#DF9D26] hover:text-[#F3C25A]"
                     >
                       {term.label}
                     </button>
@@ -313,35 +383,31 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
 
                 {/* Blurred Foreground Leaf Bokeh (Shallow Depth-of-Field at outer corners) */}
-                <motion.img
+                <img
+                  ref={leafLeftRef}
                   src="/images/neem-leaf-1.webp"
                   alt=""
                   aria-hidden="true"
                   width={365}
                   height={334}
                   decoding="async"
-                  style={prefersReducedMotion ? undefined : { y: heroLeafDriftLeft }}
-                  className="pointer-events-none absolute top-24 -left-3 sm:left-0 z-30 w-20 sm:w-24 opacity-65 blur-[2.5px] -rotate-12"
+                  className="pointer-events-none absolute top-24 -left-3 sm:left-0 z-30 w-20 sm:w-24 opacity-65 blur-[2.5px] -rotate-12 will-change-transform"
                 />
-                <motion.img
+                <img
+                  ref={leafRightRef}
                   src="/images/neem-leaf-2.webp"
                   alt=""
                   aria-hidden="true"
                   width={398}
                   height={364}
                   decoding="async"
-                  style={prefersReducedMotion ? undefined : { y: heroLeafDriftRight }}
-                  className="pointer-events-none absolute bottom-28 -right-3 sm:right-0 z-30 w-24 sm:w-28 opacity-60 blur-[3px] rotate-12"
+                  className="pointer-events-none absolute bottom-28 -right-3 sm:right-0 z-30 w-24 sm:w-28 opacity-60 blur-[3px] rotate-12 will-change-transform"
                 />
 
                 {/* Hero Cutout with Scroll-Linked Camera Dolly — framed below top line so LUCKY BAMBOO reads crisply */}
-                <motion.div
-                  style={
-                    prefersReducedMotion
-                      ? undefined
-                      : { scale: heroSpecimenScale, y: heroSpecimenY }
-                  }
-                  className="relative z-20 flex items-center justify-center pt-24 sm:pt-32 lg:pt-36 pb-4"
+                <div
+                  ref={specimenParallaxRef}
+                  className="relative z-20 flex items-center justify-center pt-24 sm:pt-32 lg:pt-36 pb-4 will-change-transform"
                 >
                   <img
                     src="/images/lucky-bamboo-cutout.webp"
@@ -352,7 +418,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     decoding="sync"
                     className="h-[295px] sm:h-[360px] lg:h-[400px] w-auto object-contain drop-shadow-[0_26px_44px_rgba(0,0,0,0.85)]"
                   />
-                </motion.div>
+                </div>
 
                 {/* Frameless Floating Frosted Studio HUD cleanly below Glass Bowl on all viewports */}
                 <div className="relative z-30 mt-3 sm:mt-4 w-full rounded-2xl border border-[#DF9D26]/30 bg-[#04140D]/82 p-3.5 sm:p-4 backdrop-blur-md shadow-[0_14px_32px_-12px_rgba(0,0,0,0.75)]">
@@ -512,31 +578,31 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Below-the-fold heavy sections loaded lazily so Hero & Services paint immediately */}
-      <Suspense fallback={<div className="min-h-[420px] bg-[#04140D]" aria-hidden="true" />}>
+      {/* Below-the-fold heavy sections loaded on scroll approach so Hero & Services paint immediately */}
+      <ViewportLazySection minHeightClass="min-h-[420px]" anchorIds={['exploded-vermicompost-heading']}>
         <OrganicKhaadExplodedShowcase onAddToCart={onAddToCart} onQuickView={onQuickView} />
-      </Suspense>
+      </ViewportLazySection>
 
-      <Suspense fallback={<div className="min-h-[320px] bg-[#04140D]" aria-hidden="true" />}>
+      <ViewportLazySection minHeightClass="min-h-[320px]">
         <KhaadProofAndCalculator onAddToCart={onAddToCart} onNavigate={onNavigate} />
-      </Suspense>
+      </ViewportLazySection>
 
-      <Suspense fallback={<div className="min-h-[320px] bg-[#04140D]" aria-hidden="true" />}>
+      <ViewportLazySection minHeightClass="min-h-[320px]">
         <LivingCulturalHubSection
           onQuickView={onQuickView}
           onAddToCart={onAddToCart}
           onBookCheckup={onBookCheckup}
           onNavigate={onNavigate}
         />
-      </Suspense>
+      </ViewportLazySection>
 
-      <Suspense fallback={<div className="min-h-[260px] bg-[#04140D]" aria-hidden="true" />}>
+      <ViewportLazySection minHeightClass="min-h-[260px]">
         <PlantFinderQuiz
           onQuickView={onQuickView}
           onAddToCart={onAddToCart}
           onNavigate={onNavigate}
         />
-      </Suspense>
+      </ViewportLazySection>
 
       {/* Browse 7 Indian Plant Collections */}
       <section className="py-10 sm:py-14">
@@ -706,13 +772,13 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      <Suspense fallback={<div className="min-h-[280px] bg-[#04140D]" aria-hidden="true" />}>
+      <ViewportLazySection minHeightClass="min-h-[280px]">
         <HomeAeoSection />
-      </Suspense>
+      </ViewportLazySection>
 
-      <Suspense fallback={<div className="min-h-[480px] bg-[#04140D]" aria-hidden="true" />}>
+      <ViewportLazySection minHeightClass="min-h-[480px]" anchorIds={['customer-reviews']}>
         <CustomerReviewsSection onNavigate={onNavigate} />
-      </Suspense>
+      </ViewportLazySection>
     </div>
   );
 };

@@ -292,7 +292,13 @@ export function App(): React.ReactElement {
   const [socialStats, setSocialStats] = useState<PublicSocialStats>(loadCachedSocialStats);
   const [paymentConfig, setPaymentConfig] = useState<PaymentConfig>(loadCachedPaymentConfig);
 
-  const refreshPaymentConfig = useCallback(() => {
+  const socialFetchAtRef = useRef(0);
+  const paymentFetchAtRef = useRef(0);
+
+  const refreshPaymentConfig = useCallback((force = false) => {
+    const now = Date.now();
+    if (!force && now - paymentFetchAtRef.current < 60_000) return;
+    paymentFetchAtRef.current = now;
     fetchPaymentConfigApi().then((res) => {
       if (res.ok && res.data?.payment) {
         setPaymentConfig(res.data.payment);
@@ -308,7 +314,10 @@ export function App(): React.ReactElement {
     });
   }, []);
 
-  const refreshSocialStats = useCallback(() => {
+  const refreshSocialStats = useCallback((force = false) => {
+    const now = Date.now();
+    if (!force && now - socialFetchAtRef.current < 60_000) return;
+    socialFetchAtRef.current = now;
     fetchSocialStatsApi().then((res) => {
       if (res.ok && res.data?.social) {
         setSocialStats(res.data.social);
@@ -325,8 +334,8 @@ export function App(): React.ReactElement {
   }, []);
 
   useEffect(() => {
-    refreshSocialStats();
-    refreshPaymentConfig();
+    refreshSocialStats(true);
+    refreshPaymentConfig(true);
     const onStatsUpdated = (event: Event) => {
       const detail = (event as CustomEvent<PublicSocialStats | undefined>).detail;
       if (detail && typeof detail.followersCount === 'number') {
@@ -337,7 +346,7 @@ export function App(): React.ReactElement {
           // Ignore storage issues
         }
       } else {
-        refreshSocialStats();
+        refreshSocialStats(true);
       }
     };
     const onPaymentUpdated = (event: Event) => {
@@ -350,18 +359,18 @@ export function App(): React.ReactElement {
           // Ignore storage issues
         }
       } else {
-        refreshPaymentConfig();
+        refreshPaymentConfig(true);
       }
     };
     const onVisible = () => {
       if (document.visibilityState === 'visible') {
-        refreshSocialStats();
-        refreshPaymentConfig();
+        refreshSocialStats(false);
+        refreshPaymentConfig(false);
       }
     };
     const onFocus = () => {
-      refreshSocialStats();
-      refreshPaymentConfig();
+      refreshSocialStats(false);
+      refreshPaymentConfig(false);
     };
     window.addEventListener('mali-social-stats-updated', onStatsUpdated);
     window.addEventListener('mali-payment-updated', onPaymentUpdated);
@@ -376,8 +385,8 @@ export function App(): React.ReactElement {
   }, [refreshSocialStats, refreshPaymentConfig]);
 
   useEffect(() => {
-    if (route === '/' || route === '/about') {
-      refreshSocialStats();
+    if (route === '/about') {
+      refreshSocialStats(false);
     }
   }, [route, refreshSocialStats]);
 

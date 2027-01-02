@@ -117,12 +117,12 @@ export const AmbassadorSpotlightBand: React.FC<{
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1C2621]/75 via-[#1C2621]/25 to-transparent"
               />
               <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/45 bg-[#0C472D]/95 px-3 py-1 text-[11px] font-semibold text-[#F7F5EE] backdrop-blur-xs">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/45 bg-[#0C472D]/95 px-3 py-1 text-[11px] font-semibold text-[#F7F5EE]">
                   <span className="h-2 w-2 rounded-full bg-[#DF9D26]" />
                   {liveFollowersBadge}
                 </span>
                 {liveViews90d > 0 && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/65 bg-[#1C2621]/90 px-3 py-1 text-[11px] font-semibold text-[#DF9D26] backdrop-blur-xs">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DF9D26]/65 bg-[#1C2621]/95 px-3 py-1 text-[11px] font-semibold text-[#DF9D26]">
                     <span>
                       {liveViewsLabel}{' '}
                       {lang === 'hi' ? 'व्यूज़ (90 दिन)' : 'Views (Last 90 Days)'}

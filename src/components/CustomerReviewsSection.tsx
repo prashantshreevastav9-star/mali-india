@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   CheckCircle2,
@@ -520,7 +520,12 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
     if (formOpen) void prefetchFormToken();
   }, [formOpen]);
 
-  const loadReviews = useCallback(() => {
+  const reviewsFetchAtRef = useRef(0);
+
+  const loadReviews = useCallback((force = false) => {
+    const now = Date.now();
+    if (!force && now - reviewsFetchAtRef.current < 60_000) return;
+    reviewsFetchAtRef.current = now;
     fetchPublicReviewsApi()
       .then((res) => {
         if (res.ok && res.data) {
@@ -538,18 +543,20 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   }, []);
 
   useEffect(() => {
-    loadReviews();
+    loadReviews(true);
+    const onForce = () => loadReviews(true);
     const onVisible = () => {
       if (document.visibilityState === 'visible') {
-        loadReviews();
+        loadReviews(false);
       }
     };
-    window.addEventListener('mali-reviews-updated', loadReviews);
-    window.addEventListener('focus', loadReviews);
+    const onFocus = () => loadReviews(false);
+    window.addEventListener('mali-reviews-updated', onForce);
+    window.addEventListener('focus', onFocus);
     document.addEventListener('visibilitychange', onVisible);
     return () => {
-      window.removeEventListener('mali-reviews-updated', loadReviews);
-      window.removeEventListener('focus', loadReviews);
+      window.removeEventListener('mali-reviews-updated', onForce);
+      window.removeEventListener('focus', onFocus);
       document.removeEventListener('visibilitychange', onVisible);
     };
   }, [loadReviews]);
@@ -650,7 +657,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
         aria-hidden="true"
         width={361}
         height={330}
-        loading="eager"
+        loading="lazy"
         decoding="async"
         className="pointer-events-none absolute top-10 -left-8 z-0 w-28 sm:w-36 opacity-40 blur-[3px] -rotate-12"
       />
@@ -660,7 +667,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
         aria-hidden="true"
         width={390}
         height={360}
-        loading="eager"
+        loading="lazy"
         decoding="async"
         className="pointer-events-none absolute bottom-16 -right-8 z-0 w-32 sm:w-40 opacity-40 blur-[3px] rotate-12"
       />

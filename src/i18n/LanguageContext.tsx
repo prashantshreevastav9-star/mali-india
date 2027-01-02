@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { ensurePlantHiLoaded, subscribePlantHiLoaded } from './catalogHi';
 
 export type Language = 'en' | 'hi' | 'hinglish';
 
@@ -29,6 +30,9 @@ function loadInitialLanguage(): Language {
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLangState] = useState<Language>(loadInitialLanguage);
+  const [, setPlantHiRev] = useState(0);
+
+  useEffect(() => subscribePlantHiLoaded(() => setPlantHiRev((n) => n + 1)), []);
 
   useEffect(() => {
     try {
@@ -38,6 +42,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+    }
+    if (lang === 'hi') {
+      void ensurePlantHiLoaded();
     }
   }, [lang]);
 

@@ -115,11 +115,11 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 sm:gap-5">
-            {filteredItems.map((product) => (
+            {filteredItems.map((product, idx) => (
               <ProductCard
                 key={product.id}
                 product={product}
-                priority
+                priority={idx < 4}
                 onQuickView={onQuickView}
                 onAddToCart={onAddToCart}
               />

@@ -886,9 +886,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
   );
   out = out.replace(
     /<link\s+rel="canonical"[\s\S]*?\/>/i,
-    route === '/'
-      ? `<link rel="canonical" href="${canonicalUrl}" />\n    <link rel="preload" as="image" href="/images/lucky-bamboo-hero.webp" type="image/webp" fetchpriority="high" />`
-      : `<link rel="canonical" href="${canonicalUrl}" />`
+    `<link rel="canonical" href="${canonicalUrl}" />`
   );
   out = out.replace(
     /<meta\s+property="og:url"[\s\S]*?\/>/i,
@@ -945,7 +943,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
     .map((p) => {
       const itemImg = absoluteAssetUrl(PRODUCT_PHOTO_URLS[p.id], SITE_ORIGIN);
       const itemLink = `/shop?item=${encodeURIComponent(p.id)}`;
-      return `<li><a href="${escapeHtml(itemLink)}"><img src="${escapeHtml(itemImg)}" alt="${escapeHtml(p.name)}" width="120" height="120" loading="lazy" /> <strong>${escapeHtml(p.name)} — ₹${p.price}</strong></a>: ${escapeHtml(p.tagline)} (${escapeHtml(p.unit)}).</li>`;
+      return `<li><a href="${escapeHtml(itemLink)}"><noscript><img src="${escapeHtml(itemImg)}" alt="${escapeHtml(p.name)}" width="120" height="120" loading="lazy" /> </noscript><strong>${escapeHtml(p.name)} — ₹${p.price}</strong></a>: ${escapeHtml(p.tagline)} (${escapeHtml(p.unit)}).</li>`;
     })
     .join('');
 
@@ -1008,7 +1006,7 @@ export function applyEdgeSeoToHtml(rawHtml: string, rawUrl: string): string {
     routeBodyHtml = `<article>
         <h1>${escapeHtml(focusedProduct.name)}</h1>
         <p>${escapeHtml(focusedProduct.name)} is sold by Mali India (Indore) at ₹${focusedProduct.price} INR per ${escapeHtml(focusedProduct.unit)}, dispatched across India within 1 to 2 business days (free shipping on orders ₹${FREE_SHIPPING_THRESHOLD}+).</p>
-        <img src="${escapeHtml(ogImageUrl)}" alt="${escapeHtml(focusedProduct.name)}" width="360" height="360" />
+        <noscript><img src="${escapeHtml(ogImageUrl)}" alt="${escapeHtml(focusedProduct.name)}" width="360" height="360" /></noscript>
         <p>${escapeHtml(buildProductRichDescription(focusedProduct))}</p>
         <h2>Ingredients &amp; Usage (${escapeHtml(focusedProduct.unit)}, ₹${focusedProduct.price})</h2>
         <p>Pack category: ${escapeHtml(focusedProduct.category)} · Weight: ${(estimateProductWeightGrams(focusedProduct) / 1000).toFixed(2)} KGM · Includes ${focusedProduct.ingredients.length} verified organic ingredients for Indian balconies.</p>

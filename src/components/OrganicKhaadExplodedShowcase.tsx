@@ -332,7 +332,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                 aria-hidden="true"
                 width={361}
                 height={330}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 style={prefersReducedMotion ? undefined : { y: leafDriftTop }}
                 className="pointer-events-none absolute top-24 left-1 sm:left-3 z-10 w-16 sm:w-22 opacity-45 blur-[2.5px] -rotate-12"
@@ -343,7 +343,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                 aria-hidden="true"
                 width={390}
                 height={360}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 style={prefersReducedMotion ? undefined : { y: leafDriftBottom }}
                 className="pointer-events-none absolute bottom-16 right-1 sm:right-3 z-10 w-20 sm:w-24 opacity-45 blur-[2.5px] rotate-12"
@@ -361,7 +361,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                   alt={prevCopy.shortName}
                   width={prevItem.pouchCutout.width}
                   height={prevItem.pouchCutout.height}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   className="h-32 w-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"
                 />
@@ -382,7 +382,7 @@ export const OrganicKhaadExplodedShowcase: React.FC<
                   alt={nextCopy.shortName}
                   width={nextItem.pouchCutout.width}
                   height={nextItem.pouchCutout.height}
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   className="h-32 w-auto object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"
                 />
